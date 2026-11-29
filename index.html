@@ -976,7 +976,7 @@ html, body, #alRaqiV2Root,
 #alRaqiV2Root h1.ar-arabic-text, #alRaqiV2Root h2.ar-arabic-text, #alRaqiV2Root h3.ar-arabic-text {
   font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', Tahoma, sans-serif !important;
 }
-/* v2.1.51 Point 1: Header Brand Title below Monogram strictly in Arabic Mushaf/Amiri script */
+/* v2.1.52 Point 1: Header Brand Title below Monogram strictly in Arabic Mushaf/Amiri script */
 #alRaqiV2Root .ar-hero-header h1.ar-arabic-text {
   font-family: 'Amiri', 'IndoPakQuranMushaf', 'Scheherazade New', serif !important;
   font-weight: 700 !important;
@@ -1051,7 +1051,7 @@ html, body, #alRaqiV2Root,
 }
 
 
-/* === AL-RAQI v2.1.51 UNIFIED DESIGN TOKENS & MOBILE RTL POLISH === */
+/* === AL-RAQI v2.1.52 UNIFIED DESIGN TOKENS & MOBILE RTL POLISH === */
 :root {
   --ar-navy: #0b1936;
   --ar-navy-mid: #162b56;
@@ -2652,7 +2652,7 @@ html, body, #alRaqiV2Root,
     var file = (packName === 'maktaba') ? 'alraqi_pack_maktaba.js' : 'alraqi_pack_tabeer.js';
     _packPromises[packName] = new Promise(function(resolve) {
       var sc = document.createElement('script');
-      sc.src = './' + file + '?v=2151';
+      sc.src = './' + file + '?v=2152';
       sc.async = true;
       sc.onload = function() { resolve(true); };
       sc.onerror = function() {
@@ -12009,7 +12009,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
   }
 })();
 
-  // === AL-RAQI v2.1.51 UNIFIED RUNTIME (Points #1, #4, #5, #6, #8) ===
+  // === AL-RAQI v2.1.52 UNIFIED RUNTIME (Points #1, #4, #5, #6, #8) ===
   (function() {
     if (window._alRaqiV2141RuntimeLoaded) return;
     window._alRaqiV2141RuntimeLoaded = true;
@@ -12339,7 +12339,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
     else setTimeout(mountTradIndCardV41, 200);
   })();
 
-  // === AL-RAQI v2.1.51 URGENT DESKTOP + REPORT + STORAGE MIGRATION FIX ===
+  // === AL-RAQI v2.1.52 URGENT DESKTOP + REPORT + STORAGE MIGRATION FIX ===
   (function() {
     if (window._alRaqiV2143UrgentPatched) return;
     window._alRaqiV2143UrgentPatched = true;
@@ -12417,7 +12417,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
   })();
 
   // =========================================================================
-  // AL-RAQI v2.1.51 FLAGSHIP 8-POINT RUNTIME UPGRADE
+  // AL-RAQI v2.1.52 FLAGSHIP 8-POINT RUNTIME UPGRADE
   // =========================================================================
   (function() {
     if (window._alRaqiV2145Loaded) return;
@@ -12465,14 +12465,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
           btn.title = 'پیچھے';
         }
       });
-      if (!document.getElementById('arThumbNavBarV45')) {
-        var bar = document.createElement('div');
-        bar.id = 'arThumbNavBarV45';
-        bar.innerHTML =
-          '<button type="button" class="ar-thumb-arrow-v45" id="arThumbBackV45" aria-label="پیچھے" onclick="if(window.goBackOneScreen)window.goBackOneScreen();else if(window.openScreen)window.openScreen(\'home\');">' + BACK_SVG + '</button>' +
-          '<button type="button" class="ar-thumb-arrow-v45" id="arThumbFwdV45" aria-label="آگے" onclick="if(window.goForwardOneScreen)window.goForwardOneScreen();">' + FWD_SVG + '</button>';
-        document.body.appendChild(bar);
-      }
+      /* dead bottom thumb bar removed in v2.1.52 */
     }
 
     // --- POINT #8 (FLAGSHIP): Point-to-Point Context-Aware Gemini Dream Tabeer into #dreamSmartSummaryBox ---
@@ -12813,7 +12806,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
   })();
 
   // =========================================================================
-  // AL-RAQI v2.1.51 — 8-POINT POLISH & ZERO-GUESSING DREAM ENGINE
+  // AL-RAQI v2.1.52 — 8-POINT POLISH & ZERO-GUESSING DREAM ENGINE
   // =========================================================================
   (function() {
     if (window._alRaqiV2146Loaded) return;
@@ -13127,7 +13120,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
   })();
 
   // =========================================================================
-  // AL-RAQI v2.1.51 — INSTANT FRONT-AND-CENTER DEDICATED TABEER PAGE + TIMEOUT
+  // AL-RAQI v2.1.52 — INSTANT FRONT-AND-CENTER DEDICATED TABEER PAGE + TIMEOUT
   // =========================================================================
   (function() {
     if (window._alRaqiV2148Loaded) return;
@@ -13288,6 +13281,138 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
         );
       });
     };
+  })();
+
+  // =========================================================================
+  // AL-RAQI v2.1.52 — HEADER ARROW DEDUPLICATION + DEDICATED FULL-PAGE ANGLES
+  // =========================================================================
+  (function() {
+    if (window._alRaqiV2152Loaded) return;
+    window._alRaqiV2152Loaded = true;
+
+    // 1. Permanently kill legacy overlapping .ar-hdr-back-pill (had !important display)
+    var st = document.createElement('style');
+    st.id = 'alRaqiV2152DedupCSS';
+    st.textContent =
+      '#alRaqiV2Root .ar-hdr-back-pill, .ar-hdr-back-pill, #arThumbNavBarV45 { display: none !important; visibility: hidden !important; pointer-events: none !important; width: 0 !important; height: 0 !important; overflow: hidden !important; } ' +
+      '#alRaqiV2Root .ar-hdr-nav-pair-v46 { position: absolute !important; top: 10px !important; right: 10px !important; display: inline-flex !important; align-items: center !important; gap: 6px !important; z-index: 20 !important; } ' +
+      '#alRaqiV2Root .ar-hdr-nav-btn-v46 { width: 34px !important; height: 32px !important; min-width: 34px !important; padding: 0 !important; border-radius: 999px !important; }';
+    document.head.appendChild(st);
+
+    function purgeLegacyBackPillsV52() {
+      document.querySelectorAll('.ar-hdr-back-pill, #arThumbNavBarV45').forEach(function(el) {
+        try { el.remove(); } catch(e) {}
+      });
+    }
+
+    // 2. Dedicated Full-Page Diagnostic Angle Screen (#scr_angle_result)
+    var ANGLE_LABELS_V52 = {
+      'burj': 'برج، ستارہ و عنصر',
+      'jafri': 'جفری مزاج و عددی تجزیہ',
+      'unsari': 'عنصری مطابقت و توازن',
+      'ghalib': 'غالب و مغلوب',
+      'jalali': 'جلالی و جمالی حروف',
+      'sehat': 'صحت، مرض و عاقبت',
+      'istikhara': 'استخارہ (۹ عددی حصول)',
+      'kawakib': 'کواکب و ساعات کی موافقت',
+      'all': 'تمام تشخیصی زاویے (جامع تجزیہ)',
+      'ruhani': 'روحانی تشخیص',
+      'dob': 'نام و تاریخِ پیدائش',
+      'jismani': 'جسمانی مسائل',
+      'dual': 'مطابقت (فریقِ دوم)'
+    };
+
+    function ensureAngleResultScreenV52() {
+      var scr = document.getElementById('scr_angle_result');
+      if (scr) return scr;
+      var root = document.getElementById('alRaqiV2Root');
+      if (!root) return null;
+      var HOME_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg>';
+      var BACK_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>';
+      scr = document.createElement('section');
+      scr.id = 'scr_angle_result';
+      scr.className = 'screen';
+      scr.style.display = 'none';
+      scr.innerHTML =
+        '<div class="ar-hero-header" style="position:relative;">' +
+          '<div class="ar-hdr-corner-actions"><button type="button" class="ar-hdr-home-pill" aria-label="ہوم" onclick="openScreen(\'home\')">' + HOME_SVG + '</button></div>' +
+          '<div class="ar-hdr-nav-pair-v46"><button type="button" class="ar-hdr-nav-btn-v46" aria-label="پیچھے" onclick="openScreen(\'report\')">' + BACK_SVG + '</button></div>' +
+          '<img src="' + (window._ALRAQI_LOGO_SINGLE || '') + '" data-ar-logo="1" alt="الراقی لوگو">' +
+          '<h1 class="ar-arabic-text" style="cursor:pointer;" onclick="openScreen(\'home\')">الراقی تشخیصی زاویہ</h1>' +
+        '</div>' +
+        '<div class="wrap">' +
+          '<div class="card" style="border:1.8px solid #d4af37; background:linear-gradient(135deg,#0b1936 0%,#1e3a8a 100%); color:#fef08a; text-align:center; padding:12px 14px; margin-bottom:10px;">' +
+            '<div style="font-size:0.82rem; color:#cbd5e1;">منتخب تشخیصی زاویہ</div>' +
+            '<div id="arAnglePageTitleV52" style="font-size:1.18rem; font-weight:800; color:#fef08a; margin-top:2px;"></div>' +
+            '<div id="arAnglePagePatientV52" style="font-size:0.86rem; color:#e2e8f0; margin-top:4px;"></div>' +
+          '</div>' +
+          '<div class="card" style="border:1.5px solid #cbd5e1; background:#ffffff;">' +
+            '<div id="arAnglePageBodyV52" style="font-size:0.94rem; line-height:2.0; color:#0f172a;"></div>' +
+          '</div>' +
+          '<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">' +
+            '<button type="button" class="ar-unibtn active" onclick="openScreen(\'report\')">← دیگر زاویے چیک کریں</button>' +
+            '<button type="button" class="ar-unibtn" onclick="var b=document.getElementById(\'arAnglePageBodyV52\'); if(b && navigator.clipboard) navigator.clipboard.writeText(b.innerText||\'\'); if(window.showToast) window.showToast(\'📋 تشخیصی نتیجہ کاپی ہو گیا\');">📋 نتیجہ کاپی کریں</button>' +
+          '</div>' +
+        '</div>';
+      root.appendChild(scr);
+      return scr;
+    }
+
+    function openAnglePageV52(angleTitle, patientLabel, bodyHtml) {
+      var scr = ensureAngleResultScreenV52();
+      if (!scr) return;
+      document.querySelectorAll('#alRaqiV2Root .screen').forEach(function(s) {
+        s.classList.remove('active');
+        s.style.display = 'none';
+      });
+      scr.style.display = 'block';
+      scr.classList.add('active');
+      var tEl = document.getElementById('arAnglePageTitleV52');
+      var pEl = document.getElementById('arAnglePagePatientV52');
+      var bEl = document.getElementById('arAnglePageBodyV52');
+      if (tEl) tEl.textContent = angleTitle;
+      if (pEl) pEl.textContent = patientLabel || '';
+      if (bEl) bEl.innerHTML = bodyHtml;
+      window.scrollTo(0, 0);
+    }
+
+    // Wrap openScreen so navigating away always hides #scr_angle_result cleanly
+    if (typeof window.openScreen === 'function' && !window._v52OpenScreenWrapped) {
+      window._v52OpenScreenWrapped = true;
+      var _origOS52 = window.openScreen;
+      window.openScreen = function() {
+        var ar = document.getElementById('scr_angle_result');
+        if (ar) { ar.style.display = 'none'; ar.classList.remove('active'); }
+        var res = _origOS52.apply(this, arguments);
+        setTimeout(purgeLegacyBackPillsV52, 40);
+        return res;
+      };
+    }
+
+    // Wrap renderPractitionerAngleV31 so clicking ANY diagnostic angle opens the clean full-page view!
+    function hookAngleButtonsV52() {
+      if (typeof window.renderPractitionerAngleV31 === 'function' && !window._v52AngleWrapped) {
+        window._v52AngleWrapped = true;
+        var _origAng = window.renderPractitionerAngleV31;
+        window.renderPractitionerAngleV31 = function(angleKey, btnEl) {
+          var ret = _origAng.apply(this, arguments);
+          setTimeout(function() {
+            var body = document.getElementById('v31_diagAngleBody');
+            if (!body || !body.innerHTML.trim()) return;
+            var btnTxt = (btnEl && btnEl.textContent) ? btnEl.textContent.trim() : (ANGLE_LABELS_V52[angleKey] || ('تشخیصی زاویہ: ' + String(angleKey || '')));
+            var pName = ((document.getElementById('repName') || {}).textContent || '').trim() ||
+                        ((document.getElementById('p1_name') || {}).value || '').trim();
+            var patLbl = pName ? ('سائل: ' + pName) : '';
+            openAnglePageV52(btnTxt, patLbl, body.innerHTML);
+          }, 40);
+          return ret;
+        };
+      }
+      purgeLegacyBackPillsV52();
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(hookAngleButtonsV52, 400); });
+    else setTimeout(hookAngleButtonsV52, 400);
   })();
 
 </script>
