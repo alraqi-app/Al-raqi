@@ -976,7 +976,7 @@ html, body, #alRaqiV2Root,
 #alRaqiV2Root h1.ar-arabic-text, #alRaqiV2Root h2.ar-arabic-text, #alRaqiV2Root h3.ar-arabic-text {
   font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', Tahoma, sans-serif !important;
 }
-/* v2.1.42 Point 1: Header Brand Title below Monogram strictly in Arabic Mushaf/Amiri script */
+/* v2.1.44 Point 1: Header Brand Title below Monogram strictly in Arabic Mushaf/Amiri script */
 #alRaqiV2Root .ar-hero-header h1.ar-arabic-text {
   font-family: 'Amiri', 'IndoPakQuranMushaf', 'Scheherazade New', serif !important;
   font-weight: 700 !important;
@@ -1051,7 +1051,7 @@ html, body, #alRaqiV2Root,
 }
 
 
-/* === AL-RAQI v2.1.42 UNIFIED DESIGN TOKENS & MOBILE RTL POLISH === */
+/* === AL-RAQI v2.1.44 UNIFIED DESIGN TOKENS & MOBILE RTL POLISH === */
 :root {
   --ar-navy: #0b1936;
   --ar-navy-mid: #162b56;
@@ -2652,7 +2652,7 @@ html, body, #alRaqiV2Root,
     var file = (packName === 'maktaba') ? 'alraqi_pack_maktaba.js' : 'alraqi_pack_tabeer.js';
     _packPromises[packName] = new Promise(function(resolve) {
       var sc = document.createElement('script');
-      sc.src = './' + file + '?v=2142';
+      sc.src = './' + file + '?v=2144';
       sc.async = true;
       sc.onload = function() { resolve(true); };
       sc.onerror = function() {
@@ -2870,7 +2870,7 @@ html, body, #alRaqiV2Root,
   };
 
   // ===== Real v1.89 Calculation Bridge =====
-  function computeRealSpiritualMetrics(name, mother, dob) {
+  window.computeRealSpiritualMetrics = function computeRealSpiritualMetrics(name, mother, dob) {
     var abjName = 0, abjMother = 0, total = 0, burj = '—', mufrad = '—', ism = '—', steps = '';
     try {
       if (typeof window.calculatePureAbjadTotal === 'function') {
@@ -8544,7 +8544,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
         if (typeof window.showToast === 'function') window.showToast('براہِ کرم سائل کا نام یا کوڈ درج کریں');
         return;
       }
-      var CASES_K = 'alraqi_v2_offline_cases_v1';
+      var CASES_K = 'alraqi_offline_test_cases_v2';
       var cases = [];
       try {
         cases = (typeof window.getOfflineCases === 'function') ? window.getOfflineCases() : JSON.parse(localStorage.getItem(CASES_K) || '[]');
@@ -12009,7 +12009,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
   }
 })();
 
-  // === AL-RAQI v2.1.42 UNIFIED RUNTIME (Points #1, #4, #5, #6, #8) ===
+  // === AL-RAQI v2.1.44 UNIFIED RUNTIME (Points #1, #4, #5, #6, #8) ===
   (function() {
     if (window._alRaqiV2141RuntimeLoaded) return;
     window._alRaqiV2141RuntimeLoaded = true;
@@ -12250,8 +12250,8 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
     window.renderTraditionalNumIndicatorsV41 = function() {
       var host = document.getElementById('arTraditionalNumIndicatorsV41');
       if (!host) return;
-      var pName = ((document.getElementById('pName') || document.getElementById('patientName') || {}).value || '').trim();
-      var mName = ((document.getElementById('mName') || document.getElementById('motherName') || {}).value || '').trim();
+      var pName = ((document.getElementById('p1_name') || document.getElementById('pName') || document.getElementById('patientName') || {}).value || '').trim();
+      var mName = ((document.getElementById('p1_mother') || document.getElementById('mName') || document.getElementById('motherName') || {}).value || '').trim();
       if (!pName) {
         host.innerHTML = '<div style="font-size:0.84rem; color:#475569; text-align:center; padding:8px;">مریض کا نام درج کرتے ہی تینوں روایتی عددی اشارے یہاں خودکار ظاہر ہو جائیں گے۔</div>';
         return;
@@ -12325,7 +12325,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
         var wrap = formScreen.querySelector('.wrap');
         if (wrap) wrap.appendChild(card);
       }
-      ['pName', 'patientName', 'mName', 'motherName'].forEach(function(id) {
+      ['p1_name', 'p1_mother', 'pName', 'patientName', 'mName', 'motherName'].forEach(function(id) {
         var el = document.getElementById(id);
         if (el && !el._v41IndBound) {
           el._v41IndBound = true;
@@ -12337,6 +12337,83 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountTradIndCardV41);
     else setTimeout(mountTradIndCardV41, 200);
+  })();
+
+  // === AL-RAQI v2.1.44 URGENT DESKTOP + REPORT + STORAGE MIGRATION FIX ===
+  (function() {
+    if (window._alRaqiV2143UrgentPatched) return;
+    window._alRaqiV2143UrgentPatched = true;
+
+    // 1. Auto-migrate any cases saved under legacy 'alraqi_v2_offline_cases_v1' into 'alraqi_offline_test_cases_v2'
+    try {
+      var oldArr = JSON.parse(localStorage.getItem('alraqi_v2_offline_cases_v1') || '[]');
+      var curArr = JSON.parse(localStorage.getItem('alraqi_offline_test_cases_v2') || '[]');
+      if (Array.isArray(oldArr) && oldArr.length) {
+        var seenCodes = {};
+        curArr.forEach(function(x){ if (x && x.code) seenCodes[x.code + '_' + x.visit] = 1; });
+        oldArr.forEach(function(x){
+          if (x && !seenCodes[(x.code||'') + '_' + (x.visit||1)]) curArr.push(x);
+        });
+        localStorage.setItem('alraqi_offline_test_cases_v2', JSON.stringify(curArr));
+        localStorage.removeItem('alraqi_v2_offline_cases_v1');
+      }
+    } catch(e) {}
+
+    // 2. Unified Desktop Responsive Layout (>= 900px) + Report Card Header Centering (Mobile < 900px 100% untouched!)
+    var st = document.createElement('style');
+    st.id = 'alRaqiV2143DesktopUnifiedCSS';
+    st.textContent =
+      '/* Report Card Blue Header Dead-Center Alignment (Mobile + Laptop) */\n' +
+      '#alRaqiV2Root #scr_report .rep-card-hdr, #alRaqiV2Root #repCardBox .ar-hero-header, #alRaqiV2Root #repCardHeader, #alRaqiV2Root .lrc-hdr {\n' +
+      '  display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; text-align: center !important;\n' +
+      '}\n' +
+      '#alRaqiV2Root #scr_report .lrc-hdr img, #alRaqiV2Root #scr_report #repCardBox img[data-ar-logo="1"] {\n' +
+      '  margin: 0 auto 6px auto !important; display: block !important;\n' +
+      '}\n' +
+      '/* Unified Desktop View (>= 900px): Same 1180px container for Header + Body + 5x2 Home Grid */\n' +
+      '@media (min-width: 900px) {\n' +
+      '  #alRaqiV2Root .ar-hero-header {\n' +
+      '    max-width: 1180px !important;\n' +
+      '    margin-left: auto !important;\n' +
+      '    margin-right: auto !important;\n' +
+      '    width: calc(100% - 28px) !important;\n' +
+      '  }\n' +
+      '  #alRaqiV2Root .wrap {\n' +
+      '    max-width: 1180px !important;\n' +
+      '    width: calc(100% - 28px) !important;\n' +
+      '    padding-left: 0 !important;\n' +
+      '    padding-right: 0 !important;\n' +
+      '  }\n' +
+      '  #alRaqiV2Root #scr_home.active {\n' +
+      '    min-height: auto !important;\n' +
+      '    justify-content: flex-start !important;\n' +
+      '  }\n' +
+      '  #alRaqiV2Root #scr_home .home-grid {\n' +
+      '    grid-template-columns: repeat(5, 1fr) !important;\n' +
+      '    gap: 14px !important;\n' +
+      '    align-content: start !important;\n' +
+      '  }\n' +
+      '  #alRaqiV2Root #scr_home .home-tile {\n' +
+      '    min-height: 98px !important;\n' +
+      '    padding: 14px 12px !important;\n' +
+      '  }\n' +
+      '}\n';
+    document.head.appendChild(st);
+
+    // 3. Re-bind p1_name & p1_mother live listeners for Traditional Numerical Indicators
+    function bindP1IndV43() {
+      ['p1_name', 'p1_mother'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el && !el._v43IndBound) {
+          el._v43IndBound = true;
+          el.addEventListener('input', function(){ if (window.renderTraditionalNumIndicatorsV41) window.renderTraditionalNumIndicatorsV41(); });
+          el.addEventListener('keyup', function(){ if (window.renderTraditionalNumIndicatorsV41) window.renderTraditionalNumIndicatorsV41(); });
+          el.addEventListener('change', function(){ if (window.renderTraditionalNumIndicatorsV41) window.renderTraditionalNumIndicatorsV41(); });
+        }
+      });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindP1IndV43);
+    else setTimeout(bindP1IndV43, 300);
   })();
 
 </script>
