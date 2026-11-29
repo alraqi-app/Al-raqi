@@ -976,7 +976,7 @@ html, body, #alRaqiV2Root,
 #alRaqiV2Root h1.ar-arabic-text, #alRaqiV2Root h2.ar-arabic-text, #alRaqiV2Root h3.ar-arabic-text {
   font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', Tahoma, sans-serif !important;
 }
-/* v2.1.45 Point 1: Header Brand Title below Monogram strictly in Arabic Mushaf/Amiri script */
+/* v2.1.46 Point 1: Header Brand Title below Monogram strictly in Arabic Mushaf/Amiri script */
 #alRaqiV2Root .ar-hero-header h1.ar-arabic-text {
   font-family: 'Amiri', 'IndoPakQuranMushaf', 'Scheherazade New', serif !important;
   font-weight: 700 !important;
@@ -1051,7 +1051,7 @@ html, body, #alRaqiV2Root,
 }
 
 
-/* === AL-RAQI v2.1.45 UNIFIED DESIGN TOKENS & MOBILE RTL POLISH === */
+/* === AL-RAQI v2.1.46 UNIFIED DESIGN TOKENS & MOBILE RTL POLISH === */
 :root {
   --ar-navy: #0b1936;
   --ar-navy-mid: #162b56;
@@ -1370,7 +1370,7 @@ html, body, #alRaqiV2Root,
       <div class="folder-5-grid">
         <button type="button" class="folder-btn active" id="fbtn_quran" onclick="openFolder4('quran')"><span>قرآنِ کریم</span></button>
         <button type="button" class="folder-btn" id="fbtn_wazaif" onclick="openFolder4('wazaif')"><span>وظائف و اذکار</span></button>
-        <button type="button" class="folder-btn" id="fbtn_asma" onclick="openFolder4('asma')"><span>اسماء الحسنیٰ</span></button>
+        <button type="button" class="folder-btn" id="fbtn_asma" onclick="openFolder4('asma')"><span>اسماءِ مبارکہ</span></button>
         <button type="button" class="folder-btn" id="fbtn_naqsh" onclick="openFolder4('naqsh')"><span>نقوش</span></button>
         <button type="button" class="folder-btn" id="fbtn_kutub" onclick="openFolder4('kutub')"><span>کتب</span></button>
       </div>
@@ -2652,7 +2652,7 @@ html, body, #alRaqiV2Root,
     var file = (packName === 'maktaba') ? 'alraqi_pack_maktaba.js' : 'alraqi_pack_tabeer.js';
     _packPromises[packName] = new Promise(function(resolve) {
       var sc = document.createElement('script');
-      sc.src = './' + file + '?v=2145';
+      sc.src = './' + file + '?v=2146';
       sc.async = true;
       sc.onload = function() { resolve(true); };
       sc.onerror = function() {
@@ -2760,13 +2760,13 @@ html, body, #alRaqiV2Root,
     if (name === 'symptoms'){ window.renderAllP4Portions(); }
   };
 
-  function goBackOneScreen() {
+  window.goBackOneScreen = function goBackOneScreen() {
     if (_navIdx > 0) {
       _navIdx--;
       window.openScreen(_navHistory[_navIdx] || 'home', true);
     }
   }
-  function goForwardOneScreen() {
+  window.goForwardOneScreen = function goForwardOneScreen() {
     if (_navIdx < _navHistory.length - 1) {
       _navIdx++;
       window.openScreen(_navHistory[_navIdx] || 'home', true);
@@ -12009,7 +12009,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
   }
 })();
 
-  // === AL-RAQI v2.1.45 UNIFIED RUNTIME (Points #1, #4, #5, #6, #8) ===
+  // === AL-RAQI v2.1.46 UNIFIED RUNTIME (Points #1, #4, #5, #6, #8) ===
   (function() {
     if (window._alRaqiV2141RuntimeLoaded) return;
     window._alRaqiV2141RuntimeLoaded = true;
@@ -12339,7 +12339,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
     else setTimeout(mountTradIndCardV41, 200);
   })();
 
-  // === AL-RAQI v2.1.45 URGENT DESKTOP + REPORT + STORAGE MIGRATION FIX ===
+  // === AL-RAQI v2.1.46 URGENT DESKTOP + REPORT + STORAGE MIGRATION FIX ===
   (function() {
     if (window._alRaqiV2143UrgentPatched) return;
     window._alRaqiV2143UrgentPatched = true;
@@ -12417,7 +12417,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
   })();
 
   // =========================================================================
-  // AL-RAQI v2.1.45 FLAGSHIP 8-POINT RUNTIME UPGRADE
+  // AL-RAQI v2.1.46 FLAGSHIP 8-POINT RUNTIME UPGRADE
   // =========================================================================
   (function() {
     if (window._alRaqiV2145Loaded) return;
@@ -12810,6 +12810,320 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootV2145);
     else setTimeout(bootV2145, 250);
+  })();
+
+  // =========================================================================
+  // AL-RAQI v2.1.46 — 8-POINT POLISH & ZERO-GUESSING DREAM ENGINE
+  // =========================================================================
+  (function() {
+    if (window._alRaqiV2146Loaded) return;
+    window._alRaqiV2146Loaded = true;
+
+    // CSS: Remove floating bottom arrows (zero overlap!), keep Back+Forward cleanly in top header, 1-line PDF button
+    var st = document.createElement('style');
+    st.id = 'alRaqiV2146PolishCSS';
+    st.textContent =
+      '#arThumbNavBarV45 { display: none !important; } ' +
+      '#alRaqiV2Root .ar-hdr-nav-pair-v46 { position: absolute; top: 10px; right: 10px; display: inline-flex; gap: 5px; z-index: 6; } ' +
+      '#alRaqiV2Root .ar-hdr-nav-btn-v46 { min-width: 34px !important; height: 32px !important; padding: 0 7px !important; border-radius: 999px !important; background: rgba(254, 240, 138, 0.16) !important; border: 1px solid rgba(212, 175, 55, 0.78) !important; color: #fef08a !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; cursor: pointer !important; } ' +
+      '#alRaqiV2Root .ar-hdr-nav-btn-v46:active { background: #d4af37 !important; color: #0b1936 !important; } ' +
+      '#alRaqiV2Root #fpane_kutub .ar-unibtn { white-space: nowrap !important; font-size: 0.84rem !important; } ' +
+      '#alRaqiV2Root .ar-rec-live-v46 { background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%) !important; color: #ffffff !important; border-color: #fca5a5 !important; box-shadow: 0 0 0 3px rgba(220,38,38,0.22) !important; }';
+    document.head.appendChild(st);
+
+    // POINT #1: Put BOTH working Back (>) & Forward (<) icon-only arrows together in top-right of inner headers
+    var BACK_SVG_V46 = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>';
+    var FWD_SVG_V46  = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>';
+
+    function mountHeaderNavPairV46() {
+      var oldBar = document.getElementById('arThumbNavBarV45');
+      if (oldBar) oldBar.remove();
+      document.querySelectorAll('#alRaqiV2Root .screen .ar-hero-header').forEach(function(hdr) {
+        var scr = hdr.closest('.screen');
+        if (scr && scr.id === 'scr_home') return;
+        // Hide duplicate standalone back pills so our unified pair owns top-right cleanly
+        hdr.querySelectorAll('.ar-hdr-back-pill').forEach(function(b){ b.style.display = 'none'; });
+        if (hdr.querySelector('.ar-hdr-nav-pair-v46')) return;
+        hdr.style.position = 'relative';
+        var pair = document.createElement('div');
+        pair.className = 'ar-hdr-nav-pair-v46';
+        pair.innerHTML =
+          '<button type="button" class="ar-hdr-nav-btn-v46" aria-label="پیچھے" title="پیچھے" onclick="if(window.goBackOneScreen)window.goBackOneScreen();else if(window.openScreen)window.openScreen(\'home\');">' + BACK_SVG_V46 + '</button>' +
+          '<button type="button" class="ar-hdr-nav-btn-v46" aria-label="آگے" title="آگے" onclick="if(window.goForwardOneScreen)window.goForwardOneScreen();">' + FWD_SVG_V46 + '</button>';
+        hdr.appendChild(pair);
+      });
+    }
+
+    // POINTS #2 & #3: Clean Kutub folder — remove duplicate 16-line Quran PDF card, rename 'وظائف و قرآن' -> 'وظائف و اذکار', 1-line '📖 کتاب کھولیں'
+    function cleanKutubFolderV46() {
+      var pane = document.getElementById('fpane_kutub');
+      if (!pane) return;
+      pane.querySelectorAll('button').forEach(function(btn) {
+        var t = (btn.textContent || '').trim();
+        if (t.indexOf('وظائف و قرآن') !== -1) btn.textContent = t.replace('وظائف و قرآن', 'وظائف و اذکار');
+        if (t.indexOf('پی ڈی ایف کتاب کھولیں') !== -1) btn.textContent = '📖 کتاب کھولیں';
+      });
+      pane.querySelectorAll('.db-item, .ar-slim-row').forEach(function(card) {
+        var txt = (card.textContent || '');
+        if (txt.indexOf('۱۶ سطری تاج کمپنی') !== -1 || txt.indexOf('16 سطری تاج کمپنی') !== -1) {
+          card.style.display = 'none';
+        }
+      });
+    }
+    var _origRenderKutubV46 = window.renderKutubFolder;
+    if (typeof _origRenderKutubV46 === 'function') {
+      window.renderKutubFolder = function() {
+        _origRenderKutubV46.apply(this, arguments);
+        setTimeout(cleanKutubFolderV46, 30);
+      };
+    }
+
+    // POINT #6: Continuous Long-Duration Voice Dream Dictation with Prominent Red Stop Button + Live Timer
+    var _v46Rec = null, _v46RecActive = false, _v46RecSec = 0, _v46RecTimer = null, _v46BaseText = '';
+    function updateVoiceBtnUiV46() {
+      var btn = document.getElementById('btnVoiceDreamRec');
+      if (!btn) return;
+      if (_v46RecActive) {
+        var mm = Math.floor(_v46RecSec / 60), ss = _v46RecSec % 60;
+        var clk = (mm < 10 ? '0' : '') + mm + ':' + (ss < 10 ? '0' : '') + ss;
+        btn.classList.add('ar-rec-live-v46');
+        btn.innerHTML = '🔴 ⏹ خواب بند کریں (' + clk + ')';
+      } else {
+        btn.classList.remove('ar-rec-live-v46');
+        btn.innerHTML = '🎙️ خواب بولیں';
+      }
+    }
+    window.toggleVoiceDreamDictation = function() {
+      var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        if (window.showToast) window.showToast('اس براؤزر میں وائس ٹائپنگ دستیاب نہیں');
+        return;
+      }
+      var ta = document.getElementById('patientRawDreamTextInput');
+      if (_v46RecActive) {
+        _v46RecActive = false;
+        if (_v46RecTimer) { clearInterval(_v46RecTimer); _v46RecTimer = null; }
+        try { if (_v46Rec) _v46Rec.stop(); } catch(e) {}
+        updateVoiceBtnUiV46();
+        if (window.showToast) window.showToast('✅ خواب کی ریکارڈنگ مکمل اور محفوظ ہو گئی');
+        return;
+      }
+      _v46RecActive = true;
+      _v46RecSec = 0;
+      _v46BaseText = ta ? (ta.value || '').trim() : '';
+      updateVoiceBtnUiV46();
+      _v46RecTimer = setInterval(function() { _v46RecSec++; updateVoiceBtnUiV46(); }, 1000);
+
+      function startChunkV46() {
+        if (!_v46RecActive) return;
+        try {
+          _v46Rec = new SR();
+          _v46Rec.lang = 'ur-PK';
+          _v46Rec.continuous = true;
+          _v46Rec.interimResults = true;
+          _v46Rec.onresult = function(ev) {
+            var finalChunk = '', interim = '';
+            for (var i = 0; i < ev.results.length; i++) {
+              if (ev.results[i].isFinal) finalChunk += ev.results[i][0].transcript + ' ';
+              else interim += ev.results[i][0].transcript;
+            }
+            if (ta) ta.value = (_v46BaseText ? (_v46BaseText + ' ') : '') + (finalChunk + interim).trim();
+          };
+          _v46Rec.onend = function() {
+            if (_v46RecActive) {
+              if (ta) _v46BaseText = (ta.value || '').trim();
+              setTimeout(startChunkV46, 150);
+            }
+          };
+          _v46Rec.onerror = function(e) {
+            if (e && e.error === 'not-allowed') {
+              _v46RecActive = false;
+              if (_v46RecTimer) { clearInterval(_v46RecTimer); _v46RecTimer = null; }
+              updateVoiceBtnUiV46();
+              if (window.showToast) window.showToast('مائیکروفون کی اجازت دیں');
+            }
+          };
+          _v46Rec.start();
+        } catch(err) {
+          _v46RecActive = false;
+          if (_v46RecTimer) { clearInterval(_v46RecTimer); _v46RecTimer = null; }
+          updateVoiceBtnUiV46();
+        }
+      }
+      startChunkV46();
+      if (window.showToast) window.showToast('🔴 ریکارڈنگ شروع ہو گئی — تسلی سے پورا خواب بیان کریں');
+    };
+
+    // POINT #7: Diagnosis Form Explicit Save Button + Reassuring Confirmation + Short Intro on 3 Traditional Numerical Indicators
+    window.savePatientOnlyWithoutRedirectV46 = function() {
+      var nameEl = document.getElementById('p1_name');
+      var rawName = ((nameEl || {}).value || '').trim();
+      if (!rawName) { if (window.showToast) window.showToast('براہِ کرم مریض کا نام درج کریں'); return; }
+      var CASES_K = 'alraqi_offline_test_cases_v2';
+      var cases = [];
+      try { cases = JSON.parse(localStorage.getItem(CASES_K) || '[]'); } catch(e) { cases = []; }
+      var mother = ((document.getElementById('p1_mother') || {}).value || '').trim();
+      var father = ((document.getElementById('p1_father') || {}).value || '').trim();
+      var dob = ((document.getElementById('p1_dob') || {}).value || '').trim();
+      var city = ((document.getElementById('p1_location') || {}).value || '').trim();
+      var m = (typeof window.computeRealSpiritualMetrics === 'function')
+        ? window.computeRealSpiritualMetrics(rawName, mother, dob)
+        : { burj: '—', mufrad: '—', ism: '—', steps: '' };
+      var existing = cases.filter(function(c){ return c && c.name === rawName; });
+      var code = existing.length ? existing[0].code : ('RQ-' + (101 + cases.length));
+      var visit = existing.length ? (existing.length + 1) : 1;
+      var rec = {
+        code: code, visit: visit, date: new Date().toISOString().slice(0, 10),
+        name: rawName, father: father || '—', mother: mother || '—', city: city || '—', dob: dob || '—',
+        burj: m.burj, mufrad: m.mufrad, ism: m.ism, steps: m.steps
+      };
+      cases.unshift(rec);
+      try { localStorage.setItem(CASES_K, JSON.stringify(cases)); } catch(e) {}
+      if (typeof window.refreshOfflineReportList === 'function') window.refreshOfflineReportList();
+      var stBox = document.getElementById('arFormSaveConfirmV46');
+      if (stBox) {
+        stBox.style.display = 'block';
+        stBox.innerHTML = '✅ <b>ڈیٹا محفوظ ہو گیا!</b> (مریض کوڈ: <b>' + code + '</b> | وزٹ <b>' + visit + '</b>) — اب آپ رپورٹ کارڈ یا محفوظاتِ معالج میں اس پر کام کر سکتے ہیں۔';
+      }
+      if (window.showToast) window.showToast('✅ ڈیٹا محفوظ ہو گیا — ' + code);
+    };
+
+    function enhanceFormSaveAndIntrosV46() {
+      var repBtn = document.querySelector('#scr_form button[onclick*="saveAndOpenReportDashboard"]');
+      if (repBtn && !document.getElementById('arFormSaveBtnWrapV46')) {
+        repBtn.textContent = '📊 محفوظ کریں اور رپورٹ کھولیں';
+        var wrap = document.createElement('div');
+        wrap.id = 'arFormSaveBtnWrapV46';
+        wrap.style.cssText = 'display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;';
+        var saveOnly = document.createElement('button');
+        saveOnly.type = 'button';
+        saveOnly.className = 'ar-unibtn';
+        saveOnly.style.cssText = 'min-height:48px; border-radius:12px; font-weight:800; border:1.5px solid #16a34a; color:#166534; background:#f0fdf4;';
+        saveOnly.textContent = '💾 صرف ڈیٹا محفوظ کریں';
+        saveOnly.onclick = window.savePatientOnlyWithoutRedirectV46;
+        repBtn.parentNode.insertBefore(wrap, repBtn);
+        wrap.appendChild(saveOnly);
+        wrap.appendChild(repBtn);
+        var confirmBox = document.createElement('div');
+        confirmBox.id = 'arFormSaveConfirmV46';
+        confirmBox.style.cssText = 'display:none; margin-top:8px; padding:9px 11px; border-radius:10px; background:#f0fdf4; border:1.5px solid #86efac; color:#166534; font-size:0.84rem; line-height:1.8;';
+        wrap.insertAdjacentElement('afterend', confirmBox);
+      }
+    }
+
+    // Add 1-line authentic source intro inside each of the 3 Traditional Numerical Indicator tabs
+    var _origRenderIndV46 = window.renderTraditionalNumIndicatorsV41;
+    if (typeof _origRenderIndV46 === 'function') {
+      window.renderTraditionalNumIndicatorsV41 = function() {
+        _origRenderIndV46.apply(this, arguments);
+        var host = document.getElementById('arTraditionalNumIndicatorsV41');
+        if (!host || host.querySelector('.ar-trad-intro-v46')) return;
+        var activeBtn = host.querySelector('.ar-unibtn.active');
+        var lbl = activeBtn ? (activeBtn.textContent || '') : '';
+        var intro = 'برصغیر کے روایتی عملیاتی و ابجدی نظام میں مریض کے نام اور سوال کے دن کے مجموعے کو 4 پر تقسیم کر کے ابتدائی اشارہ دیکھا جاتا ہے۔';
+        if (lbl.indexOf('7') !== -1 || lbl.indexOf('۷') !== -1) intro = 'اسلامی طبِ روحانی کی مستند تحقیقی روایت (Nieber 2020) میں نام اور ہفتے کے دن کو 7 سیاروی و طبعی اثرات پر پرکھا جاتا ہے۔';
+        else if (lbl.indexOf('فال') !== -1) intro = 'جنوبی ایشیائی روحانی معالجین کی کتابی روایت (Flueckiger 2006) میں نام، والدہ اور قمری تاریخ کے مجموعے سے 4 بنیادی امکانات دیکھے جاتے ہیں۔';
+        var p = document.createElement('div');
+        p.className = 'ar-trad-intro-v46';
+        p.style.cssText = 'font-size:0.76rem; color:#334155; background:#f1f5f9; border-radius:7px; padding:5px 8px; margin-top:6px; line-height:1.65;';
+        p.innerHTML = '<b>تعارف:</b> ' + intro;
+        var noteEl = host.lastElementChild;
+        if (noteEl) host.insertBefore(p, noteEl);
+      };
+    }
+
+    // POINT #8: PERMANENTLY REMOVE ABSURD OFFLINE KEYWORD GUESSING — ONLY READ & UNDERSTAND WHOLE DREAM!
+    window.extractAndSearchFromRawDream = function() {
+      var raw = ((document.getElementById('patientRawDreamTextInput') || {}).value || '').trim();
+      if (!raw) { if (window.showToast) window.showToast('پہلے خواب درج کریں'); return; }
+      var targetBox = document.getElementById('dreamSmartSummaryBox') || document.getElementById('offlineTabeerResults');
+      var oldListBox = document.getElementById('offlineTabeerResults');
+      if (oldListBox) oldListBox.style.display = 'none';
+
+      if (!navigator.onLine || !window.APPS_SCRIPT_URL) {
+        if (targetBox) {
+          targetBox.style.display = 'block';
+          targetBox.innerHTML = '<div style="background:#fff7ed; border:1.5px solid #fdba74; border-radius:12px; padding:12px; color:#7c2d12; font-size:0.88rem; line-height:1.9;"><b>انٹرنیٹ درکار ہے:</b> پورے خواب کو پڑھ کر اور سمجھ کر درست تعبیر نکالنے کے لیے انٹرنیٹ آن کر کے دوبارہ کلک کریں (غلط لفظی تکوں سے بچنے کے لیے آف لائن اندازے بند کر دیے گئے ہیں)۔</div>';
+        }
+        return;
+      }
+
+      if (targetBox) {
+        targetBox.style.display = 'block';
+        targetBox.innerHTML = '<div style="background:#eff6ff; border:1.5px solid #93c5fd; border-radius:12px; padding:14px; text-align:center; color:#1e3a8a; font-weight:700; line-height:1.9;">⏳ آپ کے پورے خواب کو غور سے پڑھ کر پوائنٹ ٹو پوائنٹ جامع تعبیر تیار کی جا رہی ہے...</div>';
+      }
+
+      var gender = '', statusList = [], dreamTime = '';
+      var scr = document.getElementById('scr_tabeer');
+      if (scr) {
+        scr.querySelectorAll('select').forEach(function(sel) {
+          var v = (sel.options && sel.selectedIndex >= 0) ? (sel.options[sel.selectedIndex].text || sel.value || '') : (sel.value || '');
+          if (!v || v.indexOf('--') === 0) return;
+          if (/مرد|عورت|بچہ|لڑکا|لڑکی/.test(v)) gender = v.trim();
+          else if (/فجر|تہجد|رات|دوپہر|صبح|عصر|سحر/.test(v)) dreamTime = v.trim();
+          else if (/طالب|شادی|کاروبار|ملازم|عالم|گھریلو/.test(v)) statusList.push(v.trim());
+        });
+        scr.querySelectorAll('.active, .selected, input:checked').forEach(function(el) {
+          var t = (el.textContent || el.value || '').trim();
+          if (t && t.length < 35 && !/تعبیر|بول|بند|آواز|ہوم|صاف|محفوظ/.test(t) && statusList.indexOf(t) === -1) statusList.push(t);
+        });
+      }
+
+      fetch(window.APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'tabeer_dream_classical_v44',
+          dreamText: raw,
+          gender: gender,
+          status: statusList.slice(0, 6).join('، '),
+          dreamTime: dreamTime
+        })
+      })
+      .then(function(r) { return r.json(); })
+      .then(function(resp) {
+        if (resp && resp.ok && resp.tabeer) {
+          var safeRaw = raw.replace(/</g, '&lt;');
+          var formatted = String(resp.tabeer).replace(/</g, '&lt;').replace(/\*\*([^*]+)\*\*/g, '<b style="color:#1e3a8a;">$1</b>').replace(/\n/g, '<br>');
+          window._lastCloudTabeerPlainV45 = String(resp.tabeer).replace(/\*\*/g, '');
+          var html =
+            '<div style="background:#f0fdf4; border:1.8px solid #16a34a; border-radius:14px; padding:13px; margin:8px 0;">' +
+              '<div style="font-weight:800; color:#166534; font-size:1.02rem; margin-bottom:7px;">✨ جامع تعبیر الرؤیا (کتبِ تعبیر اور سائل کے احوال کی روشنی میں)</div>' +
+              '<div style="font-size:0.84rem; color:#334155; background:#ffffff; border-radius:9px; padding:8px 10px; margin-bottom:9px; border:1px solid #bbf7d0;"><b>درج شدہ خواب:</b> ' + safeRaw + '</div>' +
+              '<div style="font-size:0.94rem; line-height:2.05; color:#0f172a; background:#ffffff; border-right:4px solid #1e3a8a; border-radius:10px; padding:11px 13px;">' + formatted + '</div>' +
+              '<div style="display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-top:9px;">' +
+                '<button type="button" class="ar-unibtn active" onclick="var t=document.getElementById(\'repTabeerTxt\'); if(t){t.value=window._lastCloudTabeerPlainV45||\'\';} var cb=document.getElementById(\'rChk_tabeer\'); if(cb)cb.checked=true; if(window.showToast)window.showToast(\'✅ تعبیر رپورٹ کارڈ میں شامل ہو گئی\');">📄 رپورٹ کارڈ میں لگائیں</button>' +
+                '<button type="button" class="ar-unibtn" onclick="if(navigator.clipboard)navigator.clipboard.writeText(window._lastCloudTabeerPlainV45||\'\'); if(window.showToast)window.showToast(\'📋 تعبیر کاپی ہو گئی\');">📋 تعبیر کاپی کریں</button>' +
+              '</div>' +
+            '</div>';
+          if (targetBox) { targetBox.innerHTML = html; targetBox.style.display = 'block'; }
+          var repTa = document.getElementById('repTabeerTxt');
+          if (repTa) repTa.value = window._lastCloudTabeerPlainV45;
+          if (window.showToast) window.showToast('✅ پورے خواب کی درست اور جامع تعبیر تیار ہو گئی');
+        } else {
+          var errMsg = (resp && resp.error) ? String(resp.error) : 'کلاؤڈ سروس سے رابطہ نہیں ہو سکا';
+          if (targetBox) {
+            targetBox.style.display = 'block';
+            targetBox.innerHTML = '<div style="background:#fef2f2; border:1.5px solid #fca5a5; border-radius:12px; padding:12px; color:#991b1b; font-size:0.86rem; line-height:1.85;">⚠️ <b>تعبیر موصول نہیں ہو سکی:</b> ' + errMsg.replace(/</g, '&lt;') + '<br><small style="color:#475569;">(غلط لفظی تکوں سے بچنے کے لیے پرانا اندازہ بند کر دیا گیا ہے — انٹرنیٹ یا بیک اینڈ چیک کر کے دوبارہ کوشش کریں)</small></div>';
+          }
+        }
+      })
+      .catch(function(err) {
+        if (targetBox) {
+          targetBox.style.display = 'block';
+          targetBox.innerHTML = '<div style="background:#fef2f2; border:1.5px solid #fca5a5; border-radius:12px; padding:12px; color:#991b1b; font-size:0.86rem; line-height:1.85;">⚠️ کلاؤڈ سرور سے رابطہ نہ ہو سکا — انٹرنیٹ چیک کر کے دوبارہ کلک کریں۔</div>';
+        }
+      });
+    };
+
+    function bootV2146() {
+      mountHeaderNavPairV46();
+      cleanKutubFolderV46();
+      enhanceFormSaveAndIntrosV46();
+      updateVoiceBtnUiV46();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootV2146);
+    else setTimeout(bootV2146, 300);
   })();
 
 </script>
