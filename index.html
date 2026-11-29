@@ -13416,5 +13416,187 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
   })();
 
 </script>
+
+<style id="arBlueGlobalLangCssV53">
+  .ar-blue-lang-bar-v53 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 8px auto 10px auto;
+    padding: 6px 12px;
+    max-width: 760px;
+  }
+  .ar-blue-lang-sel-v53 {
+    background: linear-gradient(135deg, #0b1b3a, #17346b) !important;
+    color: #fef08a !important;
+    border: 1.5px solid #d4af37 !important;
+    border-radius: 999px !important;
+    padding: 5px 14px !important;
+    font-family: inherit !important;
+    font-size: 0.86rem !important;
+    font-weight: 700 !important;
+    min-height: 38px !important;
+    cursor: pointer !important;
+    box-shadow: 0 3px 10px rgba(11, 27, 58, 0.22) !important;
+  }
+</style>
+<script id="arBlueGlobalLangEngineV53">
+(function() {
+  'use strict';
+  var LANGS_B53 = [
+    { code: 'ur', label: '🌐 اردو (پاکستان)', dir: 'rtl' },
+    { code: 'ar', label: '🇸🇦 العربية (عربی)', dir: 'rtl' },
+    { code: 'en-GB', label: '🇬🇧 English (UK)', dir: 'ltr', apiCode: 'en' },
+    { code: 'en-US', label: '🇺🇸 English (US)', dir: 'ltr', apiCode: 'en' },
+    { code: 'hi', label: '🇮🇳 हिन्दी (Hindi)', dir: 'ltr' },
+    { code: 'bn', label: '🇧🇩 বাংলা (Bengali)', dir: 'ltr' },
+    { code: 'pa', label: '🇵🇰 پنجابی (Punjabi)', dir: 'rtl' },
+    { code: 'ps', label: '🇦🇫 پښتو (Pashto)', dir: 'rtl' },
+    { code: 'fa', label: '🇮🇷 فارسی (Persian)', dir: 'rtl' },
+    { code: 'tr', label: '🇹🇷 Türkçe (Turkish)', dir: 'ltr' },
+    { code: 'id', label: '🇮🇩 Bahasa Indonesia', dir: 'ltr' },
+    { code: 'ms', label: '🇲🇾 Bahasa Melayu', dir: 'ltr' },
+    { code: 'fr', label: '🇫🇷 Français', dir: 'ltr' },
+    { code: 'de', label: '🇩🇪 Deutsch', dir: 'ltr' },
+    { code: 'es', label: '🇪🇸 Español', dir: 'ltr' },
+    { code: 'it', label: '🇮🇹 Italiano', dir: 'ltr' },
+    { code: 'pt', label: '🇵🇹 Português', dir: 'ltr' },
+    { code: 'ru', label: '🇷🇺 Русский', dir: 'ltr' },
+    { code: 'zh-CN', label: '🇨🇳 中文 (Chinese)', dir: 'ltr' },
+    { code: 'ja', label: '🇯🇵 日本語 (Japanese)', dir: 'ltr' },
+    { code: 'ko', label: '🇰🇷 한국어 (Korean)', dir: 'ltr' },
+    { code: 'sw', label: '🇰🇪 Kiswahili', dir: 'ltr' },
+    { code: 'so', label: '🇸🇴 Soomaali', dir: 'ltr' },
+    { code: 'nl', label: '🇳🇱 Nederlands', dir: 'ltr' },
+    { code: 'ta', label: '🇮🇳 தமிழ் (Tamil)', dir: 'ltr' }
+  ];
+  var LMAP = {};
+  LANGS_B53.forEach(function(x) { LMAP[x.code] = x; });
+  var API_B53 = 'https://script.google.com/macros/s/AKfycbzKlQ08MZlyKir8IvIZkqLrych04BuJYseRe2_Bb2xcDTu39qfguH4rmqFdqqc9Fkgl7g/exec';
+
+  function skipNodeB53(node) {
+    if (!node || !node.parentElement) return true;
+    var el = node.parentElement;
+    var tag = (el.tagName || '').toUpperCase();
+    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'OPTION' || tag === 'SELECT' || tag === 'TEXTAREA') return true;
+    if (el.closest && el.closest('.arabic-text, .ar-arabic-text, .naqsh-grid, .nq-cell, [data-sacred="1"], .no-translate, #arBlueLangBarV53')) return true;
+    var txt = (node.nodeValue || '').trim();
+    if (!txt || txt.length < 2 || /^[0-9:\-\s\+\(\)\.%\/]+$/.test(txt)) return true;
+    if (/[\u064B-\u0652\u0670]/.test(txt) && txt.length > 8) return true;
+    return false;
+  }
+
+  function applyBlueLangV53(langCode) {
+    var meta = LMAP[langCode] || LMAP['ur'];
+    document.documentElement.lang = langCode;
+    document.documentElement.dir = meta.dir;
+    try { localStorage.setItem('ALRAQI_BLUE_LANG_V53', langCode); } catch (e) {}
+
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    var nodes = [];
+    var n;
+    while ((n = walker.nextNode())) {
+      if (skipNodeB53(n)) continue;
+      if (!n._origUrB53) n._origUrB53 = n.nodeValue;
+      nodes.push(n);
+    }
+
+    if (langCode === 'ur') {
+      nodes.forEach(function(nd) { if (nd._origUrB53) nd.nodeValue = nd._origUrB53; });
+      return;
+    }
+
+    var target = meta.apiCode || langCode;
+    var cacheKey = 'ALRAQI_BLUE_UI_CACHE_V53_' + target;
+    var cache = {};
+    try { cache = JSON.parse(localStorage.getItem(cacheKey) || '{}'); } catch (e) { cache = {}; }
+
+    var missing = [];
+    var seen = {};
+    nodes.forEach(function(nd) {
+      var orig = nd._origUrB53.trim();
+      if (cache[orig]) {
+        nd.nodeValue = nd._origUrB53.replace(orig, cache[orig]);
+      } else if (!seen[orig] && missing.length < 180) {
+        seen[orig] = true;
+        missing.push(orig);
+      }
+    });
+    if (!missing.length) return;
+
+    var idx = 0;
+    function nextBatch() {
+      if (idx >= missing.length) {
+        try { localStorage.setItem(cacheKey, JSON.stringify(cache)); } catch (e) {}
+        return;
+      }
+      var batch = missing.slice(idx, idx + 18);
+      idx += 18;
+      fetch(API_B53, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'translate_text_live_v29', text: batch.join('\n|||\n'), sourceLang: 'ur', targetLang: target })
+      })
+      .then(function(r) { return r.json(); })
+      .then(function(res) {
+        if (res && res.ok && res.translated) {
+          var parts = String(res.translated).split(/\s*\|\|\|\s*/);
+          batch.forEach(function(orig, bi) {
+            if (parts[bi] && parts[bi].trim()) cache[orig] = parts[bi].trim();
+          });
+          nodes.forEach(function(nd) {
+            var orig = nd._origUrB53.trim();
+            if (cache[orig]) nd.nodeValue = nd._origUrB53.replace(orig, cache[orig]);
+          });
+          try { localStorage.setItem(cacheKey, JSON.stringify(cache)); } catch (e) {}
+        }
+        setTimeout(nextBatch, 120);
+      })
+      .catch(function() { setTimeout(nextBatch, 250); });
+    }
+    nextBatch();
+  }
+
+  function mountBlueLangBarV53() {
+    if (document.getElementById('arBlueLangBarV53')) return;
+    var homeScr = document.getElementById('scr_home') || document.querySelector('.home-grid') || document.body;
+    var bar = document.createElement('div');
+    bar.id = 'arBlueLangBarV53';
+    bar.className = 'ar-blue-lang-bar-v53 no-translate';
+    var sel = document.createElement('select');
+    sel.id = 'alraqiBlueLangSelectV53';
+    sel.className = 'ar-blue-lang-sel-v53';
+    sel.setAttribute('aria-label', 'زبان منتخب کریں');
+    LANGS_B53.forEach(function(lg) {
+      var o = document.createElement('option');
+      o.value = lg.code;
+      o.textContent = lg.label;
+      sel.appendChild(o);
+    });
+    sel.addEventListener('change', function() { applyBlueLangV53(sel.value); });
+    bar.appendChild(sel);
+    if (homeScr && homeScr.id === 'scr_home') {
+      var hdr = homeScr.querySelector('header, .ar-royal-hdr, .top-hero');
+      if (hdr && hdr.nextSibling) homeScr.insertBefore(bar, hdr.nextSibling);
+      else homeScr.appendChild(bar);
+    } else {
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+    try {
+      var saved = localStorage.getItem('ALRAQI_BLUE_LANG_V53');
+      if (saved && LMAP[saved]) {
+        sel.value = saved;
+        if (saved !== 'ur') setTimeout(function() { applyBlueLangV53(saved); }, 800);
+      }
+    } catch (e) {}
+  }
+
+  window.applyAlRaqiBlueLangV53 = applyBlueLangV53;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountBlueLangBarV53);
+  else mountBlueLangBarV53();
+  setTimeout(mountBlueLangBarV53, 800);
+})();
+</script>
 </body>
 </html>
