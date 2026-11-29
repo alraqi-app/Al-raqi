@@ -976,7 +976,7 @@ html, body, #alRaqiV2Root,
 #alRaqiV2Root h1.ar-arabic-text, #alRaqiV2Root h2.ar-arabic-text, #alRaqiV2Root h3.ar-arabic-text {
   font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', Tahoma, sans-serif !important;
 }
-/* v2.1.44 Point 1: Header Brand Title below Monogram strictly in Arabic Mushaf/Amiri script */
+/* v2.1.45 Point 1: Header Brand Title below Monogram strictly in Arabic Mushaf/Amiri script */
 #alRaqiV2Root .ar-hero-header h1.ar-arabic-text {
   font-family: 'Amiri', 'IndoPakQuranMushaf', 'Scheherazade New', serif !important;
   font-weight: 700 !important;
@@ -1051,7 +1051,7 @@ html, body, #alRaqiV2Root,
 }
 
 
-/* === AL-RAQI v2.1.44 UNIFIED DESIGN TOKENS & MOBILE RTL POLISH === */
+/* === AL-RAQI v2.1.45 UNIFIED DESIGN TOKENS & MOBILE RTL POLISH === */
 :root {
   --ar-navy: #0b1936;
   --ar-navy-mid: #162b56;
@@ -2018,7 +2018,7 @@ html, body, #alRaqiV2Root,
       <div style="margin-bottom:12px;">
         <label style="font-weight:700; font-size:0.86rem;">پاسورڈ:</label>
         <div style="display:flex; gap:6px; align-items:center;">
-          <input type="password" id="gate_loginPassword" placeholder="پاسورڈ درج کریں..." style="flex:1;">
+          <input type="text" autocomplete="off" data-lpignore="true" class="ar-masked-secret-v45" id="gate_loginPassword" placeholder="پاسورڈ درج کریں..." style="flex:1;">
           <button type="button" class="ar-unibtn" style="width:auto !important; min-width:64px; padding:0 10px !important; font-size:0.82rem !important;" onclick="togglePassVisV21('gate_loginPassword', this)">دکھائیں</button>
         </div>
       </div>
@@ -2045,7 +2045,7 @@ html, body, #alRaqiV2Root,
       </div>
       <div style="margin-bottom:12px;">
         <label style="font-weight:700; font-size:0.86rem;">مطلوبہ پاسورڈ:</label>
-        <div style="display:flex; gap:6px; align-items:center;"><input type="password" id="reg_password" placeholder="اپنا پاسورڈ منتخب کریں" style="flex:1;"><button type="button" class="ar-unibtn" style="width:auto !important; min-width:64px; padding:0 10px !important; font-size:0.82rem !important;" onclick="togglePassVisV21('reg_password', this)">دکھائیں</button></div>
+        <div style="display:flex; gap:6px; align-items:center;"><input type="text" autocomplete="off" data-lpignore="true" class="ar-masked-secret-v45" id="reg_password" placeholder="اپنا پاسورڈ منتخب کریں" style="flex:1;"><button type="button" class="ar-unibtn" style="width:auto !important; min-width:64px; padding:0 10px !important; font-size:0.82rem !important;" onclick="togglePassVisV21('reg_password', this)">دکھائیں</button></div>
       </div>
       <div class="ar-eq-grid-2">
         <button type="button" class="ar-unibtn active" onclick="submitNativeSignup()">درخواست جمع کروائیں</button>
@@ -2078,7 +2078,7 @@ html, body, #alRaqiV2Root,
     <div style="margin-bottom:12px;">
       <label style="font-weight:700; font-size:0.86rem;">نیا پاسورڈ:</label>
       <div style="display:flex; gap:6px; align-items:center;">
-        <input type="password" id="rst_newPass" placeholder="نیا پاسورڈ درج کریں..." style="flex:1;">
+        <input type="text" autocomplete="off" data-lpignore="true" class="ar-masked-secret-v45" id="rst_newPass" placeholder="نیا پاسورڈ درج کریں..." style="flex:1;">
         <button type="button" class="ar-unibtn" style="width:auto !important; min-width:64px; padding:0 10px !important; font-size:0.82rem !important;" onclick="togglePassVisV21('rst_newPass', this)">دکھائیں</button>
       </div>
     </div>
@@ -2098,7 +2098,7 @@ html, body, #alRaqiV2Root,
       <p>ایڈمن سیکیورٹی تصدیق (صرف مالک)</p>
     </div>
     <div id="adminPinErrorAlert" style="display:none; background:#fef2f2; color:#991b1b; border:1px solid #fca5a5; border-radius:9px; padding:7px 10px; font-size:0.84rem; margin-bottom:9px;"></div>
-    <div style="display:flex; gap:6px; align-items:center; margin-bottom:12px;"><input type="password" id="adminPinVerifyInput" placeholder="ایڈمن سیکیورٹی پِن درج کریں..." style="flex:1;"><button type="button" class="ar-unibtn" style="width:auto !important; min-width:64px; padding:0 10px !important; font-size:0.82rem !important;" onclick="togglePassVisV21('adminPinVerifyInput', this)">دکھائیں</button></div>
+    <div style="display:flex; gap:6px; align-items:center; margin-bottom:12px;"><input type="text" autocomplete="off" data-lpignore="true" class="ar-masked-secret-v45" id="adminPinVerifyInput" placeholder="ایڈمن سیکیورٹی پِن درج کریں..." style="flex:1;"><button type="button" class="ar-unibtn" style="width:auto !important; min-width:64px; padding:0 10px !important; font-size:0.82rem !important;" onclick="togglePassVisV21('adminPinVerifyInput', this)">دکھائیں</button></div>
     <div class="ar-eq-grid-2">
       <button type="button" class="ar-unibtn active" onclick="verifyNativeAdminPin()">داخل ہوں</button>
       <button type="button" class="ar-unibtn" onclick="document.getElementById('adminPinVerifyModal').style.display='none'">بند کریں</button>
@@ -2652,7 +2652,7 @@ html, body, #alRaqiV2Root,
     var file = (packName === 'maktaba') ? 'alraqi_pack_maktaba.js' : 'alraqi_pack_tabeer.js';
     _packPromises[packName] = new Promise(function(resolve) {
       var sc = document.createElement('script');
-      sc.src = './' + file + '?v=2144';
+      sc.src = './' + file + '?v=2145';
       sc.async = true;
       sc.onload = function() { resolve(true); };
       sc.onerror = function() {
@@ -12009,7 +12009,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
   }
 })();
 
-  // === AL-RAQI v2.1.44 UNIFIED RUNTIME (Points #1, #4, #5, #6, #8) ===
+  // === AL-RAQI v2.1.45 UNIFIED RUNTIME (Points #1, #4, #5, #6, #8) ===
   (function() {
     if (window._alRaqiV2141RuntimeLoaded) return;
     window._alRaqiV2141RuntimeLoaded = true;
@@ -12339,7 +12339,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
     else setTimeout(mountTradIndCardV41, 200);
   })();
 
-  // === AL-RAQI v2.1.44 URGENT DESKTOP + REPORT + STORAGE MIGRATION FIX ===
+  // === AL-RAQI v2.1.45 URGENT DESKTOP + REPORT + STORAGE MIGRATION FIX ===
   (function() {
     if (window._alRaqiV2143UrgentPatched) return;
     window._alRaqiV2143UrgentPatched = true;
@@ -12414,6 +12414,402 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindP1IndV43);
     else setTimeout(bindP1IndV43, 300);
+  })();
+
+  // =========================================================================
+  // AL-RAQI v2.1.45 FLAGSHIP 8-POINT RUNTIME UPGRADE
+  // =========================================================================
+  (function() {
+    if (window._alRaqiV2145Loaded) return;
+    window._alRaqiV2145Loaded = true;
+
+    // --- GLOBAL CSS: Point #4 (CSS Masked Passwords), Point #7 (Arabic Script on Report Card Title), Point #1 (Icon-Only Nav), Point #2/#3 (Zero-Blink Tasbeeh & Dim Corner Clock) ---
+    var st = document.createElement('style');
+    st.id = 'alRaqiV2145MasterCSS';
+    st.textContent =
+      '.ar-masked-secret-v45 { -webkit-text-security: disc !important; text-security: disc !important; }\n' +
+      '#alRaqiV2Root #scr_report h3.ar-arabic-text { font-family: "Amiri", "IndoPakQuranMushaf", "Scheherazade New", serif !important; font-weight: 700 !important; letter-spacing: 0.25px !important; }\n' +
+      '/* Zero-blink tap on Tasbeeh */\n' +
+      '#alRaqiV2Root #scr_tasbeeh, #alRaqiV2Root #scr_tasbeeh * { -webkit-tap-highlight-color: transparent !important; }\n' +
+      '#alRaqiV2Root #scr_tasbeeh .tasbeeh-tap-area:active, #alRaqiV2Root #tCount:active { opacity: 1 !important; filter: none !important; animation: none !important; }\n' +
+      '/* Dim corner clock/muraqaba icon */\n' +
+      '#alRaqiV2Root #arMuraqabaBtnV38, #alRaqiV2Root .ar-muraqaba-clock-btn { position: fixed !important; bottom: 72px !important; left: 12px !important; right: auto !important; opacity: 0.34 !important; width: 38px !important; height: 38px !important; padding: 0 !important; border-radius: 50% !important; z-index: 40 !important; }\n' +
+      '#alRaqiV2Root #arMuraqabaBtnV38:hover, #alRaqiV2Root #arMuraqabaBtnV38:active { opacity: 0.85 !important; }\n' +
+      '/* Point #1: Subtle background-matched icon-only thumb arrows (Left/Right) */\n' +
+      '#arThumbNavBarV45 { position: fixed; bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); left: 12px; right: 12px; display: flex; justify-content: space-between; pointer-events: none; z-index: 55; }\n' +
+      '.ar-thumb-arrow-v45 { pointer-events: auto; width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,0.92); border: 1.2px solid rgba(148,163,184,0.45); color: #1e3a8a; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(15,23,42,0.08); cursor: pointer; -webkit-tap-highlight-color: transparent; }\n' +
+      '.ar-thumb-arrow-v45:active { transform: scale(0.95); }\n' +
+      '/* Icon-only Home & Back pills in top header */\n' +
+      '#alRaqiV2Root .ar-hdr-home-pill, #alRaqiV2Root .ar-hdr-back-pill { min-width: 34px !important; padding: 4px 8px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; }\n';
+    document.head.appendChild(st);
+
+    // --- POINT #1: Icon-Only Home & Back + Left/Right Thumb Arrows ---
+    var HOME_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg>';
+    var BACK_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>';
+    var FWD_SVG  = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>';
+
+    function applyIconOnlyNavV45() {
+      document.querySelectorAll('#alRaqiV2Root .ar-hdr-home-pill').forEach(function(btn) {
+        if (!btn._v45Ico) {
+          btn._v45Ico = true;
+          btn.innerHTML = HOME_SVG;
+          btn.setAttribute('aria-label', 'ہوم');
+          btn.title = 'ہوم';
+        }
+      });
+      document.querySelectorAll('#alRaqiV2Root .ar-hdr-back-pill').forEach(function(btn) {
+        if (!btn._v45Ico) {
+          btn._v45Ico = true;
+          btn.innerHTML = BACK_SVG;
+          btn.setAttribute('aria-label', 'پیچھے');
+          btn.title = 'پیچھے';
+        }
+      });
+      if (!document.getElementById('arThumbNavBarV45')) {
+        var bar = document.createElement('div');
+        bar.id = 'arThumbNavBarV45';
+        bar.innerHTML =
+          '<button type="button" class="ar-thumb-arrow-v45" id="arThumbBackV45" aria-label="پیچھے" onclick="if(window.goBackOneScreen)window.goBackOneScreen();else if(window.openScreen)window.openScreen(\'home\');">' + BACK_SVG + '</button>' +
+          '<button type="button" class="ar-thumb-arrow-v45" id="arThumbFwdV45" aria-label="آگے" onclick="if(window.goForwardOneScreen)window.goForwardOneScreen();">' + FWD_SVG + '</button>';
+        document.body.appendChild(bar);
+      }
+    }
+
+    // --- POINT #8 (FLAGSHIP): Point-to-Point Context-Aware Gemini Dream Tabeer into #dreamSmartSummaryBox ---
+    function collectDreamContextV45() {
+      var gender = '', statusList = [], dreamTime = '';
+      var scr = document.getElementById('scr_tabeer');
+      if (scr) {
+        scr.querySelectorAll('select').forEach(function(sel) {
+          var v = (sel.options && sel.selectedIndex >= 0) ? (sel.options[sel.selectedIndex].text || sel.value || '') : (sel.value || '');
+          if (!v || v.indexOf('--') === 0) return;
+          if (/مرد|عورت|بچہ|لڑکا|لڑکی/.test(v)) gender = v.trim();
+          else if (/فجر|تہجد|رات|دوپہر|صبح|عصر|سحر/.test(v)) dreamTime = v.trim();
+          else if (/طالب|شادی|کاروبار|ملازم|عالم|گھریلو/.test(v)) statusList.push(v.trim());
+        });
+        scr.querySelectorAll('.active, .selected, input:checked').forEach(function(el) {
+          var t = (el.textContent || el.value || '').trim();
+          if (t && t.length < 35 && !/تعبیر|بول|آواز|ہوم|صاف|محفوظ/.test(t) && statusList.indexOf(t) === -1) {
+            statusList.push(t);
+          }
+        });
+      }
+      return { gender: gender, status: statusList.slice(0, 6).join('، '), dreamTime: dreamTime };
+    }
+
+    var _prevOfflineDreamV45 = window.extractAndSearchFromRawDream;
+    window.extractAndSearchFromRawDream = function() {
+      var raw = ((document.getElementById('patientRawDreamTextInput') || {}).value || '').trim();
+      if (!raw) { if (window.showToast) window.showToast('پہلے خواب درج کریں'); return; }
+      var targetBox = document.getElementById('dreamSmartSummaryBox') || document.getElementById('offlineTabeerResults');
+      var oldListBox = document.getElementById('offlineTabeerResults');
+
+      if (navigator.onLine && window.APPS_SCRIPT_URL) {
+        if (targetBox) {
+          targetBox.style.display = 'block';
+          targetBox.innerHTML = '<div style="background:#eff6ff; border:1.5px solid #93c5fd; border-radius:12px; padding:14px; text-align:center; color:#1e3a8a; font-weight:700; line-height:1.9;">⏳ آپ کے درج شدہ خواب کی پوائنٹ ٹو پوائنٹ جامع تعبیر تیار کی جا رہی ہے...</div>';
+        }
+        if (oldListBox) oldListBox.style.display = 'none';
+        var ctx = collectDreamContextV45();
+        fetch(window.APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'tabeer_dream_classical_v44',
+            dreamText: raw,
+            gender: ctx.gender,
+            status: ctx.status,
+            dreamTime: ctx.dreamTime
+          })
+        })
+        .then(function(r) { return r.json(); })
+        .then(function(resp) {
+          if (resp && resp.ok && resp.tabeer) {
+            var safeRaw = raw.replace(/</g, '&lt;');
+            var formatted = String(resp.tabeer)
+              .replace(/</g, '&lt;')
+              .replace(/\*\*([^*]+)\*\*/g, '<b style="color:#1e3a8a;">$1</b>')
+              .replace(/\n/g, '<br>');
+            var html =
+              '<div style="background:#f0fdf4; border:1.8px solid #16a34a; border-radius:14px; padding:13px; margin:8px 0;">' +
+                '<div style="font-weight:800; color:#166534; font-size:1.02rem; margin-bottom:7px;">✨ جامع تعبیر الرؤیا (کتبِ تعبیر اور سائل کے احوال کی روشنی میں)</div>' +
+                '<div style="font-size:0.84rem; color:#334155; background:#ffffff; border-radius:9px; padding:8px 10px; margin-bottom:9px; border:1px solid #bbf7d0;"><b>درج شدہ خواب:</b> ' + safeRaw + '</div>' +
+                '<div style="font-size:0.94rem; line-height:2.05; color:#0f172a; background:#ffffff; border-right:4px solid #1e3a8a; border-radius:10px; padding:11px 13px;">' + formatted + '</div>' +
+                '<div style="display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-top:9px;">' +
+                  '<button type="button" class="ar-unibtn active" onclick="var t=document.getElementById(\'repTabeerTxt\'); if(t){t.value=window._lastCloudTabeerPlainV45||\'\';} var cb=document.getElementById(\'rChk_tabeer\'); if(cb)cb.checked=true; if(window.showToast)window.showToast(\'✅ تعبیر رپورٹ کارڈ میں شامل ہو گئی\');">📄 رپورٹ کارڈ میں لگائیں</button>' +
+                  '<button type="button" class="ar-unibtn" onclick="if(navigator.clipboard)navigator.clipboard.writeText(window._lastCloudTabeerPlainV45||\'\'); if(window.showToast)window.showToast(\'📋 تعبیر کاپی ہو گئی\');">📋 تعبیر کاپی کریں</button>' +
+                '</div>' +
+              '</div>';
+            window._lastCloudTabeerPlainV45 = String(resp.tabeer).replace(/\*\*/g, '');
+            if (targetBox) { targetBox.innerHTML = html; targetBox.style.display = 'block'; }
+            var repTa = document.getElementById('repTabeerTxt');
+            if (repTa) repTa.value = window._lastCloudTabeerPlainV45;
+            if (typeof window.showToast === 'function') window.showToast('✅ خواب کے مطابق جامع تعبیر تیار ہو گئی');
+          } else {
+            if (oldListBox) oldListBox.style.display = 'block';
+            if (targetBox) {
+              targetBox.innerHTML = '<div style="background:#fff7ed; border:1.5px solid #fdba74; border-radius:12px; padding:11px; color:#7c2d12; font-size:0.88rem;">⚠️ کلاؤڈ تعبیر سے جواب موصول نہیں ہوا (' + ((resp && resp.error) ? resp.error : 'نیٹ ورک') + ') — آف لائن کتبِ تعبیر سے تلاش دکھائی جا رہی ہے۔</div>';
+            }
+            if (typeof _prevOfflineDreamV45 === 'function') _prevOfflineDreamV45();
+          }
+        })
+        .catch(function() {
+          if (oldListBox) oldListBox.style.display = 'block';
+          if (typeof _prevOfflineDreamV45 === 'function') _prevOfflineDreamV45();
+        });
+      } else {
+        if (oldListBox) oldListBox.style.display = 'block';
+        if (typeof _prevOfflineDreamV45 === 'function') _prevOfflineDreamV45();
+      }
+    };
+
+    // --- POINTS #2 & #3: Tasbeeh Short/Custom Timers, +5m Extend, Tap-to-Start, Conditional Muraqaba Fullscreen, Free Timer ---
+    var _tsArmedMinsV45 = 0;
+    var _tsRunningV45 = false;
+    var _tsEndAtV45 = 0;
+    var _tsIntV45 = null;
+    var _tsMuraqabaWantedV45 = false;
+
+    function enterTrueFullscreenV45() {
+      try {
+        var el = document.documentElement;
+        if (el.requestFullscreen) el.requestFullscreen();
+        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+      } catch(e) {}
+      try {
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (!meta) { meta = document.createElement('meta'); meta.name = 'theme-color'; document.head.appendChild(meta); }
+        meta.setAttribute('content', '#000000');
+      } catch(e) {}
+    }
+
+    function playSoftChimeV45() {
+      try { if (navigator.vibrate) navigator.vibrate([120, 80, 120]); } catch(e) {}
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        var ctx = new AC();
+        var osc = ctx.createOscillator();
+        var g = ctx.createGain();
+        osc.type = 'sine'; osc.frequency.value = 528;
+        g.gain.setValueAtTime(0.08, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.9);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 0.9);
+      } catch(e) {}
+    }
+
+    function updateTimerUiV45(msg) {
+      var lbl = document.getElementById('arTsTimerLblV45') || document.getElementById('arTsTimerLblV39');
+      if (lbl) lbl.textContent = msg;
+      var mqHint = document.querySelector('#arMuraqabaFsV38 .mq-hint');
+      if (mqHint) mqHint.textContent = msg;
+    }
+
+    window.armTasbeehTimerV45 = function(mins) {
+      var m = parseFloat(mins) || 0;
+      if (_tsIntV45) { clearInterval(_tsIntV45); _tsIntV45 = null; }
+      _tsRunningV45 = false;
+      _tsArmedMinsV45 = m;
+      var extBtn = document.getElementById('arTsExtend5BtnV45');
+      if (extBtn) extBtn.style.display = m > 0 ? 'inline-flex' : 'none';
+      if (m <= 0) {
+        updateTimerUiV45('ٹائمر بند ہے');
+        return;
+      }
+      updateTimerUiV45('⏳ ' + m + ' منٹ سیٹ ہو گئے — آرام سے بیٹھ کر پہلا ٹیپ کریں تو ٹائمر شروع ہوگا');
+      if (window.showToast) window.showToast('⏱️ ' + m + ' منٹ سیٹ ہو گئے (پہلے ٹیپ پر شروع ہوگا)');
+    };
+
+    window.beginArmedTimerNowV45 = function(isFreeTimer) {
+      if (_tsRunningV45) return;
+      var m = _tsArmedMinsV45;
+      if (m <= 0) return;
+      _tsRunningV45 = true;
+      _tsEndAtV45 = Date.now() + Math.round(m * 60 * 1000);
+      if (_tsMuraqabaWantedV45) {
+        enterTrueFullscreenV45();
+        if (typeof window.openMuraqabaModeV38 === 'function') window.openMuraqabaModeV38();
+      }
+      if (window.showToast) window.showToast(isFreeTimer ? ('⏱️ سادہ ٹائمر (' + m + ' منٹ) شروع ہو گیا') : ('⏱️ ' + m + ' منٹ کا ٹائمر شروع ہو گیا'));
+      _tsIntV45 = setInterval(function() {
+        var left = Math.max(0, Math.round((_tsEndAtV45 - Date.now()) / 1000));
+        var mm = Math.floor(left / 60), ss = left % 60;
+        var txt = '⏱️ باقی وقت: ' + (mm < 10 ? '0' : '') + mm + ':' + (ss < 10 ? '0' : '') + ss;
+        updateTimerUiV45(txt);
+        if (left <= 0) {
+          clearInterval(_tsIntV45); _tsIntV45 = null; _tsRunningV45 = false;
+          updateTimerUiV45('✅ مقررہ وقت پورا ہو گیا! مزید ۵ منٹ بڑھانے کے لیے نیچے بٹن دبائیں');
+          playSoftChimeV45();
+          var extBtn = document.getElementById('arTsExtend5BtnV45');
+          if (extBtn) extBtn.style.display = 'inline-flex';
+          if (window.showToast) window.showToast('🔔 مقررہ وقت پورا ہو گیا! (+5 منٹ بڑھا سکتے ہیں)');
+        }
+      }, 1000);
+    };
+
+    window.extendTasbeehTimer5mV45 = function() {
+      if (_tsRunningV45 && _tsEndAtV45 > Date.now()) {
+        _tsEndAtV45 += 5 * 60 * 1000;
+        if (window.showToast) window.showToast('➕ ۵ منٹ مزید بڑھا دیے گئے');
+      } else {
+        _tsArmedMinsV45 = 5;
+        window.beginArmedTimerNowV45(true);
+      }
+    };
+
+    window.toggleMuraqabaArmedV45 = function(chk) {
+      _tsMuraqabaWantedV45 = !!(chk && chk.checked);
+      if (window.showToast) window.showToast(_tsMuraqabaWantedV45 ? '🌑 مراقبہ موڈ سیٹ ہو گیا (پہلے ٹیپ پر خالص سیاہ فل اسکرین کھلے گی)' : '☀️ عام تسبیح موڈ (اسکرین سیاہ نہیں ہوگی)');
+    };
+
+    function mountTasbeehV45Panel() {
+      var scr = document.getElementById('scr_tasbeeh');
+      if (!scr || document.getElementById('arTasbeehTimerCardV45')) return;
+      var card = document.createElement('div');
+      card.id = 'arTasbeehTimerCardV45';
+      card.className = 'card';
+      card.style.cssText = 'border:1.5px solid #cbd5e1; margin-top:8px;';
+      card.innerHTML =
+        '<div style="font-weight:800; color:#0b1936; font-size:0.92rem; margin-bottom:7px;">⏱️ تسبیح و مراقبہ ٹائمر (پہلے ٹیپ پر خودکار آغاز)</div>' +
+        '<div style="display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; margin-bottom:7px;">' +
+          '<button type="button" class="ar-unibtn" onclick="armTasbeehTimerV45(2)">۲ منٹ</button>' +
+          '<button type="button" class="ar-unibtn" onclick="armTasbeehTimerV45(3)">۳ منٹ</button>' +
+          '<button type="button" class="ar-unibtn" onclick="armTasbeehTimerV45(5)">۵ منٹ</button>' +
+          '<button type="button" class="ar-unibtn" onclick="armTasbeehTimerV45(10)">۱۰ منٹ</button>' +
+          '<button type="button" class="ar-unibtn" onclick="armTasbeehTimerV45(15)">۱۵ منٹ</button>' +
+          '<button type="button" class="ar-unibtn" onclick="armTasbeehTimerV45(30)">۳۰ منٹ</button>' +
+          '<button type="button" class="ar-unibtn" onclick="armTasbeehTimerV45(45)">۴۵ منٹ</button>' +
+          '<button type="button" class="ar-unibtn" onclick="armTasbeehTimerV45(0)">بند</button>' +
+        '</div>' +
+        '<div style="display:flex; gap:6px; align-items:center; margin-bottom:7px;">' +
+          '<input type="number" id="arCustomMinsV45" min="1" max="180" placeholder="مرضی کے منٹ..." style="flex:1; min-height:38px; padding:4px 8px;">' +
+          '<button type="button" class="ar-unibtn" style="width:auto;" onclick="var v=document.getElementById(\'arCustomMinsV45\').value; if(v>0)armTasbeehTimerV45(v);">سیٹ کریں</button>' +
+          '<button type="button" class="ar-unibtn active" style="width:auto;" onclick="if(_tsArmedMinsV45<=0){var v=document.getElementById(\'arCustomMinsV45\').value||5; armTasbeehTimerV45(v);} beginArmedTimerNowV45(true);">▶ سادہ ٹائمر</button>' +
+        '</div>' +
+        '<label style="display:flex; align-items:center; gap:7px; font-size:0.84rem; color:#1e293b; margin-bottom:7px; cursor:pointer;">' +
+          '<input type="checkbox" id="arMuraqabaArmChkV45" onchange="toggleMuraqabaArmedV45(this)">' +
+          '<span>🌑 مراقبہ موڈ (آن کریں تو پہلے ٹیپ پر خالص سیاہ فل اسکرین کھلے گی؛ ورنہ عام تسبیح رہے گی)</span>' +
+        '</label>' +
+        '<div id="arTsTimerLblV45" style="font-size:0.85rem; font-weight:700; color:#1e3a8a; background:#f8fafc; border-radius:8px; padding:7px 9px; text-align:center;">ٹائمر بند ہے</div>' +
+        '<div style="text-align:center; margin-top:7px;">' +
+          '<button type="button" id="arTsExtend5BtnV45" class="ar-unibtn active" style="display:none; width:auto; padding:5px 14px;" onclick="extendTasbeehTimer5mV45()">➕ ۵ منٹ مزید بڑھائیں</button>' +
+        '</div>';
+      var wrap = scr.querySelector('.wrap');
+      if (wrap) wrap.appendChild(card);
+
+      // Hook first tap on Tasbeeh counter to auto-start armed timer!
+      var tc = document.getElementById('tCount');
+      if (tc && !tc._v45TapHooked) {
+        tc._v45TapHooked = true;
+        tc.addEventListener('click', function() {
+          if (_tsArmedMinsV45 > 0 && !_tsRunningV45) window.beginArmedTimerNowV45(false);
+        }, true);
+      }
+    }
+
+    // --- POINT #5: Report Card Ism-e-Azam Dual Daily Counts + Benefit ---
+    var ASMA_BEN_V45 = {'یَا اللّٰهُ':{a:66,b:'اسمِ ذات، ہر حاجت اور روحانی قوت کے لیے'},'یَا رَحْمٰنُ':{a:298,b:'دل کی نرمی، غفلت دور کرنے اور رحمت کے لیے'},'یَا رَحِیْمُ':{a:258,b:'مشکلات میں آسانی اور قلبی سکون کے لیے'},'یَا مَلِکُ':{a:90,b:'عزت، وقار اور غنا و بے نیازی کے لیے'},'یَا قُدُّوْسُ':{a:170,b:'روحانی پاکیزگی، وسوسوں اور نفسانی امراض سے نجات'},'یَا سَلَامُ':{a:131,b:'ہر قسم کی جسمانی و روحانی بیماری سے شفاء اور حفاظت'},'یَا مُؤْمِنُ':{a:136,b:'خوف، ڈر اور آسیب و جنات سے امن و حفاظت'},'یَا مُہَیْمِنُ':{a:145,b:'نگہبانی، روحانی حصار اور باطنی نور کے لیے'},'یَا عَزِیْزُ':{a:94,b:'غلبہ، عزت اور لوگوں میں مقبولیت کے لیے'},'یَا جَبَّارُ':{a:206,b:'ظالم کے شر اور جادو و سحر کے توڑ کے لیے'},'یَا مُتَکَبِّرُ':{a:662,b:'وقار، برکت اور سرکش قوتوں سے حفاظت'},'یَا خَالِقُ':{a:731,b:'بے اولادی اور مشکل کاموں کی تکمیل کے لیے'},'یَا بَارِئُ':{a:213,b:'جسمانی عوارض اور آفات سے بریت و شفاء'},'یَا مُصَوِّرُ':{a:336,b:'نیک اولاد اور مقاصد میں خوبصورتی کے لیے'},'یَا غَفَّارُ':{a:1281,b:'مغفرت، غصے کی کمی اور روحانی بوجھ اتارنے کے لیے'},'یَا قَہَّارُ':{a:306,b:'سحر، جنات، شیاطین اور نفسِ امارہ کو مغلوب کرنے کے لیے'},'یَا وَہَّابُ':{a:14,b:'بندشِ رزق کے خاتمے اور غیبی عطا کے لیے'},'یَا رَزَّاقُ':{a:308,b:'کشادگیِ رزق اور کاروباری برکت کے لیے'},'یَا فَتَّاحُ':{a:489,b:'ہر قسم کی بندش، رشتے اور کاروبار کھولنے کے لیے'},'یَا عَلِیْمُ':{a:150,b:'علم، استخارے میں کشف اور فہم و فراست کے لیے'},'یَا قَابِضُ':{a:903,b:'دشمن اور تکلیف دہ اثرات کو روکنے کے لیے'},'یَا بَاسِطُ':{a:72,b:'دل کی گھبراہٹ دور کرنے اور رزق میں وسعت کے لیے'},'یَا خَافِضُ':{a:1481,b:'مخالفین اور شریر اثرات کو پست کرنے کے لیے'},'یَا رَافِعُ':{a:351,b:'بلندیِ درجات اور عزت و ترقی کے لیے'},'یَا مُعِزُّ':{a:117,b:'ہیبت، عزت اور خاندانی وقار کے لیے'},'یَا مُذِلُّ':{a:770,b:'حاسدین اور سحر کرنے والوں کے شر سے نجات'},'یَا سَمِیْعُ':{a:180,b:'دعاؤں کی قبولیت اور کان کے امراض سے شفاء'},'یَا بَصِیْرُ':{a:302,b:'بصیرت، نظر کی کمزوری اور روحانی مشاہدے کے لیے'},'یَا حَکَمُ':{a:68,b:'مقدمات اور الجھے ہوئے معاملات کے فیصلے کے لیے'},'یَا عَدْلُ':{a:104,b:'انصاف اور طبیعت میں اعتدال کے لیے'},'یَا لَطِیْفُ':{a:129,b:'شدید پریشانی، رشتے اور بندش سے فوری نجات کا مجرب اسم'},'یَا خَبِیْرُ':{a:812,b:'استخارہ میں مخفی امور کی آگاہی کے لیے'},'یَا حَلِیْمُ':{a:88,b:'شدید غصہ، چڑچڑاپن اور گھریلو ناچاقی ختم کرنے کے لیے'},'یَا عَظِیْمُ':{a:1020,b:'بڑی بیماریوں اور کٹھن حالات سے نجات کے لیے'},'یَا غَفُوْرُ':{a:1286,b:'بخار، سر درد اور روحانی بے چینی کی شفاء کے لیے'},'یَا شَکُوْرُ':{a:526,b:'اعصابی کمزوری، جسم کے بوجھ اور بینائی کے لیے'},'یَا عَلِیُّ':{a:110,b:'مرتبے کی بلندی اور سفلی اثرات کے خاتمے کے لیے'},'یَا کَبِیْرُ':{a:232,b:'قرض سے نجات اور رعب و دبدبہ کے لیے'},'یَا حَفِیْظُ':{a:998,b:'ڈراؤنے خواب، جنات، نظرِ بد اور حادثات سے مکمل حصار'},'یَا مُقِیْتُ':{a:550,b:'بدنی طاقت اور رزق و خوراک میں برکت کے لیے'},'یَا حَسِیْبُ':{a:80,b:'حاسدین اور دشمن کے خوف سے کفایت کے لیے'},'یَا جَلِیْلُ':{a:73,b:'روحانی وجاہت اور بزرگی کے لیے'},'یَا کَرِیْمُ':{a:270,b:'سوتے ہوئے ڈرنے سے حفاظت اور عزت و رزق کے لیے'},'یَا رَقِیْبُ':{a:312,b:'گھر، مال اور اولاد کی روحانی حفاظت کے لیے'},'یَا مُجِیْبُ':{a:55,b:'سر درد کی شفاء اور فوری قبولیتِ دعا کے لیے'},'یَا وَاسِعُ':{a:137,b:'تنگدستی، وہم اور دل کی گھبراہٹ دور کرنے کے لیے'},'یَا حَکِیْمُ':{a:78,b:'پچیدہ مسائل کے حل اور حکمت کے لیے'},'یَا وَدُوْدُ':{a:20,b:'میاں بیوی اور خاندان میں محبت و مطابقت کے لیے بے نظیر اسم'},'یَا مَجِیْدُ':{a:57,b:'روحانی امراض اور بزرگی کے حصول کے لیے'},'یَا بَاعِثُ':{a:573,b:'عبادت میں سستی دور کرنے اور دل زندہ کرنے کے لیے'},'یَا شَہِیْدُ':{a:319,b:'نافرمان کو راہِ راست پر لانے اور حق ظاہر کرنے کے لیے'},'یَا حَقُّ':{a:108,b:'گمشدہ چیز کی واپسی اور یقین کی پختگی کے لیے'},'یَا وَکِیْلُ':{a:66,b:'ہر خوف اور آفت میں الله کی کارسازی کے لیے'},'یَا قَوِیُّ':{a:116,b:'جسمانی و اعصابی کمزوری اور کندھوں کے بوجھ سے نجات'},'یَا مَتِیْنُ':{a:500,b:'روحانی مضبوطی اور استقامت کے لیے'},'یَا وَلِیُّ':{a:46,b:'نیک صحبت اور گھریلو اصلاح کے لیے'},'یَا حَمِیْدُ':{a:62,b:'اخلاق کی درستگی اور شکر گزاری کے لیے'},'یَا مُحْصِیُ':{a:148,b:'حافظے کی تیزی اور ذہنی یکسوئی کے لیے'},'یَا مُبْدِئُ':{a:56,b:'نئے کاروبار یا کام کے بابرکت آغاز کے لیے'},'یَا مُعِیْدُ':{a:124,b:'کھوئی ہوئی صحت یا مقام کی بازیابی کے لیے'},'یَا مُحْیِیُ':{a:68,b:'معدے، جگر اور پرانے امراض سے شفاء کے لیے'},'یَا مُمِیْتُ':{a:490,b:'نفسانی خواہشات اور برے عادات کے خاتمے کے لیے'},'یَا حَیُّ':{a:18,b:'لمبی عمر، کامل صحت اور ہر مرض سے شفاء کا اسمِ اعظم'},'یَا قَیُّوْمُ':{a:156,b:'بے خوابی، کاہلی اور پریشانی دور کرنے کے لیے'},'یَا وَاجِدُ':{a:14,b:'قلبی نور اور گمشدہ سکون پانے کے لیے'},'یَا مَاجِدُ':{a:48,b:'روحانی ترقی اور عزت کے لیے'},'یَا وَاحِدُ':{a:19,b:'وسوسے، ڈر اور برے خیالات سے نجات کے لیے'},'یَا أَحَدُ':{a:13,b:'یکسوئی اور اخلاص کے لیے'},'یَا صَمَدُ':{a:134,b:'معدے کی تکلیف، بھوک اور مخلوق سے بے نیازی کے لیے'},'یَا قَادِرُ':{a:305,b:'مخالفانہ اثرات کے توڑ اور ہمت و طاقت کے لیے'},'یَا مُقْتَدِرُ':{a:744,b:'بیداری اور روحانی قوت کے حصول کے لیے'},'یَا مُقَدِّمُ':{a:184,b:'خوف دور کرنے اور کامیابی میں پیش قدمی کے لیے'},'یَا مُؤَخِّرُ':{a:846,b:'شر اور آفات کو پیچھے ہٹانے کے لیے'},'یَا أَوَّلُ':{a:37,b:'سفر میں حفاظت اور اولادِ نرینہ کے لیے'},'یَا آخِرُ':{a:801,b:'انجام بخیر ہونے اور برے اثرات کے خاتمے کے لیے'},'یَا ظَاہِرُ':{a:1106,b:'مخفی بیماری یا سحر کی حقیقت آشکار کرنے کے لیے'},'یَا بَاطِنُ':{a:62,b:'قلبی سکون اور باطنی اسرار کے لیے'},'یَا وَالِیُ':{a:47,b:'ناگہانی آفات اور گھر کی حفاظت کے لیے'},'یَا مُتَعَالِیُ':{a:551,b:'بندشوں سے بلندی اور روحانی ترقی کے لیے'},'یَا بَرُّ':{a:202,b:'بچوں کی حفاظت اور بری عادتوں سے چھٹکارے کے لیے'},'یَا تَوَّابُ':{a:409,b:'توبہ کی توفیق اور ظالم کے شر سے بچاؤ کے لیے'},'یَا مُنْتَقِمُ':{a:630,b:'تکلیف دہ شیاطین اور ظالم سے حفاظت کے لیے'},'یَا عَفُوُّ':{a:156,b:'گناہوں کی معافی اور باہمی رنجشیں ختم کرنے کے لیے'},'یَا رَؤُوْفُ':{a:286,b:'غصہ ٹھنڈا کرنے اور مہربانی و الفت کے لیے'},'یَا مَالِکَ الْمُلْکِ':{a:212,b:'مال و دولت میں برکت اور قرض سے نجات کے لیے'},'یَا ذَا الْجَلَالِ وَالْإِکْرَامِ':{a:1100,b:'مستجاب الدعوات ہونے اور ہر حاجت کی تکمیل کے لیے'},'یَا مُقْسِطُ':{a:209,b:'عبادت میں وسوسے اور شیطانی خلل دور کرنے کے لیے'},'یَا جَامِعُ':{a:114,b:'بچھڑے ہوئے افراد کے ملاپ اور خاندانی اتحاد کے لیے'},'یَا غَنِیُّ':{a:1060,b:'جسمانی درد، مالی پریشانی اور بیماری سے شفاء کے لیے'},'یَا مُغْنِیُ':{a:1100,b:'مالی خوشحالی اور محتاجی دور کرنے کے لیے'},'یَا مَانِعُ':{a:161,b:'میاں بیوی کے جھگڑے اور سحر و بلا روکنے کے لیے'},'یَا ضَارُّ':{a:1001,b:'مضر اشیاء اور دشمن کے نقصان سے امن کے لیے'},'یَا نَافِعُ':{a:201,b:'کاروبار، سفر اور علاج میں نفع و تاثیر کے لیے'},'یَا نُوْرُ':{a:256,b:'دل کی تاریکی، ڈپریشن اور استخارے میں رہنمائی کے لیے'},'یَا ہَادِیُ':{a:20,b:'سیدھی راہ پانے اور الجھنوں کے حل کے لیے'},'یَا بَدِیْعُ':{a:86,b:'ناممکن نظر آنے والے کام کی آسانی کے لیے (یا بدیع العجائب)'},'یَا بَاقِیُ':{a:113,b:'خوف و غم سے نجات اور نعمتوں کی بقا کے لیے'},'یَا وَارِثُ':{a:707,b:'حیرانی و پریشانی کے خاتمے اور نیک اولاد کے لیے'},'یَا رَشِیْدُ':{a:514,b:'درست فیصلے اور کاروباری تدبیر کے لیے'}};
+    var _origLoadRepV45 = window.loadOfflinePatientToCard;
+    window.loadOfflinePatientToCard = function(idx) {
+      if (typeof _origLoadRepV45 === 'function') _origLoadRepV45(idx);
+      try {
+        var c = window.getOfflineCases()[parseInt(idx, 10)];
+        if (!c) return;
+        var prof = (typeof window.computeSpiritualProfile === 'function') ? window.computeSpiritualProfile(c.name || '', (c.mother && c.mother !== '—') ? c.mother : '') : null;
+        var ismEl = document.getElementById('repIsm');
+        if (ismEl && prof && prof.ismAzam) {
+          var benObj = ASMA_BEN_V45[prof.ismAzam] || { a: prof.ismAbjad || 66, b: '' };
+          var countIsm = benObj.a || prof.ismAbjad || 66;
+          var countName = prof.totalAbjad || countIsm;
+          ismEl.innerHTML =
+            '<div style="font-size:1.12rem; font-weight:800; color:#1e3a8a;">' + prof.ismAzam + '</div>' +
+            '<div style="font-size:0.78rem; color:#0f766e; font-weight:700; margin-top:3px;">یومیہ تعداد: ' + countIsm + ' مرتبہ (عددِ اسم — رائج) | متبادل: ' + countName + ' مرتبہ (عددِ نام)</div>' +
+            (benObj.b ? ('<div style="font-size:0.75rem; color:#475569; margin-top:2px;">افادیت: ' + benObj.b + '</div>') : '');
+        }
+      } catch(e) {}
+    };
+
+    // --- POINT #6: Asma-un-Nabi ﷺ (99) Tab inside #fpane_asma + 1-line Benefit on All 99 Asma-ul-Husna ---
+    var _asmaSubTabV45 = 'husna';
+    window.switchAsmaSubTabV45 = function(which) {
+      _asmaSubTabV45 = which || 'husna';
+      var b1 = document.getElementById('btnAsmaTabHusnaV45');
+      var b2 = document.getElementById('btnAsmaTabNabiV45');
+      if (b1) b1.classList.toggle('active', _asmaSubTabV45 === 'husna');
+      if (b2) b2.classList.toggle('active', _asmaSubTabV45 === 'nabi');
+      window.renderAsmaActiveViewV45();
+    };
+
+    function getElementByAbjadV45(num) {
+      var r = num % 4;
+      if (r === 1) return 'آتشی';
+      if (r === 2) return 'بادی';
+      if (r === 3) return 'آبی';
+      return 'خاکی';
+    }
+
+    window.renderAsmaActiveViewV45 = function() {
+      var listEl = document.getElementById('asmaListBox') || document.getElementById('asmaFolderList');
+      if (!listEl) return;
+      if (_asmaSubTabV45 === 'husna') {
+        if (typeof window.renderAsmaFolder === 'function') window.renderAsmaFolder();
+        return;
+      }
+      var list99 = window.FULL_99_ASMA_UN_NABI_V45 || [];
+      if (!list99.length) {
+        listEl.innerHTML = '<div style="text-align:center; padding:16px; color:#64748b;">اسماء النبی ﷺ لوڈ ہو رہے ہیں...</div>';
+        return;
+      }
+      var activeFilterBtn = document.querySelector('#asmaMizajBar .ar-unibtn.active');
+      var flt = activeFilterBtn ? (activeFilterBtn.getAttribute('data-mizaj') || 'all') : 'all';
+      var filtered = list99.filter(function(it) {
+        if (flt === 'all') return true;
+        return getElementByAbjadV45(it.abjad) === flt;
+      });
+      listEl.innerHTML = filtered.map(function(it) {
+        var elName = getElementByAbjadV45(it.abjad);
+        var safeNm = it.name.replace(/'/g, '');
+        return '<div class="db-item" style="margin-bottom:7px; padding:9px 11px;">' +
+          '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
+            '<b class="ar-arabic-text" style="font-size:1.32rem; color:#0b1936;">' + it.id + '. ' + it.name + '</b>' +
+            '<span style="font-size:0.78rem; background:#eff6ff; color:#1e3a8a; border:1px solid #bfdbfe; border-radius:999px; padding:2px 9px; font-weight:700;">عدد: ' + it.abjad + ' | ' + elName + '</span>' +
+          '</div>' +
+          '<div style="font-size:0.83rem; color:#334155; margin-top:4px; line-height:1.7;">✨ ' + it.benefit + '</div>' +
+          '<div class="ar-asma-copy-bar">' +
+            '<button type="button" class="ar-unibtn" onclick="if(navigator.clipboard)navigator.clipboard.writeText(\'' + safeNm + ' (عدد: ' + it.abjad + ')\'); if(window.showToast)window.showToast(\'📋 کاپی ہو گیا\');">📋 کاپی</button>' +
+            '<button type="button" class="ar-unibtn" onclick="if(window.openScreen)window.openScreen(\'tasbeeh\'); var t=document.getElementById(\'tActiveTitle\'); if(t)t.textContent=\'' + safeNm + '\'; if(window.showToast)window.showToast(\'📿 تسبیح میں شامل\');">📿 تسبیح</button>' +
+            '<button type="button" class="ar-unibtn" onclick="if(window.attachWazifaToReport)window.attachWazifaToReport(\'' + safeNm + '\', \'یومیہ تعداد: ' + it.abjad + ' مرتبہ — ' + it.benefit.replace(/'/g, '') + '\');">📄 رپورٹ</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    };
+
+    function mountAsmaNabiSwitcherV45() {
+      var pane = document.getElementById('fpane_asma');
+      if (!pane || document.getElementById('arAsmaDualTabsV45')) return;
+      var bar = document.createElement('div');
+      bar.id = 'arAsmaDualTabsV45';
+      bar.style.cssText = 'display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-bottom:9px;';
+      bar.innerHTML =
+        '<button type="button" id="btnAsmaTabHusnaV45" class="ar-unibtn active" onclick="switchAsmaSubTabV45(\'husna\')">✨ اسماء الحسنیٰ (۹۹)</button>' +
+        '<button type="button" id="btnAsmaTabNabiV45" class="ar-unibtn" onclick="switchAsmaSubTabV45(\'nabi\')">🕌 اسماء النبی ﷺ (۹۹)</button>';
+      pane.insertBefore(bar, pane.firstChild);
+
+      var origMizaj = window.setAsmaMizajFilter;
+      window.setAsmaMizajFilter = function(m) {
+        if (typeof origMizaj === 'function') origMizaj(m);
+        if (_asmaSubTabV45 === 'nabi') window.renderAsmaActiveViewV45();
+      };
+    }
+
+    function bootV2145() {
+      applyIconOnlyNavV45();
+      mountTasbeehV45Panel();
+      mountAsmaNabiSwitcherV45();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootV2145);
+    else setTimeout(bootV2145, 250);
   })();
 
 </script>
