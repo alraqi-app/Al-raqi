@@ -976,7 +976,7 @@ html, body, #alRaqiV2Root,
 #alRaqiV2Root h1.ar-arabic-text, #alRaqiV2Root h2.ar-arabic-text, #alRaqiV2Root h3.ar-arabic-text {
   font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', Tahoma, sans-serif !important;
 }
-/* v2.1.46 Point 1: Header Brand Title below Monogram strictly in Arabic Mushaf/Amiri script */
+/* v2.1.47 Point 1: Header Brand Title below Monogram strictly in Arabic Mushaf/Amiri script */
 #alRaqiV2Root .ar-hero-header h1.ar-arabic-text {
   font-family: 'Amiri', 'IndoPakQuranMushaf', 'Scheherazade New', serif !important;
   font-weight: 700 !important;
@@ -1051,7 +1051,7 @@ html, body, #alRaqiV2Root,
 }
 
 
-/* === AL-RAQI v2.1.46 UNIFIED DESIGN TOKENS & MOBILE RTL POLISH === */
+/* === AL-RAQI v2.1.47 UNIFIED DESIGN TOKENS & MOBILE RTL POLISH === */
 :root {
   --ar-navy: #0b1936;
   --ar-navy-mid: #162b56;
@@ -2652,7 +2652,7 @@ html, body, #alRaqiV2Root,
     var file = (packName === 'maktaba') ? 'alraqi_pack_maktaba.js' : 'alraqi_pack_tabeer.js';
     _packPromises[packName] = new Promise(function(resolve) {
       var sc = document.createElement('script');
-      sc.src = './' + file + '?v=2146';
+      sc.src = './' + file + '?v=2147';
       sc.async = true;
       sc.onload = function() { resolve(true); };
       sc.onerror = function() {
@@ -12009,7 +12009,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
   }
 })();
 
-  // === AL-RAQI v2.1.46 UNIFIED RUNTIME (Points #1, #4, #5, #6, #8) ===
+  // === AL-RAQI v2.1.47 UNIFIED RUNTIME (Points #1, #4, #5, #6, #8) ===
   (function() {
     if (window._alRaqiV2141RuntimeLoaded) return;
     window._alRaqiV2141RuntimeLoaded = true;
@@ -12339,7 +12339,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
     else setTimeout(mountTradIndCardV41, 200);
   })();
 
-  // === AL-RAQI v2.1.46 URGENT DESKTOP + REPORT + STORAGE MIGRATION FIX ===
+  // === AL-RAQI v2.1.47 URGENT DESKTOP + REPORT + STORAGE MIGRATION FIX ===
   (function() {
     if (window._alRaqiV2143UrgentPatched) return;
     window._alRaqiV2143UrgentPatched = true;
@@ -12417,7 +12417,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
   })();
 
   // =========================================================================
-  // AL-RAQI v2.1.46 FLAGSHIP 8-POINT RUNTIME UPGRADE
+  // AL-RAQI v2.1.47 FLAGSHIP 8-POINT RUNTIME UPGRADE
   // =========================================================================
   (function() {
     if (window._alRaqiV2145Loaded) return;
@@ -12813,7 +12813,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
   })();
 
   // =========================================================================
-  // AL-RAQI v2.1.46 — 8-POINT POLISH & ZERO-GUESSING DREAM ENGINE
+  // AL-RAQI v2.1.47 — 8-POINT POLISH & ZERO-GUESSING DREAM ENGINE
   // =========================================================================
   (function() {
     if (window._alRaqiV2146Loaded) return;
@@ -13124,6 +13124,146 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootV2146);
     else setTimeout(bootV2146, 300);
+  })();
+
+  // =========================================================================
+  // AL-RAQI v2.1.47 — DEDICATED FULL-PAGE DREAM TABEER RESULT SCREEN
+  // =========================================================================
+  (function() {
+    if (window._alRaqiV2147Loaded) return;
+    window._alRaqiV2147Loaded = true;
+
+    function ensureDedicatedTabeerPageV47() {
+      var scr = document.getElementById('scr_tabeer_result');
+      if (scr) return scr;
+      var root = document.getElementById('alRaqiV2Root');
+      if (!root) return null;
+      var HOME_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg>';
+      var BACK_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>';
+      scr = document.createElement('section');
+      scr.id = 'scr_tabeer_result';
+      scr.className = 'screen';
+      scr.innerHTML =
+        '<div class="ar-hero-header" style="position:relative;">' +
+          '<div class="ar-hdr-corner-actions"><button type="button" class="ar-hdr-home-pill" aria-label="ہوم" onclick="openScreen(\'home\')">' + HOME_SVG + '</button></div>' +
+          '<div class="ar-hdr-nav-pair-v46"><button type="button" class="ar-hdr-nav-btn-v46" aria-label="پیچھے" onclick="openScreen(\'tabeer\')">' + BACK_SVG + '</button></div>' +
+          '<img src="' + (window._ALRAQI_LOGO_SINGLE || '') + '" data-ar-logo="1" alt="الراقی لوگو">' +
+          '<h1 class="ar-arabic-text" style="cursor:pointer;" onclick="openScreen(\'home\')">الراقی تعبیر الرؤیا</h1>' +
+        '</div>' +
+        '<div class="wrap">' +
+          '<div class="card" style="border-right:4px solid #1e3a8a; background:#f8fafc;">' +
+            '<h3 style="margin:0 0 6px 0; border:none;">📝 درج شدہ خواب</h3>' +
+            '<div id="arTabeerPageDreamTextV47" style="font-size:0.95rem; line-height:2.0; color:#0f172a;"></div>' +
+          '</div>' +
+          '<div class="card" style="border:1.8px solid #16a34a; background:#f0fdf4;">' +
+            '<h3 style="margin:0 0 8px 0; border:none; color:#166534;">✨ تفصیلی پوائنٹ ٹو پوائنٹ تعبیر</h3>' +
+            '<div id="arTabeerPageResultBodyV47" style="font-size:0.96rem; line-height:2.1; color:#0f172a; background:#ffffff; border-radius:10px; padding:12px 14px; border:1px solid #bbf7d0;"></div>' +
+          '</div>' +
+          '<div class="card" style="border:1.5px solid #d4af37; background:#fffdf5;">' +
+            '<h3 style="margin:0 0 6px 0; border:none; color:#92400e;">✍️ خلاصہ (قابلِ تدوین — ایڈٹ و کاپی کے لیے)</h3>' +
+            '<textarea id="arTabeerEditableSummaryV47" rows="5" style="width:100%; border:1.5px solid #cbd5e1; border-radius:10px; padding:10px; font-size:0.92rem; line-height:1.95;" placeholder="تعبیر کا خلاصہ یہاں خودکار آ جائے گا، آپ اسے ایڈٹ بھی کر سکتے ہیں..."></textarea>' +
+            '<div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:7px; margin-top:9px;">' +
+              '<button type="button" class="ar-unibtn active" onclick="var v=(document.getElementById(\'arTabeerEditableSummaryV47\')||{}).value||\'\'; var rt=document.getElementById(\'repTabeerTxt\'); if(rt)rt.value=v; var cb=document.getElementById(\'rChk_tabeer\'); if(cb)cb.checked=true; if(window.showToast)window.showToast(\'✅ خلاصہ رپورٹ کارڈ میں شامل ہو گیا\');">📄 رپورٹ کارڈ</button>' +
+              '<button type="button" class="ar-unibtn" onclick="var v=(document.getElementById(\'arTabeerEditableSummaryV47\')||{}).value||\'\'; if(navigator.clipboard)navigator.clipboard.writeText(v); if(window.showToast)window.showToast(\'📋 خلاصہ کاپی ہو گیا\');">📋 کاپی کریں</button>' +
+              '<button type="button" class="ar-unibtn" onclick="openScreen(\'tabeer\')">← نیا خواب</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      root.appendChild(scr);
+      return scr;
+    }
+
+    function openDedicatedTabeerPageV47(rawDream, bodyHtml, plainSummary) {
+      var scr = ensureDedicatedTabeerPageV47();
+      if (!scr) return;
+      document.querySelectorAll('#alRaqiV2Root .screen').forEach(function(s){ s.classList.remove('active'); });
+      scr.classList.add('active');
+      var dEl = document.getElementById('arTabeerPageDreamTextV47');
+      var bEl = document.getElementById('arTabeerPageResultBodyV47');
+      var sEl = document.getElementById('arTabeerEditableSummaryV47');
+      if (dEl) dEl.textContent = rawDream;
+      if (bEl) bEl.innerHTML = bodyHtml;
+      if (sEl && plainSummary !== null) sEl.value = plainSummary;
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch(e) { window.scrollTo(0, 0); }
+    }
+
+    window.extractAndSearchFromRawDream = function() {
+      var raw = ((document.getElementById('patientRawDreamTextInput') || {}).value || '').trim();
+      if (!raw) { if (window.showToast) window.showToast('پہلے خواب درج کریں'); return; }
+
+      if (!navigator.onLine || !window.APPS_SCRIPT_URL) {
+        openDedicatedTabeerPageV47(
+          raw,
+          '<div style="color:#9a3412; font-weight:700;">انٹرنیٹ درکار ہے: پورے خواب کو پڑھ کر اور سمجھ کر درست تعبیر نکالنے کے لیے انٹرنیٹ آن کر کے دوبارہ کوشش کریں۔</div>',
+          ''
+        );
+        return;
+      }
+
+      // Immediately open the dedicated clean Tabeer page with a clear loading state!
+      openDedicatedTabeerPageV47(
+        raw,
+        '<div style="text-align:center; padding:22px 10px; color:#1e3a8a; font-weight:700;">⏳ آپ کے پورے خواب کو غور سے پڑھ کر پوائنٹ ٹو پوائنٹ جامع تعبیر تیار کی جا رہی ہے...</div>',
+        ''
+      );
+
+      var gender = '', statusList = [], dreamTime = '';
+      var scrIn = document.getElementById('scr_tabeer');
+      if (scrIn) {
+        scrIn.querySelectorAll('select').forEach(function(sel) {
+          var v = (sel.options && sel.selectedIndex >= 0) ? (sel.options[sel.selectedIndex].text || sel.value || '') : (sel.value || '');
+          if (!v || v.indexOf('--') === 0) return;
+          if (/مرد|عورت|بچہ|لڑکا|لڑکی/.test(v)) gender = v.trim();
+          else if (/فجر|تہجد|رات|دوپہر|صبح|عصر|سحر/.test(v)) dreamTime = v.trim();
+          else if (/طالب|شادی|کاروبار|ملازم|عالم|گھریلو/.test(v)) statusList.push(v.trim());
+        });
+        scrIn.querySelectorAll('.active, .selected, input:checked').forEach(function(el) {
+          var t = (el.textContent || el.value || '').trim();
+          if (t && t.length < 35 && !/تعبیر|بول|بند|آواز|ہوم|صاف|محفوظ/.test(t) && statusList.indexOf(t) === -1) statusList.push(t);
+        });
+      }
+
+      fetch(window.APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'tabeer_dream_classical_v44',
+          dreamText: raw,
+          gender: gender,
+          status: statusList.slice(0, 6).join('، '),
+          dreamTime: dreamTime
+        })
+      })
+      .then(function(r) { return r.json(); })
+      .then(function(resp) {
+        if (resp && resp.ok && resp.tabeer) {
+          var formatted = String(resp.tabeer)
+            .replace(/</g, '&lt;')
+            .replace(/\*\*([^*]+)\*\*/g, '<b style="color:#1e3a8a;">$1</b>')
+            .replace(/\n/g, '<br>');
+          var plain = String(resp.tabeer).replace(/\*\*/g, '');
+          window._lastCloudTabeerPlainV45 = plain;
+          openDedicatedTabeerPageV47(raw, formatted, plain);
+          var repTa = document.getElementById('repTabeerTxt');
+          if (repTa) repTa.value = plain;
+          if (window.showToast) window.showToast('✅ پورے خواب کی درست اور جامع تعبیر تیار ہو گئی');
+        } else {
+          var errMsg = (resp && resp.error) ? String(resp.error) : 'کلاؤڈ سروس سے رابطہ نہیں ہو سکا';
+          openDedicatedTabeerPageV47(
+            raw,
+            '<div style="color:#991b1b; font-weight:700;">⚠️ تعبیر موصول نہیں ہو سکی: ' + errMsg.replace(/</g, '&lt;') + '</div>',
+            ''
+          );
+        }
+      })
+      .catch(function() {
+        openDedicatedTabeerPageV47(
+          raw,
+          '<div style="color:#991b1b; font-weight:700;">⚠️ کلاؤڈ سرور سے رابطہ نہ ہو سکا — انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔</div>',
+          ''
+        );
+      });
+    };
   })();
 
 </script>
