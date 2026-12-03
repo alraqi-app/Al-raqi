@@ -1,60 +1,39 @@
-// Al-Raqi PWA Service Worker v2.2 — Permanent Network-First Auto-Update for index.html
-const CACHE_NAME = 'alraqi-cache-v2152';
+// Al-Raqi Green Patient PWA Service Worker v2.6.0
+const CACHE_NAME = 'alraqi-green-shifa-v2.7.0';
+const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png'];
 
-self.addEventListener('install', (event) => {
+self.addEventListener('install', (e) => {
   self.skipWaiting();
+  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(CORE_ASSETS)).catch(() => {}));
 });
-
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
-  );
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
-
-self.addEventListener('fetch', (event) => {
-  const req = event.request;
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
   if (req.method !== 'GET') return;
-
-  const url = new URL(req.url);
-  // Only handle same-origin app files; let Apps Script / Quran API / Drive / CDNs go directly to network
-  if (url.origin !== self.location.origin) return;
-
-  const isHtml =
-    req.mode === 'navigate' ||
-    url.pathname.endsWith('/') ||
-    url.pathname.endsWith('.html');
-
-  if (isHtml) {
-    // Network-First: always fetch latest index.html from GitHub when online; fallback to cache only if offline
-    event.respondWith(
-      fetch(req, { cache: 'no-store' })
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(req, copy));
-          }
-          return res;
-        })
-        .catch(() => caches.match(req).then((r) => r || caches.match('./index.html')))
+  const u = new URL(req.url);
+  if (u.hostname.includes('script.google.com') || u.hostname.includes('googleusercontent.com')) return;
+  if (req.mode === 'navigate' || u.pathname.endsWith('.html')) {
+    e.respondWith(
+      fetch(req).then((r) => {
+        if (r && r.ok) { const cl = r.clone(); caches.open(CACHE_NAME).then((c) => c.put(req, cl)).catch(() => {}); }
+        return r;
+      }).catch(() => caches.match(req).then((r) => r || caches.match('./index.html')))
     );
     return;
   }
-
-  // Static local assets (lazy JS packs, icons, manifest): instant cache + background update
-  event.respondWith(
-    caches.match(req).then((cached) => {
-      const net = fetch(req)
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(req, copy));
-          }
-          return res;
-        })
-        .catch(() => cached);
-      return cached || net;
-    })
-  );
+  const isLocal = u.origin === self.location.origin;
+  const isFont = u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com';
+  if (isLocal || isFont) {
+    e.respondWith(
+      caches.match(req).then((cached) => {
+        const net = fetch(req).then((r) => {
+          if (r && (r.ok || r.type === 'opaque')) { const cl = r.clone(); caches.open(CACHE_NAME).then((c) => c.put(req, cl)).catch(() => {}); }
+          return r;
+        }).catch(() => cached);
+        return cached || net;
+      })
+    );
+  }
 });
