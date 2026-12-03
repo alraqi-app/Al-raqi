@@ -1,0 +1,42 @@
+{
+  "version": "1.0.0",
+  "basePath": "./data/",
+  "categories": [
+    {
+      "id": "qurani_amliyat",
+      "label": "خالص قرآنی و مسنون",
+      "file": "qurani_amliyat.json",
+      "version": "1.0"
+    },
+    {
+      "id": "naqsh_awfaq",
+      "label": "ذوالکتابت، مثلث، مربع، مخمس، خصوصی ہیئت",
+      "file": "naqsh_awfaq.json",
+      "version": "1.0"
+    },
+    {
+      "id": "mujarrabat",
+      "label": "بزرگوں کے مجربات",
+      "file": "mujarrabat.json",
+      "version": "1.0"
+    },
+    {
+      "id": "tibb",
+      "label": "طبِ یونانی و علاج",
+      "file": "tibb.json",
+      "version": "1.0"
+    },
+    {
+      "id": "saaat_najoom",
+      "label": "ساعات، اعداد، جفر، رمل",
+      "file": "saaat_najoom.json",
+      "version": "1.0"
+    },
+    {
+      "id": "tabeer",
+      "label": "تعبیرِ رؤیا",
+      "file": "tabeer.json",
+      "version": "1.0"
+    }
+  ]
+}
