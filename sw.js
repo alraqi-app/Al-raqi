@@ -1,38 +1,38 @@
-// Al-Raqi Green Patient PWA Service Worker v2.6.0
-const CACHE_NAME = 'alraqi-green-shifa-v2.7.0';
-const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png'];
+// Al-Raqi Blue Practitioner PWA Service Worker v2.1.57
+const CACHE_NAME = 'alraqi-blue-cache-v2.1.59';
+const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './alraqi_pack_maktaba.js', './alraqi_pack_tabeer.js', './alraqi_p7_library_engine.js', './data/catalog.json'];
 
-self.addEventListener('install', (e) => {
+self.addEventListener('install', (event) => {
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(CORE_ASSETS)).catch(() => {}));
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).catch(() => {}));
 });
-self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+self.addEventListener('activate', (event) => {
+  event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
-self.addEventListener('fetch', (e) => {
-  const req = e.request;
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
   if (req.method !== 'GET') return;
-  const u = new URL(req.url);
-  if (u.hostname.includes('script.google.com') || u.hostname.includes('googleusercontent.com')) return;
-  if (req.mode === 'navigate' || u.pathname.endsWith('.html')) {
-    e.respondWith(
-      fetch(req).then((r) => {
-        if (r && r.ok) { const cl = r.clone(); caches.open(CACHE_NAME).then((c) => c.put(req, cl)).catch(() => {}); }
-        return r;
+  const url = new URL(req.url);
+  if (url.hostname.includes('script.google.com') || url.hostname.includes('googleusercontent.com')) return;
+  if (req.mode === 'navigate' || url.pathname.endsWith('.html')) {
+    event.respondWith(
+      fetch(req).then((res) => {
+        if (res && res.ok) { const clone = res.clone(); caches.open(CACHE_NAME).then((c) => c.put(req, clone)).catch(() => {}); }
+        return res;
       }).catch(() => caches.match(req).then((r) => r || caches.match('./index.html')))
     );
     return;
   }
-  const isLocal = u.origin === self.location.origin;
-  const isFont = u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com';
-  if (isLocal || isFont) {
-    e.respondWith(
+  const isSameOrigin = url.origin === self.location.origin;
+  const isGoogleFont = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
+  if (isSameOrigin || isGoogleFont) {
+    event.respondWith(
       caches.match(req).then((cached) => {
-        const net = fetch(req).then((r) => {
-          if (r && (r.ok || r.type === 'opaque')) { const cl = r.clone(); caches.open(CACHE_NAME).then((c) => c.put(req, cl)).catch(() => {}); }
-          return r;
+        const netFetch = fetch(req).then((res) => {
+          if (res && (res.ok || res.type === 'opaque')) { const clone = res.clone(); caches.open(CACHE_NAME).then((c) => c.put(req, clone)).catch(() => {}); }
+          return res;
         }).catch(() => cached);
-        return cached || net;
+        return cached || netFetch;
       })
     );
   }
