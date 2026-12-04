@@ -1242,7 +1242,7 @@ html, body, #alRaqiV2Root,
           </div>
           <div style="margin-bottom:8px;">
             <label style="font-weight:700; color:#1e3a8a;">معالج کوڈ (اختیاری — اگر معلوم ہو)</label>
-            <input type="text" id="p1_mualij_code_v2155" dir="ltr" placeholder="مثلاً: AFZAL-2026 (یا خالی چھوڑیں)">
+            <input type="text" id="p1_mualij_code_v2155" dir="ltr" placeholder="مثلاً: AL-RAQI (یا خالی چھوڑیں)">
           </div>
           <div class="grid-2" style="margin-bottom:8px;">
             <div>
@@ -1814,20 +1814,26 @@ html, body, #alRaqiV2Root,
           </div>
 
           <div class="ar-sub-banner ar-sub-teal">رجسٹرڈ معالجین اور منظوری</div>
-          <div style="background:#eff6ff; border:1.5px solid #93c5fd; border-radius:10px; padding:8px 10px; margin-bottom:8px; font-size:0.84rem; color:#1e3a8a; font-weight:800;">👑 اونر / ایڈمن اکاؤنٹ: OWNER_ADMIN (کوڈ: AFZAL-2026)</div>
+          <div style="background:#eff6ff; border:1.5px solid #93c5fd; border-radius:10px; padding:8px 10px; margin-bottom:8px; font-size:0.84rem; color:#1e3a8a; font-weight:800;">👑 اونر / ایڈمن اکاؤنٹ: الراقی (AL-RAQI)</div>
           <div id="admBlueUsersList" style="display:flex; flex-direction:column; gap:7px; margin-bottom:12px;"></div>
 
-          <div class="ar-sub-banner ar-sub-purple">👥 ڈپٹی ایڈمن / ایڈیٹر رسائی (زیادہ سے زیادہ ۳ اکاؤنٹس)</div>
+          <div class="ar-sub-banner ar-sub-purple">👥 ڈپٹی ایڈمن / ایڈیٹر رسائی (صرف اونر کے اختیار میں)</div>
           <div id="admDeputyAccessBoxV2158" style="background:#faf5ff; border:1.5px solid #d8b4fe; border-radius:12px; padding:10px; margin-bottom:12px;">
-            <div style="font-size:0.82rem; color:#581c87; margin-bottom:7px; font-weight:700;">اگر آپ کسی معاون یا ایڈیٹر کو محدود اختیارات دینا چاہیں تو ان کا جی میل اور رسائی کا فیصد منتخب کریں:</div>
+            <div style="font-size:0.82rem; color:#581c87; margin-bottom:7px; font-weight:700;">صرف اونر کسی بھی ای میل کو اپنی مرضی کے فیصد کے ساتھ ڈپٹی ایڈمن / ایڈیٹر کی اجازت دے سکتا ہے (کوئی خود سے ایڈمن نہیں بن سکتا اور نہ کوئی ڈپٹی آگے کسی کو الاؤ کر سکتا ہے):</div>
             <input type="text" id="deputyNameV2158" placeholder="ڈپٹی ایڈمن / ایڈیٹر کا نام..." style="margin-bottom:6px; background:#fff;">
             <input type="email" id="deputyEmailV2158" dir="ltr" placeholder="editor@gmail.com" style="margin-bottom:6px; background:#fff;">
-            <select id="deputyPercentV2158" style="margin-bottom:8px; background:#fff; font-weight:700;">
-              <option value="25">25% رسائی — صرف پیغامات، ان باکس اور اپائنٹمنٹس دیکھنا/جواب دینا</option>
-              <option value="50" selected>50% رسائی — پیغامات + معالجین و سائلین کی دیکھ بھال (بغیر حذف/بیک اپ)</option>
-              <option value="75">75% رسائی — مکمل انتظامی کنٹرول (ماسوائے بیک اپ، حذف اور ایڈمن پِن تبدیلی)</option>
-            </select>
-            <button type="button" class="ar-unibtn active" style="width:100%; margin-bottom:8px;" onclick="saveDeputyAdminV2158()">➕ ڈپٹی ایڈمن شامل کریں (زیادہ سے زیادہ ۳)</button>
+            <div style="display:flex; gap:6px; margin-bottom:8px; align-items:center;">
+              <select id="deputyPercentV2158" onchange="if(this.value==='custom'){document.getElementById('deputyCustomPctV2159').style.display='block';}else{document.getElementById('deputyCustomPctV2159').style.display='none';}" style="flex:1; background:#fff; font-weight:700;">
+                <option value="20">20% رسائی — صرف ان باکس و پیغامات دیکھنا</option>
+                <option value="25">25% رسائی — پیغامات اور اپائنٹمنٹس</option>
+                <option value="50" selected>50% رسائی — معالجین و سائلین کی دیکھ بھال</option>
+                <option value="75">75% رسائی — انتظامی کنٹرول (بغیر حذف/بیک اپ)</option>
+                <option value="100">100% رسائی — مکمل انتظامی معاونت (بغیر اونر تبدیلی)</option>
+                <option value="custom">اپنی مرضی کا فیصد درج کریں...</option>
+              </select>
+              <input type="number" id="deputyCustomPctV2159" min="1" max="100" placeholder="مثلاً 60" style="display:none; width:86px; background:#fff;" dir="ltr">
+            </div>
+            <button type="button" class="ar-unibtn active" style="width:100%; margin-bottom:8px;" onclick="saveDeputyAdminV2158()">✅ ای میل کو الاؤ / شامل کریں</button>
             <div id="admDeputyListV2158" style="display:flex; flex-direction:column; gap:6px;"></div>
           </div>
 
@@ -2053,7 +2059,7 @@ html, body, #alRaqiV2Root,
     <div id="clientRegisterRequestPane" style="display:none;">
       <div style="margin-bottom:8px;">
         <label style="font-weight:700; font-size:0.86rem;">معالج کا مکمل نام:</label>
-        <input type="text" id="reg_fullName" placeholder="مثلاً: محمد افضل طاہر">
+        <input type="text" id="reg_fullName" placeholder="مثلاً: محمد طارق">
       </div>
       <div style="margin-bottom:8px;">
         <label style="font-weight:700; font-size:0.86rem;">واٹس ایپ / موبائل نمبر:</label>
@@ -2165,9 +2171,9 @@ html, body, #alRaqiV2Root,
     var u = userObj || {};
     var sess = {
       active: true,
-      username: u.username || u.code || 'AFZAL-2026',
+      username: u.username || u.code || 'AL-RAQI',
       name: u.name || u.fullName || 'روحانی معالج',
-      code: u.code || u.mualijCode || u.username || 'AFZAL-2026',
+      code: u.code || u.mualijCode || u.username || 'AL-RAQI',
       phone: u.phone || '',
       role: u.role || 'practitioner',
       status: u.status || 'APPROVED',
@@ -2580,7 +2586,7 @@ html, body, #alRaqiV2Root,
       try { sessionStorage.setItem('ALRAQI_ADMIN_TOKEN_V443', String(res.adminToken)); if (res.authToken) sessionStorage.setItem('ALRAQI_AUTH_TOKEN_V45', String(res.authToken)); } catch (e) {}
       if (err) err.style.display = 'none';
       document.getElementById('adminPinVerifyModal').style.display = 'none';
-      window.completeLogin({ username: 'OWNER_ADMIN', name: 'روحانی معالج (ایڈمن)', code: 'AFZAL-2026', role: 'admin' });
+      window.completeLogin({ username: 'OWNER_ADMIN', name: 'روحانی معالج (ایڈمن)', code: 'AL-RAQI', role: 'admin' });
       syncStealthAdminVisibility(); if (typeof window.openScreen === 'function') window.openScreen('admin');
     }).catch(function() {
       if (err) { err.style.display = 'block'; err.style.background = '#fef2f2'; err.style.color = '#991b1b'; err.textContent = 'کلاؤڈ سرور سے تصدیق نہ ہو سکی۔ براہِ کرم انٹرنیٹ چیک کریں۔'; }
@@ -2776,7 +2782,7 @@ html, body, #alRaqiV2Root,
 
   function getActiveSessionInfo() {
     var name = 'روحانی معالج';
-    var code = 'AFZAL-2026';
+    var code = 'AL-RAQI';
     var phone = '';
     try {
       var s1 = JSON.parse(localStorage.getItem('al_mualij_active_user_session_v1') || 'null') ||
@@ -2886,7 +2892,7 @@ html, body, #alRaqiV2Root,
   // ===== Profile & Letterhead Sync =====
   window.saveProfilePrefs = function() {
     var nm = (($('setMualijName') || {}).value || 'روحانی معالج').trim();
-    var cd = (($('setMualijCode') || {}).value || 'AFZAL-2026').trim();
+    var cd = (($('setMualijCode') || {}).value || 'AL-RAQI').trim();
     var ph = (($('setMualijPhone') || {}).value || '').trim();
     var showCode = !!($('setShowCodeOnCard') && $('setShowCodeOnCard').checked);
     try {
@@ -8192,13 +8198,10 @@ window.MASTER_THREE_BOOKS_DREAMS = [
   window.saveDeputyAdminV2158 = function() {
     var nm = ((document.getElementById('deputyNameV2158') || {}).value || '').trim();
     var em = ((document.getElementById('deputyEmailV2158') || {}).value || '').trim().toLowerCase();
-    var pct = ((document.getElementById('deputyPercentV2158') || {}).value || '50').trim();
+    var pctSel = ((document.getElementById('deputyPercentV2158') || {}).value || '50').trim();
+    var pct = pctSel === 'custom' ? (((document.getElementById('deputyCustomPctV2159') || {}).value || '50').trim()) : pctSel;
     if (!em || em.indexOf('@') === -1) {
       if (typeof window.showToast === 'function') window.showToast('⚠️ درست جی میل ایڈریس درج کریں');
-      return;
-    }
-    if ((window._alRaqiDeputiesCacheV2158 || []).length >= 3) {
-      if (typeof window.showToast === 'function') window.showToast('⚠️ زیادہ سے زیادہ ۳ ڈپٹی ایڈمن شامل کیے جا سکتے ہیں');
       return;
     }
     var depObj = { name: nm || em.split('@')[0], email: em, percent: pct, level: pct, addedAt: new Date().toISOString().slice(0, 10) };
@@ -8301,10 +8304,10 @@ window.MASTER_THREE_BOOKS_DREAMS = [
       }).join('') : '<div style="color:#64748b; font-size:0.82rem;">کوئی کیس محفوظ نہیں۔</div>');
     }
 
-    // Filter out duplicate/admin-session ghost records (RAQI, OWNER_ADMIN, AFZAL-2026)
+    // Filter out duplicate/admin-session ghost records (RAQI, OWNER_ADMIN, AL-RAQI)
     users = users.filter(function(u){
       var c = String(u.code || '').trim().toUpperCase();
-      return c && c !== 'RAQI' && c !== 'OWNER_ADMIN' && c !== 'AFZAL-2026';
+      return c && c !== 'RAQI' && c !== 'OWNER_ADMIN' && c !== 'AL-RAQI' && c !== 'AFZAL-2026';
     });
     if ($('kpiTotalUsers')) $('kpiTotalUsers').textContent = String(users.length);
 
@@ -8773,7 +8776,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
     } catch(e){}
     try {
       if (localStorage.getItem('al_mualij_admin_unlocked_persistent_v16') === 'true' || localStorage.getItem('al_mualij_active_user_session_v1') || localStorage.getItem('ALRAQI_ACTIVE_SESSION_V1') || localStorage.getItem('alraqi_is_admin') === 'true') {
-        return 'AFZAL-2026';
+        return 'AL-RAQI';
       }
     } catch(e){}
     return '';
@@ -14578,7 +14581,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
           '<button type="button" onclick="loadMualijInboxItemToIntakeV2158(' + idx + ')" style="flex:1; min-width:110px; padding:6px 8px; border-radius:8px; border:1px solid #d97706; background:#fef3c7; color:#92400e; font-weight:800; font-size:0.8rem; cursor:pointer;">📝 کیس میں لوڈ</button>' +
         '</div>' +
         '<div id="mualijReplyBoxV2158_' + idx + '" style="display:none; margin-top:8px; padding:8px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:9px;">' +
-          '<textarea id="mualijReplyInpV2158_' + idx + '" rows="2" placeholder="سائل کے لیے جواب یا ہدایت لکھیں..." style="width:100%; padding:7px; border:1px solid #cbd5e1; border-radius:7px; font-family:inherit; font-size:0.84rem; margin-bottom:6px;"></textarea>' +
+          '<textarea id="mualijReplyInpV2158_' + idx + '" rows="5" placeholder="سائل کے لیے مکمل جواب یا ہدایت لکھیں..." style="width:100%; min-height:110px; padding:9px; border:1.5px solid #93c5fd; border-radius:8px; font-family:inherit; font-size:0.9rem; line-height:1.7; resize:vertical; margin-bottom:8px;"></textarea>' +
           '<button type="button" onclick="sendMualijInboxReplyV2158(' + idx + ')" style="width:100%; padding:7px; border-radius:8px; border:none; background:#1e3a8a; color:#fff; font-weight:800; font-size:0.82rem; cursor:pointer;">📤 جواب ارسال کریں</button>' +
         '</div>';
 
@@ -14728,8 +14731,13 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
           pop.style.display = 'block';
         }
       }
-      if (document.getElementById('mualijRequestsModalV2157').style.display === 'flex') {
-        renderMualijReqListV2157();
+      var modEl = document.getElementById('mualijRequestsModalV2157');
+      if (modEl && modEl.style.display === 'flex') {
+        var hasOpenReply = !!modEl.querySelector('[id^="mualijReplyBoxV2158_"][style*="block"]');
+        var isTyping = document.activeElement && modEl.contains(document.activeElement) && /TEXTAREA|INPUT/i.test(document.activeElement.tagName);
+        if (isManual || (!hasOpenReply && !isTyping)) {
+          renderMualijReqListV2157();
+        }
       }
       return res;
     }).catch(function(){ return null; });
