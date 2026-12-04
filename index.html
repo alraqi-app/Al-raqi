@@ -1814,7 +1814,22 @@ html, body, #alRaqiV2Root,
           </div>
 
           <div class="ar-sub-banner ar-sub-teal">رجسٹرڈ معالجین اور منظوری</div>
-          <div id="admBlueUsersList" style="display:flex; flex-direction:column; gap:7px; margin-bottom:10px;"></div>
+          <div style="background:#eff6ff; border:1.5px solid #93c5fd; border-radius:10px; padding:8px 10px; margin-bottom:8px; font-size:0.84rem; color:#1e3a8a; font-weight:800;">👑 اونر / ایڈمن اکاؤنٹ: OWNER_ADMIN (کوڈ: AFZAL-2026)</div>
+          <div id="admBlueUsersList" style="display:flex; flex-direction:column; gap:7px; margin-bottom:12px;"></div>
+
+          <div class="ar-sub-banner ar-sub-purple">👥 ڈپٹی ایڈمن / ایڈیٹر رسائی (زیادہ سے زیادہ ۳ اکاؤنٹس)</div>
+          <div id="admDeputyAccessBoxV2158" style="background:#faf5ff; border:1.5px solid #d8b4fe; border-radius:12px; padding:10px; margin-bottom:12px;">
+            <div style="font-size:0.82rem; color:#581c87; margin-bottom:7px; font-weight:700;">اگر آپ کسی معاون یا ایڈیٹر کو محدود اختیارات دینا چاہیں تو ان کا جی میل اور رسائی کا فیصد منتخب کریں:</div>
+            <input type="text" id="deputyNameV2158" placeholder="ڈپٹی ایڈمن / ایڈیٹر کا نام..." style="margin-bottom:6px; background:#fff;">
+            <input type="email" id="deputyEmailV2158" dir="ltr" placeholder="editor@gmail.com" style="margin-bottom:6px; background:#fff;">
+            <select id="deputyPercentV2158" style="margin-bottom:8px; background:#fff; font-weight:700;">
+              <option value="25">25% رسائی — صرف پیغامات، ان باکس اور اپائنٹمنٹس دیکھنا/جواب دینا</option>
+              <option value="50" selected>50% رسائی — پیغامات + معالجین و سائلین کی دیکھ بھال (بغیر حذف/بیک اپ)</option>
+              <option value="75">75% رسائی — مکمل انتظامی کنٹرول (ماسوائے بیک اپ، حذف اور ایڈمن پِن تبدیلی)</option>
+            </select>
+            <button type="button" class="ar-unibtn active" style="width:100%; margin-bottom:8px;" onclick="saveDeputyAdminV2158()">➕ ڈپٹی ایڈمن شامل کریں (زیادہ سے زیادہ ۳)</button>
+            <div id="admDeputyListV2158" style="display:flex; flex-direction:column; gap:6px;"></div>
+          </div>
 
           <div class="ar-sub-banner ar-sub-red">ایڈمن انباکس (تازہ پیغامات)</div>
           <div id="admBlueInboxList" style="display:flex; flex-direction:column; gap:7px; margin-bottom:10px;"></div>
@@ -2562,7 +2577,7 @@ html, body, #alRaqiV2Root,
         if (err) { err.style.display = 'block'; err.style.background = '#fef2f2'; err.style.color = '#991b1b'; err.textContent = (res && res.error) ? res.error : 'ایڈمن پِن درست نہیں ہے۔'; }
         return;
       }
-      try { sessionStorage.setItem('ALRAQI_ADMIN_TOKEN_V443', String(res.adminToken)); } catch (e) {}
+      try { sessionStorage.setItem('ALRAQI_ADMIN_TOKEN_V443', String(res.adminToken)); if (res.authToken) sessionStorage.setItem('ALRAQI_AUTH_TOKEN_V45', String(res.authToken)); } catch (e) {}
       if (err) err.style.display = 'none';
       document.getElementById('adminPinVerifyModal').style.display = 'none';
       window.completeLogin({ username: 'OWNER_ADMIN', name: 'روحانی معالج (ایڈمن)', code: 'AFZAL-2026', role: 'admin' });
@@ -7952,7 +7967,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // Global Cloud POST bridge (fixes In-App Chat -> Admin Inbox, Admin 3 Practitioners, & Cloud Kutub!)
   window.alRaqiCloudPost = function(payload) {
-    try { var _at = sessionStorage.getItem("ALRAQI_ADMIN_TOKEN_V443") || ""; if (_at && payload && !payload.adminToken) payload.adminToken = _at; } catch(e){}
+    try { var _at = sessionStorage.getItem("ALRAQI_ADMIN_TOKEN_V443") || ""; if (_at && payload && !payload.adminToken) payload.adminToken = _at; var _aut = sessionStorage.getItem("ALRAQI_AUTH_TOKEN_V45") || ""; if (_aut && payload && !payload.authToken) payload.authToken = _aut; } catch(e){}
     if (typeof postAdminCloud === 'function') return postAdminCloud(payload);
     return fetch(window.APPS_SCRIPT_URL, {
       method: 'POST',
@@ -8149,6 +8164,89 @@ window.MASTER_THREE_BOOKS_DREAMS = [
     if (typeof window.showToast === 'function') window.showToast('✅ معالج کا اسٹیٹس اپ ڈیٹ ہو گیا: ' + newStatus);
   };
 
+
+  window._alRaqiDeputiesCacheV2158 = [];
+  window.renderDeputyListV2158 = function(list) {
+    if (Array.isArray(list)) window._alRaqiDeputiesCacheV2158 = list;
+    var box = document.getElementById('admDeputyListV2158');
+    if (!box) return;
+    var arr = window._alRaqiDeputiesCacheV2158 || [];
+    if (!arr.length) {
+      box.innerHTML = '<div style="color:#6b21a8; font-size:0.82rem; text-align:center; padding:6px;">ابھی کوئی ڈپٹی ایڈمن / ایڈیٹر شامل نہیں ہے۔</div>';
+      return;
+    }
+    box.innerHTML = arr.map(function(d, i){
+      var pct = d.percent || (d.level === '75' ? '75' : (d.level === '25' ? '25' : '50'));
+      var safeEm = escAdm(d.email || '').replace(/'/g, "\\'");
+      return '<div style="background:#fff; border:1px solid #e9d5ff; border-radius:9px; padding:8px 10px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">' +
+        '<div>' +
+          '<b style="color:#3b0764; font-size:0.88rem;">' + (i + 1) + '. ' + escAdm(d.name || d.email) + '</b> ' +
+          '<span style="background:#f3e8ff; color:#6b21a8; border:1px solid #d8b4fe; border-radius:999px; padding:1px 8px; font-size:0.74rem; font-weight:800;">' + escAdm(pct) + '% رسائی</span>' +
+          '<div style="font-size:0.78rem; color:#475569;" dir="ltr">' + escAdm(d.email || '') + '</div>' +
+        '</div>' +
+        '<button type="button" onclick="removeDeputyAdminV2158(\'' + safeEm + '\')" style="padding:4px 9px; border-radius:7px; border:none; background:#dc2626; color:#fff; font-size:0.76rem; font-weight:700; cursor:pointer;">🗑️ ہٹائیں</button>' +
+      '</div>';
+    }).join('');
+  };
+
+  window.saveDeputyAdminV2158 = function() {
+    var nm = ((document.getElementById('deputyNameV2158') || {}).value || '').trim();
+    var em = ((document.getElementById('deputyEmailV2158') || {}).value || '').trim().toLowerCase();
+    var pct = ((document.getElementById('deputyPercentV2158') || {}).value || '50').trim();
+    if (!em || em.indexOf('@') === -1) {
+      if (typeof window.showToast === 'function') window.showToast('⚠️ درست جی میل ایڈریس درج کریں');
+      return;
+    }
+    if ((window._alRaqiDeputiesCacheV2158 || []).length >= 3) {
+      if (typeof window.showToast === 'function') window.showToast('⚠️ زیادہ سے زیادہ ۳ ڈپٹی ایڈمن شامل کیے جا سکتے ہیں');
+      return;
+    }
+    var depObj = { name: nm || em.split('@')[0], email: em, percent: pct, level: pct, addedAt: new Date().toISOString().slice(0, 10) };
+    if (typeof window.alRaqiCloudPost === 'function') {
+      window.alRaqiCloudPost({ action: 'rbac_save_deputy_v143', deputy: depObj }).then(function(res){
+        if (res && res.ok) {
+          if (document.getElementById('deputyNameV2158')) document.getElementById('deputyNameV2158').value = '';
+          if (document.getElementById('deputyEmailV2158')) document.getElementById('deputyEmailV2158').value = '';
+          window.renderDeputyListV2158(res.deputies || [depObj].concat(window._alRaqiDeputiesCacheV2158));
+          if (typeof window.showToast === 'function') window.showToast('✅ ڈپٹی ایڈمن شامل ہو گیا (' + pct + '% رسائی)');
+        } else {
+          if (typeof window.showToast === 'function') window.showToast('⚠️ ' + ((res && res.error) || 'محفوظ کرنے میں خرابی'));
+        }
+      });
+    }
+  };
+
+  window.removeDeputyAdminV2158 = function(email) {
+    if (!email || !window.confirm('کیا آپ اس ڈپٹی ایڈمن (' + email + ') کو ہٹانا چاہتے ہیں؟')) return;
+    if (typeof window.alRaqiCloudPost === 'function') {
+      window.alRaqiCloudPost({ action: 'rbac_remove_deputy_v143', email: email }).then(function(res){
+        if (res && res.ok) {
+          window.renderDeputyListV2158((window._alRaqiDeputiesCacheV2158 || []).filter(function(d){ return String(d.email || '').toLowerCase() !== email.toLowerCase(); }));
+          if (typeof window.showToast === 'function') window.showToast('🗑️ ڈپٹی ایڈمن ہٹا دیا گیا');
+        }
+      });
+    }
+  };
+
+  window.deleteAdminUserV2158 = function(code) {
+    if (!code || !window.confirm('کیا آپ اس معالج (' + code + ') کو لسٹ سے ہٹانا چاہتے ہیں؟')) return;
+    try {
+      var loc = JSON.parse(localStorage.getItem('al_mualij_licensed_users_v1') || '[]');
+      loc = loc.filter(function(u){ var c = String(u.code || u.username || '').toLowerCase(); return c !== code.toLowerCase(); });
+      localStorage.setItem('al_mualij_licensed_users_v1', JSON.stringify(loc));
+      var snap = JSON.parse(localStorage.getItem(K_ADM_SNAP) || '{}');
+      if (Array.isArray(snap.users)) {
+        snap.users = snap.users.filter(function(u){ return String(u.code || '').toLowerCase() !== code.toLowerCase(); });
+        localStorage.setItem(K_ADM_SNAP, JSON.stringify(snap));
+      }
+    } catch (e) {}
+    if (typeof window.alRaqiCloudPost === 'function') {
+      window.alRaqiCloudPost({ action: 'delete_user_all_rows_v143', username: code }).catch(function(){});
+    }
+    renderAdminSnapshotV27();
+    if (typeof window.showToast === 'function') window.showToast('🗑️ اکاؤنٹ ہٹا دیا گیا: ' + code);
+  };
+
   function renderAdminSnapshotV27(){
     var snap = {};
     try { snap = JSON.parse(localStorage.getItem(K_ADM_SNAP) || '{}'); } catch(e){}
@@ -8203,10 +8301,18 @@ window.MASTER_THREE_BOOKS_DREAMS = [
       }).join('') : '<div style="color:#64748b; font-size:0.82rem;">کوئی کیس محفوظ نہیں۔</div>');
     }
 
+    // Filter out duplicate/admin-session ghost records (RAQI, OWNER_ADMIN, AFZAL-2026)
+    users = users.filter(function(u){
+      var c = String(u.code || '').trim().toUpperCase();
+      return c && c !== 'RAQI' && c !== 'OWNER_ADMIN' && c !== 'AFZAL-2026';
+    });
+    if ($('kpiTotalUsers')) $('kpiTotalUsers').textContent = String(users.length);
+
     // Render fully clickable, interactive Practitioners List
     if ($('admBlueUsersList')) {
       $('admBlueUsersList').innerHTML = users.length ? users.map(function(u, idx){
         var isAct = /ACTIVE|APPROVED/i.test(u.status || '');
+        var safeCode = escAdm(u.code).replace(/'/g, "\\'");
         return '<div class="db-item" style="border-right:4px solid ' + (isAct ? '#065f46' : '#d97706') + '; cursor:pointer;" onclick="toggleAdminUserCardV27(' + idx + ')">' +
           '<div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">' +
             '<b style="color:#0b1936; font-size:0.95rem;">' + (idx + 1) + '. ' + escAdm(u.name) + '</b>' +
@@ -8216,8 +8322,9 @@ window.MASTER_THREE_BOOKS_DREAMS = [
           '<div id="admUserDetV27_' + idx + '" style="display:none; margin-top:8px; padding-top:8px; border-top:1px dashed #cbd5e1;" onclick="event.stopPropagation()">' +
             '<div style="font-size:0.8rem; color:#334155; margin-bottom:7px;">فون: ' + escAdm(u.phone || '—') + ' | ای میل: ' + escAdm(u.email || '—') + '</div>' +
             '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
-              '<button type="button" onclick="updateAdminUserStatusV27(\'' + escAdm(u.code).replace(/'/g, "\\'") + '\',\'ACTIVE\')" style="flex:1; padding:6px 8px; border-radius:7px; border:none; background:#065f46; color:#fff; font-family:inherit; font-size:0.78rem; font-weight:700; cursor:pointer;">✅ فعال / منظور کریں</button>' +
-              '<button type="button" onclick="updateAdminUserStatusV27(\'' + escAdm(u.code).replace(/'/g, "\\'") + '\',\'SUSPENDED\')" style="flex:1; padding:6px 8px; border-radius:7px; border:none; background:#b91c1c; color:#fff; font-family:inherit; font-size:0.78rem; font-weight:700; cursor:pointer;">⏸️ معطل کریں</button>' +
+              '<button type="button" onclick="updateAdminUserStatusV27(\'' + safeCode + '\',\'ACTIVE\')" style="flex:1; padding:6px 8px; border-radius:7px; border:none; background:#065f46; color:#fff; font-family:inherit; font-size:0.78rem; font-weight:700; cursor:pointer;">✅ فعال</button>' +
+              '<button type="button" onclick="updateAdminUserStatusV27(\'' + safeCode + '\',\'SUSPENDED\')" style="flex:1; padding:6px 8px; border-radius:7px; border:none; background:#b91c1c; color:#fff; font-family:inherit; font-size:0.78rem; font-weight:700; cursor:pointer;">⏸️ معطل</button>' +
+              '<button type="button" onclick="deleteAdminUserV2158(\'' + safeCode + '\')" style="flex:1; padding:6px 8px; border-radius:7px; border:none; background:#475569; color:#fff; font-family:inherit; font-size:0.78rem; font-weight:700; cursor:pointer;">🗑️ ہٹائیں</button>' +
             '</div>' +
           '</div>' +
         '</div>';
@@ -8292,6 +8399,9 @@ window.MASTER_THREE_BOOKS_DREAMS = [
       var cloudMsgs = [];
       arr.forEach(function(res) {
         if (!res) return;
+        if (Array.isArray(res.deputies) && typeof window.renderDeputyListV2158 === 'function') {
+          window.renderDeputyListV2158(res.deputies);
+        }
         ['users','practitioners','mualijeen','list','items','rows','data'].forEach(function(prop) {
           if (Array.isArray(res[prop])) res[prop].forEach(addUser);
         });
@@ -14457,29 +14567,133 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
       box.innerHTML = '<div style="text-align:center; color:#64748b; background:#fff; border-radius:12px; padding:24px; border:1px dashed #cbd5e1;">اس وقت کوئی نیا ریکارڈ موجود نہیں ہے۔</div>';
       return;
     }
-    box.innerHTML = items.map(function(it){
+    box.innerHTML = items.map(function(it, idx){
+      var contactStr = escReqV2157(it.patientContact || it.contact || it.email || '—');
+      var timeStr = escReqV2157(it.ts || it.createdAt || it.date || '');
+      var repHtml = it.replyText ? '<div style="margin-top:6px; padding:6px 8px; border-radius:8px; background:#ecfdf5; border:1px solid #10b981; color:#065f46; font-size:0.82rem;"><b>✅ معالج کا جواب / اسٹیٹس:</b> ' + escReqV2157(it.replyText) + '</div>' : '';
+      var actionBtns =
+        '<div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">' +
+          '<button type="button" onclick="approveMualijInboxItemV2158(' + idx + ')" style="flex:1; min-width:95px; padding:6px 8px; border-radius:8px; border:1px solid #059669; background:#10b981; color:#fff; font-weight:800; font-size:0.8rem; cursor:pointer;">✅ منظور کریں</button>' +
+          '<button type="button" onclick="toggleMualijReplyBoxV2158(' + idx + ')" style="flex:1; min-width:95px; padding:6px 8px; border-radius:8px; border:1px solid #1d4ed8; background:#eff6ff; color:#1e3a8a; font-weight:800; font-size:0.8rem; cursor:pointer;">💬 جواب دیں</button>' +
+          '<button type="button" onclick="loadMualijInboxItemToIntakeV2158(' + idx + ')" style="flex:1; min-width:110px; padding:6px 8px; border-radius:8px; border:1px solid #d97706; background:#fef3c7; color:#92400e; font-weight:800; font-size:0.8rem; cursor:pointer;">📝 کیس میں لوڈ</button>' +
+        '</div>' +
+        '<div id="mualijReplyBoxV2158_' + idx + '" style="display:none; margin-top:8px; padding:8px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:9px;">' +
+          '<textarea id="mualijReplyInpV2158_' + idx + '" rows="2" placeholder="سائل کے لیے جواب یا ہدایت لکھیں..." style="width:100%; padding:7px; border:1px solid #cbd5e1; border-radius:7px; font-family:inherit; font-size:0.84rem; margin-bottom:6px;"></textarea>' +
+          '<button type="button" onclick="sendMualijInboxReplyV2158(' + idx + ')" style="width:100%; padding:7px; border-radius:8px; border:none; background:#1e3a8a; color:#fff; font-weight:800; font-size:0.82rem; cursor:pointer;">📤 جواب ارسال کریں</button>' +
+        '</div>';
+
       if (_mualijActiveTabV2157 === 'forms') {
         return '<div style="background:#fff; border-radius:12px; padding:12px; border:1px solid #e2e8f0; box-shadow:0 2px 6px rgba(0,0,0,0.04);">' +
           '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">' +
             '<strong style="color:#0f172a; font-size:0.95rem;">👤 ' + escReqV2157(it.patientName || 'سائل') + '</strong>' +
-            '<span style="font-size:0.75rem; color:#64748b;" dir="ltr">' + escReqV2157(it.ts || '') + '</span>' +
+            '<span style="font-size:0.75rem; color:#64748b;" dir="ltr">' + timeStr + '</span>' +
           '</div>' +
-          '<div style="font-size:0.82rem; color:#0369a1; margin-bottom:4px;">📌 نوعیت: <b>' + escReqV2157(it.caseType || 'تشخیص فارم') + '</b> | رابطہ: <span dir="ltr">' + escReqV2157(it.patientContact || '—') + '</span></div>' +
+          '<div style="font-size:0.82rem; color:#0369a1; margin-bottom:4px;">📌 نوعیت: <b>' + escReqV2157(it.caseType || 'تشخیص فارم') + '</b> | رابطہ: <span dir="ltr">' + contactStr + '</span></div>' +
           '<div style="font-size:0.86rem; color:#334155; background:#f8fafc; padding:8px; border-radius:8px; line-height:1.65;">' + escReqV2157(it.details || '') + '</div>' +
+          repHtml + actionBtns +
         '</div>';
       } else if (_mualijActiveTabV2157 === 'appts') {
         return '<div style="background:#fff; border-radius:12px; padding:12px; border:1px solid #e2e8f0;">' +
-          '<div style="display:flex; justify-content:space-between;"><strong>📅 ' + escReqV2157(it.patientName || it.name || 'سائل') + '</strong><span style="font-size:0.75rem; color:#64748b;" dir="ltr">' + escReqV2157(it.date || it.ts || '') + '</span></div>' +
+          '<div style="display:flex; justify-content:space-between;"><strong>📅 ' + escReqV2157(it.patientName || it.name || 'سائل') + '</strong><span style="font-size:0.75rem; color:#64748b;" dir="ltr">' + timeStr + '</span></div>' +
           '<div style="font-size:0.84rem; color:#334155; margin-top:4px;">وقت: ' + escReqV2157(it.slot || it.time || '—') + ' | کیفیت: <b>' + escReqV2157(it.status || 'PENDING') + '</b></div>' +
         '</div>';
       } else {
         return '<div style="background:#fff; border-radius:12px; padding:12px; border:1px solid #e2e8f0;">' +
-          '<div style="display:flex; justify-content:space-between;"><strong>💬 ' + escReqV2157(it.patientName || it.from || 'سائل') + '</strong><span style="font-size:0.75rem; color:#64748b;" dir="ltr">' + escReqV2157(it.ts || '') + '</span></div>' +
+          '<div style="display:flex; justify-content:space-between;"><strong>💬 ' + escReqV2157(it.patientName || it.from || 'سائل') + '</strong><span style="font-size:0.75rem; color:#64748b;" dir="ltr">' + timeStr + '</span></div>' +
+          '<div style="font-size:0.78rem; color:#0369a1; margin-top:2px;" dir="ltr">📧 ' + contactStr + '</div>' +
           '<div style="font-size:0.85rem; color:#334155; margin-top:4px;">' + escReqV2157(it.text || it.message || '') + '</div>' +
+          repHtml + actionBtns +
         '</div>';
       }
     }).join('');
   }
+
+
+  function getInboxActiveItemsV2158() {
+    return _mualijActiveTabV2157 === 'forms' ? (_mualijReqCacheV2157.forms || []) :
+           _mualijActiveTabV2157 === 'appts' ? (_mualijReqCacheV2157.appts || []) :
+           (_mualijReqCacheV2157.messages || []);
+  }
+
+  window.toggleMualijReplyBoxV2158 = function(idx) {
+    var box = document.getElementById('mualijReplyBoxV2158_' + idx);
+    if (box) box.style.display = (box.style.display === 'none' || !box.style.display) ? 'block' : 'none';
+  };
+
+  window.approveMualijInboxItemV2158 = function(idx) {
+    var it = getInboxActiveItemsV2158()[idx];
+    if (!it) return;
+    var mId = getActiveMualijIdV2157() || 'RAQI';
+    var payload = {
+      action: 'mualij_approve_patient_v432',
+      id: it.id || '',
+      patientName: it.patientName || '',
+      patientContact: it.patientContact || it.contact || it.email || '',
+      mualij: mId
+    };
+    try {
+      var admT = sessionStorage.getItem('ALRAQI_ADMIN_TOKEN_V443') || '';
+      if (admT) payload.adminToken = admT;
+    } catch (e) {}
+    if (typeof window.showToast === 'function') window.showToast('⏳ سائل کو منظور و تفویض کیا جا رہا ہے...');
+    fetch(window.APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }).then(function(r){ return r.json(); }).then(function(res){
+      if (res && res.ok) {
+        if (typeof window.showToast === 'function') window.showToast(res.message || '✅ سائل کامیابی سے منظور ہو گیا!');
+        window.refreshMualijRequestsV2157(true);
+      } else {
+        if (typeof window.showToast === 'function') window.showToast('⚠️ ' + ((res && res.error) || 'منظوری میں خرابی پیش آئی'));
+      }
+    }).catch(function(){
+      if (typeof window.showToast === 'function') window.showToast('⚠️ انٹرنیٹ کنکشن چیک کریں');
+    });
+  };
+
+  window.sendMualijInboxReplyV2158 = function(idx) {
+    var it = getInboxActiveItemsV2158()[idx];
+    if (!it) return;
+    var inp = document.getElementById('mualijReplyInpV2158_' + idx);
+    var rep = ((inp && inp.value) || '').trim();
+    if (!rep) { if (typeof window.showToast === 'function') window.showToast('براہِ کرم جواب تحریر کریں'); return; }
+    var payload = {
+      action: 'mualij_send_reply_v154',
+      id: it.id || '',
+      replyText: rep,
+      replyCategory: 'معالج کا جواب'
+    };
+    try {
+      var admT = sessionStorage.getItem('ALRAQI_ADMIN_TOKEN_V443') || '';
+      if (admT) payload.adminToken = admT;
+    } catch (e) {}
+    if (typeof window.showToast === 'function') window.showToast('⏳ جواب ارسال کیا جا رہا ہے...');
+    fetch(window.APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }).then(function(r){ return r.json(); }).then(function(res){
+      if (res && res.ok) {
+        if (typeof window.showToast === 'function') window.showToast('✅ جواب کامیابی سے ارسال ہو گیا!');
+        window.refreshMualijRequestsV2157(true);
+      } else {
+        if (typeof window.showToast === 'function') window.showToast('⚠️ ' + ((res && res.error) || 'جواب ارسال نہ ہو سکا'));
+      }
+    }).catch(function(){
+      if (typeof window.showToast === 'function') window.showToast('⚠️ انٹرنیٹ کنکشن چیک کریں');
+    });
+  };
+
+  window.loadMualijInboxItemToIntakeV2158 = function(idx) {
+    var it = getInboxActiveItemsV2158()[idx];
+    if (!it) return;
+    if (document.getElementById('mualijRequestsModalV2157')) document.getElementById('mualijRequestsModalV2157').style.display = 'none';
+    if (document.getElementById('p1_name')) document.getElementById('p1_name').value = it.patientName || '';
+    if (document.getElementById('p1_email')) document.getElementById('p1_email').value = it.patientContact || it.email || '';
+    if (typeof window.openScreen === 'function') window.openScreen('intake');
+    if (typeof window.showToast === 'function') window.showToast('📝 سائل کا نام و ای میل کیس فارم میں لوڈ ہو گیا ہے');
+  };
 
   window.refreshMualijRequestsV2157 = function(isManual) {
     var mId = getActiveMualijIdV2157();
