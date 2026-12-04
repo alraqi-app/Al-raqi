@@ -2349,9 +2349,18 @@ html, body, #alRaqiV2Root,
   window.togglePassVisV21 = function(inpId, btn) {
     var el = document.getElementById(inpId);
     if (!el) return;
-    var show = (el.type === 'password');
-    el.type = show ? 'text' : 'password';
-    if (btn) btn.textContent = show ? 'چھپائیں' : 'دکھائیں';
+    var isMasked = el.classList.contains('ar-masked-secret-v45') || el.type === 'password';
+    if (isMasked) {
+      el.classList.remove('ar-masked-secret-v45');
+      el.style.webkitTextSecurity = 'none';
+      el.type = 'text';
+      if (btn) btn.textContent = 'چھپائیں';
+    } else {
+      el.classList.add('ar-masked-secret-v45');
+      el.style.webkitTextSecurity = 'disc';
+      el.type = 'text';
+      if (btn) btn.textContent = 'دکھائیں';
+    }
   };
 
   function sha256HexV21(str) {
