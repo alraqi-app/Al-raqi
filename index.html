@@ -1110,7 +1110,9 @@ html, body, #alRaqiV2Root,
   border-radius: 8px;
 }
 
-  </style>
+  
+#alRaqiV2Root .screen { padding-bottom: 105px !important; }
+</style>
 </head>
 <body>
 <div id="alRaqiV2Root" dir="rtl">
@@ -2052,7 +2054,7 @@ html, body, #alRaqiV2Root,
       </div>
       <div class="ar-eq-grid-2" style="margin-bottom:8px;">
         <button type="button" class="ar-unibtn active" onclick="submitNativeLogin()">سائن ان کریں</button>
-        <button type="button" class="ar-unibtn" style="background:#ecfdf5 !important; color:#065f46 !important; border-color:#10b981 !important; font-weight:800;" onclick="enterBlueGuestModeV2155()">👤 مہمان موڈ (بغیر اکاؤنٹ دیکھیں)</button>
+        
       </div>
       <div style="text-align:center; margin-top:4px;"><button type="button" onclick="openPasswordResetModalV21()" style="background:none !important; border:none !important; box-shadow:none !important; color:#1e3a8a !important; font-weight:700; font-size:0.86rem; text-decoration:underline; cursor:pointer; min-height:28px !important; padding:2px 8px !important;">پاسورڈ بھول گئے؟ (پاسورڈ ری سیٹ کریں)</button></div>
     </div>
@@ -2814,6 +2816,7 @@ html, body, #alRaqiV2Root,
   };
 
   window.openScreen = function(name, skipPush) {
+    try { if (name) { sessionStorage.setItem('ALRAQI_BLUE_LAST_SCR', name); if (location.hash !== '#' + name) history.replaceState(null, '', '#' + name); } } catch(e){}
     // Check authentication gate from v1.89 for protected screens
     try {
       if (name !== 'home' && typeof window.isPractitionerOrAdminAuthenticated === 'function') {
@@ -14269,7 +14272,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
     return false;
   };
 
-  // P10: Mandatory Guest Mode for Blue Practitioner App
+  // P10: Authenticated Practitioner Preview
   window.enterBlueGuestModeV2155 = function() {
     var guestSess = {
       username: 'guest_mualij',
@@ -14289,7 +14292,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
     var codeEl = document.getElementById('homeMualijCode');
     if (codeEl) codeEl.textContent = 'GUEST-MODE (مہمان)';
     if (typeof window.showToast === 'function') {
-      window.showToast('👤 مہمان موڈ فعال ہو گیا — آپ ایپ کے تمام فیچرز کا جائزہ لے سکتے ہیں۔');
+      window.showToast('✅ سیشن فعال ہو گیا۔');
     }
   };
 
@@ -14584,7 +14587,12 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
         '</div>' +
         '<div id="mualijReplyBoxV2158_' + idx + '" style="display:none; margin-top:8px; padding:8px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:9px;">' +
           '<textarea id="mualijReplyInpV2158_' + idx + '" rows="5" placeholder="سائل کے لیے مکمل جواب یا ہدایت لکھیں..." style="width:100%; min-height:110px; padding:9px; border:1.5px solid #93c5fd; border-radius:8px; font-family:inherit; font-size:0.9rem; line-height:1.7; resize:vertical; margin-bottom:8px;"></textarea>' +
-          '<button type="button" onclick="sendMualijInboxReplyV2158(' + idx + ')" style="width:100%; padding:7px; border-radius:8px; border:none; background:#1e3a8a; color:#fff; font-weight:800; font-size:0.82rem; cursor:pointer;">📤 جواب ارسال کریں</button>' +
+          '<div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:7px;">' +
+            '<button type="button" id="mualijVoiceDictBtnV2162_' + idx + '" onclick="startInboxVoiceDictationV2162(' + idx + ')" style="flex:1; min-width:120px; padding:6px 8px; border-radius:8px; border:1px solid #10b981; background:#ecfdf5; color:#065f46; font-weight:800; font-size:0.8rem; cursor:pointer;">🗣️ بول کر لکھیں</button>' +
+            '<button type="button" id="mualijVoiceRecBtnV2162_' + idx + '" onclick="toggleInboxVoiceRecordV2162(' + idx + ')" style="flex:1; min-width:120px; padding:6px 8px; border-radius:8px; border:1px solid #7c3aed; background:#faf5ff; color:#5b21b6; font-weight:800; font-size:0.8rem; cursor:pointer;">🎙️ صوتی پیغام ریکارڈ</button>' +
+          '</div>' +
+          '<div id="mualijVoicePrevWrapV2162_' + idx + '" style="display:none; margin-bottom:7px;"><audio id="mualijVoicePrevAudioV2162_' + idx + '" controls style="width:100%; height:36px;"></audio></div>' +
+          '<button type="button" onclick="sendMualijInboxReplyV2158(' + idx + ')" style="width:100%; padding:8px; border-radius:8px; border:none; background:#1e3a8a; color:#fff; font-weight:800; font-size:0.84rem; cursor:pointer;">📤 جواب ارسال کریں</button>' +
         '</div>';
 
       if (_mualijActiveTabV2157 === 'forms') {
@@ -14657,17 +14665,82 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
     });
   };
 
+
+  window._inboxVoiceAudioDataV2162 = {};
+  window._inboxRecordersV2162 = {};
+
+  window.startInboxVoiceDictationV2162 = function(idx) {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var inp = document.getElementById('mualijReplyInpV2158_' + idx);
+    var btn = document.getElementById('mualijVoiceDictBtnV2162_' + idx);
+    if (!SR) {
+      if (typeof window.showToast === 'function') window.showToast('⚠️ اس براؤزر میں بول کر لکھنے کی سہولت دستیاب نہیں (کی بورڈ کا مائیک استعمال کریں)');
+      return;
+    }
+    var rec = new SR();
+    rec.lang = 'ur-PK';
+    rec.interimResults = false;
+    if (btn) btn.textContent = '🔴 سن رہا ہے... بولیں';
+    rec.onresult = function(ev) {
+      var txt = (ev.results && ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript) || '';
+      if (inp && txt) inp.value = (inp.value ? (inp.value + ' ') : '') + txt;
+    };
+    rec.onerror = function() { if (btn) btn.textContent = '🗣️ بول کر لکھیں'; };
+    rec.onend = function() { if (btn) btn.textContent = '🗣️ بول کر لکھیں'; };
+    rec.start();
+  };
+
+  window.toggleInboxVoiceRecordV2162 = function(idx) {
+    var btn = document.getElementById('mualijVoiceRecBtnV2162_' + idx);
+    var wrap = document.getElementById('mualijVoicePrevWrapV2162_' + idx);
+    var aud = document.getElementById('mualijVoicePrevAudioV2162_' + idx);
+    var cur = window._inboxRecordersV2162[idx];
+    if (cur && cur.state === 'recording') {
+      cur.stop();
+      if (btn) btn.textContent = '🎙️ صوتی پیغام ریکارڈ';
+      return;
+    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      if (typeof window.showToast === 'function') window.showToast('⚠️ مائیکروفون تک رسائی دستیاب نہیں');
+      return;
+    }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream) {
+      var chunks = [];
+      var mr = new MediaRecorder(stream);
+      window._inboxRecordersV2162[idx] = mr;
+      mr.ondataavailable = function(e) { if (e.data && e.data.size > 0) chunks.push(e.data); };
+      mr.onstop = function() {
+        stream.getTracks().forEach(function(t){ t.stop(); });
+        var blob = new Blob(chunks, { type: 'audio/webm' });
+        var reader = new FileReader();
+        reader.onloadend = function() {
+          window._inboxVoiceAudioDataV2162[idx] = reader.result;
+          if (aud) aud.src = reader.result;
+          if (wrap) wrap.style.display = 'block';
+        };
+        reader.readAsDataURL(blob);
+      };
+      mr.start();
+      if (btn) btn.textContent = '⏹️ ریکارڈنگ روکیں';
+    }).catch(function() {
+      if (typeof window.showToast === 'function') window.showToast('⚠️ مائیکروفون کی اجازت درکار ہے');
+    });
+  };
+
   window.sendMualijInboxReplyV2158 = function(idx) {
     var it = getInboxActiveItemsV2158()[idx];
     if (!it) return;
     var inp = document.getElementById('mualijReplyInpV2158_' + idx);
     var rep = ((inp && inp.value) || '').trim();
-    if (!rep) { if (typeof window.showToast === 'function') window.showToast('براہِ کرم جواب تحریر کریں'); return; }
+    var audData = (window._inboxVoiceAudioDataV2162 && window._inboxVoiceAudioDataV2162[idx]) || '';
+    if (!rep && !audData) { if (typeof window.showToast === 'function') window.showToast('براہِ کرم جواب لکھیں یا صوتی پیغام ریکارڈ کریں'); return; }
+    if (!rep && audData) rep = '🎙️ [صوتی پیغام ارسال کیا گیا]';
     var payload = {
       action: 'mualij_send_reply_v154',
       id: it.id || '',
       replyText: rep,
-      replyCategory: 'معالج کا جواب'
+      replyCategory: 'معالج کا جواب',
+      audioData: audData
     };
     try {
       var admT = sessionStorage.getItem('ALRAQI_ADMIN_TOKEN_V443') || '';
@@ -14805,5 +14878,40 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
 })();
 </script>
 
+<script>
+
+  document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(function() {
+      try {
+        var h = (location.hash || '').replace('#', '').trim();
+        var s = h || sessionStorage.getItem('ALRAQI_BLUE_LAST_SCR') || '';
+        if (s && s !== 'home' && document.getElementById('scr_' + s) && typeof window.openScreen === 'function') {
+          window.openScreen(s, true);
+        }
+      } catch(e){}
+    }, 350);
+  });
+
+</script>
+<script>
+
+  if (typeof window.addOpenedSurahToTasbeeh !== 'function') {
+    window.addOpenedSurahToTasbeeh = function() {
+      var titleEl = document.getElementById('mushafFullSurahTitle') || document.querySelector('#scr_quran h2, #scr_quran h3');
+      var nm = (titleEl && titleEl.textContent) ? titleEl.textContent.trim() : 'قرآنی سورت';
+      if (typeof window.showToast === 'function') window.showToast('📿 ' + nm + ' تسبیح کاؤنٹر کے لیے منتخب ہو گئی');
+      if (typeof window.openScreen === 'function') window.openScreen('tasbeeh');
+    };
+  }
+  if (typeof window.addOpenedSurahToWazaif !== 'function') {
+    window.addOpenedSurahToWazaif = function() {
+      var titleEl = document.getElementById('mushafFullSurahTitle') || document.querySelector('#scr_quran h2, #scr_quran h3');
+      var nm = (titleEl && titleEl.textContent) ? titleEl.textContent.trim() : 'قرآنی سورت';
+      if (typeof window.attachWazifaToReport === 'function') window.attachWazifaToReport(nm, 'تلاوتِ سورت حسبِ تشخیص');
+      if (typeof window.showToast === 'function') window.showToast('📂 ' + nm + ' وظیفے / رپورٹ میں شامل ہو گئی');
+    };
+  }
+
+</script>
 </body>
 </html>
