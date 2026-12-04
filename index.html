@@ -2104,9 +2104,19 @@ html, body, #alRaqiV2Root,
     </div>
     <div id="adminPinErrorAlert" style="display:none; background:#fef2f2; color:#991b1b; border:1px solid #fca5a5; border-radius:9px; padding:7px 10px; font-size:0.84rem; margin-bottom:9px;"></div>
     <div style="display:flex; gap:6px; align-items:center; margin-bottom:12px;"><input type="text" autocomplete="off" data-lpignore="true" class="ar-masked-secret-v45" id="adminPinVerifyInput" placeholder="ایڈمن سیکیورٹی پِن درج کریں..." style="flex:1;"><button type="button" class="ar-unibtn" style="width:auto !important; min-width:64px; padding:0 10px !important; font-size:0.82rem !important;" onclick="togglePassVisV21('adminPinVerifyInput', this)">دکھائیں</button></div>
-    <div class="ar-eq-grid-2">
+    <div class="ar-eq-grid-2" style="margin-bottom:8px;">
       <button type="button" class="ar-unibtn active" onclick="verifyNativeAdminPin()">داخل ہوں</button>
       <button type="button" class="ar-unibtn" onclick="document.getElementById('adminPinVerifyModal').style.display='none'">بند کریں</button>
+    </div>
+    <div style="text-align:center; margin-top:4px;">
+      <button type="button" onclick="var p=document.getElementById('adminPinOtpResetPaneV2158'); if(p)p.style.display=(p.style.display==='none'?'block':'none');" style="background:none !important; border:none !important; box-shadow:none !important; color:#1e3a8a !important; font-weight:700; font-size:0.84rem; text-decoration:underline; cursor:pointer; padding:3px 6px;">🔑 نیا ایڈمن پِن سیٹ / ری سیٹ کریں (جی میل OTP)</button>
+    </div>
+    <div id="adminPinOtpResetPaneV2158" style="display:none; margin-top:10px; padding:10px; background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px;">
+      <div style="font-size:0.82rem; color:#334155; margin-bottom:7px; font-weight:700;">ایڈمن کی رجسٹرڈ جی میل پر ۶ ہندسوں کا OTP حاصل کر کے نیا پِن سیٹ کریں:</div>
+      <button type="button" class="ar-unibtn" style="width:100%; margin-bottom:7px; background:#eff6ff !important; color:#1d4ed8 !important; border-color:#93c5fd !important;" onclick="requestAdminPinOtpV2158()">📧 ایڈمن جی میل پر OTP بھیجیں</button>
+      <input type="text" id="adminResetOtpInputV2158" dir="ltr" placeholder="۶ ہندسوں کا OTP کوڈ..." style="margin-bottom:6px; background:#fff;">
+      <input type="text" id="adminResetNewPinInputV2158" dir="ltr" placeholder="نیا ایڈمن پِن لکھیں (مثلاً 4 تا 8 ہندسے)" style="margin-bottom:8px; background:#fff;">
+      <button type="button" class="ar-unibtn active" style="width:100%;" onclick="confirmAdminPinOtpV2158()">✅ تصدیق کر کے نیا پِن سیو کریں</button>
     </div>
   </div>
 </div>
@@ -2470,6 +2480,53 @@ html, body, #alRaqiV2Root,
       showAuthAlert('آپ کی رجسٹریشن درخواست موصول ہو گئی ہے—ایڈمن کی منظوری کے بعد آپ کو مطلع کر دیا جائے گا۔', false);
     }).catch(function() {
       showAuthAlert('درخواست محفوظ ہو گئی ہے—انٹرنیٹ بحال ہوتے ہی ایڈمن کو ارسال ہو جائے گی۔', false);
+    });
+  };
+
+
+  window.requestAdminPinOtpV2158 = function() {
+    var err = document.getElementById('adminPinErrorAlert');
+    if (err) { err.style.display = 'block'; err.style.background = '#f0fdf4'; err.style.color = '#065f46'; err.textContent = 'ایڈمن جی میل پر OTP ارسال کیا جا رہا ہے...'; }
+    fetch(window.APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'request_admin_pin_reset_v140' })
+    }).then(function(r) { return r.json(); }).then(function(res) {
+      if (res && res.ok) {
+        if (err) { err.style.display = 'block'; err.style.background = '#ecfdf5'; err.style.color = '#065f46'; err.textContent = '✅ ۶ ہندسوں کا OTP آپ کی ایڈمن جی میل پر بھیج دیا گیا ہے۔'; }
+      } else {
+        if (err) { err.style.display = 'block'; err.style.background = '#fef2f2'; err.style.color = '#991b1b'; err.textContent = (res && res.error) || 'OTP ارسال نہ ہو سکا۔'; }
+      }
+    }).catch(function() {
+      if (err) { err.style.display = 'block'; err.style.background = '#fef2f2'; err.style.color = '#991b1b'; err.textContent = 'انٹرنیٹ کنکشن چیک کریں۔'; }
+    });
+  };
+
+  window.confirmAdminPinOtpV2158 = function() {
+    var otp = ((document.getElementById('adminResetOtpInputV2158') || {}).value || '').trim();
+    var newPin = ((document.getElementById('adminResetNewPinInputV2158') || {}).value || '').trim();
+    var err = document.getElementById('adminPinErrorAlert');
+    if (!otp || !newPin || newPin.length < 4) {
+      if (err) { err.style.display = 'block'; err.style.background = '#fef2f2'; err.style.color = '#991b1b'; err.textContent = 'OTP کوڈ اور کم از کم ۴ ہندسوں کا نیا پِن درج کریں۔'; }
+      return;
+    }
+    if (err) { err.style.display = 'block'; err.style.background = '#f0fdf4'; err.style.color = '#065f46'; err.textContent = 'نیا ایڈمن پِن محفوظ ہو رہا ہے...'; }
+    fetch(window.APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'confirm_admin_pin_reset_v140', otp: otp, newPin: newPin })
+    }).then(function(r) { return r.json(); }).then(function(res) {
+      if (res && res.ok) {
+        if (document.getElementById('adminPinVerifyInput')) document.getElementById('adminPinVerifyInput').value = newPin;
+        var p = document.getElementById('adminPinOtpResetPaneV2158');
+        if (p) p.style.display = 'none';
+        if (err) { err.style.display = 'block'; err.style.background = '#ecfdf5'; err.style.color = '#065f46'; err.textContent = '✅ نیا ایڈمن پِن سیٹ ہو گیا! اب داخل ہو رہے ہیں...'; }
+        window.verifyNativeAdminPin();
+      } else {
+        if (err) { err.style.display = 'block'; err.style.background = '#fef2f2'; err.style.color = '#991b1b'; err.textContent = (res && res.error) || 'OTP غلط یا زائدالمیعاد ہے۔'; }
+      }
+    }).catch(function() {
+      if (err) { err.style.display = 'block'; err.style.background = '#fef2f2'; err.style.color = '#991b1b'; err.textContent = 'انٹرنیٹ کنکشن چیک کریں۔'; }
     });
   };
 
