@@ -1587,9 +1587,11 @@ html, body, #alRaqiV2Root,
       <div class="card">
         <div id="repAngleButtonsBar" class="ar-eq-grid-3" style="margin-bottom:10px; padding-bottom:10px; border-bottom:1px dashed var(--border);">
           <button type="button" class="ar-unibtn active rep-angle-btn" data-angle="ruhani" onclick="selectReportAngle('ruhani')">روحانی تشخیص</button>
-          <button type="button" class="ar-unibtn rep-angle-btn" data-angle="dob" onclick="selectReportAngle('dob')">نام و تاریخِ پیدائش</button>
+          <button type="button" class="ar-unibtn rep-angle-btn" data-angle="dob" onclick="selectReportAngle('dob')">نام و تاریخِ پیدائش کا مزاج</button>
           <button type="button" class="ar-unibtn rep-angle-btn" data-angle="jismani" onclick="selectReportAngle('jismani')">جسمانی مسائل</button>
-          <button type="button" class="ar-unibtn rep-angle-btn" data-angle="istikhara" onclick="selectReportAngle('istikhara')">استخارہ</button>
+          <button type="button" class="ar-unibtn rep-angle-btn" data-angle="istikhara" onclick="selectReportAngle('istikhara')">استخارہ (شادی / فیصلہ)</button>
+          <button type="button" class="ar-unibtn rep-angle-btn" data-angle="dual" onclick="selectReportAngle('dual')">رشتہ و شادی کی مطابقت</button>
+          <button type="button" class="ar-unibtn rep-angle-btn" data-angle="business" onclick="selectReportAngle('business')">کاروبار / کام کی مطابقت</button>
           <button type="button" class="ar-unibtn rep-angle-btn" data-angle="all" onclick="selectReportAngle('all')">تمام زاویے</button>
           <button type="button" class="ar-unibtn" id="btnBackendDetailsToggle" onclick="toggleBackendDetailsDrawer()">تفصیل</button>
         </div>
@@ -1597,7 +1599,7 @@ html, body, #alRaqiV2Root,
           <button type="button" class="ar-unibtn rep-angle-btn" id="btnAngleDual" data-angle="dual" onclick="selectReportAngle('dual')" style="width:100%;">مطابقت (فریقِ دوم)</button>
         </div>
         <div id="backendDetailsDrawer" style="display:none; background:#f8fafc; border:1px solid var(--border); border-right:4px solid #1e3a8a; border-radius:10px; padding:10px 12px; margin-bottom:10px; font-size:0.86rem; color:#334155;">
-          <b>حسابی و کلینیکل تفصیل (معالج):</b>
+          <b>حسابی و تشخیصی تفصیل (معالج):</b>
           <div id="backendDetailsContent" style="margin-top:4px;">نام، والدہ اور تاریخِ پیدائش کے مکمل حسابی مراحل یہاں ظاہر ہوں گے۔</div>
         </div>
 
@@ -14578,7 +14580,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
         '<div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">' +
           '<button type="button" onclick="approveMualijInboxItemV2158(' + idx + ')" style="flex:1; min-width:95px; padding:6px 8px; border-radius:8px; border:1px solid #059669; background:#10b981; color:#fff; font-weight:800; font-size:0.8rem; cursor:pointer;">✅ منظور کریں</button>' +
           '<button type="button" onclick="toggleMualijReplyBoxV2158(' + idx + ')" style="flex:1; min-width:95px; padding:6px 8px; border-radius:8px; border:1px solid #1d4ed8; background:#eff6ff; color:#1e3a8a; font-weight:800; font-size:0.8rem; cursor:pointer;">💬 جواب دیں</button>' +
-          '<button type="button" onclick="loadMualijInboxItemToIntakeV2158(' + idx + ')" style="flex:1; min-width:110px; padding:6px 8px; border-radius:8px; border:1px solid #d97706; background:#fef3c7; color:#92400e; font-weight:800; font-size:0.8rem; cursor:pointer;">📝 کیس میں لوڈ</button>' +
+          '<button type="button" onclick="loadMualijInboxItemToIntakeV2158(' + idx + ')" style="flex:1; min-width:110px; padding:6px 8px; border-radius:8px; border:1px solid #d97706; background:#fef3c7; color:#92400e; font-weight:800; font-size:0.8rem; cursor:pointer;">📊 لوڈ و حساب نکالیں</button>' +
         '</div>' +
         '<div id="mualijReplyBoxV2158_' + idx + '" style="display:none; margin-top:8px; padding:8px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:9px;">' +
           '<textarea id="mualijReplyInpV2158_' + idx + '" rows="5" placeholder="سائل کے لیے مکمل جواب یا ہدایت لکھیں..." style="width:100%; min-height:110px; padding:9px; border:1.5px solid #93c5fd; border-radius:8px; font-family:inherit; font-size:0.9rem; line-height:1.7; resize:vertical; margin-bottom:8px;"></textarea>' +
@@ -14691,11 +14693,45 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
   window.loadMualijInboxItemToIntakeV2158 = function(idx) {
     var it = getInboxActiveItemsV2158()[idx];
     if (!it) return;
+    var dm = it.diagMeta || {};
     if (document.getElementById('mualijRequestsModalV2157')) document.getElementById('mualijRequestsModalV2157').style.display = 'none';
-    if (document.getElementById('p1_name')) document.getElementById('p1_name').value = it.patientName || '';
-    if (document.getElementById('p1_email')) document.getElementById('p1_email').value = it.patientContact || it.email || '';
-    if (typeof window.openScreen === 'function') window.openScreen('intake');
-    if (typeof window.showToast === 'function') window.showToast('📝 سائل کا نام و ای میل کیس فارم میں لوڈ ہو گیا ہے');
+    var setV = function(id, v){ var el = document.getElementById(id); if (el) el.value = v || ''; };
+    setV('p1_name', dm.name || it.patientName || '');
+    setV('p1_father', dm.father || '');
+    setV('p1_mother', dm.mother || '');
+    setV('p1_dob', dm.dob || '');
+    setV('p1_location', dm.city || '');
+    setV('p1_email', dm.email || it.patientContact || it.email || '');
+    if (dm.p2Name) {
+      if (document.getElementById('person2-box')) document.getElementById('person2-box').style.display = 'block';
+      setV('p2_name', dm.p2Name);
+      setV('p2_mother', dm.p2Mother || '');
+    }
+    // Auto-tick matching questions & symptoms in Blue App Page 4
+    try {
+      var allChks = Array.prototype.concat.call(
+        Array.prototype.slice.call(document.querySelectorAll('#diagnosticQuestionsListContainer input[type="checkbox"]')),
+        Array.prototype.slice.call(document.querySelectorAll('#patientPhysicalSymptomsGrid input[type="checkbox"], #patientMentalSymptomsGrid input[type="checkbox"], #patientDreamSymptomsGrid input[type="checkbox"]'))
+      );
+      var targets = (dm.checkedQuestions || []).concat(dm.checkedSymptoms || []);
+      allChks.forEach(function(cb){
+        var lbl = (cb.parentNode && cb.parentNode.textContent) || '';
+        cb.checked = targets.some(function(t){ return lbl.indexOf(t) !== -1; });
+      });
+    } catch(e){}
+    // If full diagnosis details exist, auto-save & open Report Dashboard immediately with Abjad/Burj/Purpose!
+    if ((dm.name || it.patientName) && typeof window.saveAndOpenReportDashboard === 'function') {
+      window.saveAndOpenReportDashboard();
+      if (dm.angleKey && typeof window.selectReportAngle === 'function') window.selectReportAngle(dm.angleKey);
+      var opEl = document.getElementById('repOpinionInput') || document.getElementById('repTabeerInput');
+      if (dm.purpose && document.getElementById('backendDetailsContent')) {
+        document.getElementById('backendDetailsContent').innerHTML += '<br><b>📌 سائل کا مقصد:</b> ' + escReqV2157(dm.purpose) + (dm.symptoms ? ('<br><b>📝 تفصیل:</b> ' + escReqV2157(dm.symptoms)) : '');
+      }
+      if (typeof window.showToast === 'function') window.showToast('✅ سائل کا فارم اور ابجد حساب خودکار ڈیش بورڈ پر کھل گیا!');
+    } else {
+      if (typeof window.openScreen === 'function') window.openScreen('intake');
+      if (typeof window.showToast === 'function') window.showToast('📝 سائل کا نام و ای میل کیس فارم میں لوڈ ہو گیا ہے');
+    }
   };
 
   window.refreshMualijRequestsV2157 = function(isManual) {
