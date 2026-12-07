@@ -61,8 +61,12 @@
       box-shadow: 0 10px 26px rgba(8, 18, 41, 0.30);
     }
     .ar-hero-header img {
-      width: 74px; height: 74px; object-fit: contain;
-      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 14px rgba(254, 240, 138, 0.42));
+      width: 104px; height: 104px; object-fit: contain;
+      border-radius: 50%; padding: 6px;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.24) 0%, rgba(30, 58, 138, 0.35) 72%);
+      border: 2.5px solid rgba(254, 240, 138, 0.78);
+      box-shadow: 0 0 24px rgba(254, 240, 138, 0.45), 0 8px 20px rgba(0, 0, 0, 0.45);
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
       transform: translateY(-1px);
     }
     .ar-hero-header h1 { margin: 0; font-size: 1.32rem; color: var(--gold-lt); line-height: 1.45; font-weight: 700; text-shadow: 0 2px 6px rgba(0,0,0,0.45); }
@@ -3074,7 +3078,7 @@ html, body, #alRaqiV2Root,
       b.style.display = 'block';
       b.textContent = '✏️ ترمیم موڈ فعال: ' + rec.code + ' — ' + rec.name + ' (تبدیلی کر کے «رپورٹ دکھائیں» دبائیں)';
     }
-    window.openScreen('intake');
+    window.openScreen('form');
     window.showToast('✏️ فارم ایڈٹ موڈ میں کھل گیا ہے');
   };
 
@@ -10577,7 +10581,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
     list.unshift(item);
     saveFees(list);
     if (typeof window.alRaqiCloudPost === 'function') {
-      try { window.alRaqiCloudPost({ action: 'submit_fee_receipt', receipt: item }).catch(function(){}); } catch(e){}
+      try { window.alRaqiCloudPost({ action: 'mualij_submit_fee_receipt_v35', receipt: item }).catch(function(){}); } catch(e){}
     }
     if (document.getElementById('v23_feeAmt')) document.getElementById('v23_feeAmt').value = '';
     if (document.getElementById('v23_feeTrx')) document.getElementById('v23_feeTrx').value = '';
@@ -14842,7 +14846,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
       }
       if (typeof window.showToast === 'function') window.showToast('✅ سائل کا فارم اور ابجد حساب خودکار ڈیش بورڈ پر کھل گیا!');
     } else {
-      if (typeof window.openScreen === 'function') window.openScreen('intake');
+      if (typeof window.openScreen === 'function') window.openScreen('form');
       if (typeof window.showToast === 'function') window.showToast('📝 سائل کا نام و ای میل کیس فارم میں لوڈ ہو گیا ہے');
     }
   };
@@ -15716,6 +15720,22 @@ html[dir="ltr"] #clientLoginGateModal, html[dir="ltr"] #masterLicenseAdminModal,
   } else {
     mountPhase2Button();
     injectSaaatAdviceBanner();
+  }
+})();
+</script>
+
+
+<script id="alRaqiOpenScreenGuardV2171">
+(function() {
+  if (typeof window.openScreen === 'function' && !window.openScreen._arSafeGuardV2171) {
+    var _orig = window.openScreen;
+    window.openScreen = function(name) {
+      var target = String(name || 'home').replace(/^scr_/, '');
+      if (target === 'intake') target = 'form';
+      if (!document.getElementById('scr_' + target)) target = 'home';
+      return _orig.apply(this, [target].concat(Array.prototype.slice.call(arguments, 1)));
+    };
+    window.openScreen._arSafeGuardV2171 = true;
   }
 })();
 </script>
