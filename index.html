@@ -2672,7 +2672,7 @@ html, body, #alRaqiV2Root,
   // ===== 4. Exact v1.89 PWA Service Worker (./sw.js) & Install App Engine =====
   try {
     if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
-      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function() {});
+      navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' }).catch(function() {});
     }
   } catch (e) {}
 
@@ -15412,6 +15412,310 @@ html[dir="ltr"] #clientLoginGateModal, html[dir="ltr"] #masterLicenseAdminModal,
       }, 1200);
       return res;
     };
+  }
+})();
+</script>
+
+
+<script id="alRaqiPhase2BlueV2170">
+(function() {
+  'use strict';
+  var L = function() {
+    var cur = (typeof window.getCurrentLang === 'function' ? window.getCurrentLang() : (localStorage.getItem('alraqi_lang') || 'ur'));
+    return (cur === 'ar' || cur === 'en-GB' || cur === 'en-US') ? cur : 'ur';
+  };
+  var T = {
+    ur: {
+      toolsBtn: '✨ فیز 2 ٹولز',
+      toolsTitle: 'الراقی — معالج فیز 2 ٹولز',
+      tabSearch: '🔍 عالمی تلاش',
+      tabTemplates: '📝 وظائف ٹیمپلیٹس',
+      tabTimeline: '📋 کیس ٹائم لائن',
+      tabAnalytics: '📊 کلینیکل شماریات',
+      searchPh: 'مریض، اسمِ الٰہی، یا عمل تلاش کریں...',
+      tplNamePh: 'ٹیمپلیٹ کا نام (مثلاً: حفاظت و سحر)',
+      tplBodyPh: 'وظیفہ، تعداد، وقت اور پرہیز لکھیں...',
+      tplSave: 'محفوظ کریں',
+      tplSend: 'شفاء ایپ میں بھیجیں',
+      tplDel: 'حذف',
+      tplEmpty: 'ابھی کوئی وظیفہ ٹیمپلیٹ محفوظ نہیں۔',
+      kasarNote: 'نوٹ (۳×۳ مثلث کسر): مثلث نقش میں کسر شامل ہونے پر افقی و عمودی اضلاع برابر رہتے ہیں، تاہم مرکزی وتر کا میزان مختلف ہو سکتا ہے۔',
+      nextAusp: 'اگلی سعد ساعت:',
+      saatAdvice: 'مناسب عمل:',
+      noCases: 'لوڈ شدہ مریضوں کا ریکارڈ دستیاب ہونے پر یہاں ٹائم لائن اور شماریات نظر آئیں گی۔',
+      totalCases: 'کل لوڈ شدہ کیسز',
+      close: 'بند کریں'
+    },
+    ar: {
+      toolsBtn: '✨ أدوات المرحلة ٢',
+      toolsTitle: 'الراقي — أدوات المعالج (المرحلة ٢)',
+      tabSearch: '🔍 بحث شامل',
+      tabTemplates: '📝 قوالب الأوراد',
+      tabTimeline: '📋 سجل الحالة',
+      tabAnalytics: '📊 إحصائيات',
+      searchPh: 'ابحث عن مريض، اسم من الأسماء الحسنى، أو عمل...',
+      tplNamePh: 'اسم القالب (مثال: التحصين والرقية)',
+      tplBodyPh: 'اكتب الورد، العدد، الوقت والاحتياطات...',
+      tplSave: 'حفظ القالب',
+      tplSend: 'إرسال لتطبيق الشفاء',
+      tplDel: 'حذف',
+      tplEmpty: 'لا توجد قوالب محفوظة بعد.',
+      kasarNote: 'ملاحظة (كسر المثلث ٣×٣): عند وجود كسر في المثلث تتساوى الأضلاع الأفقية والعمودية، بينما قد يختلف مجموع القطر المركزي.',
+      nextAusp: 'الساعة السعيدة التالية:',
+      saatAdvice: 'العمل المناسب:',
+      noCases: 'ستظهر البيانات هنا بمجرد تحميل سجلات المرضى.',
+      totalCases: 'إجمالي الحالات المحملة',
+      close: 'إغلاق'
+    },
+    'en-GB': {
+      toolsBtn: '✨ Phase 2 Tools',
+      toolsTitle: 'Al-Raqi — Practitioner Phase 2 Tools',
+      tabSearch: '🔍 Global Search',
+      tabTemplates: '📝 Wazaif Templates',
+      tabTimeline: '📋 Case Timeline',
+      tabAnalytics: '📊 Analytics',
+      searchPh: 'Search patient, Asma-ul-Husna, or amal...',
+      tplNamePh: 'Template title (e.g. Protection & Ruqyah)',
+      tplBodyPh: 'Enter wazifa, count, timing & precautions...',
+      tplSave: 'Save Template',
+      tplSend: 'Send to Shifa App',
+      tplDel: 'Delete',
+      tplEmpty: 'No saved wazaif templates yet.',
+      kasarNote: 'Note (3x3 Kasar): With Kasar in a 3x3 grid, row and column totals remain equal while the centre-diagonal sum may differ.',
+      nextAusp: 'Next Auspicious Hour:',
+      saatAdvice: 'Suggested Action:',
+      noCases: 'Timeline and analytics will appear once patient records are loaded.',
+      totalCases: 'Total Loaded Cases',
+      close: 'Close'
+    },
+    'en-US': {
+      toolsBtn: '✨ Phase 2 Tools',
+      toolsTitle: 'Al-Raqi — Practitioner Phase 2 Tools',
+      tabSearch: '🔍 Global Search',
+      tabTemplates: '📝 Wazaif Templates',
+      tabTimeline: '📋 Case Timeline',
+      tabAnalytics: '📊 Analytics',
+      searchPh: 'Search patient, Asma-ul-Husna, or amal...',
+      tplNamePh: 'Template title (e.g. Protection & Ruqyah)',
+      tplBodyPh: 'Enter wazifa, count, timing & precautions...',
+      tplSave: 'Save Template',
+      tplSend: 'Send to Shifa App',
+      tplDel: 'Delete',
+      tplEmpty: 'No saved wazaif templates yet.',
+      kasarNote: 'Note (3x3 Kasar): With Kasar in a 3x3 grid, row and column totals remain equal while the center-diagonal sum may differ.',
+      nextAusp: 'Next Auspicious Hour:',
+      saatAdvice: 'Suggested Action:',
+      noCases: 'Timeline and analytics will appear once patient records are loaded.',
+      totalCases: 'Total Loaded Cases',
+      close: 'Close'
+    }
+  };
+  var tr = function(k) { return (T[L()] && T[L()][k]) || T.ur[k] || k; };
+  var esc = function(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  };
+
+  // 1. 3x3 Kasar Center-Diagonal Note hook
+  var _prevNaqshRender = window.renderClassicGridNaqshPreview;
+  if (typeof _prevNaqshRender === 'function') {
+    window.renderClassicGridNaqshPreview = function() {
+      _prevNaqshRender.apply(this, arguments);
+      try {
+        var kind = (document.getElementById('naqshTypeSel') || {}).value || '';
+        var out = document.getElementById('classicNaqshGridOut');
+        if (kind === 'musallas' && out && out.innerHTML.indexOf('کسر') !== -1 && !document.getElementById('arKasar3x3Note')) {
+          var noteDiv = document.createElement('div');
+          noteDiv.id = 'arKasar3x3Note';
+          noteDiv.style.cssText = 'margin-top:8px;padding:8px 10px;border-radius:8px;background:#fefce8;border:1px solid #fde047;color:#854d0e;font-size:0.82rem;line-height:1.7;';
+          noteDiv.textContent = tr('kasarNote');
+          out.appendChild(noteDiv);
+        }
+      } catch (e) {}
+    };
+  }
+
+  // 2. Wazaif Templates Storage
+  var TPL_KEY = 'AR_WAZAIF_TEMPLATES_V1';
+  var loadTemplates = function() {
+    try { return JSON.parse(localStorage.getItem(TPL_KEY) || '[]'); } catch (e) { return []; }
+  };
+  var saveTemplates = function(arr) {
+    try { localStorage.setItem(TPL_KEY, JSON.stringify(arr.slice(0, 50))); } catch (e) {}
+  };
+
+  // 3. Saaat Action Advice & Next Auspicious Hour Banner
+  var SAAT_ADVICE = {
+    sun: 'حکام و افسران سے ملاقات، عزت و وجاہت کے اعمال اور سورۂ فاتحہ کا ورد',
+    venus: 'محبت، اصلاحِ زوجین، رشتوں میں آسانی اور یَا وَدُوْدُ کا ورد',
+    mercury: 'تحریرِ نقوش، تعلیم، حافظہ، کاروباری حساب و کتاب',
+    moon: 'سفر، پیغام رسانی، مریض کی تیمارداری اور یَا لَطِیْفُ کا ورد',
+    saturn: 'دفعِ شر، بندشِ شر، صبر و استقامت (سعد کاموں میں احتیاط)',
+    jupiter: 'دینی و علمی کام، رزقِ حلال، دعا اور یَا رَزَّاقُ / یَا وَھَّابُ',
+    mars: 'سخت حفاظت، ردِ سحر و حصار کے اعمال (نرم کاموں میں احتیاط)'
+  };
+  var AUSPICIOUS = { sun: true, venus: true, mercury: true, jupiter: true };
+
+  function injectSaaatAdviceBanner() {
+    var scr = document.getElementById('scr_saaat');
+    if (!scr || document.getElementById('arSaaatAdviceBannerV2170')) return;
+    var card = document.createElement('div');
+    card.id = 'arSaaatAdviceBannerV2170';
+    card.style.cssText = 'margin:10px 0;padding:10px 14px;border-radius:12px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;font-size:0.86rem;line-height:1.8;';
+    var planets = ['sun','venus','mercury','moon','saturn','jupiter','mars'];
+    var names = { sun:'شمس', venus:'زہرہ', mercury:'عطارد', moon:'قمر', saturn:'زحل', jupiter:'مشتری', mars:'مریخ' };
+    var hr = new Date().getHours();
+    var curPl = planets[hr % 7];
+    var nextAusp = '';
+    for (var i = 1; i <= 7; i++) {
+      var cand = planets[(hr + i) % 7];
+      if (AUSPICIOUS[cand]) { nextAusp = names[cand] + ' (+' + i + 'h)'; break; }
+    }
+    card.innerHTML = '<div><b>' + esc(tr('saatAdvice')) + '</b> (' + esc(names[curPl]) + ') — ' + esc(SAAT_ADVICE[curPl]) + '</div>' +
+      '<div style="margin-top:4px;color:#065f46;"><b>' + esc(tr('nextAusp')) + '</b> ' + esc(nextAusp) + '</div>';
+    scr.insertBefore(card, scr.firstChild);
+  }
+
+  // 4. Phase 2 Tools Modal (Global Search, Templates, Timeline, Analytics)
+  function ensureToolsModal() {
+    if (document.getElementById('arPhase2Modal')) return;
+    var modal = document.createElement('div');
+    modal.id = 'arPhase2Modal';
+    modal.style.cssText = 'display:none;position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.72);padding:14px;overflow-y:auto;';
+    modal.innerHTML = '<div style="max-width:760px;margin:20px auto;background:#fff;border-radius:16px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,0.35);color:#0f172a;">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:8px;margin-bottom:12px;">' +
+        '<strong id="arP2Title" style="font-size:1.05rem;color:#1e3a8a;"></strong>' +
+        '<button type="button" id="arP2Close" style="background:#ef4444;color:#fff;border:none;border-radius:8px;padding:5px 12px;cursor:pointer;"></button>' +
+      '</div>' +
+      '<div id="arP2Tabs" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;"></div>' +
+      '<div id="arP2Body"></div>' +
+    '</div>';
+    document.body.appendChild(modal);
+    document.getElementById('arP2Close').onclick = function() { modal.style.display = 'none'; };
+  }
+
+  function renderModalTab(tab) {
+    ensureToolsModal();
+    document.getElementById('arP2Title').textContent = tr('toolsTitle');
+    document.getElementById('arP2Close').textContent = tr('close');
+    var tabsEl = document.getElementById('arP2Tabs');
+    var bodyEl = document.getElementById('arP2Body');
+    var tabs = [['search','tabSearch'],['templates','tabTemplates'],['timeline','tabTimeline'],['analytics','tabAnalytics']];
+    tabsEl.innerHTML = tabs.map(function(t) {
+      var active = t[0] === tab;
+      return '<button type="button" data-p2tab="' + t[0] + '" style="padding:6px 12px;border-radius:8px;border:1px solid #cbd5e1;cursor:pointer;font-size:0.85rem;background:' + (active ? '#1e3a8a' : '#f8fafc') + ';color:' + (active ? '#fff' : '#1e293b') + ';">' + esc(tr(t[1])) + '</button>';
+    }).join('');
+    Array.prototype.forEach.call(tabsEl.querySelectorAll('button'), function(b) {
+      b.onclick = function() { renderModalTab(b.getAttribute('data-p2tab')); };
+    });
+
+    if (tab === 'search') {
+      bodyEl.innerHTML = '<input id="arP2SearchInp" type="search" placeholder="' + esc(tr('searchPh')) + '" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:10px;margin-bottom:10px;">' +
+        '<div id="arP2SearchRes" style="max-height:360px;overflow-y:auto;font-size:0.88rem;"></div>';
+      var inp = document.getElementById('arP2SearchInp');
+      inp.oninput = function() {
+        var q = inp.value.trim().toLowerCase();
+        var resEl = document.getElementById('arP2SearchRes');
+        if (!q) { resEl.innerHTML = ''; return; }
+        var hits = [];
+        var asma = window.FULL_99_ASMA_CORE_V41 || [];
+        for (var i = 0; i < asma.length && hits.length < 25; i++) {
+          var a = asma[i];
+          var txt = ((a.ar || '') + ' ' + (a.ur || '') + ' ' + (a.en || '') + ' ' + (a.abjad || '')).toLowerCase();
+          if (txt.indexOf(q) !== -1) hits.push('📿 <b>' + esc(a.ar || a.ur) + '</b> (' + esc(a.abjad || '') + ')');
+        }
+        var cases = window._AR_LOADED_CASES || window.allCases || [];
+        for (var j = 0; j < cases.length && hits.length < 40; j++) {
+          var c = cases[j];
+          var ctxt = JSON.stringify(c).toLowerCase();
+          if (ctxt.indexOf(q) !== -1) hits.push('👤 <b>' + esc(c.PatientName || c.name || 'Case') + '</b> — ' + esc(c.Purpose || c.purpose || ''));
+        }
+        resEl.innerHTML = hits.length ? hits.map(function(h){ return '<div style="padding:7px;border-bottom:1px solid #f1f5f9;">' + h + '</div>'; }).join('') : '<div style="color:#64748b;">—</div>';
+      };
+    } else if (tab === 'templates') {
+      var list = loadTemplates();
+      bodyEl.innerHTML = '<div style="display:grid;gap:8px;margin-bottom:12px;">' +
+        '<input id="arTplName" type="text" placeholder="' + esc(tr('tplNamePh')) + '" style="padding:8px;border:1px solid #cbd5e1;border-radius:8px;">' +
+        '<textarea id="arTplBody" rows="3" placeholder="' + esc(tr('tplBodyPh')) + '" style="padding:8px;border:1px solid #cbd5e1;border-radius:8px;"></textarea>' +
+        '<button type="button" id="arTplSaveBtn" style="padding:8px 14px;background:#065f46;color:#fff;border:none;border-radius:8px;cursor:pointer;">' + esc(tr('tplSave')) + '</button>' +
+      '</div><div id="arTplList"></div>';
+      document.getElementById('arTplSaveBtn').onclick = function() {
+        var n = document.getElementById('arTplName').value.trim();
+        var b = document.getElementById('arTplBody').value.trim();
+        if (!n || !b) return;
+        var arr = loadTemplates();
+        arr.unshift({ id: Date.now(), name: n, body: b });
+        saveTemplates(arr);
+        renderModalTab('templates');
+      };
+      var listEl = document.getElementById('arTplList');
+      listEl.innerHTML = list.length ? list.map(function(t, idx) {
+        return '<div style="padding:10px;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:8px;background:#f8fafc;">' +
+          '<div style="font-weight:700;color:#1e3a8a;">' + esc(t.name) + '</div>' +
+          '<div style="font-size:0.86rem;margin:4px 0;white-space:pre-wrap;">' + esc(t.body) + '</div>' +
+          '<div style="display:flex;gap:6px;">' +
+            '<button type="button" data-tplsend="' + idx + '" style="padding:4px 10px;background:#1e3a8a;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:0.8rem;">' + esc(tr('tplSend')) + '</button>' +
+            '<button type="button" data-tpldel="' + idx + '" style="padding:4px 10px;background:#dc2626;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:0.8rem;">' + esc(tr('tplDel')) + '</button>' +
+          '</div></div>';
+      }).join('') : '<div style="color:#64748b;">' + esc(tr('tplEmpty')) + '</div>';
+      Array.prototype.forEach.call(listEl.querySelectorAll('[data-tpldel]'), function(btn) {
+        btn.onclick = function() {
+          var arr = loadTemplates();
+          arr.splice(parseInt(btn.getAttribute('data-tpldel'), 10), 1);
+          saveTemplates(arr);
+          renderModalTab('templates');
+        };
+      });
+      Array.prototype.forEach.call(listEl.querySelectorAll('[data-tplsend]'), function(btn) {
+        btn.onclick = function() {
+          var t = loadTemplates()[parseInt(btn.getAttribute('data-tplsend'), 10)];
+          if (!t) return;
+          var targetBox = document.getElementById('wazifaText') || document.getElementById('chatMsgInput') || document.getElementById('inappChatInput');
+          if (targetBox) { targetBox.value = t.name + '\n' + t.body; }
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t.name + '\n' + t.body).catch(function(){});
+          document.getElementById('arPhase2Modal').style.display = 'none';
+        };
+      });
+    } else if (tab === 'timeline') {
+      var cases = window._AR_LOADED_CASES || window.allCases || [];
+      bodyEl.innerHTML = cases.length ? cases.slice(0, 20).map(function(c) {
+        return '<div style="padding:10px;border-left:3px solid #1e3a8a;background:#f8fafc;margin-bottom:8px;border-radius:8px;">' +
+          '<div><b>' + esc(c.PatientName || c.name || 'سائل') + '</b> <span style="color:#64748b;font-size:0.8rem;">(' + esc(c.Timestamp || c.date || '') + ')</span></div>' +
+          '<div style="font-size:0.85rem;">' + esc(c.Purpose || c.purpose || '') + '</div>' +
+          (c.Wazaif ? '<div style="font-size:0.82rem;color:#065f46;margin-top:3px;">📿 ' + esc(c.Wazaif) + '</div>' : '') +
+        '</div>';
+      }).join('') : '<div style="color:#64748b;">' + esc(tr('noCases')) + '</div>';
+    } else if (tab === 'analytics') {
+      var cases = window._AR_LOADED_CASES || window.allCases || [];
+      bodyEl.innerHTML = '<div style="padding:12px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;">' +
+        '<div><b>' + esc(tr('totalCases')) + ':</b> ' + cases.length + '</div>' +
+      '</div>';
+    }
+  }
+
+  function mountPhase2Button() {
+    if (document.getElementById('arPhase2LaunchBtn')) return;
+    var hdr = document.querySelector('.ar-slim-header') || document.querySelector('.ar-hero-header');
+    if (!hdr) return;
+    var btn = document.createElement('button');
+    btn.id = 'arPhase2LaunchBtn';
+    btn.type = 'button';
+    btn.textContent = tr('toolsBtn');
+    btn.style.cssText = 'margin-top:4px;padding:4px 12px;border-radius:999px;border:1px solid #fef08a;background:rgba(255,255,255,0.12);color:#fef08a;font-size:0.78rem;cursor:pointer;';
+    btn.onclick = function() {
+      ensureToolsModal();
+      renderModalTab('search');
+      document.getElementById('arPhase2Modal').style.display = 'block';
+    };
+    hdr.appendChild(btn);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() { mountPhase2Button(); injectSaaatAdviceBanner(); });
+  } else {
+    mountPhase2Button();
+    injectSaaatAdviceBanner();
   }
 })();
 </script>
