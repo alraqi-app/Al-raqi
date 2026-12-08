@@ -2400,8 +2400,16 @@ html, body, #alRaqiV2Root,
     return fetch(window.APPS_SCRIPT_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'verify_login', username: uVal, password: passVal })
-    }).then(function(r) { return r.json(); });
+      body: JSON.stringify({ action: 'practitioner_login_v45', username: uVal, password: passVal })
+    }).then(function(r) { return r.json(); }).then(function(res) {
+      if (res && res.ok && res.authToken) {
+        try {
+          sessionStorage.setItem('ALRAQI_AUTH_TOKEN_V45', String(res.authToken));
+          localStorage.setItem('ALRAQI_AUTH_TOKEN_V45', String(res.authToken));
+        } catch (e) {}
+      }
+      return res;
+    });
   }
 
   function tryLocalLicensedFallbackV21(uIn, uNorm, pIn, pHash) {
@@ -2585,7 +2593,7 @@ html, body, #alRaqiV2Root,
         if (err) { err.style.display = 'block'; err.style.background = '#fef2f2'; err.style.color = '#991b1b'; err.textContent = (res && res.error) ? res.error : 'ایڈمن پِن درست نہیں ہے۔'; }
         return;
       }
-      try { sessionStorage.setItem('ALRAQI_ADMIN_TOKEN_V443', String(res.adminToken)); if (res.authToken) sessionStorage.setItem('ALRAQI_AUTH_TOKEN_V45', String(res.authToken)); } catch (e) {}
+      try { sessionStorage.setItem('ALRAQI_ADMIN_TOKEN_V443', String(res.adminToken)); if (res.authToken) { sessionStorage.setItem('ALRAQI_AUTH_TOKEN_V45', String(res.authToken)); localStorage.setItem('ALRAQI_AUTH_TOKEN_V45', String(res.authToken)); } } catch (e) {}
       if (err) err.style.display = 'none';
       document.getElementById('adminPinVerifyModal').style.display = 'none';
       window.completeLogin({ username: 'OWNER_ADMIN', name: 'روحانی معالج (ایڈمن)', code: 'AL-RAQI', role: 'admin' });
@@ -15179,7 +15187,7 @@ html[dir="ltr"] #clientLoginGateModal, html[dir="ltr"] #masterLicenseAdminModal,
   window.logoutCurrentPractitionerOrAdmin = function() {
     try { if (typeof _origLogout === 'function') _origLogout.apply(this, arguments); } catch (e) {}
     ['ALRAQI_ADMIN_TOKEN_V443', 'ALRAQI_AUTH_TOKEN_V45'].forEach(function(k) {
-      try { sessionStorage.removeItem(k); } catch (e) {}
+      try { sessionStorage.removeItem(k); localStorage.removeItem(k); } catch (e) {}
     });
   };
 
@@ -16016,6 +16024,87 @@ html[dir="ltr"] #clientLoginGateModal, html[dir="ltr"] #masterLicenseAdminModal,
   } else {
     polishV2174Dom();
   }
+})();
+</script>
+
+
+<style id="alRaqiV2175Css">
+  /* #2 Prevent 8-digit Naqsh tables from clipping on the left edge */
+  #scr_folders table,
+  #classicNaqshGridOut table,
+  #activeGeneratedNaqshBox table,
+  .naqsh-grid-table {
+    width: 100% !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+  }
+  #scr_folders table td,
+  #classicNaqshGridOut table td,
+  #activeGeneratedNaqshBox table td {
+    font-size: clamp(0.58rem, 2.5vw, 0.92rem) !important;
+    padding: 6px 2px !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+    text-align: center !important;
+  }
+</style>
+<script id="alRaqiV2175Fixes">
+(function() {
+  'use strict';
+
+  // #3 Load any Wazifa directly into Tasbeeh counter
+  window.useWazifaInTasbeehV2175 = function(title, count) {
+    try {
+      var t = String(title || 'تسبیح').trim();
+      var c = parseInt(count, 10) || 100;
+      var titleInp = document.getElementById('tasbeehTitleInput') || document.getElementById('tasbeehCustomName') || document.querySelector('#scr_tasbeeh input[type="text"]');
+      var targetInp = document.getElementById('tasbeehTargetInput') || document.getElementById('tasbeehGoalInput') || document.querySelector('#scr_tasbeeh input[type="number"]');
+      var titleLbl = document.getElementById('tasbeehCurrentName') || document.getElementById('tasbeehWirdTitle');
+      if (titleInp) titleInp.value = t;
+      if (targetInp) targetInp.value = String(c);
+      if (titleLbl) titleLbl.textContent = t;
+      if (typeof window.openScreen === 'function') window.openScreen('tasbeeh');
+      if (typeof window.showToast === 'function') window.showToast('📿 وظیفہ تسبیح میں منتخب ہو گیا: ' + t);
+    } catch (e) {}
+  };
+
+  function injectTasbeehSelectButtons() {
+    try {
+      var list = document.getElementById('unifiedWazaifList') || document.getElementById('wazaifFolderBody') || document.getElementById('scr_folders');
+      if (!list) return;
+      Array.prototype.forEach.call(list.querySelectorAll('.db-item, .wazifa-card, .ar-inline-acc'), function(card) {
+        if (card.querySelector('.ar-tasbeeh-pick-v2175')) return;
+        var hasCopyOrPrint = card.querySelector('button');
+        if (!hasCopyOrPrint) return;
+        var txt = (card.textContent || '');
+        if (txt.indexOf('نقش') !== -1 && txt.indexOf('چال بدلیں') !== -1) return;
+        var h = card.querySelector('b, strong, h4, h3');
+        var title = h ? h.textContent.trim().slice(0, 80) : 'وظیفہ';
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ar-unibtn ar-tasbeeh-pick-v2175';
+        btn.style.cssText = 'margin-top:6px;background:#ecfdf5;border-color:#10b981;color:#065f46;font-size:0.82rem;';
+        btn.textContent = '📿 تسبیح میں منتخب کریں';
+        btn.onclick = function(ev) {
+          ev.stopPropagation();
+          window.useWazifaInTasbeehV2175(title, 100);
+        };
+        card.appendChild(btn);
+      });
+    } catch (e) {}
+  }
+
+  var _origOpenFolder4 = window.openFolder4;
+  if (typeof _origOpenFolder4 === 'function' && !window.openFolder4._arV2175Wrapped) {
+    window.openFolder4 = function(tab) {
+      var res = _origOpenFolder4.apply(this, arguments);
+      setTimeout(injectTasbeehSelectButtons, 180);
+      return res;
+    };
+    window.openFolder4._arV2175Wrapped = true;
+  }
+  setInterval(injectTasbeehSelectButtons, 1500);
 })();
 </script>
 
