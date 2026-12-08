@@ -2402,11 +2402,21 @@ html, body, #alRaqiV2Root,
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ action: 'practitioner_login_v45', username: uVal, password: passVal })
     }).then(function(r) { return r.json(); }).then(function(res) {
-      if (res && res.ok && res.authToken) {
-        try {
-          sessionStorage.setItem('ALRAQI_AUTH_TOKEN_V45', String(res.authToken));
-          localStorage.setItem('ALRAQI_AUTH_TOKEN_V45', String(res.authToken));
-        } catch (e) {}
+      if (res && res.ok) {
+        if (!res.user && res.username) {
+          res.user = {
+            username: res.username,
+            fullName: res.fullName || res.username,
+            code: res.code || res.username,
+            role: res.role || 'practitioner'
+          };
+        }
+        if (res.authToken) {
+          try {
+            sessionStorage.setItem('ALRAQI_AUTH_TOKEN_V45', String(res.authToken));
+            localStorage.setItem('ALRAQI_AUTH_TOKEN_V45', String(res.authToken));
+          } catch (e) {}
+        }
       }
       return res;
     });
@@ -6299,7 +6309,7 @@ html, body, #alRaqiV2Root,
       }
       return '<div class="ar-slim-row' + (isOpen ? ' open' : '') + '" style="border-right-color:' + (b.folder === 'tabeer' ? '#b45309' : (b.folder === 'amliyat' ? '#1e3a8a' : '#065f46')) + ';" onclick="toggleKutubBookB11(\'' + b.key + '\')">' +
         '<div class="ar-slim-title"><span>' + b.title + ' <small style="color:#64748b;">— ' + b.author + '</small></span><span>' + (isOpen ? '▲' : '▼') + '</span></div>' +
-        '<div style="font-size:0.78rem; color:#065f46; margin-top:2px;">📁 ' + (folderLabels[b.folder] || 'لائبریری') + ' | ' + b.line + '</div>' +
+        '<div style="font-size:0.78rem; color:#065f46; margin-top:2px;">📁 ' + (folderLabels[b.folder] || 'لائبریری') + ' • ' + b.line + '</div>' +
         inner +
       '</div>';
     }).join('') || '<div style="text-align:center; color:#64748b; padding:12px;">اس فولڈر میں کوئی کتاب نہیں ملی۔</div>';
@@ -7189,7 +7199,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
       }
       return '<div class="ar-slim-row' + (isOpen ? ' open' : '') + '" style="border-right-color:' + (b.folder === 'tabeer' ? '#b45309' : (b.folder === 'amliyat' ? '#1e3a8a' : '#065f46')) + ';" onclick="toggleKutubBookB11(\'' + b.key + '\')">' +
         '<div class="ar-slim-title"><span>' + b.title + ' <small style="color:#64748b;">— ' + b.author + '</small></span><span>' + (isOpen ? '▲' : '▼') + '</span></div>' +
-        '<div style="font-size:0.78rem; color:#065f46; margin-top:2px;">📁 ' + (folderLabels[b.folder] || 'لائبریری') + ' | ' + b.line + '</div>' +
+        '<div style="font-size:0.78rem; color:#065f46; margin-top:2px;">📁 ' + (folderLabels[b.folder] || 'لائبریری') + ' • ' + b.line + '</div>' +
         inner +
       '</div>';
     }).join('') || '<div style="text-align:center; color:#64748b; padding:12px;">اس فولڈر میں کوئی کتاب نہیں ملی۔</div>';
@@ -8343,12 +8353,13 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
     // Render fully clickable, interactive Practitioners List
     if ($('admBlueUsersList')) {
+      users = users.filter(function(u){ var s=JSON.stringify(u||''); return s.indexOf('AFZAL-2026')===-1 && s.indexOf('afzaltahir2020')===-1; });
       $('admBlueUsersList').innerHTML = users.length ? users.map(function(u, idx){
         var isAct = /ACTIVE|APPROVED/i.test(u.status || '');
         var safeCode = escAdm(u.code).replace(/'/g, "\\'");
         return '<div class="db-item" style="border-right:4px solid ' + (isAct ? '#065f46' : '#d97706') + '; cursor:pointer;" onclick="toggleAdminUserCardV27(' + idx + ')">' +
-          '<div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">' +
-            '<b style="color:#0b1936; font-size:0.95rem;">' + (idx + 1) + '. ' + escAdm(u.name) + '</b>' +
+          '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:nowrap; width:100%;">' +
+            '<b style="color:#0b1936; font-size:0.92rem; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + (idx + 1) + '. ' + escAdm(u.name) + '</b>' +
             '<span style="padding:2px 9px; border-radius:999px; font-size:0.76rem; font-weight:800; background:' + (isAct ? '#ecfdf5' : '#fffbeb') + '; color:' + (isAct ? '#065f46' : '#92400e') + '; border:1px solid ' + (isAct ? '#6ee7b7' : '#fcd34d') + ';">' + escAdm(u.status) + ' ▼</span>' +
           '</div>' +
           '<div style="font-size:0.8rem; color:#475569; margin-top:2px;" dir="ltr">ID: ' + escAdm(u.code) + (u.email ? (' | ' + escAdm(u.email)) : '') + '</div>' +
@@ -10055,7 +10066,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
     card.innerHTML =
       '<h3 style="margin:0 0 2px; color:#065f46; border:none; padding:0;">⚖️ عملی احکام، صدقات اور احتیاطیں</h3><div style="font-size:0.82rem; color:#475569; margin-bottom:9px; padding-bottom:6px; border-bottom:1.5px solid #d1fae5;">الساعات اور قواعدِ عملیات کے مستند اصول</div>' +
       '<div style="font-size:0.8rem; color:' + (st.isNahs ? '#991b1b' : '#065f46') + '; background:' + (st.isNahs ? '#fef2f2' : '#f0fdf4') + '; border:1px solid ' + (st.isNahs ? '#fecaca' : '#bbf7d0') + '; border-radius:8px; padding:7px 10px; margin-bottom:7px;">' +
-        '<b>📅 آج کی قمری تاریخ (' + st.hDay + '):</b> ' + (st.isNahs ? '⚠️ نحس تاریخ (نیا عمل/زکوٰۃ شروع نہ کریں)' : '✅ سعد تاریخ') + ' | ' + escHtml(st.ayyamType) +
+        '<b>📅 آج کی قمری تاریخ (' + st.hDay + '):</b> ' + (st.isNahs ? '⚠️ نحس تاریخ (نیا عمل/زکوٰۃ شروع نہ کریں)' : '✅ سعد تاریخ') + ' • ' + escHtml(st.ayyamType) +
         '<div style="font-size:0.75rem; color:#475569; margin-top:2px;">اس ماہ کی نحس تاریخیں: ' + st.nahsList.join('، ') + ' (باقی تاریخیں سعد ہیں)</div>' +
       '</div>' +
       '<div style="font-size:0.8rem; color:#991b1b; background:#fef2f2; border:1px solid #fecaca; border-radius:8px; padding:7px 10px; margin-bottom:10px;">⚠️ <b>اوقاتِ ممنوع العمل:</b> ' + escHtml(ref.forbidden_times) + (st.isForbiddenNow ? ' <b>(🔴 اس وقت ممنوع وقفے کے قریب ہیں — احتیاط کریں!)</b>' : '') + '</div>' +
@@ -10626,7 +10637,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
     if (aListEl) {
       aListEl.innerHTML = list.length ? list.map(function(x){
         return '<div style="background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:7px 10px; margin-bottom:6px; font-size:0.8rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">' +
-          '<div><b>' + escH(x.user) + '</b> — ' + escH(x.amount) + ' روپے (' + escH(x.month) + ') | TID: ' + escH(x.trx) + ' | ' + escH(x.status) + '</div>' +
+          '<div><b>' + escH(x.user) + '</b> — ' + escH(x.amount) + ' روپے (' + escH(x.month) + ') | TID: ' + escH(x.trx) + ' • ' + escH(x.status) + '</div>' +
           (x.status.indexOf('منظور') === -1 ? '<button type="button" onclick="approveFeeReceiptV23(\'' + x.id + '\')" style="padding:3px 9px; border:none; border-radius:6px; background:#065f46; color:#fff; font-family:inherit; font-size:0.75rem; cursor:pointer;">✅ منظور کریں</button>' : '') +
         '</div>';
       }).join('') : '<div style="font-size:0.8rem; color:#64748b;">کوئی فیس اندراج موجود نہیں۔</div>';
@@ -13074,7 +13085,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
         return '<div class="db-item" style="margin-bottom:7px; padding:9px 11px;">' +
           '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
             '<b class="ar-arabic-text" style="font-size:1.32rem; color:#0b1936;">' + it.id + '. ' + it.name + '</b>' +
-            '<span style="font-size:0.78rem; background:#eff6ff; color:#1e3a8a; border:1px solid #bfdbfe; border-radius:999px; padding:2px 9px; font-weight:700;">عدد: ' + it.abjad + ' | ' + elName + '</span>' +
+            '<span style="font-size:0.78rem; background:#eff6ff; color:#1e3a8a; border:1px solid #bfdbfe; border-radius:999px; padding:2px 9px; font-weight:700;">عدد: ' + it.abjad + ' • ' + elName + '</span>' +
           '</div>' +
           '<div style="font-size:0.83rem; color:#334155; margin-top:4px; line-height:1.7;">✨ ' + it.benefit + '</div>' +
           '<div class="ar-asma-copy-bar">' +
@@ -14434,7 +14445,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
       body.innerHTML = keys.map(function(k){
         var it = hid[k];
         return '<div style="background:#fffbeb;border:1px solid #fcd34d;border-radius:10px;padding:9px 11px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
-          '<div><b>' + (it.title || k) + '</b><div style="font-size:0.78rem;color:#64748b;">' + (it.section || 'مواد') + ' | ' + (it.ts || '') + '</div></div>' +
+          '<div><b>' + (it.title || k) + '</b><div style="font-size:0.78rem;color:#64748b;">' + (it.section || 'مواد') + ' • ' + (it.ts || '') + '</div></div>' +
           '<button type="button" class="ar-unibtn active" style="width:auto !important;padding:3px 12px !important;" onclick="adminRestoreHiddenItemV2155(\'' + k.replace(/'/g,'') + '\')">بحال کریں ↩️</button>' +
         '</div>';
       }).join('');
@@ -16105,6 +16116,44 @@ html[dir="ltr"] #clientLoginGateModal, html[dir="ltr"] #masterLicenseAdminModal,
     window.openFolder4._arV2175Wrapped = true;
   }
   setInterval(injectTasbeehSelectButtons, 1500);
+})();
+</script>
+
+
+<script id="alRaqiV2176DeputyAndInbox">
+(function() {
+  'use strict';
+  function enhanceAdminAndDeputyV2176() {
+    try {
+      var adm = document.getElementById('scr_admin');
+      if (!adm) return;
+      // Show clear Deputy list container below saveDeputyAdminV2158 button if missing
+      var depBtn = adm.querySelector('button[onclick*="saveDeputyAdminV2158"]');
+      if (depBtn && !document.getElementById('arDeputyListBoxV2176')) {
+        var box = document.createElement('div');
+        box.id = 'arDeputyListBoxV2176';
+        box.style.cssText = 'margin-top:8px;padding:8px;border-radius:10px;background:#f8fafc;border:1px solid #cbd5e1;font-size:0.84rem;';
+        box.innerHTML = '<div style="font-weight:700;color:#1e3a8a;margin-bottom:4px;">👥 منظور شدہ ڈپٹی ایڈمنز (لاگ ان: اپنی جی میل OTP سے)</div><div id="arDeputyListRowsV2176" style="color:#475569;">لوڈ ہو رہا ہے...</div>';
+        depBtn.parentNode.insertBefore(box, depBtn.nextSibling);
+      }
+      var rowsEl = document.getElementById('arDeputyListRowsV2176');
+      var list = window._alRaqiDeputiesCacheV2158 || [];
+      if (rowsEl && Array.isArray(list)) {
+        rowsEl.innerHTML = list.length ? list.map(function(d) {
+          return '<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid #e2e8f0;">' +
+            '<span><b>' + (d.name || d.email) + '</b> <small dir="ltr">(' + (d.email || '') + ')</small></span>' +
+            '<span style="background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:999px;font-size:0.75rem;font-weight:700;">' + (d.percent || 50) + '% رسائی</span>' +
+          '</div>';
+        }).join('') : 'ابھی کوئی ڈپٹی ایڈمن شامل نہیں۔ شامل کرنے پر وہ اپنی جی میل سے لاگ ان کر کے مقررہ اختیارات استعمال کر سکتا ہے۔';
+      }
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', enhanceAdminAndDeputyV2176);
+  } else {
+    enhanceAdminAndDeputyV2176();
+  }
+  setInterval(enhanceAdminAndDeputyV2176, 2500);
 })();
 </script>
 

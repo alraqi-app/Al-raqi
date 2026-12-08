@@ -3102,7 +3102,7 @@ window.AL_RAQI_DIGITAL_BOOKS_V23 = {"bk_qawaid": {"title": "قواعدِ عمل�
         return '<div style="background:#fff; border:1.5px solid #cbd5e1; border-right:4px solid #1e3a8a; border-radius:10px; padding:10px 12px; margin-bottom:8px; font-size:0.88rem; line-height:1.9;">' +
           '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">' +
             '<b style="color:#09152e; font-size:1.02rem;">عدد ' + a.num + ' — کوکب: ' + escH(a.planet) + '</b>' +
-            '<span style="background:#eff6ff; color:#1e3a8a; border:1px solid #93c5fd; border-radius:999px; padding:2px 10px; font-size:0.78rem; font-weight:800;">' + escH(a.elem) + ' | ' + escH(a.day) + '</span>' +
+            '<span style="background:#eff6ff; color:#1e3a8a; border:1px solid #93c5fd; border-radius:999px; padding:2px 10px; font-size:0.78rem; font-weight:800;">' + escH(a.elem) + ' • ' + escH(a.day) + '</span>' +
           '</div>' +
           (_m20Sub === 'all' ? ('<div style="margin-top:4px;"><b>خواص:</b> ' + escH(a.traits) + '</div><div><b>پتھر:</b> ' + escH(a.stone) + ' | <b>رنگ:</b> ' + escH(a.color) + '</div><div><b>صحت کی احتیاط:</b> ' + escH(a.health) + '</div>') : '') +
           buildRelationBlock(a) +
@@ -3123,7 +3123,7 @@ window.AL_RAQI_DIGITAL_BOOKS_V23 = {"bk_qawaid": {"title": "قواعدِ عمل�
         return '<div style="background:#fff; border:1.5px solid #cbd5e1; border-right:4px solid #065f46; border-radius:10px; padding:10px 12px; margin-bottom:8px; font-size:0.88rem; line-height:1.9;">' +
           '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">' +
             '<b style="color:#09152e; font-size:1.02rem;">' + (idx + 1) + '. برج ' + escH(b.name) + ' (' + escH(b.dates) + ')</b>' +
-            '<span style="background:#f0fdf4; color:#065f46; border:1px solid #6ee7b7; border-radius:999px; padding:2px 10px; font-size:0.78rem; font-weight:800;">' + escH(b.elem) + ' | ' + escH(b.mahiyat) + ' | ' + escH(b.planet) + '</span>' +
+            '<span style="background:#f0fdf4; color:#065f46; border:1px solid #6ee7b7; border-radius:999px; padding:2px 10px; font-size:0.78rem; font-weight:800;">' + escH(b.elem) + ' • ' + escH(b.mahiyat) + ' • ' + escH(b.planet) + '</span>' +
           '</div>' +
           (_m20Sub === 'all' ? ('<div style="margin-top:4px;"><b>حروف:</b> ' + escH(b.letters) + ' | <b>سمت:</b> ' + escH(b.dir) + ' | <b>رنگ:</b> ' + escH(b.color) + ' | <b>مزہ:</b> ' + escH(b.taste) + '</div><div><b>خواص:</b> ' + escH(b.traits) + '</div>') : '') +
           buildRelationBlock(b) +

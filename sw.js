@@ -1,5 +1,5 @@
 // Al-Raqi PWA Service Worker v2.2 — Permanent Network-First Auto-Update for index.html
-const CACHE_NAME = 'alraqi-cache-v2175';
+const CACHE_NAME = 'alraqi-cache-v2176';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
