@@ -62,9 +62,9 @@
     }
     #scr_home .ar-hero-header img {
       width: 108px; height: 108px; object-fit: contain;
-      display: block; margin: 4px auto 2px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(254, 240, 138, 0.28) 0%, rgba(254, 240, 138, 0.08) 52%, transparent 72%);
-      filter: drop-shadow(0 0 18px rgba(254, 240, 138, 0.55)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
+      display: block; margin: 6px auto 4px; border-radius: 0; overflow: visible;
+      background: transparent;
+      filter: drop-shadow(0 0 16px rgba(254, 240, 138, 0.55)) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.5));
     }
     .ar-hero-header h1 { margin: 0; font-size: 1.32rem; color: var(--gold-lt); line-height: 1.45; font-weight: 700; text-shadow: 0 2px 6px rgba(0,0,0,0.45); }
     .ar-hdr-code-pill {
@@ -1999,12 +1999,12 @@ html, body, #alRaqiV2Root,
           <button type="button" id="chatChannelBtn_patients" class="ar-unibtn" onclick="switchInAppChatChannel('patients')">رابطہ علاج گاہ / مریض</button>
         </div>
 
-        <div id="inAppChatMessagesBox" style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:10px; min-height:240px; max-height:46vh; overflow-y:auto; display:flex; flex-direction:column; gap:8px; margin-bottom:10px;"></div>
+        <div id="inAppChatMessagesBox" style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:10px; min-height:76px; max-height:34vh; overflow-y:auto; display:flex; flex-direction:column; gap:8px; margin-bottom:10px;"></div>
 
         <div id="inAppVoiceStatus" style="display:none; background:#fef2f2; border:1px solid #fca5a5; color:#991b1b; border-radius:9px; padding:6px 10px; font-size:0.84rem; margin-bottom:8px; text-align:center;"></div>
 
         <div style="display:flex; gap:6px; align-items:center; margin-bottom:8px;">
-          <input type="text" id="inAppChatTextInp" placeholder="اپنا پیغام یہاں لکھیں..." style="flex:1;" onkeydown="if(event.key==='Enter'){sendInAppChatText();}">
+          <textarea id="inAppChatTextInp" rows="3" placeholder="اپنا پیغام یہاں لکھیں..." style="flex:1;width:100%;min-height:84px;padding:10px;border-radius:10px;border:1.5px solid #cbd5e1;resize:vertical;" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendInAppChatText();}"></textarea>
         </div>
 
         <div class="ar-eq-grid-2">
@@ -5276,7 +5276,7 @@ html, body, #alRaqiV2Root,
     Promise.all([
       postAdminCloud({ action: 'get_public_kpi_v143' }),
       postAdminCloud({ action: 'patient_list_approved_mualijeen_v154' }),
-      postAdminCloud({ action: 'get_admin_inbox_v41' }),
+      postAdminCloud({ action: 'get_admin_inbox_v41', isAdmin: true }),
       postAdminCloud({ action: 'admin_fee_ledger_list_v35' }),
       postAdminCloud({ action: 'get_admin_payment_accounts_v36' }),
       postAdminCloud({ action: 'mualij_list_appts_v154', mualijCode: 'ALL' })
@@ -5284,8 +5284,8 @@ html, body, #alRaqiV2Root,
       var kpi = resArr[0], mualijRes = resArr[1], inboxRes = resArr[2], feeRes = resArr[3], payRes = resArr[4], apptRes = resArr[5];
 
       // 1. KPIs
-      var mList = (mualijRes && (mualijRes.mualijeen || mualijRes.list || mualijRes.items)) || [];
-      var inbList = (inboxRes && (inboxRes.messages || inboxRes.inbox || inboxRes.items)) || [];
+      var mList = (mualijRes && (mualijRes.practitioners || mualijRes.mualijeen || mualijRes.list || mualijRes.items)) || [];
+      var inbList = (inboxRes && (inboxRes.threads || inboxRes.messages || inboxRes.inbox || inboxRes.items)) || [];
       if ($('kpiTotalMualij')) $('kpiTotalMualij').textContent = (kpi && (kpi.totalPractitioners || kpi.mualijeen)) || mList.length || '0';
       if ($('kpiTotalCases')) $('kpiTotalCases').textContent = (kpi && (kpi.totalCases || kpi.cases)) || window.getOfflineCases().length || '0';
       if ($('kpiInboxCount')) $('kpiInboxCount').textContent = inbList.length;
@@ -5293,7 +5293,7 @@ html, body, #alRaqiV2Root,
       // 2. Blue Users List (combine cloud + local cached users)
       var localUsers = [];
       try { localUsers = JSON.parse(localStorage.getItem('al_mualij_licensed_users_v1') || '[]'); } catch (e) {}
-      var combined = mList.length ? mList : localUsers;
+      var combined = mList.length ? mList : localUsers.filter(function(x){ var s=JSON.stringify(x||''); return s.indexOf('AFZAL-2026')===-1 && s.indexOf('afzaltahir2020')===-1; });
       if ($('admBlueUsersList')) {
         $('admBlueUsersList').innerHTML = combined.map(function(u) {
           var nm = u.fullName || u.name || u.username || 'معالج';
@@ -9580,12 +9580,9 @@ window.MASTER_THREE_BOOKS_DREAMS = [
       st.innerHTML =
         '<div style="font-weight:800; color:#1e3a8a; margin-bottom:6px;">🎧 وائس نوٹ منسلک ہو گیا: ' + safeName + '</div>' +
         '<audio id="dreamUploadedAudioPlayer" controls src="' + _lastUploadedDreamAudioUrl + '" style="width:100%; height:40px; margin-bottom:8px;"></audio>' +
-        '<div style="font-size:0.82rem; color:#334155; line-height:1.75; margin-bottom:8px;">نیچے بٹن دبائیں تاکہ یہ وائس نوٹ (چاہے .oga / .opus / .m4a ہو) براہِ راست اردو ٹیکسٹ میں بدلے اور اس کا خلاصہ و تعبیر خودکار نکل آئے:</div>' +
+        '<div style="font-size:0.82rem; color:#334155; line-height:1.75; margin-bottom:8px;">وائس نوٹ کو اردو ٹیکسٹ میں بدل کر تعبیر حاصل کرنے کے لیے نیچے بٹن دبائیں:</div>' +
         '<button type="button" id="btnAiTranscribeDreamAudioV458" class="ar-unibtn active" style="width:100%; margin-bottom:7px; background:linear-gradient(135deg,#065f46,#0f766e); color:#fff; border-color:#064e3b; font-weight:800;" onclick="transcribeAndAnalyzeDreamAudioV458()">✨ وائس نوٹ ٹیکسٹ میں بدلیں، خلاصہ اور تعبیر نکالیں</button>' +
-        '<div class="ar-eq-grid-2">' +
-          '<button type="button" class="ar-unibtn" onclick="playAndDictateDreamAudio()">🎙️ چلائیں اور اردو لکھیں</button>' +
-          '<button type="button" class="ar-unibtn" onclick="var ta=$(\'patientRawDreamTextInput\'); if(ta) ta.focus();">✍️ خود الفاظ لکھیں</button>' +
-        '</div>';
+        '';
     }
     if (typeof window.showToast === 'function') {
       window.showToast('✅ آڈیو فائل منسلک ہو گئی — چلا کر اردو میں درج کریں');
@@ -15904,6 +15901,120 @@ html[dir="ltr"] #clientLoginGateModal, html[dir="ltr"] #masterLicenseAdminModal,
     document.addEventListener('DOMContentLoaded', polishUIOnBoot);
   } else {
     polishUIOnBoot();
+  }
+})();
+</script>
+
+
+<style id="alRaqiV2174Css">
+  /* #8 Report Card: 2 equal small boxes (Burj + Mufrad) + full-width Ism-e-Azam row */
+  #rBox_ism {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    text-align: center !important;
+  }
+  /* #9 Saaat quality badges uniform size */
+  #scr_saaat .saat-table td:nth-child(3) span,
+  #scr_saaat .saat-table td:nth-child(3) .saat-badge,
+  #scr_saaat .saat-table td:nth-child(3) b {
+    min-width: 82px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 3px 8px !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+  }
+  /* #10 Saaat table header 'ساعت' never clips as س... & time column fits cleanly */
+  #scr_saaat .saat-table {
+    table-layout: auto !important;
+    width: 100% !important;
+  }
+  #scr_saaat .saat-table th:first-child,
+  #scr_saaat .saat-table td:first-child {
+    min-width: 44px !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    text-align: center !important;
+    padding: 6px 4px !important;
+  }
+  #scr_saaat .saat-table th:nth-child(4),
+  #scr_saaat .saat-table td:nth-child(4) {
+    direction: ltr !important;
+    white-space: nowrap !important;
+    font-size: 0.76rem !important;
+    text-align: center !important;
+  }
+  /* #3 Admin Panel alignment fixes */
+  #scr_admin .db-item {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex-wrap: wrap !important;
+  }
+  #scr_admin input[type="text"],
+  #scr_admin input[type="email"],
+  #scr_admin select {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+</style>
+<script id="alRaqiV2174GuardAndPolish">
+(function() {
+  'use strict';
+
+  // #6 Universal fetch() authToken injector for APPS_SCRIPT_URL (fixes tabeer_dream_classical_v44 & all calls under STRICT mode)
+  if (typeof window.fetch === 'function' && !window.fetch._arAuthPatchedV2174) {
+    var _origFetch = window.fetch.bind(window);
+    window.fetch = function(input, init) {
+      try {
+        var urlStr = (typeof input === 'string') ? input : (input && input.url ? input.url : '');
+        var apiUrl = window.APPS_SCRIPT_URL || window.API_URL || '';
+        if (apiUrl && urlStr && urlStr.indexOf(apiUrl) === 0 && init && typeof init.body === 'string' && init.body.trim().charAt(0) === '{') {
+          var obj = JSON.parse(init.body);
+          if (obj && typeof obj === 'object' && !obj.authToken) {
+            var tok = (typeof window.getAlRaqiBestAuthTokenV2173 === 'function')
+              ? window.getAlRaqiBestAuthTokenV2173()
+              : (sessionStorage.getItem('ALRAQI_AUTH_TOKEN_V45') || localStorage.getItem('ALRAQI_AUTH_TOKEN_V45') || '');
+            if (tok) {
+              obj.authToken = tok;
+              init = Object.assign({}, init, { body: JSON.stringify(obj) });
+            }
+          }
+        }
+      } catch (e) {}
+      return _origFetch(input, init);
+    };
+    window.fetch._arAuthPatchedV2174 = true;
+  }
+
+  // #8 Ensure #rBox_ism parent is 2-column grid so Burj + Mufrad sit side-by-side above full-width Ism-e-Azam
+  function polishV2174Dom() {
+    try {
+      var ismBox = document.getElementById('rBox_ism');
+      if (ismBox && ismBox.parentElement) {
+        ismBox.parentElement.style.display = 'grid';
+        ismBox.parentElement.style.gridTemplateColumns = 'repeat(2, minmax(0, 1fr))';
+        ismBox.parentElement.style.gap = '8px';
+      }
+      // #10 Fix any reversed time in next auspicious banner
+      var banner = document.getElementById('arSaaatAdviceBannerV2170');
+      if (banner && banner.innerHTML.indexOf('direction:ltr') === -1) {
+        banner.querySelectorAll('div').forEach(function(d) {
+          d.innerHTML = d.innerHTML.replace(/(\d{1,2}:\d{2}\s*(?:AM|PM)?\s*[-–]\s*\d{1,2}:\d{2}\s*(?:AM|PM)?)/gi, '<span dir="ltr" style="display:inline-block;">$1</span>');
+        });
+      }
+    } catch (e) {}
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', polishV2174Dom);
+  } else {
+    polishV2174Dom();
   }
 })();
 </script>
