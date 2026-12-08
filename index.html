@@ -1614,6 +1614,7 @@ html, body, #alRaqiV2Root,
           <button type="button" class="ar-unibtn active" id="btnRepModeDoc" onclick="setRepMode('doc')">معالج ویو</button>
           <button type="button" class="ar-unibtn" id="btnRepModePat" onclick="setRepMode('pat')">مریض کارڈ</button>
           <button type="button" class="ar-unibtn" onclick="window.print()">پرنٹ</button>
+          <button type="button" class="ar-unibtn active" style="background:#065f46 !important; color:#fff !important; border-color:#064e3b !important;" onclick="shareFormattedReportToPatientV2177()">📤 مریض کو رپورٹ بھیجیں</button>
         </div>
 
         <div class="ar-chk-grid-3">
@@ -3388,10 +3389,42 @@ html, body, #alRaqiV2Root,
       (it.ur ? ('\n' + it.ur.trim()) : '');
     window.attachWazifaToReport(fullBlock);
   };
-  window.attachWazifaToReport = function(fullText) {
+  window.attachWazifaToReport = function(fullText, extraDetail) {
+    var txtOut = String(fullText || '').trim();
+    if (extraDetail) {
+      txtOut = '【' + txtOut + '】\n' + String(extraDetail).trim();
+    } else if (txtOut && txtOut.indexOf('\n') === -1 && txtOut.length < 180) {
+      try {
+        var matchedObj = null;
+        if (typeof MANZIL_MASNOON_EXTRAS !== 'undefined') {
+          Object.keys(MANZIL_MASNOON_EXTRAS).forEach(function(k){
+            var m = MANZIL_MASNOON_EXTRAS[k];
+            if (m && (m.title === txtOut || txtOut.indexOf(m.title) !== -1)) matchedObj = m;
+          });
+        }
+        if (!matchedObj && Array.isArray(window._uniWazaifCache)) {
+          matchedObj = window._uniWazaifCache.find(function(x){ return x && x.title === txtOut; });
+        }
+        if (!matchedObj && typeof ALRAQI_MAKTABA_ITEMS !== 'undefined' && Array.isArray(ALRAQI_MAKTABA_ITEMS)) {
+          matchedObj = ALRAQI_MAKTABA_ITEMS.find(function(x){ return x && x.title === txtOut; });
+        }
+        if (matchedObj) {
+          var partsW = ['【' + (matchedObj.title || txtOut) + '】'];
+          if (matchedObj.ar) partsW.push(String(matchedObj.ar).trim());
+          if (matchedObj.shortName) partsW.push(String(matchedObj.shortName).trim());
+          if (matchedObj.ur) partsW.push(String(matchedObj.ur).trim());
+          var metaW = [];
+          if (matchedObj.defaultCount) metaW.push('تعداد: ' + matchedObj.defaultCount);
+          if (matchedObj.defaultTiming) metaW.push('وقت: ' + matchedObj.defaultTiming);
+          if (matchedObj.defaultDays) metaW.push('مدت: ' + matchedObj.defaultDays);
+          if (metaW.length) partsW.push(metaW.join(' | '));
+          txtOut = partsW.join('\n');
+        }
+      } catch (eW) {}
+    }
     var ta = $('repWazifaTxt');
     if (ta) {
-      ta.value = ta.value ? (ta.value + '\n\n' + fullText) : fullText;
+      ta.value = ta.value ? (ta.value + '\n\n' + txtOut) : txtOut;
     }
     window.showToast('✅ مکمل وظیفہ رپورٹ کارڈ میں شامل ہو گیا');
   };
@@ -9147,9 +9180,26 @@ window.MASTER_THREE_BOOKS_DREAMS = [
       wdBox.style.cssText = 'margin-top:8px; background:#fff; border:1.5px solid #cbd5e1; border-right:4px solid #1e3a8a; border-radius:10px; padding:8px 10px; font-size:0.86rem; line-height:1.85;';
       box.appendChild(wdBox);
     }
-    if (dobVal && /^\d{4}-\d{2}-\d{2}$/.test(dobVal)) {
-      var pts = dobVal.split('-');
-      var dObj = new Date(parseInt(pts[0],10), parseInt(pts[1],10)-1, parseInt(pts[2],10));
+    var _rawDobV2177 = String(dobVal || '').trim();
+    if (!_rawDobV2177) {
+      var _fDobEl = document.getElementById('fDob') || document.getElementById('inpDob');
+      if (_fDobEl && _fDobEl.value) _rawDobV2177 = String(_fDobEl.value).trim();
+    }
+    var _dObjV2177 = null;
+    if (_rawDobV2177) {
+      var _mYmd = _rawDobV2177.match(/^(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})$/);
+      var _mDmy = _rawDobV2177.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/);
+      if (_mYmd) {
+        _dObjV2177 = new Date(parseInt(_mYmd[1],10), parseInt(_mYmd[2],10)-1, parseInt(_mYmd[3],10));
+      } else if (_mDmy) {
+        _dObjV2177 = new Date(parseInt(_mDmy[3],10), parseInt(_mDmy[2],10)-1, parseInt(_mDmy[1],10));
+      } else {
+        var _tryD = new Date(_rawDobV2177);
+        if (!isNaN(_tryD.getTime())) _dObjV2177 = _tryD;
+      }
+    }
+    if (_dObjV2177 && !isNaN(_dObjV2177.getTime())) {
+      var dObj = _dObjV2177;
       var info = WEEKDAY_MIZAJ_V38[dObj.getDay()] || WEEKDAY_MIZAJ_V38[0];
       box.style.display = 'block';
       wdBox.innerHTML =
@@ -14551,6 +14601,10 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
       <button type="button" id="mReqTabBtn_appts" onclick="switchMualijReqTabV2157('appts')" style="flex:1; padding:8px; border-radius:9px; border:1px solid #cbd5e1; background:#fff; color:#0f172a; font-weight:700; cursor:pointer; font-size:0.84rem;">📅 اپائنٹمنٹس (<span id="mReqCnt_appts">0</span>)</button>
       <button type="button" id="mReqTabBtn_msgs" onclick="switchMualijReqTabV2157('msgs')" style="flex:1; padding:8px; border-radius:9px; border:1px solid #cbd5e1; background:#fff; color:#0f172a; font-weight:700; cursor:pointer; font-size:0.84rem;">💬 پیغامات (<span id="mReqCnt_msgs">0</span>)</button>
     </div>
+    <div style="display:flex; gap:6px; padding:7px 14px; background:#fff; border-bottom:1px solid #e2e8f0;">
+      <button type="button" id="mReqStateBtn_new" onclick="switchMualijReqStateV2177('new')" style="flex:1; padding:6px 8px; border-radius:999px; border:1.5px solid #059669; background:#059669; color:#fff; font-weight:800; cursor:pointer; font-size:0.80rem;">🆕 نئے پیغامات / فارمز (<span id="mReqNewCnt_v2177">0</span>)</button>
+      <button type="button" id="mReqStateBtn_old" onclick="switchMualijReqStateV2177('old')" style="flex:1; padding:6px 8px; border-radius:999px; border:1.5px solid #cbd5e1; background:#f8fafc; color:#334155; font-weight:800; cursor:pointer; font-size:0.80rem;">📂 پرانے / جواب شدہ (<span id="mReqOldCnt_v2177">0</span>)</button>
+    </div>
     <div id="mualijReqListBodyV2157" style="padding:14px; overflow-y:auto; flex:1; display:flex; flex-direction:column; gap:10px; background:#f1f5f9;">
       <div style="text-align:center; color:#64748b; padding:24px;">⏳ ڈیٹا لوڈ ہو رہا ہے...</div>
     </div>
@@ -15070,7 +15124,14 @@ html[dir="ltr"] #clientLoginGateModal, html[dir="ltr"] #masterLicenseAdminModal,
           var box = document.getElementById('dreamSmartSummaryBox');
           if (box) {
             box.style.display = 'block';
-            box.textContent = (res.summary ? ('خلاصہ: ' + res.summary + '\n\n') : '') + (res.tabeer ? ('مستند تعبیر: ' + res.tabeer) : '');
+            var _escD = function(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>'); };
+            box.innerHTML =
+              '<div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:7px; padding-bottom:6px; border-bottom:1px dashed #86efac;">' +
+                '<span style="background:#065f46; color:#fff; padding:2px 9px; border-radius:999px; font-size:0.74rem; font-weight:800;">🌐 AI جامع تعبیری تجزیہ (مکمل آڈیو کی روشنی میں)</span>' +
+                '<span style="background:#fffbeb; color:#92400e; border:1px solid #fde68a; padding:2px 8px; border-radius:999px; font-size:0.72rem; font-weight:700;">📚 اصولِ تعبیر (معاون رائے)</span>' +
+              '</div>' +
+              (res.summary ? ('<div style="margin-bottom:8px;"><b>خلاصہ:</b><br>' + _escD(res.summary) + '</div>') : '') +
+              (res.tabeer ? ('<div><b>مستند تعبیر:</b><br>' + _escD(res.tabeer) + '</div>') : '');
           }
           if (typeof window.extractAndSearchFromRawDream === 'function') {
             setTimeout(function() { try { window.extractAndSearchFromRawDream(); } catch (e) {} }, 120);
@@ -16157,5 +16218,152 @@ html[dir="ltr"] #clientLoginGateModal, html[dir="ltr"] #masterLicenseAdminModal,
 })();
 </script>
 
+
+<script>
+// === v2.1.77 BATCH ENHANCEMENTS ===
+(function() {
+  // A. Share Formatted Report File to Patient with Shifa App Link
+  window.shareFormattedReportToPatientV2177 = function() {
+    try {
+      var info = (typeof window.getActiveSessionInfo === 'function') ? window.getActiveSessionInfo() : { code: 'AL-RAQI', name: 'معالج' };
+      var mCode = encodeURIComponent(info.username || info.code || 'AL-RAQI');
+      var shifaUrl = 'https://alraqi-app.github.io/shifa/?m=' + mCode;
+      var pNameEl = document.getElementById('repPatientName') || document.getElementById('fName');
+      var pName = (pNameEl && (pNameEl.textContent || pNameEl.value)) ? (pNameEl.textContent || pNameEl.value).trim() : 'سائل';
+      var repBoxes = [];
+      document.querySelectorAll('#scr_report .db-item').forEach(function(el) {
+        if (el.style.display === 'none') return;
+        var clone = el.cloneNode(true);
+        clone.querySelectorAll('button').forEach(function(b){ b.remove(); });
+        var ta = clone.querySelector('textarea');
+        if (ta) {
+          var v = (el.querySelector('textarea') || {}).value || '';
+          if (!v.trim()) return;
+          var pDiv = document.createElement('div');
+          pDiv.style.cssText = 'white-space:pre-wrap; margin-top:4px; color:#0f172a; line-height:1.8;';
+          pDiv.textContent = v.trim();
+          ta.replaceWith(pDiv);
+        }
+        var htmlPart = clone.innerHTML.trim();
+        if (htmlPart) repBoxes.push('<div class="box">' + htmlPart + '</div>');
+      });
+      var outHtml = '<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+        '<title>الراقی تشخیصی رپورٹ — ' + pName.replace(/</g,'&lt;') + '</title>' +
+        '<style>body{font-family:Tahoma,"Noto Nastaliq Urdu",sans-serif;background:#f1f5f9;color:#0f172a;margin:0;padding:14px;direction:rtl}' +
+        '.sheet{max-width:720px;margin:0 auto;background:#fff;border:2px solid #1e3a8a;border-radius:16px;padding:18px;box-shadow:0 8px 24px rgba(0,0,0,0.08)}' +
+        '.hdr{background:linear-gradient(135deg,#0b1936,#1e3a8a);color:#fff;padding:14px;border-radius:12px;text-align:center;margin-bottom:14px}' +
+        '.hdr h1{margin:0;font-size:1.25rem;color:#fcd34d}.hdr p{margin:4px 0 0;font-size:0.85rem;opacity:0.92}' +
+        '.box{background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;margin-bottom:9px;font-size:0.92rem;line-height:1.8}' +
+        '.ftr{margin-top:14px;padding:12px;background:#ecfdf5;border:1.5px solid #10b981;border-radius:12px;text-align:center}' +
+        '.btn{display:inline-block;margin-top:8px;background:#065f46;color:#fff;text-decoration:none;padding:9px 16px;border-radius:9px;font-weight:700}' +
+        '.pbtn{background:#1e3a8a;color:#fff;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:700;margin-bottom:10px}' +
+        '@media print{.pbtn{display:none}}</style></head><body><div class="sheet">' +
+        '<button class="pbtn" onclick="window.print()">🖨️ پرنٹ / PDF محفوظ کریں</button>' +
+        '<div class="hdr"><h1>الراقی روحانی تشخیص و علاج گاہ</h1><p>معالج: ' + String(info.name || 'معالج').replace(/</g,'&lt;') + ' (کوڈ: ' + String(info.code || 'AL-RAQI').replace(/</g,'&lt;') + ') | سائل: ' + pName.replace(/</g,'&lt;') + '</p></div>' +
+        repBoxes.join('') +
+        '<div class="ftr"><div style="font-weight:800;color:#065f46;">📱 الراقی شفاء (مریض ایپ) کھولنے یا انسٹال کرنے کے لیے نیچے کلک کریں:</div>' +
+        '<a class="btn" href="' + shifaUrl + '" target="_blank">🌿 الراقی شفاء ایپ کھولیں</a>' +
+        '<div style="font-size:0.78rem;color:#475569;margin-top:6px;direction:ltr;">' + shifaUrl + '</div></div></div></body></html>';
+
+      var fileName = 'AlRaqi_Report_' + (pName.replace(/[^a-zA-Z0-9\u0600-\u06FF_-]/g, '_') || 'Patient') + '.html';
+      var blob = new Blob([outHtml], { type: 'text/html;charset=utf-8' });
+      var fileObj = (typeof File !== 'undefined') ? new File([blob], fileName, { type: 'text/html' }) : null;
+      if (navigator.share && fileObj && navigator.canShare && navigator.canShare({ files: [fileObj] })) {
+        navigator.share({
+          files: [fileObj],
+          title: 'الراقی تشخیصی رپورٹ — ' + pName,
+          text: 'الراقی تشخیصی رپورٹ اور شفاء ایپ لنک: ' + shifaUrl
+        }).catch(function(){});
+        return;
+      }
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ try { URL.revokeObjectURL(a.href); a.remove(); } catch(e){} }, 1200);
+      if (typeof window.showToast === 'function') window.showToast('📄 رپورٹ فائل ڈاؤن لوڈ ہو گئی — اب واٹس ایپ پر بھیج دیں!');
+    } catch (eR) {
+      if (typeof window.showToast === 'function') window.showToast('⚠️ رپورٹ فائل تیار کرنے میں خرابی آئی');
+    }
+  };
+
+  // B. New vs Old Filter in Mualij Inbox
+  window._mualijReqStateV2177 = 'new';
+  function getReadSetV2177() {
+    try { return JSON.parse(localStorage.getItem('ALRAQI_INBOX_READ_IDS_V2177') || '{}') || {}; } catch (e) { return {}; }
+  }
+  function isItemOldV2177(it) {
+    if (!it) return false;
+    if (it.replyText || it.approved === true || String(it.status || '').toUpperCase() === 'APPROVED') return true;
+    var rSet = getReadSetV2177();
+    return !!(it.id && rSet[it.id]);
+  }
+  window.markMualijInboxReadV2177 = function(id) {
+    if (!id) return;
+    var rSet = getReadSetV2177();
+    rSet[id] = Date.now();
+    try { localStorage.setItem('ALRAQI_INBOX_READ_IDS_V2177', JSON.stringify(rSet)); } catch (e) {}
+    if (typeof window.switchMualijReqStateV2177 === 'function') window.switchMualijReqStateV2177(window._mualijReqStateV2177 || 'new');
+  };
+  window.switchMualijReqStateV2177 = function(st) {
+    window._mualijReqStateV2177 = (st === 'old') ? 'old' : 'new';
+    var bN = document.getElementById('mReqStateBtn_new');
+    var bO = document.getElementById('mReqStateBtn_old');
+    if (bN) { bN.style.background = (window._mualijReqStateV2177 === 'new') ? '#059669' : '#f8fafc'; bN.style.color = (window._mualijReqStateV2177 === 'new') ? '#fff' : '#334155'; }
+    if (bO) { bO.style.background = (window._mualijReqStateV2177 === 'old') ? '#1e3a8a' : '#f8fafc'; bO.style.color = (window._mualijReqStateV2177 === 'old') ? '#fff' : '#334155'; }
+    applyInboxStateFilterV2177();
+  };
+  function applyInboxStateFilterV2177() {
+    var body = document.getElementById('mualijReqListBodyV2157');
+    if (!body) return;
+    var cards = Array.from(body.children || []);
+    var newC = 0, oldC = 0;
+    cards.forEach(function(card) {
+      var txt = card.textContent || '';
+      if (txt.indexOf('اس وقت کوئی نیا ریکارڈ موجود نہیں') !== -1) return;
+      var isOld = txt.indexOf('معالج کا جواب / اسٹیٹس:') !== -1 || card.getAttribute('data-ar-old') === '1';
+      if (isOld) oldC++; else newC++;
+      var show = (window._mualijReqStateV2177 === 'old') ? isOld : !isOld;
+      card.style.display = show ? '' : 'none';
+    });
+    var nEl = document.getElementById('mReqNewCnt_v2177'); if (nEl) nEl.textContent = String(newC);
+    var oEl = document.getElementById('mReqOldCnt_v2177'); if (oEl) oEl.textContent = String(oldC);
+  }
+  var _inboxObsV2177 = new MutationObserver(function() { applyInboxStateFilterV2177(); });
+  var _inboxElV2177 = document.getElementById('mualijReqListBodyV2157');
+  if (_inboxElV2177) _inboxObsV2177.observe(_inboxElV2177, { childList: true });
+
+  // C. Inject #14 مستند مآخذ و حوالہ جات into #v23_classicAstroCard
+  setInterval(function() {
+    var astro = document.getElementById('v23_classicAstroCard');
+    if (astro && !document.getElementById('arSourcesTabV2177')) {
+      var det = document.createElement('details');
+      det.id = 'arSourcesTabV2177';
+      det.style.cssText = 'margin-top:8px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:8px 10px;';
+      det.innerHTML =
+        '<summary style="cursor:pointer; font-weight:800; color:#1e3a8a; font-size:0.84rem;">📚 مستند مآخذ، فلکیاتی حوالہ جات اور عقیدۂ توحید کا نوٹ ▼</summary>' +
+        '<div style="margin-top:7px; font-size:0.80rem; color:#334155; line-height:1.8;">' +
+          '<div><b>• کتبِ عملیات و ساعات:</b> کاش البرنی (اسرارِ نجوم و ساعات)، عاملِ کامل (قواعدِ اوفاق و نقوش)، شمس المعارف (اصطلاحاتِ کواکب)، بہجة الآفاق (حروف و اعداد)۔</div>' +
+          '<div><b>• سائنسی و فلکیاتی تقویم:</b> NOAA (طلوع و غروبِ آفتاب)، ام القریٰ (ہجری تقویم)، NASA (سورج و چاند گرہن کے اوقات و رویت)۔</div>' +
+          '<div style="margin-top:5px; padding:6px 8px; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:8px; color:#065f46;"><b>🕌 عقیدۂ توحید کا شرعی نوٹ:</b> تمام نفع و نقصان، شفاء اور تاثیر کا مالک صرف اللہ تعالیٰ ہے؛ ساعات، کواکب اور اوراد محض فطری و روحانی اسباب ہیں، ان پر مستقل اثر کا اعتقاد ہرگز جائز نہیں۔</div>' +
+        '</div>';
+      astro.appendChild(det);
+    }
+  }, 1500);
+
+  // D. Local Tabeer book source badge on encyclopedia results
+  if (typeof window.searchOfflineTabeer === 'function') {
+    var _origSearchTab = window.searchOfflineTabeer;
+    window.searchOfflineTabeer = function() {
+      _origSearchTab.apply(this, arguments);
+      var resEl = document.getElementById('offlineTabeerResult') || document.getElementById('tabeerResultsBox');
+      if (resEl && resEl.innerHTML && resEl.innerHTML.indexOf('اس لفظ پر کوئی نتیجہ نہیں') === -1 && resEl.innerHTML.indexOf('arBookBadgeV2177') === -1) {
+        resEl.innerHTML = '<div id="arBookBadgeV2177" style="margin-bottom:6px;"><span style="background:#fef3c7; color:#92400e; border:1px solid #fde68a; padding:2px 9px; border-radius:999px; font-size:0.74rem; font-weight:800;">📚 مستند کتبِ تعبیر (مقامی کتابی ذخیرہ — ابنِ سیرینؒ و معبرین)</span></div>' + resEl.innerHTML;
+      }
+    };
+  }
+})();
+</script>
 </body>
 </html>
