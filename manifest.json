@@ -1,25 +1,33 @@
 {
-  "name": "الراقی — شفاء اور روحانی رہنمائی",
-  "short_name": "الراقی شفاء",
-  "description": "مریض اور سائل کے لیے تشخیص فارم، وظائف، تسبیح، مراقبہ، قرآنِ کریم، خواب اور رابطہ معالج",
+  "name": "الراقی روحانی تشخیص و استخارہ",
+  "short_name": "الراقی",
+  "description": "الراقی روحانی تشخیص و استخارہ",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait-primary",
-  "background_color": "#033526",
-  "theme_color": "#033526",
+  "orientation": "portrait",
+  "background_color": "#031024",
+  "theme_color": "#031024",
   "dir": "rtl",
   "lang": "ur",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
