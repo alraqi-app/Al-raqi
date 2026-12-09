@@ -16220,7 +16220,7 @@ html[dir="ltr"] #clientLoginGateModal, html[dir="ltr"] #masterLicenseAdminModal,
 
 
 <script>
-// === v2.1.77 BATCH ENHANCEMENTS ===
+// === v2.1.78 BATCH ENHANCEMENTS ===
 (function() {
   // A. Share Formatted Report File to Patient with Shifa App Link
   window.shareFormattedReportToPatientV2177 = function() {
@@ -16263,7 +16263,7 @@ html[dir="ltr"] #clientLoginGateModal, html[dir="ltr"] #masterLicenseAdminModal,
         repBoxes.join('') +
         '<div class="ftr"><div style="font-weight:800;color:#065f46;">📱 الراقی شفاء (مریض ایپ) کھولنے یا انسٹال کرنے کے لیے نیچے کلک کریں:</div>' +
         '<a class="btn" href="' + shifaUrl + '" target="_blank">🌿 الراقی شفاء ایپ کھولیں</a>' +
-        '<div style="font-size:0.78rem;color:#475569;margin-top:6px;direction:ltr;">' + shifaUrl + '</div></div></div></body></html>';
+        '<div style="font-size:0.78rem;color:#475569;margin-top:6px;direction:ltr;">' + shifaUrl + '</div></div></div><\/body><\/html>';
 
       var fileName = 'AlRaqi_Report_' + (pName.replace(/[^a-zA-Z0-9\u0600-\u06FF_-]/g, '_') || 'Patient') + '.html';
       var blob = new Blob([outHtml], { type: 'text/html;charset=utf-8' });
@@ -16361,6 +16361,131 @@ html[dir="ltr"] #clientLoginGateModal, html[dir="ltr"] #masterLicenseAdminModal,
       if (resEl && resEl.innerHTML && resEl.innerHTML.indexOf('اس لفظ پر کوئی نتیجہ نہیں') === -1 && resEl.innerHTML.indexOf('arBookBadgeV2177') === -1) {
         resEl.innerHTML = '<div id="arBookBadgeV2177" style="margin-bottom:6px;"><span style="background:#fef3c7; color:#92400e; border:1px solid #fde68a; padding:2px 9px; border-radius:999px; font-size:0.74rem; font-weight:800;">📚 مستند کتبِ تعبیر (مقامی کتابی ذخیرہ — ابنِ سیرینؒ و معبرین)</span></div>' + resEl.innerHTML;
       }
+    };
+  }
+})();
+</script>
+
+<script>
+// === v2.1.78 AUTO-SIGNOUT + 1-CLICK SIMPLE SIGN-IN ON AUTH_REQUIRED ===
+(function() {
+  if (window._arAutoReloginV2178) return;
+  window._arAutoReloginV2178 = true;
+  var _lastPromptTs = 0;
+
+  function getSavedBlueUserV2178() {
+    try {
+      var s1 = JSON.parse(localStorage.getItem('al_mualij_active_user_session_v1') || 'null') || {};
+      var s2 = JSON.parse(localStorage.getItem('ALRAQI_ACTIVE_SESSION_V1') || 'null') || {};
+      return {
+        username: String(s1.username || s2.username || s1.code || s2.code || localStorage.getItem('ALRAQI_LAST_LOGIN_USER') || '').trim(),
+        email: String(s1.email || s2.email || localStorage.getItem('ALRAQI_LAST_LOGIN_EMAIL') || '').trim(),
+        deviceId: String(localStorage.getItem('al_raqi_device_id_v1') || localStorage.getItem('ALRAQI_DEVICE_ID') || '').trim()
+      };
+    } catch (e) { return { username: '', email: '', deviceId: '' }; }
+  }
+
+  window.openSimpleReloginModalV2178 = function() {
+    var now = Date.now();
+    if (now - _lastPromptTs < 3000) return;
+    _lastPromptTs = now;
+    try {
+      sessionStorage.removeItem('ALRAQI_AUTH_TOKEN_V45');
+      localStorage.removeItem('ALRAQI_AUTH_TOKEN_V45');
+    } catch (e) {}
+    var info = getSavedBlueUserV2178();
+    var ov = document.getElementById('arSimpleReloginModalV2178');
+    if (!ov) {
+      ov = document.createElement('div');
+      ov.id = 'arSimpleReloginModalV2178';
+      ov.style.cssText = 'position:fixed; inset:0; z-index:99999; background:rgba(9,21,46,0.82); display:flex; align-items:center; justify-content:center; padding:14px; direction:rtl;';
+      ov.innerHTML =
+        '<div style="background:#fff; width:min(94vw,420px); border-radius:16px; border:2px solid #d4af37; padding:18px; box-shadow:0 20px 50px rgba(0,0,0,0.4);">' +
+          '<div style="font-size:1.08rem; font-weight:800; color:#991b1b; margin-bottom:6px;">🔒 آپ کا سیشن ختم ہو گیا ہے</div>' +
+          '<div style="font-size:0.86rem; color:#334155; line-height:1.75; margin-bottom:12px;">خودکار سائن آؤٹ کر دیا گیا ہے۔ دوبارہ لکھنے کی ضرورت نہیں — بس نیچے <b>سمپل سائن اِن</b> دبائیں:</div>' +
+          '<div id="arReloginUserTagV2178" style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:9px; padding:8px 10px; font-size:0.85rem; color:#1e3a8a; font-weight:700; margin-bottom:10px;"></div>' +
+          '<button type="button" id="arBtn1ClickReloginV2178" onclick="doOneClickBlueReloginV2178()" style="width:100%; padding:11px; border-radius:10px; border:none; background:linear-gradient(135deg,#065f46,#0f766e); color:#fff; font-weight:800; font-size:0.95rem; cursor:pointer; margin-bottom:8px;">⚡ سمپل سائن اِن کریں</button>' +
+          '<div id="arReloginPwdWrapV2178" style="display:none; margin-top:8px;">' +
+            '<input type="password" id="arReloginPwdInpV2178" autocomplete="current-password" placeholder="پاسورڈ (صرف اگر پہلی بار ہو)..." style="width:100%; padding:9px; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:8px; box-sizing:border-box;">' +
+            '<button type="button" onclick="doPwdBlueReloginV2178()" style="width:100%; padding:9px; border-radius:9px; border:none; background:#1e3a8a; color:#fff; font-weight:700; cursor:pointer;">لاگ اِن کریں</button>' +
+          '</div>' +
+          '<button type="button" onclick="document.getElementById(\'arSimpleReloginModalV2178\').style.display=\'none\'" style="width:100%; padding:7px; border-radius:8px; border:1px solid #cbd5e1; background:#f8fafc; color:#475569; font-weight:700; cursor:pointer; margin-top:6px;">بند کریں</button>' +
+        '</div>';
+      document.body.appendChild(ov);
+    }
+    var tag = document.getElementById('arReloginUserTagV2178');
+    if (tag) tag.textContent = '👤 اکاؤنٹ: ' + (info.username || info.email || 'AL-RAQI');
+    ov.style.display = 'flex';
+  };
+
+  window.doOneClickBlueReloginV2178 = function() {
+    var info = getSavedBlueUserV2178();
+    var btn = document.getElementById('arBtn1ClickReloginV2178');
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ سائن اِن ہو رہا ہے...'; }
+    var api = window.APPS_SCRIPT_URL || '';
+    if (!api) return;
+    fetch(api, {
+      method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'device_reauth_v4513', username: info.username || info.email, email: info.email, deviceId: info.deviceId })
+    }).then(function(r){ return r.json(); }).then(function(res){
+      if (btn) { btn.disabled = false; btn.textContent = '⚡ سمپل سائن اِن کریں'; }
+      if (res && res.ok && res.authToken) {
+        try {
+          sessionStorage.setItem('ALRAQI_AUTH_TOKEN_V45', res.authToken);
+          localStorage.setItem('ALRAQI_AUTH_TOKEN_V45', res.authToken);
+        } catch (e) {}
+        var ov = document.getElementById('arSimpleReloginModalV2178');
+        if (ov) ov.style.display = 'none';
+        if (typeof window.showToast === 'function') window.showToast('✅ سائن اِن کامیاب — اب دوبارہ کوشش کریں!');
+      } else {
+        var pw = document.getElementById('arReloginPwdWrapV2178');
+        if (pw) pw.style.display = 'block';
+        if (typeof window.showToast === 'function') window.showToast((res && res.error) || 'ایک بار پاسورڈ سے تصدیق کریں');
+      }
+    }).catch(function(){
+      if (btn) { btn.disabled = false; btn.textContent = '⚡ سمپل سائن اِن کریں'; }
+    });
+  };
+
+  window.doPwdBlueReloginV2178 = function() {
+    var info = getSavedBlueUserV2178();
+    var pwd = (document.getElementById('arReloginPwdInpV2178') || {}).value || '';
+    if (!pwd) return;
+    fetch(window.APPS_SCRIPT_URL, {
+      method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'practitioner_login_v45', username: info.username || info.email, password: pwd, deviceId: info.deviceId })
+    }).then(function(r){ return r.json(); }).then(function(res){
+      if (res && res.ok && res.authToken) {
+        try {
+          sessionStorage.setItem('ALRAQI_AUTH_TOKEN_V45', res.authToken);
+          localStorage.setItem('ALRAQI_AUTH_TOKEN_V45', res.authToken);
+        } catch (e) {}
+        var ov = document.getElementById('arSimpleReloginModalV2178');
+        if (ov) ov.style.display = 'none';
+        if (typeof window.showToast === 'function') window.showToast('✅ لاگ اِن بحال ہو گیا!');
+      } else {
+        if (typeof window.showToast === 'function') window.showToast((res && res.error) || 'پاسورڈ درست نہیں');
+      }
+    });
+  };
+
+  // Wrap fetch to detect AUTH_REQUIRED automatically
+  if (typeof window.fetch === 'function' && !window._arFetchAuthWatchV2178) {
+    window._arFetchAuthWatchV2178 = true;
+    var _origF = window.fetch;
+    window.fetch = function(url, opts) {
+      return _origF.apply(this, arguments).then(function(resp) {
+        try {
+          if (typeof url === 'string' && url.indexOf('script.google.com') !== -1) {
+            resp.clone().json().then(function(j) {
+              if (j && j.code === 'AUTH_REQUIRED') {
+                window.openSimpleReloginModalV2178();
+              }
+            }).catch(function(){});
+          }
+        } catch (e) {}
+        return resp;
+      });
     };
   }
 })();
