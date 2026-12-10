@@ -988,37 +988,30 @@ html, body, #alRaqiV2Root,
 }
 /* Home Screen: 10-tile side-by-side icon + text, 100dvh exact mobile fit (zero dead space, zero overflow) */
 #alRaqiV2Root #scr_home.active {
-  min-height: 100dvh !important;
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: space-between !important;
-  padding-bottom: env(safe-area-inset-bottom, 6px) !important;
+  min-height: auto !important;
+  display: block !important;
+  padding-bottom: calc(16px + env(safe-area-inset-bottom, 6px)) !important;
   box-sizing: border-box !important;
 }
 #alRaqiV2Root #scr_home .wrap {
-  flex: 1 !important;
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: space-between !important;
+  display: block !important;
   padding-top: 4px !important;
   padding-bottom: 10px !important;
-  gap: 8px !important;
 }
 #alRaqiV2Root #scr_home .home-grid {
-  flex: 1 !important;
   display: grid !important;
-  grid-template-columns: repeat(2, 1fr) !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   gap: 8px !important;
-  align-content: stretch !important;
+  align-content: start !important;
 }
 #alRaqiV2Root #scr_home .home-tile {
   flex-direction: row !important;
   align-items: center !important;
   justify-content: flex-start !important;
   gap: 10px !important;
-  min-height: 62px !important;
-  height: 100% !important;
-  padding: 8px 10px !important;
+  min-height: 54px !important;
+  height: auto !important;
+  padding: 9px 10px !important;
   text-align: right !important;
 }
 #alRaqiV2Root #scr_home .home-tile .tile-ic-wrap {
@@ -1417,7 +1410,7 @@ html, body, #alRaqiV2Root,
 #alRaqiV2Root [dir="ltr"], #alRaqiV2Root .tap-count { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif !important; }
 html[dir="ltr"] #clientLoginGateModal, html[dir="ltr"] #masterLicenseAdminModal, html[dir="ltr"] #adminPinVerifyModal, html[dir="ltr"] #confirmActionModal, html[dir="ltr"] #liveInlineEditModal, html[dir="ltr"] #whiteLabelSettingsModal { direction: ltr !important; text-align: left !important; }
 #scr_home .home-tile .tile-lbl { white-space: normal !important; font-size: clamp(0.84rem, 3.2vw, 1rem) !important; line-height: 1.35 !important; }
-@media (min-width: 720px) { #alRaqiV2Root #scr_home .home-grid { grid-template-columns: repeat(4, 1fr) !important; } #alRaqiV2Root #scr_home .home-tile { min-height: 92px !important; } }
+@media (min-width: 720px) { #alRaqiV2Root #scr_home .home-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } #alRaqiV2Root #scr_home .home-tile { min-height: 54px !important; height: auto !important; } }
 @media print { #alRaqiA4PrintSheet { position: static !important; } body.ar-print-quran-v2167 #elderAyahCardPreview { visibility: visible !important; position: static !important; width: 100% !important; } }
 
 /* --- id="arBlueV2168FinalPatchCss" --- */
@@ -1445,7 +1438,7 @@ html[dir="ltr"] #clientLoginGateModal, html[dir="ltr"] #masterLicenseAdminModal,
       grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
     }
   }
-  #alRaqiV2Root #scr_home .home-tile { min-width: 0 !important; min-height: 92px !important; }
+  #alRaqiV2Root #scr_home .home-tile { min-width: 0 !important; min-height: 54px !important; height: auto !important; }
   #alRaqiV2Root #scr_home .home-tile .tile-lbl {
     white-space: normal !important;
     overflow-wrap: break-word !important;
@@ -2018,9 +2011,27 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     gap: 8px !important;
     margin-top: 6px !important;
   }
+  #alRaqiV2Root #scr_home .home-grid {
+    align-content: start !important;
+  }
   #alRaqiV2Root #scr_home .home-tile {
     padding: 9px 10px !important;
     min-height: 54px !important;
+    height: auto !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+  }
+  @media (min-width: 900px) {
+    #alRaqiV2Root #scr_home .home-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+      gap: 12px !important;
+    }
+    #alRaqiV2Root #scr_home .home-tile {
+      min-height: 58px !important;
+      height: auto !important;
+      padding: 10px 12px !important;
+    }
   }
   #alRaqiV2Root #scr_home .ar-hdr-icon-pill-v2186,
   #alRaqiV2Root #scr_home .ar-hdr-inbox-pill-v2186 {
@@ -8241,7 +8252,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // Auto-Purge Old PWA Caches & Force Service Worker Update on every new release (v2.1.33)
   (function autoBustOldPwaCacheV33(){
-    var LIVE_VER = 'v2.1.94';
+    var LIVE_VER = 'v2.1.95';
     try {
       var prev = localStorage.getItem('alraqi_live_build_ver_master');
       if (prev !== LIVE_VER) {
@@ -12926,15 +12937,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
       '    min-height: auto !important;\n' +
       '    justify-content: flex-start !important;\n' +
       '  }\n' +
-      '  #alRaqiV2Root #scr_home .home-grid {\n' +
-      '    grid-template-columns: repeat(5, 1fr) !important;\n' +
-      '    gap: 14px !important;\n' +
-      '    align-content: start !important;\n' +
-      '  }\n' +
-      '  #alRaqiV2Root #scr_home .home-tile {\n' +
-      '    min-height: 98px !important;\n' +
-      '    padding: 14px 12px !important;\n' +
-      '  }\n' +
+
       '}\n';
     document.head.appendChild(st);
 
