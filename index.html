@@ -13785,19 +13785,37 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
       var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
       var toId = setTimeout(function() { if (ctrl) ctrl.abort(); }, 55000);
 
-      fetch(window.APPS_SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        signal: ctrl ? ctrl.signal : undefined,
-        body: JSON.stringify({
-          action: 'tabeer_dream_classical_v44',
-          dreamText: raw,
-          gender: gender,
-          status: statusList.slice(0, 6).join('، '),
-          dreamTime: dreamTime
+      function runTabeerFetchV2189(allowReauthRetry) {
+        var tokNow = (typeof window.getAlRaqiBestAuthTokenV2173 === 'function')
+          ? window.getAlRaqiBestAuthTokenV2173()
+          : ((typeof window.getAlRaqiBlueAuthTokenV2186 === 'function') ? window.getAlRaqiBlueAuthTokenV2186() : '');
+        return fetch(window.APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          signal: ctrl ? ctrl.signal : undefined,
+          body: JSON.stringify({
+            action: 'tabeer_dream_classical_v44',
+            authToken: tokNow || undefined,
+            dreamText: raw,
+            gender: gender,
+            status: statusList.slice(0, 6).join('، '),
+            dreamTime: dreamTime
+          })
         })
-      })
-      .then(function(r) { return r.text(); })
+        .then(function(r) { return r.text(); })
+        .then(function(txt) {
+          var parsed = null;
+          try { parsed = JSON.parse(txt); } catch (e) {}
+          if (allowReauthRetry && parsed && !parsed.ok && (parsed.code === 'AUTH_REQUIRED' || /سیشن|Session|AUTH_REQUIRED|غیر مجاز/i.test(String(parsed.error || ''))) && typeof window._arTrySilentReauthV2185 === 'function') {
+            return window._arTrySilentReauthV2185().then(function(ok) {
+              if (ok) return runTabeerFetchV2189(false);
+              return txt;
+            });
+          }
+          return txt;
+        });
+      }
+      runTabeerFetchV2189(true)
       .then(function(txt) {
         clearTimeout(toId);
         if (_v48WaitInt) { clearInterval(_v48WaitInt); _v48WaitInt = null; }
@@ -13816,10 +13834,13 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
           if (window.showToast) window.showToast('✅ پورے خواب کی درست اور جامع تعبیر تیار ہو گئی');
         } else {
           var errMsg = (resp && resp.error) ? String(resp.error) : 'کلاؤڈ سروس سے جواب نہیں ملا';
+          var isAuthErr = (resp && resp.code === 'AUTH_REQUIRED') || /سیشن|Session|AUTH_REQUIRED|غیر مجاز/i.test(errMsg);
+          var actionBtn = isAuthErr
+            ? '<button type="button" class="ar-unibtn active" onclick="if(window.openSimpleReloginModalV2178)window.openSimpleReloginModalV2178(\'explicit-signout\');">🔐 دوبارہ لاگ اِن کریں</button>'
+            : '<button type="button" class="ar-unibtn active" onclick="extractAndSearchFromRawDream()">🔄 دوبارہ کوشش کریں</button>';
           openDedicatedTabeerPageV48(
             raw,
-            '<div style="color:#991b1b; font-weight:700; margin-bottom:10px;">⚠️ تعبیر موصول نہیں ہو سکی: ' + errMsg.replace(/</g, '&lt;') + '</div>' +
-            '<button type="button" class="ar-unibtn active" onclick="extractAndSearchFromRawDream()">🔄 دوبارہ کوشش کریں</button>',
+            '<div style="color:#991b1b; font-weight:700; margin-bottom:10px;">⚠️ تعبیر موصول نہیں ہو سکی: ' + errMsg.replace(/</g, '&lt;') + '</div>' + actionBtn,
             ''
           );
         }
@@ -16838,7 +16859,7 @@ html[dir="ltr"] #clientLoginGateModal, html[dir="ltr"] #masterLicenseAdminModal,
 
 
 <style id="arBlueUnifiedBrandV2186">
-  /* 1. کمپیکٹ شاہی ہوم ہیڈر اور سلم اندرونی بار (v2.1.88) */
+  /* 1. کمپیکٹ شاہی ہوم ہیڈر اور سلم اندرونی بار (v2.1.89) */
   #alRaqiV2Root #scr_home .ar-hero-header {
     padding: 12px 14px 10px !important;
     min-height: auto !important;
@@ -16965,9 +16986,54 @@ html[dir="ltr"] #clientLoginGateModal, html[dir="ltr"] #masterLicenseAdminModal,
     height: 20px !important;
     width: auto !important;
   }
-  .screen:not(#scr_home) .ar-hero-header .ar-hdr-corner-actions {
+  
+  /* v2.1.89: اندرونی صفحات کے ہیڈر میں بٹنوں کا اوورلیپ مکمل ختم (دائیں ←، درمیان عنوان، بائیں 🏠) */
+  #alRaqiV2Root .screen:not(#scr_home) .ar-hero-header {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    padding: 8px 12px !important;
+    min-height: 48px !important;
+    border-radius: 12px !important;
+  }
+  #alRaqiV2Root .screen:not(#scr_home) .ar-hero-header img[data-ar-logo="1"] {
+    display: none !important;
+  }
+  #alRaqiV2Root .screen:not(#scr_home) .ar-hero-header .ar-hdr-nav-pair-v46 {
     position: static !important;
+    order: 1 !important;
     margin: 0 !important;
+    flex-shrink: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+  #alRaqiV2Root .screen:not(#scr_home) .ar-hero-header h1 {
+    order: 2 !important;
+    flex: 1 1 auto !important;
+    text-align: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 0.94rem !important;
+    line-height: 1.35 !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+  #alRaqiV2Root .screen:not(#scr_home) .ar-hero-header .ar-hdr-corner-actions {
+    position: static !important;
+    order: 3 !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+  #alRaqiV2Root .screen:not(#scr_home) .ar-hero-header h1 img.ar-calli-inline-v2181 {
+    height: 22px !important;
+    width: auto !important;
+    vertical-align: middle !important;
   }
 </style>
 <script id="arBlueUnifiedV2186Script">
