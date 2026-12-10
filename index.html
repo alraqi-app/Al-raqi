@@ -2003,7 +2003,49 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 })();
 </script>
 
-<script>document.documentElement.classList.add('ar-hydrating'); setTimeout(function(){ document.documentElement.classList.remove('ar-hydrating'); }, 450);</script>
+<script>document.documentElement.classList.add('ar-hydrating'); setTimeout(function(){ document.documentElement.classList.remove('ar-hydrating'); }, 750);</script>
+<style id="arAntiBlinkCss">
+  html.ar-hydrating #alRaqiV2Root { opacity: 0 !important; visibility: hidden !important; }
+  #alRaqiV2Root .screen:not(#scr_home) .ar-hero-header::after,
+  #alRaqiV2Root .screen:not(#scr_home) .ar-hero-header .ar-hdr-corner-filigree { display: none !important; }
+  #alRaqiV2Root .screen:not(#scr_home) .ar-hero-header .ar-hdr-home-pill,
+  #alRaqiV2Root .screen:not(#scr_home) .ar-hero-header .ar-hdr-nav-btn-v46 {
+    background: rgba(255, 255, 255, 0.10) !important;
+    border: 1px solid rgba(212, 175, 55, 0.55) !important;
+    color: #fef08a !important;
+  }
+  /* Home Header Designer Refinement */
+  #alRaqiV2Root #scr_home .ar-hero-header {
+    padding: 8px 14px 10px !important;
+    gap: 2px !important;
+  }
+  #alRaqiV2Root #scr_home .ar-royal-emblem-badge-v2180 {
+    width: 126px !important;
+    max-width: 126px !important;
+    margin: -6px auto 2px !important;
+  }
+  #alRaqiV2Root #scr_home .ar-hdr-code-pill {
+    margin-top: 2px !important;
+    padding: 3px 12px !important;
+  }
+  #alRaqiV2Root #scr_home .ar-hdr-icon-pill-v2186,
+  #alRaqiV2Root #scr_home .ar-hdr-inbox-pill-v2186 {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 6px !important;
+    box-shadow: none !important;
+    color: #f7dc8d !important;
+    position: relative !important;
+  }
+  #alRaqiV2Root #scr_home .ar-hdr-icon-pill-v2186:hover,
+  #alRaqiV2Root #scr_home .ar-hdr-inbox-pill-v2186:hover {
+    background: rgba(247, 220, 141, 0.14) !important;
+  }
+  #arBlueLangBarB53 {
+    margin: 12px auto 18px !important;
+  }
+</style>
 </head>
 <body>
 <div id="arUnifiedBootSplash" aria-hidden="true">
@@ -2026,8 +2068,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     s.classList.add('ar-splash-hide');
     setTimeout(function(){ try { if (s.parentNode) s.parentNode.removeChild(s); } catch(e){} }, 300);
   }
-  if (document.readyState === 'complete') setTimeout(hideSplash, 260);
-  else window.addEventListener('DOMContentLoaded', function(){ setTimeout(hideSplash, 260); });
+  function revealApp(){ document.documentElement.classList.remove('ar-hydrating'); hideSplash(); }
+  if (document.readyState === 'complete') setTimeout(revealApp, 550);
+  else window.addEventListener('load', function(){ setTimeout(revealApp, 550); });
   setTimeout(hideSplash, 1400);
 })();
 </script>
@@ -2050,7 +2093,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
         </div>
       </div>
       <div class="ar-hdr-left-slot">
-        <button type="button" id="mualijHdrInboxBtnV2157" class="ar-hdr-icon-pill-v2186 ar-hdr-inbox-pill-v2186" onclick="openMualijRequestsModalV2157()" title="ان باکس و فارمز">📥 <span class="ar-inbox-lbl">ان باکس</span> <span id="mualijInboxBadgeV2157" style="display:none; background:#ef4444; color:#fff; border-radius:999px; padding:1px 6px; font-size:0.72rem; margin-right:2px;">0</span></button>
+        <button type="button" id="mualijHdrInboxBtnV2157" class="ar-hdr-icon-pill-v2186 ar-hdr-inbox-pill-v2186" onclick="openMualijRequestsModalV2157()" aria-label="ان باکس و پیغامات" title="ان باکس و پیغامات"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span id="mualijInboxBadgeV2157" style="display:none; position:absolute; top:1px; left:1px; background:#ef4444; color:#fff; border-radius:999px; padding:0 5px; font-size:0.68rem; line-height:1.4; font-weight:700;">0</span></button>
       </div>
     </div>
       <img src="icon-192.png" data-ar-brand-mono="1" data-ar-logo="1" class="ar-royal-emblem-badge-v2180" alt="الراقی لوگو">
@@ -4588,20 +4631,55 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     relocateLegacyVoiceBox();
   };
 
-  window.handleV2PatientVoiceUpload = function(inp) {
+  window.handleV2PatientVoiceUpload = async function(inp) {
     var f = inp && inp.files && inp.files[0];
     var st = $('v2VoiceNoteStatus');
     if (!f || !st) return;
-    if (f.size > 6 * 1024 * 1024) {
-      window.showToast('آڈیو فائل 6 MB سے بڑی ہے—مختصر وائس نوٹ منتخب کریں');
-      return;
-    }
     var url = URL.createObjectURL(f);
-    st.innerHTML = '<b>وائس نوٹ منسلک:</b> ' + (window.escHtmlV2168 ? window.escHtmlV2168(f.name) : f.name) + '<br><audio controls src="' + url + '" style="width:100%; margin-top:6px; height:36px;"></audio>';
-    // Forward to legacy v1.89 audio intake handler if available
-    var legInp = document.querySelector('#v189LegacyEngineHost input[id*="VoiceIntake"], #v189LegacyEngineHost input[id*="voiceIntake"]');
-    if (legInp && typeof window.handlePatientVoiceIntakeV126 === 'function') {
-      try { window.handlePatientVoiceIntakeV126(f); } catch (e) {}
+    var safeName = (window.escHtmlV2168 ? window.escHtmlV2168(f.name) : f.name);
+    st.innerHTML = '<b>وائس نوٹ منسلک:</b> ' + safeName + '<br><audio controls src="' + url + '" style="width:100%; margin-top:6px; height:36px;"></audio><div id="v2VoiceChunkProg" style="margin-top:6px; font-weight:700; color:#1e3a8a;">⏳ آڈیو پڑھا جا رہا ہے...</div>';
+    var prog = $('v2VoiceChunkProg');
+    var CHUNK_BYTES = 3.8 * 1024 * 1024;
+    var totalChunks = Math.max(1, Math.ceil(f.size / CHUNK_BYTES));
+    var apiUrl = window.APPS_SCRIPT_URL;
+    var tok = (typeof window.getAlRaqiBestAuthTokenV2173 === 'function') ? window.getAlRaqiBestAuthTokenV2173() : '';
+    var partsTxt = [];
+    for (var ci = 0; ci < totalChunks; ci++) {
+      if (prog) prog.textContent = totalChunks > 1 ? ('⏳ ٹکڑا ' + (ci + 1) + ' / ' + totalChunks + ' ٹرانسکرائب ہو رہا ہے...') : '⏳ آڈیو ٹیکسٹ میں تبدیل ہو رہا ہے...';
+      var slice = f.slice(ci * CHUNK_BYTES, Math.min(f.size, (ci + 1) * CHUNK_BYTES));
+      var b64 = await new Promise(function(res, rej) {
+        var fr = new FileReader();
+        fr.onload = function() { res(String(fr.result || '').split(',')[1] || ''); };
+        fr.onerror = rej;
+        fr.readAsDataURL(slice);
+      });
+      var resp = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'transcribe_dream_audio_v458',
+          authToken: tok,
+          fileName: f.name || 'voice.oga',
+          mimeType: f.type || 'audio/ogg',
+          base64Data: b64
+        })
+      }).then(function(r){ return r.json(); }).catch(function(){ return {}; });
+      if (resp && resp.ok && (resp.transcript || resp.fullText)) {
+        partsTxt.push(resp.transcript || resp.fullText);
+      }
+    }
+    var fullTranscript = partsTxt.join(' ').trim();
+    if (fullTranscript) {
+      if (prog) prog.innerHTML = '<span style="color:#065f46;">✅ مکمل آڈیو پڑھ کر فارم میں شامل کر دیا گیا:</span><div style="margin-top:4px; padding:8px; background:#fff; border:1px solid #86efac; border-radius:8px; font-weight:400; color:#0f172a;">' + (window.escHtmlV2168 ? window.escHtmlV2168(fullTranscript) : fullTranscript) + '</div>';
+      var sp = $('smartPasteInput');
+      if (sp) {
+        sp.value = fullTranscript;
+        if (typeof window.parseSmartWhatsappMsg === 'function') {
+          try { window.parseSmartWhatsappMsg(); } catch (e) {}
+        }
+      }
+    } else if (prog) {
+      prog.innerHTML = '<span style="color:#991b1b;">⚠️ آڈیو ٹرانسکرائب نہیں ہو سکا—براہِ کرم انٹرنیٹ یا سیشن چیک کریں۔</span>';
     }
   };
 
@@ -13208,7 +13286,9 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
           '<div class="ar-hdr-corner-actions"><button type="button" class="ar-hdr-home-pill" aria-label="ہوم" onclick="openScreen(\'home\')">' + HOME_SVG + '</button></div>' +
           '<div class="ar-hdr-nav-pair-v46"><button type="button" class="ar-hdr-nav-btn-v46" aria-label="پیچھے" onclick="openScreen(\'tabeer\')">' + BACK_SVG + '</button></div>' +
           '<img src="' + (window._ALRAQI_LOGO_SINGLE || '') + '" data-ar-logo="1" alt="الراقی لوگو">' +
-          '<h1 class="ar-arabic-text" style="cursor:pointer;" onclick="openScreen(\'home\')">الراقی تعبیر الرؤیا</h1>' +
+          '<h1 class="ar-arabic-text" style="cursor:pointer;" onclick="openScreen(\'home\')">' +
+          (function(){ var c = document.querySelector('#scr_home img.ar-calli-inline-v2181'); return c ? '<img src="' + c.src + '" alt="الراقی" class="ar-calli-inline-v2181">' : ''; })() +
+          '<span>تعبیر الرؤیا</span></h1>' +
         '</div>' +
         '<div class="wrap">' +
           '<details id="arDreamCollapsedDetailsV48" class="card" style="border-right:4px solid #1e3a8a; background:#f8fafc; padding:10px 12px; margin-bottom:10px;">' +
@@ -13334,11 +13414,8 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
         var resp = null;
         try { resp = JSON.parse(txt); } catch(pe) { resp = { ok: false, error: 'سرور سے غیر متوقع جواب آیا (ایپس اسکرپٹ ڈپلائمنٹ چیک کریں)' }; }
         if (resp && resp.ok && resp.tabeer) {
-          var formatted = String(resp.tabeer)
-            .replace(/</g, '&lt;')
-            .replace(/\*\*([^*]+)\*\*/g, '<b style="color:#1e3a8a;">$1</b>')
-            .replace(/\n/g, '<br>');
-          var plain = String(resp.tabeer).replace(/\*\*/g, '');
+          var formatted = (window.formatTabeerRichHtmlV2190 ? window.formatTabeerRichHtmlV2190(resp.tabeer, raw) : String(resp.tabeer).replace(/</g, '&lt;').replace(/\n/g, '<br>'));
+          var plain = String(resp.tabeer).replace(/\*\*/g, '').replace(/^#{1,4}\s*/gm, '');
           window._lastCloudTabeerPlainV45 = plain;
           openDedicatedTabeerPageV48(raw, formatted, plain);
           var repTa = document.getElementById('repTabeerTxt');
@@ -13426,7 +13503,9 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
           '<div class="ar-hdr-corner-actions"><button type="button" class="ar-hdr-home-pill" aria-label="ہوم" onclick="openScreen(\'home\')">' + HOME_SVG + '</button></div>' +
           '<div class="ar-hdr-nav-pair-v46"><button type="button" class="ar-hdr-nav-btn-v46" aria-label="پیچھے" onclick="openScreen(\'report\')">' + BACK_SVG + '</button></div>' +
           '<img src="' + (window._ALRAQI_LOGO_SINGLE || '') + '" data-ar-logo="1" alt="الراقی لوگو">' +
-          '<h1 class="ar-arabic-text" style="cursor:pointer;" onclick="openScreen(\'home\')">الراقی تشخیصی زاویہ</h1>' +
+          '<h1 class="ar-arabic-text" style="cursor:pointer;" onclick="openScreen(\'home\')">' +
+          (function(){ var c = document.querySelector('#scr_home img.ar-calli-inline-v2181'); return c ? '<img src="' + c.src + '" alt="الراقی" class="ar-calli-inline-v2181">' : ''; })() +
+          '<span>روحانی تشخیص و استخارہ</span></h1>' +
         '</div>' +
         '<div class="wrap">' +
           '<div class="card" style="border:1.8px solid #d4af37; background:linear-gradient(135deg,#0b1936 0%,#1e3a8a 100%); color:#fef08a; text-align:center; padding:12px 14px; margin-bottom:10px;">' +
@@ -13642,9 +13721,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
     sel.addEventListener('change', function() { applyBlueLangV53(sel.value); });
     bar.appendChild(sel);
     if (homeScr && homeScr.id === 'scr_home') {
-      var hdr = homeScr.querySelector('header, .ar-hero-header, .ar-royal-hdr, .top-hero');
-      if (hdr && hdr.nextSibling) homeScr.insertBefore(bar, hdr.nextSibling);
-      else homeScr.appendChild(bar);
+      homeScr.appendChild(bar);
     } else {
       document.body.insertBefore(bar, document.body.firstChild);
     }
@@ -15215,7 +15292,9 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
     }
     card.innerHTML = '<div><b>' + esc(tr('saatAdvice')) + '</b> (' + esc(names[curPl]) + ') — ' + esc(SAAT_ADVICE[curPl]) + '</div>' +
       '<div style="margin-top:4px;color:#065f46;"><b>' + esc(tr('nextAusp')) + '</b> ' + esc(nextAusp) + '</div>';
-    scr.insertBefore(card, scr.firstChild);
+    var wrapEl = scr.querySelector('.wrap');
+    if (wrapEl) wrapEl.insertBefore(card, wrapEl.firstChild);
+    else scr.insertBefore(card, scr.firstChild);
   }
 
   // 4. Phase 2 Tools Modal (Global Search, Templates, Timeline, Analytics)
@@ -15338,6 +15417,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
   function mountPhase2Button() {
     if (document.getElementById('arPhase2LaunchBtn')) return;
     var hdr = document.querySelector('.ar-slim-header') || document.querySelector('.ar-hero-header');
+    return; // فیز 2 بٹن مین ہوم پیج سے ہٹا دیا گیا
     if (!hdr) return;
     var btn = document.createElement('button');
     btn.id = 'arPhase2LaunchBtn';
@@ -16253,5 +16333,61 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
 </script>
 
 <script>try{document.documentElement.classList.remove('ar-hydrating');}catch(e){}</script>
+
+<script id="alRaqiV2190TabeerFormatHelper">
+window.formatTabeerRichHtmlV2190 = function(rawTabeer, rawDream) {
+  var txt = String(rawTabeer || '');
+  var lines = txt.split(/\r?\n/);
+  var out = [];
+  for (var i = 0; i < lines.length; i++) {
+    var ln = lines[i].trim();
+    if (!ln) { out.push('<div style="height:6px;"></div>'); continue; }
+    if (/^بِ?سْ?مِ\s*الل[ہّٰه]+\s*الر/i.test(ln) || ln.indexOf('بِسْمِ') === 0) {
+      out.push('<div dir="rtl" lang="ar" style="text-align:center; font-family:\'Amiri\',\'Scheherazade New\',\'Noto Naskh Arabic\',serif; font-size:1.52rem; font-weight:700; color:#065f46; margin:4px 0 12px; padding-bottom:8px; border-bottom:1px dashed #d4af37;">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>');
+      continue;
+    }
+    if (/^-{3,}$/.test(ln)) {
+      out.push('<hr style="border:none; border-top:1px dashed #cbd5e1; margin:12px 0;">');
+      continue;
+    }
+    var safeLn = ln.replace(/</g, '&lt;').replace(/\*\*([^*]+)\*\*/g, '<b style="color:#1e3a8a;">$1</b>');
+    if (/^#{1,4}\s*/.test(ln)) {
+      safeLn = safeLn.replace(/^#{1,4}\s*/, '');
+      out.push('<div style="font-weight:800; color:#1e3a8a; font-size:1.05rem; margin:10px 0 4px;">' + safeLn + '</div>');
+      continue;
+    }
+    out.push('<div style="margin-bottom:4px;">' + safeLn + '</div>');
+  }
+  // Append authentic Ibn Sirin book page references if available
+  try {
+    var idxArr = window.IBN_SIRIN_INDEX;
+    if (Array.isArray(idxArr) && rawDream) {
+      var words = String(rawDream).split(/\s+/).filter(function(w){ return w.length >= 3; });
+      var matched = [];
+      for (var j = 0; j < idxArr.length; j++) {
+        var it = idxArr[j];
+        var hay = (it.t || '') + ' ' + (it.l || '');
+        var score = 0;
+        for (var k = 0; k < words.length; k++) {
+          if (hay.indexOf(words[k]) !== -1) score++;
+        }
+        if (score > 0) matched.push({ item: it, score: score });
+      }
+      matched.sort(function(a, b){ return b.score - a.score; });
+      if (matched.length) {
+        out.push('<div style="margin-top:14px; padding:10px 12px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px;">');
+        out.push('<div style="font-weight:800; color:#1e3a8a; margin-bottom:6px;">📚 مستند کتابی حوالہ جات (صفحہ نمبر)</div>');
+        matched.slice(0, 4).forEach(function(m) {
+          var it = m.item;
+          out.push('<div style="font-size:0.88rem; color:#0f172a; margin-bottom:4px;">• <b>تعبیر الرؤیا (امام ابنِ سیرینؒ)</b> — باب: ' + String(it.l || '').replace(/</g, '&lt;') + ' | عنوان: ' + String(it.t || '').replace(/</g, '&lt;') + ' — <b style="color:#065f46;">صفحہ نمبر: ' + String(it.p || '—') + '</b></div>');
+        });
+        out.push('</div>');
+      }
+    }
+  } catch (e) {}
+  return out.join('');
+};
+</script>
+
 </body>
 </html>
