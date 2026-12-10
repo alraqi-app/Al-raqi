@@ -795,7 +795,7 @@ html, body {
 }
 
 /* Batch 3 Fixes: Corner Sign-Out + 100% One-Screen Home Fit + Modal Equal Grid Buttons */
-#alRaqiV2Root #scr_home .ar-hero-header {
+#alRaqiV2Root #alRaqiV2Root #scr_home .ar-hero-header {
   position: relative !important;
   margin: calc(env(safe-area-inset-top, 0px) + 8px) 10px 8px 10px !important;
   padding: 10px 12px 9px !important;
@@ -809,7 +809,7 @@ html, body {
   margin-top: 10px !important;
   margin-bottom: 4px !important;
 }
-#alRaqiV2Root #scr_home .ar-hero-header h1 {
+#alRaqiV2Root #alRaqiV2Root #scr_home .ar-hero-header h1 {
   font-size: 1.24rem !important;
   margin: 0 0 4px 0 !important;
 }
@@ -1166,7 +1166,7 @@ html, body, #alRaqiV2Root,
     min-height: 54px !important;
   }
   #alRaqiV2Root .ar-hero-header img.ar-royal-emblem-badge-v2180,
-  #alRaqiV2Root #scr_home .ar-hero-header img.ar-royal-emblem-badge-v2180,
+  #alRaqiV2Root #alRaqiV2Root #scr_home .ar-hero-header img.ar-royal-emblem-badge-v2180,
   #clientLoginGateModal .ar-v2-modal-hero img.ar-royal-emblem-badge-v2180 {
     display: block !important;
     width: 110px !important;
@@ -1222,6 +1222,39 @@ html, body, #alRaqiV2Root,
   }
 </style>
 
+<script id="arBlueSessionBootstrapV2186">
+(function () {
+  'use strict';
+  var TOKEN = 'ALRAQI_AUTH_TOKEN_V45', DEVICE = 'al_raqi_device_id_v1';
+  function getDevice() {
+    try {
+      var id = localStorage.getItem(DEVICE) || localStorage.getItem('ALRAQI_DEVICE_ID') || '';
+      if (!id) {
+        if (!window.crypto || !window.crypto.getRandomValues) return '';
+        if (typeof window.crypto.randomUUID === 'function') id = window.crypto.randomUUID();
+        else {
+          var bytes = new Uint8Array(16); window.crypto.getRandomValues(bytes);
+          id = Array.from(bytes, function(b){ return b.toString(16).padStart(2,'0'); }).join('');
+        }
+      }
+      localStorage.setItem(DEVICE, id);
+      return id;
+    } catch (e) { return ''; }
+  }
+  function getToken() {
+    var token = '';
+    try { token = sessionStorage.getItem(TOKEN) || ''; } catch(e) {}
+    if (!token) {
+      try { token = localStorage.getItem(TOKEN) || ''; } catch(e) {}
+      if (token) { try { sessionStorage.setItem(TOKEN, token); } catch(e) {} }
+    }
+    return token;
+  }
+  window.getAlRaqiBlueDeviceIdV2186 = getDevice;
+  window.getAlRaqiBlueAuthTokenV2186 = getToken;
+  getDevice(); getToken();
+})();
+</script>
 </head>
 <body>
 <div id="alRaqiV2Root" dir="rtl">
@@ -1378,11 +1411,11 @@ html, body, #alRaqiV2Root,
               <input type="date" id="p1_dob">
             </div>
           </div>
-          <!-- اختیاری فیملی ٹری سیکشن (عام حالت میں بند، صرف چھیڑنے پر فعال) -->
+          <!-- اختیاری فیملی رجسٹریشن سیکشن (عام حالت میں بند، صرف چھیڑنے پر فعال) -->
           <div id="arBlueFamilyBoxV2186" style="margin-top:10px; border:1.5px dashed #93c5fd; border-radius:12px; padding:8px 11px; background:#f8fafc;">
             <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:800; color:#1e3a8a; font-size:0.9rem; margin:0;">
               <input type="checkbox" id="p1_family_toggle_v2186" onchange="window.toggleBlueFormFamilyV2186 && window.toggleBlueFormFamilyV2186(this.checked)" style="width:17px; height:17px; accent-color:#1e3a8a;">
-              <span>👨‍👩‍👧‍👦 فیملی ٹری / مشترکہ فیملی نمبر (اختیاری)</span>
+              <span>👨‍👩‍👧‍👦 فیملی رجسٹریشن / مشترکہ فیملی نمبر (اختیاری)</span>
             </label>
             <div id="p1_family_panel_v2186" style="display:none; margin-top:9px; padding-top:9px; border-top:1px solid #dbeafe;">
               <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:8px;">
@@ -1746,7 +1779,7 @@ html, body, #alRaqiV2Root,
           <div style="display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
             <input type="text" id="mualijDashSearchInp" placeholder="مریض کا کوڈ، نام یا تاریخ لکھ کر تلاش کریں..." oninput="filterMualijDashboardPatient()" style="flex:1.4; min-width:180px; background:#fff;">
             <select id="repPatientSel" onchange="loadOfflinePatientToCard(this.value)" style="flex:1; min-width:170px; background:#fff; font-weight:700;"></select>
-            <button type="button" id="arBlueFamilyTreeToggleBtnV2186" onclick="window.toggleBlueFamilyTreePanelV2186 && window.toggleBlueFamilyTreePanelV2186()" style="background:#eff6ff; color:#1e3a8a; border:1.5px solid #93c5fd; border-radius:9px; padding:7px 11px; font-weight:800; cursor:pointer; font-size:0.84rem;">🌳 فیملی ٹری</button>
+            <button type="button" id="arBlueFamilyTreeToggleBtnV2186" onclick="window.toggleBlueFamilyTreePanelV2186 && window.toggleBlueFamilyTreePanelV2186()" style="background:#eff6ff; color:#1e3a8a; border:1.5px solid #93c5fd; border-radius:9px; padding:7px 11px; font-weight:800; cursor:pointer; font-size:0.84rem;">🌳 فیملی رجسٹریشن</button>
           </div>
           <div id="arBlueFamilyTreePanelV2186" style="display:none; margin-top:9px; background:#ffffff; border:1.5px solid #bfdbfe; border-radius:11px; padding:10px 12px;"></div>
         </div>
@@ -2542,7 +2575,7 @@ html, body, #alRaqiV2Root,
     return fetch(window.APPS_SCRIPT_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'practitioner_login_v45', username: uVal, password: passVal })
+      body: JSON.stringify({ action: 'practitioner_login_v45', username: uVal, password: passVal, deviceId: window.getAlRaqiBlueDeviceIdV2186() })
     }).then(function(r) { return r.json(); }).then(function(res) {
       if (res && res.ok) {
         if (!res.user && res.username) {
@@ -8186,7 +8219,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // Global Cloud POST bridge (fixes In-App Chat -> Admin Inbox, Admin 3 Practitioners, & Cloud Kutub!)
   window.alRaqiCloudPost = function(payload) {
-    try { var _at = sessionStorage.getItem("ALRAQI_ADMIN_TOKEN_V443") || ""; if (_at && payload && !payload.adminToken) payload.adminToken = _at; var _aut = sessionStorage.getItem("ALRAQI_AUTH_TOKEN_V45") || ""; if (_aut && payload && !payload.authToken) payload.authToken = _aut; } catch(e){}
+    try { var _at = sessionStorage.getItem("ALRAQI_ADMIN_TOKEN_V443") || ""; if (_at && payload && !payload.adminToken) payload.adminToken = _at; var _aut = window.getAlRaqiBlueAuthTokenV2186() || ""; if (_aut && payload && !payload.authToken) payload.authToken = _aut; } catch(e){}
     if (typeof postAdminCloud === 'function') return postAdminCloud(payload);
     return fetch(window.APPS_SCRIPT_URL, {
       method: 'POST',
@@ -8212,7 +8245,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
   // 1. Prominent Share Icon Pill right on top-right corner of Home Royal-Navy Header (opposite Sign Out)
   function ensureHomeHeaderSharePillB15() {
     var hdr = document.querySelector('#scr_home .ar-hero-header');
-    if (!hdr || $('homeHeaderSharePill')) return;
+    if (true || !hdr || $('homeHeaderSharePill')) return;
     hdr.style.position = 'relative';
     var btn = document.createElement('button');
     btn.type = 'button';
@@ -15247,7 +15280,7 @@ html[dir="ltr"] #clientLoginGateModal, html[dir="ltr"] #masterLicenseAdminModal,
     reader.onload = function() {
       var b64 = String(reader.result || '');
       var tok = '';
-      try { tok = (typeof window.getAlRaqiBestAuthTokenV2173 === 'function') ? window.getAlRaqiBestAuthTokenV2173() : (sessionStorage.getItem('ALRAQI_AUTH_TOKEN_V45') || localStorage.getItem('ALRAQI_AUTH_TOKEN_V45') || ''); } catch (e) {}
+      try { tok = (typeof window.getAlRaqiBestAuthTokenV2173 === 'function') ? window.getAlRaqiBestAuthTokenV2173() : (window.getAlRaqiBlueAuthTokenV2186() || localStorage.getItem('ALRAQI_AUTH_TOKEN_V45') || ''); } catch (e) {}
       var apiUrl = window.APPS_SCRIPT_URL || window.API_URL || '';
       if (!apiUrl) {
         if (btn) { btn.disabled = false; btn.textContent = '✨ وائس نوٹ ٹیکسٹ میں بدلیں، خلاصہ اور تعبیر نکالیں'; }
@@ -15331,7 +15364,7 @@ html[dir="ltr"] #clientLoginGateModal, html[dir="ltr"] #masterLicenseAdminModal,
     font-family: var(--ar-font-num, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif) !important;
     font-variant-numeric: tabular-nums !important;
   }
-  #alRaqiV2Root #scr_home .ar-hero-header { position: relative !important; padding-top: 10px !important; }
+  #alRaqiV2Root #alRaqiV2Root #scr_home .ar-hero-header { position: relative !important; padding-top: 10px !important; }
   #alRaqiV2Root #scr_home .ar-hdr-corner-actions {
     position: static !important;
     width: 100% !important;
@@ -16123,7 +16156,7 @@ html[dir="ltr"] #clientLoginGateModal, html[dir="ltr"] #masterLicenseAdminModal,
   // #2 Token fallback + >5MB Audio auto-chunking helper for transcribe_dream_audio_v458
   window.getAlRaqiBestAuthTokenV2173 = function() {
     try {
-      return sessionStorage.getItem('ALRAQI_AUTH_TOKEN_V45') ||
+      return window.getAlRaqiBlueAuthTokenV2186() ||
              sessionStorage.getItem('ALRAQI_ADMIN_TOKEN_V443') ||
              localStorage.getItem('ALRAQI_AUTH_TOKEN_V45') ||
              localStorage.getItem('ALRAQI_ADMIN_TOKEN_V443') || '';
@@ -16212,7 +16245,7 @@ html[dir="ltr"] #clientLoginGateModal, html[dir="ltr"] #masterLicenseAdminModal,
           if (obj && typeof obj === 'object' && !obj.authToken) {
             var tok = (typeof window.getAlRaqiBestAuthTokenV2173 === 'function')
               ? window.getAlRaqiBestAuthTokenV2173()
-              : (sessionStorage.getItem('ALRAQI_AUTH_TOKEN_V45') || localStorage.getItem('ALRAQI_AUTH_TOKEN_V45') || '');
+              : (window.getAlRaqiBlueAuthTokenV2186() || localStorage.getItem('ALRAQI_AUTH_TOKEN_V45') || '');
             if (tok) {
               obj.authToken = tok;
               init = Object.assign({}, init, { body: JSON.stringify(obj) });
@@ -16533,10 +16566,13 @@ html[dir="ltr"] #clientLoginGateModal, html[dir="ltr"] #masterLicenseAdminModal,
       return {
         username: String(s1.username || s2.username || s1.code || s2.code || localStorage.getItem('ALRAQI_LAST_LOGIN_USER') || '').trim(),
         email: String(s1.email || s2.email || localStorage.getItem('ALRAQI_LAST_LOGIN_EMAIL') || '').trim(),
-        deviceId: String(localStorage.getItem('al_raqi_device_id_v1') || localStorage.getItem('ALRAQI_DEVICE_ID') || '').trim()
+        deviceId: window.getAlRaqiBlueDeviceIdV2186()
       };
     } catch (e) { return { username: '', email: '', deviceId: '' }; }
   }
+
+  window._arBlueUserWritePendingV2186 = false;
+  window._arBlueSilentReauthAttemptedV2186 = false;
 
   window._arTrySilentReauthV2185 = function() {
     try {
@@ -16546,6 +16582,7 @@ html[dir="ltr"] #clientLoginGateModal, html[dir="ltr"] #masterLicenseAdminModal,
       if (!api || !(info.username || info.email) || !info.deviceId || info.deviceId.length < 8) {
         return Promise.resolve(false);
       }
+      window._arBlueSilentReauthAttemptedV2186 = true;
       if (sessionStorage.getItem('ar_silent_reauth_tried_v2185') === '1') {
         return Promise.resolve(false);
       }
@@ -16575,9 +16612,10 @@ html[dir="ltr"] #clientLoginGateModal, html[dir="ltr"] #masterLicenseAdminModal,
     } catch (e) { return Promise.resolve(false); }
   };
 
-  window.openSimpleReloginModalV2178 = function(forceOpen) {
+  window.openSimpleReloginModalV2178 = function(reason) {
+    if (reason !== 'explicit-signout' && !(reason === 'write-failed-after-reauth' && window._arBlueUserWritePendingV2186 && window._arBlueSilentReauthAttemptedV2186)) return;
     var now = Date.now();
-    if (!forceOpen && (now - _lastPromptTs < 8000)) return;
+    if (now - _lastPromptTs < 3000) return;
     _lastPromptTs = now;
     var info = getSavedBlueUserV2178();
     var ov = document.getElementById('arSimpleReloginModalV2178');
@@ -16692,19 +16730,19 @@ html[dir="ltr"] #clientLoginGateModal, html[dir="ltr"] #masterLicenseAdminModal,
             resp.clone().json().then(function(j) {
               if (j && j.code === 'AUTH_REQUIRED') {
                 var bStr = (opts && typeof opts.body === 'string') ? opts.body : '';
-                if (/\b(ping|health|get_public|list_public|heartbeat|device_reauth_v4513|mualij_live_home_feed|get_mualij_requests|list_mualij_requests|get_inbox|check_inbox|list_notifications)\b/i.test(bStr)) return;
-                window._arTrySilentReauthV2185().then(function(ok) {
-                  if (ok) return;
-                  try {
-                    if (sessionStorage.getItem('ar_relogin_dismissed_v2184') === '1') return;
-                    var ts = Number(localStorage.getItem('ar_relogin_dismissed_ts_v2185') || '0');
-                    if (ts && (Date.now() - ts) < 12 * 60 * 60 * 1000) return;
-                    var activeScr = document.querySelector('#alRaqiV2Root .screen.active');
-                    var sid = activeScr ? activeScr.id : 'scr_home';
-                    if (/^scr_(home|tabeer|folders|saaat|tasbeeh|symptoms)$/.test(sid)) return;
-                  } catch (e) {}
-                  window.openSimpleReloginModalV2178(false);
-                });
+                if (/\b(ping|health|get_|list_|fetch_|search_|check_|heartbeat|device_reauth_v4513|mualij_live_home_feed|tabeer_|sync_patient_pull)\b/i.test(bStr)) return;
+                var isWriteAction = /\b(save_|upsert_|submit_|delete_|update_|reply_|send_|add_|create_|sync_patient_push|practitioner_save)\b/i.test(bStr);
+                if (isWriteAction) window._arBlueUserWritePendingV2186 = true;
+                if (window._arBlueUserWritePendingV2186 && !window._arBlueSilentReauthAttemptedV2186) {
+                  window._arTrySilentReauthV2185().then(function(ok) {
+                    if (ok) { window._arBlueSilentReauthAttemptedV2186 = false; return; }
+                    window.openSimpleReloginModalV2178('write-failed-after-reauth');
+                  });
+                } else if (window._arBlueUserWritePendingV2186 && window._arBlueSilentReauthAttemptedV2186) {
+                  window.openSimpleReloginModalV2178('write-failed-after-reauth');
+                } else {
+                  window._arTrySilentReauthV2185();
+                }
               }
             }).catch(function(){});
           }
@@ -16800,30 +16838,31 @@ html[dir="ltr"] #clientLoginGateModal, html[dir="ltr"] #masterLicenseAdminModal,
 
 
 <style id="arBlueUnifiedBrandV2186">
-  /* 1. کمپیکٹ شاہی ہوم ہیڈر اور سلم اندرونی بار (v2.1.86) */
-  #scr_home .ar-hero-header {
+  /* 1. کمپیکٹ شاہی ہوم ہیڈر اور سلم اندرونی بار (v2.1.88) */
+  #alRaqiV2Root #scr_home .ar-hero-header {
     padding: 12px 14px 10px !important;
     min-height: auto !important;
     position: relative !important;
   }
-  #scr_home .ar-hero-header img.ar-royal-emblem-badge-v2180,
-  #scr_home .ar-hero-header img[data-ar-brand-mono="1"] {
-    width: 68px !important;
-    max-width: 68px !important;
-    height: 68px !important;
+  #alRaqiV2Root #scr_home .ar-hero-header img.ar-royal-emblem-badge-v2180,
+  #alRaqiV2Root #scr_home .ar-hero-header img[data-ar-brand-mono="1"] {
+    width: 62px !important;
+    max-width: 62px !important;
+    height: 62px !important;
     object-fit: contain !important;
     margin: 0 auto 4px !important;
     display: block !important;
   }
-  #scr_home .ar-hero-header h1 {
+  #alRaqiV2Root #scr_home .ar-hero-header h1 {
     margin: 2px 0 3px !important;
     line-height: 1.35 !important;
   }
-  #scr_home .ar-hero-header h1 img[data-ar-brand-calli="1"] {
+  #alRaqiV2Root #scr_home .ar-hero-header h1 img[data-ar-brand-calli="1"],
+  #alRaqiV2Root #scr_home .ar-hero-header h1 img.ar-calli-inline-v2181 {
     height: 24px !important;
     width: auto !important;
   }
-  #scr_home .ar-hdr-code-pill {
+  #alRaqiV2Root #scr_home .ar-hdr-code-pill {
     margin-top: 4px !important;
     padding: 3px 10px !important;
     font-size: 0.78rem !important;
@@ -16895,7 +16934,7 @@ html[dir="ltr"] #clientLoginGateModal, html[dir="ltr"] #masterLicenseAdminModal,
     color: #fecaca !important;
   }
   /* پرانے فالتو شیئر/ان باکس پِل چھپائیں */
-  #scr_home .ar-hdr-corner-actions { display: none !important; }
+  #alRaqiV2Root #scr_home .ar-hdr-corner-actions, #homeHeaderSharePill { display: none !important; }
   /* اندرونی صفحات کا سلم ہیڈر بار (46px) */
   .screen:not(#scr_home) .ar-hero-header,
   .screen:not(#scr_home) .ar-slim-header {
@@ -16973,7 +17012,7 @@ html[dir="ltr"] #clientLoginGateModal, html[dir="ltr"] #masterLicenseAdminModal,
     }
   });
 
-  // فیملی ٹری فارم ہیلپرز (نیلی ایپ)
+  // فیملی رجسٹریشن فارم ہیلپرز (نیلی ایپ)
   var FAM_RELATIONS = ["والد", "والدہ", "شوہر", "بیوی", "بیٹا", "بیٹی", "بھائی", "بہن", "دیگر"];
   function genFamId() {
     return "FAM-" + Math.floor(1000 + Math.random() * 9000);
@@ -17052,7 +17091,7 @@ html[dir="ltr"] #clientLoginGateModal, html[dir="ltr"] #masterLicenseAdminModal,
     }
   });
 
-  // محفوظاتِ معالج میں فیملی ٹری ویو
+  // محفوظاتِ معالج میں فیملی رجسٹریشن ویو
   window.renderBlueFamilyTreePanelV2186 = function(activeCase) {
     var panel = document.getElementById("arBlueFamilyTreePanelV2186");
     if (!panel) return;
@@ -17090,7 +17129,7 @@ html[dir="ltr"] #clientLoginGateModal, html[dir="ltr"] #masterLicenseAdminModal,
     } else {
       var keys = Object.keys(famGroups);
       if (!keys.length) {
-        html = '<div style="font-size:0.85rem; color:#64748b;">ابھی کوئی فیملی ٹری ریکارڈ محفوظ نہیں۔ نیا فارم بھرتے وقت «فیملی ٹری» خانہ آن کریں۔</div>';
+        html = '<div style="font-size:0.85rem; color:#64748b;">ابھی کوئی فیملی رجسٹریشن ریکارڈ محفوظ نہیں۔ نیا فارم بھرتے وقت «فیملی رجسٹریشن» خانہ آن کریں۔</div>';
       } else {
         html = '<div style="font-weight:800; color:#1e3a8a; margin-bottom:6px;">محفوظ فیملی گروپس (' + keys.length + '):</div>' +
           keys.map(function(k) {
