@@ -2167,6 +2167,64 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   }
 body{font-family:Tahoma,Arial,sans-serif;background:#f1f5f9;margin:0;padding:16px;color:#0f172a;direction:rtl;}.sheet{max-width:740px;margin:0 auto;background:#fff;border:1.5px solid #cbd5e1;border-radius:14px;padding:18px;box-shadow:0 6px 20px rgba(15,23,42,.08);}.hdr{background:linear-gradient(135deg,#09152e,#1e3a8a);color:#fef08a;border-radius:12px;padding:14px;margin-bottom:14px;}.hdr p{margin:4px 0 0;color:#e2e8f0;font-size:.9rem;}.box{background:#f8fafc;border:1px solid #cbd5e1;border-right:4px solid #1e3a8a;border-radius:10px;padding:10px 12px;margin-bottom:10px;}.pbtn{display:block;width:100%;padding:10px;margin-bottom:12px;background:#0b1936;color:#fef08a;border:none;border-radius:9px;font-weight:700;cursor:pointer;}.ftr{text-align:center;margin-top:14px;padding-top:12px;border-top:1px dashed #cbd5e1;}.btn{display:inline-block;margin-top:8px;padding:10px 18px;background:#065f46;color:#fff;text-decoration:none;border-radius:10px;font-weight:700;}@media print{.pbtn,.ftr{display:none!important;}body{background:#fff;padding:0;}.sheet{border:none;box-shadow:none;}}
 </style>
+
+<style id="arBlueV2198MasterCSS">
+@font-face {
+  font-family: 'JameelNooriLocal';
+  src: url('./jameel-noori.woff2') format('woff2');
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+body, input, select, textarea, button, .card, .wrap {
+  font-family: 'JameelNooriLocal', 'Jameel Noori Nastaleeq', 'Segoe UI', Tahoma, sans-serif;
+}
+body, p, div, span, label, summary, button, input, select, textarea {
+  color: #111827;
+}
+.muted, small, label {
+  color: #1f2937 !important;
+  font-weight: 700 !important;
+}
+/* Protect Naqsh, Arabic, and numeric elements strictly */
+.ar-arabic-text, .quran-ayah, [lang="ar"], .naqsh-grid, .naqsh-cell, #fpane_naqsh, #fpane_naqsh * {
+  font-family: 'IndoPakQuranMushaf', 'Noorehuda', 'Amiri', serif !important;
+}
+#fsTNum, .tap-count, [dir="ltr"] {
+  font-family: system-ui, -apple-system, sans-serif !important;
+}
+/* Input Focus Zoom & Elevation */
+input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+  font-size: max(16px, 1rem) !important;
+  color: #0f172a !important;
+  font-weight: 700 !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+input:not([type="checkbox"]):not([type="radio"]):focus, select:focus, textarea:focus {
+  outline: none !important;
+  border-color: #1d4ed8 !important;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.22), 0 8px 20px rgba(15, 23, 42, 0.12) !important;
+  transform: scale(1.015);
+  position: relative;
+  z-index: 15;
+}
+/* Circular Tasbeeh Tap Highlight Fix + True Black Muraqaba */
+.tap-circle {
+  -webkit-tap-highlight-color: transparent !important;
+  outline: none !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  user-select: none !important;
+}
+.tap-circle:active {
+  transform: scale(0.96) !important;
+}
+body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh-hero {
+  background: #000000 !important;
+  background-color: #000000 !important;
+}
+</style>
+
 </head>
 <body>
 <div id="alRaqiV2Root" dir="rtl">
@@ -2814,14 +2872,14 @@ body{font-family:Tahoma,Arial,sans-serif;background:#f1f5f9;margin:0;padding:16p
   <section id="scr_tasbeeh" class="screen">
     <div class="ar-hero-header hide-in-muraqaba" style="position:relative;">
       <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-ar-logo="1" alt="الراقی لوگو">
-      <h1 class="ar-arabic-text" style="cursor:pointer;" onclick="openScreen('home')">الراقی — تسبیح و اوراد</h1>
+      <h1 class="ar-arabic-text" style="cursor:pointer;" onclick="openScreen('home')">الراقی — اذکار و وظائف</h1>
     </div>
     <div class="wrap">
       <div class="tasbeeh-hero">
         <div class="ar-arabic-text" id="tActiveTitle" style="display:none; font-size:1.42rem; color:#fef08a; font-weight:700; line-height:2.0; margin-bottom:4px;"></div>
         <div id="tStatsStrip" style="display:none; justify-content:center; align-items:center; gap:10px; flex-wrap:wrap; font-size:0.84rem; color:#bae6fd; margin-bottom:8px;">
           <span id="tTargetWrap" style="display:none;">کل ہدف: <b id="tTargetLbl" dir="ltr" style="color:#fef08a;"></b> <button type="button" onclick="editActiveTasbeehTarget()" title="ہدف تبدیل کریں" style="background:rgba(255,255,255,0.14); border:1px solid rgba(254,240,138,0.45); color:#fef08a; border-radius:6px; padding:0 6px; font-size:0.74rem; cursor:pointer; font-family:inherit;">تبدیل</button></span>
-          <span id="tDoneWrap" style="display:none;">کل پڑھا گیا: <b id="tTotalDoneLbl" dir="ltr" style="color:#6ee7b7;">0</b></span>
+          <span id="tDoneWrap" style="display:none;">کل: <b id="tTotalDoneLbl" dir="ltr" style="color:#6ee7b7;">0</b></span>
           <span id="tRemWrap" style="display:none;">باقی: <b id="tRemainingLbl" dir="ltr" style="color:#fde68a;"></b></span>
         </div>
         <div id="tTodayWrap" style="display:none; font-size:0.80rem; color:#e2e8f0; margin-bottom:6px;">آج کی گنتی: <b id="tTodayLbl" dir="ltr" style="color:#ffffff;">0</b></div>
@@ -2830,8 +2888,8 @@ body{font-family:Tahoma,Arial,sans-serif;background:#f1f5f9;margin:0;padding:16p
           <span style="font-size:0.84rem; font-weight:700;">ٹیپ کریں</span>
         </div>
         <div style="display:flex; gap:8px; margin-top:10px; align-items:center;">
-          <input type="number" id="tBulkInp" min="1" placeholder="تعداد درج کریں" style="flex:1 1 0%; min-width:0; width:auto !important; padding:0 12px; background:rgba(255,255,255,0.95); color:#0b1936; border-radius:9px; min-height:38px;">
-          <button type="button" id="tBulkAddBtn" class="ar-unibtn active" style="width:auto !important; flex:0 0 auto; white-space:nowrap; padding:0 16px !important; min-height:38px; background:#059669 !important; border-color:#10b981 !important;" onclick="addBulkTasbeeh()">+ جمع کریں</button>
+          <input type="number" id="tBulkInp" min="1" placeholder="پڑھی گئی تعداد جمع کریں" style="flex:1 1 0%; min-width:0; width:auto !important; padding:0 12px; background:rgba(255,255,255,0.95); color:#0b1936; border-radius:9px; min-height:38px;">
+          <button type="button" id="tBulkAddBtn" class="ar-unibtn active" style="width:auto !important; flex:0 0 auto; white-space:nowrap; padding:0 16px !important; min-height:38px; background:#059669 !important; border-color:#10b981 !important;" onclick="addBulkTasbeeh()">+ شامل کریں</button>
         </div>
         <div class="ar-eq-grid-3" style="margin-top:9px;">
           <button type="button" class="ar-unibtn" onclick="document.getElementById('fsT').classList.add('open')">مکمل اسکرین</button>
@@ -17185,6 +17243,141 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
   else bootV2193();
   setTimeout(bootV2193, 700);
   setInterval(wireTabeerResultActionsV2193, 1800);
+})();
+</script>
+
+
+<script id="arBlueV2198MasterJS">
+(function() {
+  var VAULT_KEY = 'ALRAQI_BLUE_TASBEEH_VAULT_V2198';
+  var LAST_SCR_KEY = 'ALRAQI_BLUE_LAST_SCR_V2198';
+
+  // 1. English/Roman-Urdu -> Urdu Abjad Transliteration (if not already defined)
+  if (typeof window.alRaqiAutoUrduForAbjad !== 'function') {
+    window.alRaqiAutoUrduForAbjad = function(str) {
+      if (!str) return '';
+      if (/[\u0600-\u06FF]/.test(str)) return str;
+      var s = String(str).toLowerCase().trim();
+      var dig = [['sh','ش'],['kh','خ'],['gh','غ'],['ch','چ'],['th','ت'],['dh','د'],['ph','ف'],['bh','ب'],['aa','ا'],['ee','ی'],['oo','و'],['ai','ی']];
+      dig.forEach(function(p) { s = s.split(p[0]).join(p[1]); });
+      var map = {a:'ا',b:'ب',c:'ک',d:'د',e:'ی',f:'ف',g:'گ',h:'ہ',i:'ی',j:'ج',k:'ک',l:'ل',m:'م',n:'ن',o:'و',p:'پ',q:'ق',r:'ر',s:'س',t:'ت',u:'و',v:'و',w:'و',x:'کس',y:'ی',z:'ز'};
+      return s.replace(/[a-z]/g, function(ch) { return map[ch] || ''; });
+    };
+  }
+
+  // 2. Focus Auto-Scroll above mobile keyboard
+  document.addEventListener('focusin', function(ev) {
+    var t = ev.target;
+    if (!t || !t.tagName) return;
+    var tag = t.tagName.toUpperCase();
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
+      setTimeout(function() {
+        try { t.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch(e) {}
+      }, 220);
+    }
+  });
+
+  // 3. Per-Wazifa Tasbeeh Vault & Quick Target Chips (33 | 100 | 313 | 1000)
+  function getVault() {
+    try { return JSON.parse(localStorage.getItem(VAULT_KEY) || '{}'); } catch(e) { return {}; }
+  }
+  function saveVault(v) {
+    try { localStorage.setItem(VAULT_KEY, JSON.stringify(v)); } catch(e) {}
+  }
+  function getActiveZikrName() {
+    var el = document.getElementById('tActiveTitle');
+    var tx = (el && el.textContent || '').trim();
+    return tx || 'عام ذکر';
+  }
+  function syncVaultFromDom() {
+    var name = getActiveZikrName();
+    var cEl = document.getElementById('tCount');
+    var tgEl = document.getElementById('tTargetLbl');
+    if (!cEl) return;
+    var cnt = parseInt(cEl.textContent || '0', 10) || 0;
+    var tgt = parseInt((tgEl && tgEl.textContent) || '0', 10) || 0;
+    var v = getVault();
+    v[name] = { count: cnt, target: tgt, ts: Date.now() };
+    saveVault(v);
+  }
+
+  // Watch active title changes to swap per-wazifa total cleanly
+  var lastZikr = '';
+  setInterval(function() {
+    var cur = getActiveZikrName();
+    if (cur && cur !== lastZikr) {
+      if (lastZikr) syncVaultFromDom();
+      lastZikr = cur;
+      var v = getVault();
+      if (v[cur]) {
+        var cEl = document.getElementById('tCount');
+        var fsEl = document.getElementById('fsTNum');
+        if (cEl && parseInt(cEl.textContent || '0', 10) === 0 && v[cur].count > 0) {
+          cEl.textContent = String(v[cur].count);
+          if (fsEl) fsEl.textContent = String(v[cur].count);
+        }
+      }
+    } else if (cur) {
+      syncVaultFromDom();
+    }
+  }, 900);
+
+  // Inject Quick Target Chips (33 | 100 | 313 | 1000) inside #scr_tasbeeh .tasbeeh-hero
+  document.addEventListener('DOMContentLoaded', function() {
+    var hero = document.querySelector('#scr_tasbeeh .tasbeeh-hero');
+    if (hero && !document.getElementById('arBlueTasbeehPresetsV2198')) {
+      var row = document.createElement('div');
+      row.id = 'arBlueTasbeehPresetsV2198';
+      row.style.cssText = 'display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px;';
+      [33, 100, 313, 1000].forEach(function(n) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ar-unibtn';
+        b.style.cssText = 'min-height:32px;font-size:0.84rem;font-weight:800;font-family:system-ui,sans-serif !important;';
+        b.textContent = '🎯 ' + n;
+        b.onclick = function() {
+          var tgEl = document.getElementById('tTargetLbl');
+          var tw = document.getElementById('tTargetWrap');
+          var ss = document.getElementById('tStatsStrip');
+          if (tgEl) tgEl.textContent = String(n);
+          if (tw) tw.style.display = 'inline';
+          if (ss) ss.style.display = 'flex';
+          var v = getVault();
+          var nm = getActiveZikrName();
+          v[nm] = v[nm] || { count: 0, target: n };
+          v[nm].target = n;
+          saveVault(v);
+        };
+        row.appendChild(b);
+      });
+      hero.appendChild(row);
+    }
+
+    // 4. Preserve active screen across refresh (except settings)
+    var origOpenScreen = window.openScreen;
+    if (typeof origOpenScreen === 'function') {
+      window.openScreen = function(scr) {
+        try { if (scr) sessionStorage.setItem(LAST_SCR_KEY, scr); } catch(e) {}
+        return origOpenScreen.apply(this, arguments);
+      };
+      setTimeout(function() {
+        try {
+          var last = sessionStorage.getItem(LAST_SCR_KEY);
+          if (last && last !== 'home' && last !== 'settings' && document.getElementById('scr_' + last)) {
+            window.openScreen(last);
+          }
+        } catch(e) {}
+      }, 350);
+    }
+  });
+
+  // 5. Fullscreen Tasbeeh Back Guard (popstate closes #fsT instead of exiting app)
+  window.addEventListener('popstate', function() {
+    var fs = document.getElementById('fsT');
+    if (fs && fs.classList.contains('open')) {
+      fs.classList.remove('open');
+    }
+  });
 })();
 </script>
 
