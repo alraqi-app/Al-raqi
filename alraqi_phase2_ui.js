@@ -119,8 +119,8 @@
       id: 'vec_nazar_bad',
       tp: 'nazar',
       t: 'مجرب نقشِ دفعِ نظرِ بد (دائرہ و خاتمِ حروف)',
-      c: 'نظرِ بد، ٹوک اور بچوں کے رونے کے لیے خالص ویکٹر شکل۔ موم جامہ کر کے گلے میں ڈالیں یا پانی پر دم کر کے پلائیں۔',
-      s: [{ b: 'مجرباتِ عملیات و تعویذات (ویکٹر ایڈیشن)', p: 'خاتمِ نظرِ بد' }],
+      c: 'نظرِ بد، ٹوک اور بچوں کے رونے کے لیے موم جامہ کر کے گلے میں ڈالیں یا پانی پر دم کر کے پلائیں۔',
+      s: [{ b: 'مجرباتِ عملیات و تعویذات', p: 'خاتمِ نظرِ بد' }],
       svg: `<svg viewBox="0 0 220 220" width="210" height="210" xmlns="http://www.w3.org/2000/svg" style="background:#fff;">
         <rect x="8" y="8" width="204" height="204" fill="none" stroke="#0f172a" stroke-width="3"/>
         <circle cx="110" cy="110" r="82" fill="none" stroke="#0f172a" stroke-width="2.2"/>
@@ -136,8 +136,8 @@
       id: 'vec_sardard',
       tp: 'sardard',
       t: 'مجرب نقشِ دردِ سر و شقیقہ (مثلثی خاتمِ شفاء)',
-      c: 'آدھے سر کے درد (شقیقہ) اور دائمی سر درد کے لیے صاف ویکٹر شکل۔ پیشانی پر باندھیں یا کاغذ پر لکھ کر پاس رکھیں۔',
-      s: [{ b: 'تحفۃ العاملین / مجرباتِ شفاء (ویکٹر ایڈیشن)', p: 'دردِ سر' }],
+      c: 'آدھے سر کے درد (شقیقہ) اور دائمی سر درد کے لیے پیشانی پر باندھیں یا کاغذ پر لکھ کر پاس رکھیں۔',
+      s: [{ b: 'تحفۃ العاملین / مجرباتِ شفاء', p: 'دردِ سر' }],
       svg: `<svg viewBox="0 0 220 220" width="210" height="210" xmlns="http://www.w3.org/2000/svg" style="background:#fff;">
         <rect x="10" y="10" width="200" height="200" fill="none" stroke="#0f172a" stroke-width="2.8"/>
         <line x1="10" y1="110" x2="210" y2="110" stroke="#0f172a" stroke-width="1.8"/>
@@ -155,7 +155,7 @@
       tp: 'jinnat',
       t: 'مجرب نقشِ حصارِ جنات و آسیب (ہشت پہلو دائرہ)',
       c: 'جنات، آسیب اور رات کے ڈر سے حفاظت کے لیے ہشت پہلو حصارِ قرآنی۔ گلے میں پہنیں یا کمرے میں آویزاں کریں۔',
-      s: [{ b: 'مجموعۂ اعمالِ رحمانی / مجربات (ویکٹر ایڈیشن)', p: 'حصارِ آسیب' }],
+      s: [{ b: 'مجموعۂ اعمالِ رحمانی / مجربات', p: 'حصارِ آسیب' }],
       svg: `<svg viewBox="0 0 220 220" width="210" height="210" xmlns="http://www.w3.org/2000/svg" style="background:#fff;">
         <rect x="26" y="26" width="168" height="168" fill="none" stroke="#0f172a" stroke-width="2.2"/>
         <rect x="26" y="26" width="168" height="168" transform="rotate(45 110 110)" fill="none" stroke="#0f172a" stroke-width="2.2"/>
@@ -246,7 +246,7 @@
       .ar-lib-search-row { display:flex; gap:6px; margin-bottom:8px; align-items:center; }
       .ar-lib-search-row input { flex:1; padding:9px 11px; border:1.5px solid #cbd5e1; border-radius:9px; font-family:inherit; font-size:16px !important; background:#fff; }
       .ar-lib-chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
-      .ar-lib-chip { padding:5px 10px; border-radius:999px; border:1px solid #cbd5e1; background:#f8fafc; color:#0f172a; font-family:inherit; font-size:0.8rem; font-weight:600; cursor:pointer; white-space:nowrap; }
+      .ar-lib-chip { padding:6px 11px; min-height:36px; border-radius:10px; border:1.5px solid #cbd5e1; background:#f8fafc; color:#0f172a; font-family:inherit; font-size:0.82rem; font-weight:700; cursor:pointer; white-space:nowrap; display:inline-flex; align-items:center; justify-content:center; }
       .ar-lib-chip.active { background:#0b4f3a; color:#fff; border-color:#0b4f3a; }
       .ar-lib-chip.hot { border-color:#f59e0b; background:#fffbeb; color:#92400e; }
       .ar-lib-chip.hot.active { background:#b45309; color:#fff; border-color:#b45309; }
@@ -608,18 +608,7 @@
       mountUnifiedLibrary('wazaif', wHost);
     }
 
-    const upDiv = document.getElementById('nSub_uploaded');
-    if (upDiv && !document.getElementById('arUnifiedNaqshHost')) {
-      ['naqshTopicSearchInp', 'naqshTopicBar', 'naqshFolderList'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.style.display = 'none';
-      });
-      const nHost = document.createElement('div');
-      nHost.id = 'arUnifiedNaqshHost';
-      nHost.className = 'ar-lib-wrap';
-      upDiv.appendChild(nHost);
-      mountUnifiedLibrary('naqsh', nHost);
-    }
+    /* [v2.2.07] #nSub_uploaded stays pure for camera/gallery uploaded Naqsh; 16,216 book Naqsh live inside ✨ مجربات */
   }
 
   function getBlueInputs() {
@@ -820,7 +809,13 @@
       const topic = manifest.topics.find(t => t.k === topicKey);
       if (!topic) return [];
       const shards = isNaqsh ? topic.naqsh_shards : topic.wazaif_shards;
-      const arr = shards.length ? await fetchShardJson('shards/' + shards[0].f) : [];
+      let arr = [];
+      if (shards.length) {
+        const chunks = await Promise.all(
+          shards.map(s => fetchShardJson('shards/' + s.f).catch(() => []))
+        );
+        chunks.forEach(c => { if (Array.isArray(c)) arr = arr.concat(c); });
+      }
       const leg = legacyItems.filter(x => x.tp === topicKey);
       topicCache[topicKey] = [...leg, ...arr];
       return topicCache[topicKey];
@@ -843,7 +838,7 @@
         const cnt = (isNaqsh ? t.naqsh_count : t.wazaif_count) + legCount;
         return `<div class="ar-p2-tile" data-topic="${t.k}">
           <div style="font-weight:800; color:#0b4f3a; font-size:0.88rem;">${t.l}</div>
-          <div style="font-size:0.74rem; color:#475569;">کل: ${toUrduDigits(cnt)}</div>
+          <div style="font-size:0.82rem; color:#0f172a; font-weight:800; font-family:system-ui,-apple-system,sans-serif; margin-top:2px;">کل: <span dir="ltr">${cnt.toLocaleString('en-US')}</span></div>
         </div>`;
       }).join('');
       tilesEl.querySelectorAll('.ar-p2-tile').forEach(el => {
@@ -912,11 +907,11 @@
       if (currentPage > totalPages) currentPage = totalPages;
       const start = (currentPage - 1) * PAGE_SIZE;
       const slice = pool.slice(start, start + PAGE_SIZE);
-      if (countEl) countEl.textContent = `کل نتائج: ${toUrduDigits(total)}`;
+      if (countEl) countEl.innerHTML = `کل نتائج: <b dir="ltr" style="font-family:system-ui,sans-serif;">${total.toLocaleString("en-US")}</b>`;
 
       const backBar = `
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <strong style="color:#0b4f3a; font-size:0.9rem;">${headerTitle || 'تلاش کے نتائج'} (${toUrduDigits(total)})</strong>
+          <strong style="color:#0b4f3a; font-size:0.9rem;">${headerTitle || 'تلاش کے نتائج'} (<span dir="ltr" style="font-family:system-ui,sans-serif;font-weight:900;">${total.toLocaleString("en-US")}</span>)</strong>
           <button type="button" id="arLibBackTiles_${kind}" style="padding:4px 10px; border-radius:7px; border:1px solid #cbd5e1; background:#fff; cursor:pointer; font-family:inherit; font-size:0.8rem;">⬅️ تمام ۱۲ موضوعات</button>
         </div>
       `;
@@ -931,14 +926,17 @@
           return `<div class="ar-p2-card" data-idx="${idx}">
             <div style="font-weight:700; color:#0b4f3a; font-size:0.92rem;">${it.t || it.nt || it.cat || 'عمل'}</div>
             <div style="font-size:0.8rem; color:#475569; margin:3px 0;">${(it.c || '').slice(0, 110)}${(it.c || '').length > 110 ? '...' : ''}</div>
-            <div style="font-size:0.74rem; color:#1e3a8a; font-weight:600;">📖 ${refText}</div>
+            <div style="margin-top:4px;">
+              <button type="button" style="background:#eff6ff; border:1px solid #bfdbfe; color:#1e3a8a; border-radius:7px; padding:2px 8px; font-family:inherit; font-size:0.74rem; font-weight:700; cursor:pointer;" onclick="event.stopPropagation(); var nx=this.nextElementSibling; if(nx) nx.style.display=(nx.style.display==='none'?'block':'none');">📖 حوالہ</button>
+              <div style="display:none; font-size:0.75rem; color:#1e3a8a; margin-top:4px; background:#f8fafc; padding:4px 8px; border-radius:6px; border:1px solid #e2e8f0;">${refText}</div>
+            </div>
           </div>`;
         }).join('');
 
         const pagerHtml = totalPages > 1 ? `
           <div class="ar-lib-pager">
             <button type="button" id="arLibPrev_${kind}" ${currentPage <= 1 ? 'disabled' : ''}>⬅️ پچھلا صفحہ</button>
-            <span style="font-size:0.84rem; font-weight:700; color:#0f172a;">صفحہ ${toUrduDigits(currentPage)} / ${toUrduDigits(totalPages)}</span>
+            <span style="font-size:0.84rem; font-weight:800; color:#0f172a; font-family:system-ui,sans-serif;">صفحہ <span dir="ltr">${currentPage} / ${totalPages}</span></span>
             <button type="button" id="arLibNext_${kind}" ${currentPage >= totalPages ? 'disabled' : ''}>اگلا صفحہ ➡️</button>
           </div>
         ` : '';
@@ -1160,7 +1158,7 @@
     SPECIAL_VECTOR_NAQSH.forEach((v, idx) => {
       cards.push({
         id: 'vec_' + idx,
-        cat: 'خصوصی ہیئت و طلسم',
+        cat: 'مجرب نقوش',
         title: v.t,
         ref: (v.s && v.s[0]) ? `${v.s[0].b}${v.s[0].p ? ' — ص ' + v.s[0].p : ''}` : 'مستند کتابی حوالہ (مکتبۂ الراقی)',
         method: v.c || 'موافق ساعت و طہارت کے ساتھ تحریر کریں۔',
@@ -1218,9 +1216,12 @@
 
     pane.innerHTML = `
       <div style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:10px; margin-bottom:10px;">
-        <div style="font-size:0.9rem; font-weight:800; color:#0b1936; margin-bottom:6px;">✨ مجربات (خصوصی ہیئت کے نقوش مع حوالہ، طریقہ و شرائط)</div>
-        <div style="background:#fffbeb; border:1.5px solid #f59e0b; border-right:4px solid #b45309; border-radius:9px; padding:7px 10px; margin-bottom:8px; font-size:0.80rem; color:#78350f; line-height:1.7;">
-          ⚖️ <b>ایڈمن کی طرف سے اہم شرط و اجازت نامہ:</b> یہاں پر موجود تمام نقوش، تعویذات اور وظائف صرف آپ کی علمی سہولت کے لیے مستند کتابوں سے مرتب کیے گئے ہیں۔ کوئی بھی عمل، وظیفہ یا تعویذ اپنے <b>استاد کی اجازت</b> کے ساتھ استعمال کریں؛ بے اجازت یا ناجائز استعمال کی ذمہ داری خود عامل پر ہوگی۔
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:7px;">
+          <div style="font-size:0.92rem; font-weight:800; color:#0b1936;">✨ مجربات (مجرب نقوش اور مستند کتابی خزانہ)</div>
+          <button type="button" id="arToggleBookNaqshBtnV2207" class="ar-lib-chip hot" style="font-size:0.78rem;">📚 کتابی نقوش (<span dir="ltr" style="font-family:system-ui,sans-serif;font-weight:900;">16,216</span>)</button>
+        </div>
+        <div id="arBookNaqshDrawerV2207" style="display:none; background:#fff; border:1.5px solid #d4af37; border-radius:11px; padding:10px; margin-bottom:9px;">
+          <div id="arUnifiedNaqshHost" class="ar-lib-wrap"></div>
         </div>
         <input type="text" id="arMujarrabSearchV2202" value="${q.replace(/"/g, '&quot;')}" placeholder="مجرب نقش، مرض یا مقصد تلاش کریں..." style="width:100%; margin-bottom:7px;">
         <div style="display:flex; flex-wrap:wrap; gap:5px;">
@@ -1230,14 +1231,15 @@
       <div style="display:flex; flex-direction:column; gap:9px;">
         ${filtered.map(c => `
           <div style="background:#ffffff; border:1.5px solid #cbd5e1; border-right:4px solid #b45309; border-radius:11px; padding:10px 12px;">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:5px;">
-              <b style="color:#0b1936; font-size:0.95rem;">${c.title}</b>
-              <span style="background:#fef3c7; color:#92400e; font-size:0.74rem; font-weight:800; padding:2px 8px; border-radius:999px; white-space:nowrap;">${c.cat}</span>
+            <div style="margin-bottom:6px; text-align:center;">
+              <b style="color:#0b1936; font-size:0.98rem;">${c.title}</b>
             </div>
             ${c.svg || c.renderHtml ? `<div style="text-align:center; margin:8px 0; overflow-x:auto;">${c.svg || c.renderHtml}</div>` : ''}
-            <div style="font-size:0.82rem; color:#065f46; font-weight:700; margin-bottom:4px;">📖 <b>حوالہ:</b> ${c.ref}</div>
-            <div style="font-size:0.84rem; color:#1e293b; line-height:1.75; margin-bottom:4px;">🛠️ <b>طریقہِ استعمال:</b> ${c.method}</div>
-            <div style="font-size:0.80rem; color:#991b1b; background:#fef2f2; border:1px solid #fecaca; border-radius:7px; padding:5px 8px; margin-bottom:7px;">⚠️ <b>مختصر شرائط:</b> ${c.cond}</div>
+            <div style="font-size:0.84rem; color:#1e293b; line-height:1.75; margin-bottom:7px;">🛠️ <b>طریقہِ استعمال:</b> ${c.method}</div>
+            <div style="margin-bottom:7px;">
+              <button type="button" style="background:#eff6ff; border:1px solid #bfdbfe; color:#1e3a8a; border-radius:7px; padding:3px 9px; font-family:inherit; font-size:0.76rem; font-weight:700; cursor:pointer;" onclick="var nx=this.nextElementSibling; if(nx) nx.style.display=(nx.style.display==='none'?'block':'none');">📖 حوالہ</button>
+              <div style="display:none; font-size:0.78rem; color:#065f46; font-weight:700; margin-top:4px; background:#f8fafc; padding:5px 8px; border-radius:7px; border:1px solid #e2e8f0;">${c.ref}</div>
+            </div>
             <div style="display:flex; flex-wrap:wrap; gap:6px;">
               ${c.seed ? `<button type="button" class="ar-unibtn active" style="flex:1; min-height:34px !important; font-size:0.80rem !important;" onclick="window.sendToZulKitabatV34 && window.sendToZulKitabatV34('${c.seed.replace(/'/g, '')}', '${c.title.replace(/'/g, '')}')">✍️ ذوالکتابت بنائیں</button>` : ''}
               <button type="button" class="ar-unibtn" style="flex:1; min-height:34px !important; font-size:0.80rem !important;" onclick="if(window.attachWazifaToReport){ window.attachWazifaToReport('${c.title.replace(/'/g, '')}: ${c.method.replace(/'/g, '').slice(0, 120)}'); if(window.showToast) window.showToast('✅ رپورٹ کارڈ میں شامل ہو گیا'); }">📋 رپورٹ کارڈ</button>
@@ -1246,6 +1248,19 @@
         `).join('') || '<div style="text-align:center; padding:14px; color:#64748b;">کوئی متعلقہ مجرب نقش نہیں ملا۔</div>'}
       </div>
     `;
+    const bkBtn = document.getElementById('arToggleBookNaqshBtnV2207');
+    const bkDrw = document.getElementById('arBookNaqshDrawerV2207');
+    const bkHost = document.getElementById('arUnifiedNaqshHost');
+    if (bkBtn && bkDrw && bkHost) {
+      bkBtn.onclick = () => {
+        const open = bkDrw.style.display === 'none';
+        bkDrw.style.display = open ? 'block' : 'none';
+        if (open && !bkHost.dataset.mounted) {
+          bkHost.dataset.mounted = '1';
+          mountUnifiedLibrary('naqsh', bkHost);
+        }
+      };
+    }
 
     const sInp = document.getElementById('arMujarrabSearchV2202');
     if (sInp) {
@@ -1277,9 +1292,6 @@
           <span style="font-size:0.82rem; font-weight:800; color:#1e3a8a;">کھولیں / بند کریں ▼</span>
         </div>
         <div id="arQawaidBodyV2202" style="display:block; margin-top:9px;">
-          <div style="background:#fffbeb; border:1.5px solid #f59e0b; border-right:4px solid #b45309; border-radius:9px; padding:8px 10px; margin-bottom:8px; font-size:0.82rem; color:#78350f; line-height:1.75;">
-            ⚖️ <b>ایڈمن کی طرف سے اہم ہدایت و شرط:</b> یہاں پر درج تمام علمی خزانہ، نقوش، تعویذات اور وظائف محض آپ کی سہولت اور مستند حوالوں کی حفاظت کے لیے مرتب کیے گئے ہیں۔ ہر عمل، وظیفہ یا تعویذ صرف اپنے <b>استادِ محترم کی اجازت</b> اور شرعی حدود کے اندر رہ کر استعمال کریں۔
-          </div>
           <div style="font-size:0.80rem; color:#475569; margin-bottom:8px;">مآخذ: <b>قواعدِ عملیات</b>، <b>عاملِ کامل (ج ۱ و ۲)</b> اور <b>الساعات</b> (مصنف: کاش البرنیؒ) — صرف مستند علمی نکات مع حوالہ، کاپی رائٹ سے محفوظ خلاصہ:</div>
           <div style="display:flex; flex-direction:column; gap:7px;">
             ${precautions.map(p => `

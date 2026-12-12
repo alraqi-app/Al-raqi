@@ -2742,14 +2742,17 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
               <select id="arBlueQuranSurahSelV2199" onchange="window.onBlueQuranSurahChangeV2199 && window.onBlueQuranSurahChangeV2199(this.value)" style="background:#fff;"></select>
             </div>
             <div style="display:flex; gap:6px; align-items:center; margin-bottom:7px;">
-              <button type="button" class="ar-unibtn" style="flex:1; min-height:38px;" onclick="window.stepBlueQuranPageV2199 && window.stepBlueQuranPageV2199(-1)">◀ پچھلا صفحہ</button>
+              <button type="button" class="ar-unibtn" style="flex:1; min-height:38px;" onclick="window.stepBlueQuranPageV2199 && window.stepBlueQuranPageV2199(-1)">پچھلا صفحہ ▶</button>
               <button type="button" class="ar-unibtn active" style="flex:1; min-height:38px;" onclick="window.openBlueQuranPageV2199 && window.openBlueQuranPageV2199()">📖 مصحف کھولیں</button>
-              <button type="button" class="ar-unibtn" style="flex:1; min-height:38px;" onclick="window.stepBlueQuranPageV2199 && window.stepBlueQuranPageV2199(1)">اگلا صفحہ ▶</button>
+              <button type="button" class="ar-unibtn" style="flex:1; min-height:38px;" onclick="window.stepBlueQuranPageV2199 && window.stepBlueQuranPageV2199(1)">◀ اگلا صفحہ</button>
             </div>
             <div id="arBlueQuranMushafViewV2199" style="display:none; background:#fffdf5; border:2px solid #d4af37; border-radius:10px; padding:12px;">
-              <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px dashed #cbd5e1; padding-bottom:6px; margin-bottom:8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; border-bottom:1px dashed #cbd5e1; padding-bottom:6px; margin-bottom:8px;">
                 <b id="arBlueQuranMushafTitleV2199" style="color:#065f46; font-size:1.05rem;"></b>
-                <button type="button" class="btn-outline" style="padding:3px 9px; font-size:0.8rem;" onclick="document.getElementById('arBlueQuranMushafViewV2199').style.display='none'">بند کریں</button>
+                <div style="display:flex; gap:5px; align-items:center;">
+                  <button type="button" class="btn-outline" style="padding:3px 9px; font-size:0.8rem; border-color:#065f46; color:#065f46; font-weight:800;" onclick="window.openMushafFullscreenV2207 && window.openMushafFullscreenV2207()">⛶ مکمل اسکرین</button>
+                  <button type="button" class="btn-outline" style="padding:3px 9px; font-size:0.8rem;" onclick="document.getElementById('arBlueQuranMushafViewV2199').style.display='none'">بند کریں</button>
+                </div>
               </div>
               <div id="arBlueQuranMushafBodyV2199" class="ar-arabic-text" style="font-family:'IndoPakQuranMushaf','Amiri',serif; font-size:1.52rem; line-height:2.35; text-align:justify; direction:rtl; color:#0f172a;"></div>
             </div>
@@ -2800,23 +2803,30 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
 
       <!-- فولڈر ۴: نقوش (صرف مختصر عنوانات، ایک سطری بٹن، متصل لکیروں والا جدول) -->
       <div id="fpane_naqsh" class="folder-pane card">
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
-          <button type="button" class="btn-sm" id="nModeUpBtn" onclick="switchNaqshSubMode('uploaded')">اپلوڈ کردہ نقوش</button>
+        <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:6px; margin-bottom:10px;">
+          <button type="button" class="btn-sm" id="nModeUpBtn" onclick="switchNaqshSubMode('uploaded')">📷 نقش اپ لوڈ</button>
           <button type="button" class="btn-outline" id="nModeSoftBtn" onclick="switchNaqshSubMode('soft')">اوفاقی نقوش</button>
         </div>
         <div id="nSub_uploaded">
-          <input type="text" id="naqshTopicSearchInp" placeholder="مقصد یا موضوع تلاش کریں (مثلاً: حُب، جادو، بندش، نظرِ بد، رزق، شفاء، نفرت)..." oninput="renderNaqshFolder()" style="margin-bottom:8px;">
-          <div id="naqshTopicBar" class="ar-eq-grid-4" style="margin-bottom:10px;">
-            <button type="button" class="ar-unibtn active" data-ntopic="all" onclick="setNaqshTopic('all')">سب نقوش</button>
-            <button type="button" class="ar-unibtn" data-ntopic="حب" onclick="setNaqshTopic('حب')">حُب و تسخیر</button>
-            <button type="button" class="ar-unibtn" data-ntopic="جادو" onclick="setNaqshTopic('جادو')">جادو و سحر</button>
-            <button type="button" class="ar-unibtn" data-ntopic="بندش" onclick="setNaqshTopic('بندش')">بندش</button>
-            <button type="button" class="ar-unibtn" data-ntopic="نظر" onclick="setNaqshTopic('نظر')">نظرِ بد</button>
-            <button type="button" class="ar-unibtn" data-ntopic="رزق" onclick="setNaqshTopic('رزق')">رزق و کاروبار</button>
-            <button type="button" class="ar-unibtn" data-ntopic="شفاء" onclick="setNaqshTopic('شفاء')">شفاء و اولاد</button>
-            <button type="button" class="ar-unibtn" data-ntopic="نفرت" onclick="setNaqshTopic('نفرت')">نفرت و عداوت</button>
+          <div id="arNaqshUploaderBoxV2207" style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:11px; margin-bottom:10px;">
+            <div style="font-weight:900; color:#0b1936; font-size:0.95rem; margin-bottom:6px;">📷 نیا نقش اپلوڈ / اسکین کریں</div>
+            <div style="font-size:0.80rem; color:#475569; margin-bottom:8px; line-height:1.65;">کسی بھی کتاب یا کاغذ سے نقش کی تصویر کھینچیں یا گیلری سے منتخب کریں۔ محفوظ کرنے پر یہ آپ کی لائبریری کے ساتھ بیک اینڈ (ڈرائیو / شیٹ) پر بھی محفوظ ہوگا۔</div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+              <label for="arNaqshUploadFileV2207" class="ar-unibtn active" style="flex:1; min-height:38px; display:flex; align-items:center; justify-content:center; cursor:pointer; text-align:center;">📸 تصویر کھینچیں / گیلری سے چنیں</label>
+              <input type="file" id="arNaqshUploadFileV2207" accept="image/*" capture="environment" style="display:none;" onchange="window.onNaqshUploadFileChangeV2207 && window.onNaqshUploadFileChangeV2207(this)">
+            </div>
+            <div id="arNaqshUploadPreviewWrapV2207" style="display:none; text-align:center; margin-bottom:8px; background:#fff; border:1px dashed #94a3b8; border-radius:9px; padding:8px;">
+              <img id="arNaqshUploadPreviewImgV2207" src="" alt="منتخب نقش" style="max-width:100%; max-height:220px; border-radius:6px;">
+            </div>
+            <input type="text" id="arNaqshUploadTitleV2207" placeholder="نقش کا عنوان یا مقصد (مثلاً: نقشِ شفاء / حب / بندش)..." style="margin-bottom:6px;">
+            <textarea id="arNaqshUploadNoteV2207" rows="2" placeholder="طریقہِ استعمال یا کتاب کا حوالہ (اختیاری)..." style="width:100%; margin-bottom:8px;"></textarea>
+            <button type="button" id="arNaqshUploadSaveBtnV2207" class="ar-unibtn active" style="width:100%; min-height:40px; font-weight:900;" onclick="window.saveUploadedNaqshV2207 && window.saveUploadedNaqshV2207()">💾 نقش محفوظ و اپلوڈ کریں</button>
           </div>
-          <div id="naqshFolderList" style="display:flex; flex-direction:column; gap:7px;"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;">
+            <b style="color:#065f46; font-size:0.9rem;">📂 محفوظ و اپلوڈ کردہ نقوش</b>
+            <button type="button" class="btn-outline" style="padding:3px 9px; font-size:0.76rem;" onclick="window.syncUploadedNaqshFromCloudV2207 && window.syncUploadedNaqshFromCloudV2207(true)">🔄 ریفریش</button>
+          </div>
+          <div id="arUploadedNaqshListV2207" style="display:flex; flex-direction:column; gap:8px;"></div>
         </div>
         <div id="nSub_soft" style="display:none;">
           <div style="background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:10px; margin-bottom:10px;">
@@ -3072,6 +3082,14 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
         <div style="font-size:0.84rem; color:#bae6fd;">اس وقت کی لائیو ساعت</div>
         <h3 id="offLiveSaatTitle" style="color:#fef08a; border:none; margin:0; padding:0;">—</h3>
         <div id="offLiveSaatSub" style="font-size:0.86rem; color:#e2e8f0;">—</div>
+      </div>
+      <div class="card" style="padding:8px 11px; margin-bottom:8px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px;">
+        <div style="display:flex; flex-wrap:wrap; gap:6px; font-size:0.78rem; font-weight:800;">
+          <span style="background:#dcfce7; color:#166534; border:1px solid #86efac; border-radius:999px; padding:2px 8px;">🟢 سعد (مبارک)</span>
+          <span style="background:#fef9c3; color:#854d0e; border:1px solid #fde047; border-radius:999px; padding:2px 8px;">🟡 ممتزج (معتدل)</span>
+          <span style="background:#fee2e2; color:#991b1b; border:1px solid #fca5a5; border-radius:999px; padding:2px 8px;">🔴 نحس (احتیاط)</span>
+        </div>
+        <button type="button" class="btn-outline" style="padding:4px 10px; font-size:0.78rem; font-weight:800; border-color:#b45309; color:#92400e;" onclick="var rh=document.getElementById('v23_rijalCompassHost'); if(rh){ var dt=rh.closest('details'); if(dt)dt.open=true; rh.scrollIntoView({behavior:'smooth',block:'center'}); } else if(window.showToast){ showToast('رجال الغیب کا نقشہ لوڈ ہو رہا ہے...'); }">🧭 لائیو رجال الغیب</button>
       </div>
       <div class="card">
         <h3>☀️ دن کی ۱۲ ساعات</h3>
@@ -4131,7 +4149,7 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
     var file = (packName === 'maktaba') ? 'alraqi_pack_maktaba.js' : 'alraqi_pack_tabeer.js';
     _packPromises[packName] = new Promise(function(resolve) {
       var sc = document.createElement('script');
-      sc.src = './' + file + '?v=2205';
+      sc.src = './' + file + '?v=2206';
       sc.async = true;
       sc.onload = function() { resolve(true); };
       sc.onerror = function() {
@@ -10950,7 +10968,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
         '</details>';
     };
 
-    window.renderRijalCompassV2203(hDay);
+    window._arRijalHDayV2207 = hDay;
   }
 
   
@@ -11258,6 +11276,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
       '</details>';
 
     wrap.appendChild(card);
+    if (typeof window.renderRijalCompassV2203 === 'function') window.renderRijalCompassV2203(hDay);
   }
 
   // ---- 3. PRACTITIONER FEE RECEIPTS (#scr_settings) & ADMIN FEE LEDGER (#scr_admin) ----
@@ -14571,14 +14590,19 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
   function bridgeZulKitabatV54() {
     var origSend = window.sendWazifaToZulkitabatV34 || window.sendToZulKitabatV34;
     var unifiedSend = function(arabicText, titleText) {
-      if (typeof window.openScreen === 'function') window.openScreen('folders');
-      if (typeof window.openFolderTab === 'function') {
-        try { window.openFolderTab('naqsh'); } catch (e) {}
+      var cleanTxt = String(arabicText || '').replace(/ﷺ/g, '').replace(/\s+/g, ' ').trim();
+      var scrF = document.getElementById('scr_folders');
+      var paneN = document.getElementById('fpane_naqsh');
+      var alreadyInNaqsh = !!(scrF && scrF.classList.contains('active') && paneN && paneN.classList.contains('active'));
+      if (!alreadyInNaqsh) {
+        if (typeof window.openScreen === 'function') window.openScreen('folders');
+        if (typeof window.openFolderTab === 'function') {
+          try { window.openFolderTab('naqsh'); } catch (e) {}
+        }
       }
       if (typeof origSend === 'function') {
-        try { origSend(arabicText, titleText); } catch (e) {}
+        try { origSend(cleanTxt, titleText); } catch (e) {}
       }
-      // Also populate any Zul-Kitabat / Naqsh text input & auto-trigger generation
       setTimeout(function() {
         ensureAzkarSelectorInNaqshV54();
         populateAzkarDropdownV54();
@@ -14586,9 +14610,13 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
           try { window.switchNaqshSubMode('zul'); } catch (e) {}
         }
         var inp = document.getElementById('zulDirectInputV34') || document.getElementById('naqshSoftInput');
-        if (inp && arabicText) {
-          inp.value = arabicText;
+        if (inp && cleanTxt) {
+          inp.value = cleanTxt;
           inp.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        var prev = document.getElementById('zulDirectPreviewV34') || document.getElementById('nSub_zul');
+        if (prev && typeof prev.scrollIntoView === 'function') {
+          prev.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
         if (typeof window.renderDedicatedZulkitabatV34 === 'function') {
           try { window.renderDedicatedZulkitabatV34(); } catch (e) {}
@@ -14940,7 +14968,8 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
       var strip = document.createElement('div');
       strip.id = 'arBlueCompanionIntroV2155';
       strip.className = 'ar-companion-strip-v2155';
-      strip.innerHTML = '🌿 <b>مریضوں / سائلین کے لیے:</b> اپنے سائلین کو <a href="https://alraqi-app.github.io/" target="_blank" rel="noopener">الراقی شفاء (گرین ایپ)</a> کا لنک اور اپنا معالج کوڈ دیں تاکہ وہ براہِ راست آپ سے جُڑ سکیں۔';
+      strip.style.cssText = 'line-height:2.15 !important; padding:10px 12px !important; text-decoration:none !important;';
+      strip.innerHTML = '🌿 <b>مریضوں / سائلین کے لیے:</b> اپنے سائلین کو <a href="https://alraqi-app.github.io/" target="_blank" rel="noopener" style="text-decoration:none !important; border-bottom:1px dotted #065f46; color:#065f46; font-weight:800;">الراقی شفاء (گرین ایپ)</a> کا لنک اور اپنا معالج کوڈ دیں تاکہ وہ براہِ راست آپ سے جڑ سکیں۔';
       homeWrap.appendChild(strip);
     }
     // Add Unified Admin Inbox button inside Settings/Admin area when admin
@@ -15865,15 +15894,22 @@ if (window._arUserNavigatedV2199) return;
     var effDow = dt.getDay();
     if (isToday && nowM < sr) effDow = (effDow + 6) % 7;
     var si = ds[effDow], dh = '', nh = '', live = pl[si], livePeriod = 'دن';
+    var qStyle = function(q) {
+      if (q.indexOf('نحس') !== -1) return { bg: '#fef2f2', fg: '#991b1b' };
+      if (q.indexOf('ممتزج') !== -1) return { bg: '#fefce8', fg: '#854d0e' };
+      return { bg: '#f0fdf4', fg: '#166534' };
+    };
     for (var i = 0; i < 12; i++) {
       var p = pl[(si + i) % 7], a = sr + i * dLen, b = sr + (i + 1) * dLen, cur = isToday && (nowM >= a && nowM < b);
       if (cur) { live = p; livePeriod = 'دن'; }
-      dh += '<tr class="' + (cur ? 'saat-row-now' : '') + '"><td>' + (i + 1) + '</td><td><b>' + p[0] + '</b></td><td>' + p[1] + '</td><td dir="ltr">' + fmt(a) + ' - ' + fmt(b) + '</td></tr>';
+      var qs = qStyle(p[1]);
+      dh += '<tr class="' + (cur ? 'saat-row-now' : '') + '" data-qbg="' + qs.bg + '" style="background:' + qs.bg + ';"><td>' + (i + 1) + '</td><td><b>' + p[0] + '</b></td><td style="color:' + qs.fg + '; font-weight:800;">' + p[1] + '</td><td dir="ltr">' + fmt(a) + ' - ' + fmt(b) + '</td></tr>';
     }
     for (var j = 0; j < 12; j++) {
       var p2 = pl[(si + 12 + j) % 7], a2 = ss + j * nLen, b2 = ss + (j + 1) * nLen, nNow = (nowM < sr) ? (nowM + 1440) : nowM, cur2 = isToday && (nNow >= a2 && nNow < b2);
       if (cur2) { live = p2; livePeriod = 'رات'; }
-      nh += '<tr class="' + (cur2 ? 'saat-row-now' : '') + '"><td>' + (j + 1) + '</td><td><b>' + p2[0] + '</b></td><td>' + p2[1] + '</td><td dir="ltr">' + fmt(a2) + ' - ' + fmt(b2) + '</td></tr>';
+      var qs2 = qStyle(p2[1]);
+      nh += '<tr class="' + (cur2 ? 'saat-row-now' : '') + '" data-qbg="' + qs2.bg + '" style="background:' + qs2.bg + ';"><td>' + (j + 1) + '</td><td><b>' + p2[0] + '</b></td><td style="color:' + qs2.fg + '; font-weight:800;">' + p2[1] + '</td><td dir="ltr">' + fmt(a2) + ' - ' + fmt(b2) + '</td></tr>';
     }
     var dBody = document.getElementById('offDaySaatBody'), nBody = document.getElementById('offNightSaatBody');
     if (dBody) dBody.innerHTML = dh;
@@ -17265,7 +17301,7 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
     try { cases = JSON.parse(localStorage.getItem('alraqi_offline_test_cases_v2') || '[]'); } catch(e){}
     var last = cases && cases[0];
     var saatTxt = (window._arLastLiveSaatV2193 && window._arLastLiveSaatV2193.planetUrdu)
-      ? ('ساعتِ ' + window._arLastLiveSaatV2193.planetUrdu + ' (' + window._arLastLiveSaatV2193.quality + ')')
+      ? ('اس وقت: ساعتِ ' + window._arLastLiveSaatV2193.planetUrdu + ' (' + window._arLastLiveSaatV2193.quality + ')')
       : 'ساعت دیکھیں';
     strip.innerHTML =
       (last ? '<button type="button" onclick="openScreen(\'report\')" style="background:#fff; border:1px solid #93c5fd; color:#1e3a8a; border-radius:8px; padding:3px 9px; font-weight:800; cursor:pointer; font-family:inherit; font-size:0.76rem;">📂 آخری کیس: ' + esc(last.name) + ' (' + esc(last.code || '') + ')</button>' : '<span style="color:#475569;">✨ نیا کیس شروع کرنے کے لیے تشخیص فارم کھولیں</span>') +
@@ -17371,24 +17407,7 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
       window.onQuranPickerSurahChange._v2193Wrapped = true;
     }
 
-    var wInp = document.getElementById('wazaifUnifiedSearch');
-    if (wInp && !document.getElementById('arWazaifTopicBarV2193')) {
-      var tbar = document.createElement('div');
-      tbar.id = 'arWazaifTopicBarV2193';
-      tbar.style.cssText = 'display:flex; gap:5px; flex-wrap:wrap; margin-bottom:8px;';
-      var topics = [
-        { lbl: 'سب', q: '' },
-        { lbl: '🛡️ حفاظت و سحر', q: 'سحر' },
-        { lbl: '👻 آسیب و جنات', q: 'آسیب' },
-        { lbl: '💰 رزق و برکت', q: 'رزق' },
-        { lbl: '💍 رشتہ و شادی', q: 'شادی' },
-        { lbl: '🩺 شفاء و صحت', q: 'شفاء' }
-      ];
-      tbar.innerHTML = topics.map(function(tp) {
-        return '<button type="button" class="ar-unibtn" style="width:100%; min-height:36px; padding:4px 6px; font-size:0.8rem; white-space:nowrap;" onclick="var i=document.getElementById(\'wazaifUnifiedSearch\'); if(i){i.value=\'' + tp.q + '\'; if(window.renderUnifiedWazaifList)renderUnifiedWazaifList();}">' + tp.lbl + '</button>';
-      }).join('');
-      wInp.parentNode.insertBefore(tbar, wInp.nextSibling);
-    }
+    /* [v2.2.07] Legacy 6-button bar removed in favor of Unified Library chips */
   }
 
   /* 5. Report Card: WhatsApp Copy Summary + Previous Visits Timeline */
@@ -17459,7 +17478,7 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
     }
   }
 
-  /* 7. Saaat: Purpose Filter Highlight */
+  /* 7. Saaat: Purpose Filter Highlight + Live Matching Hours Summary */
   function wireSaaatPurposeV2193() {
     var scr = document.getElementById('scr_saaat');
     if (!scr || document.getElementById('arSaatPurposeSelV2193')) return;
@@ -17467,19 +17486,83 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
     if (!citySel) return;
     var sel = document.createElement('select');
     sel.id = 'arSaatPurposeSelV2193';
-    sel.style.cssText = 'width:100% !important; flex:1 1 100%;';
-    sel.innerHTML = '<option value="">ساعتِ عمل فلٹر: تمام ساعات</option><option value="مشتری|زہرہ">محبت، رشتہ و برکت</option><option value="شمس|مشتری">دفعِ سحر و حفاظت</option><option value="عطارد|قمر">علم، استخارہ و سفر</option>';
-    sel.onchange = function() {
+    sel.style.cssText = 'width:100% !important; flex:1 1 100%; border:1.5px solid #1e3a8a; font-weight:700;';
+    sel.innerHTML =
+      '<option value="">⏰ ساعتِ عمل فلٹر: تمام ساعات</option>' +
+      '<option value="مشتری|زہرہ">💖 محبت، رشتہ، شادی و برکتِ رزق (مشتری / زہرہ)</option>' +
+      '<option value="شمس|مشتری">🛡️ دفعِ سحر، حفاظت، عزت و حکام (شمس / مشتری)</option>' +
+      '<option value="عطارد|قمر">📖 علم، امتحان، استخارہ، تحریر و سفر (عطارد / قمر)</option>' +
+      '<option value="مریخ|زحل">⚔️ بندشِ شر، ردِ سحر و سخت دفاع (مریخ / زحل)</option>';
+
+    var resBox = document.createElement('div');
+    resBox.id = 'arSaatPurposeResultV2205';
+    resBox.style.cssText = 'display:none; width:100%; flex:1 1 100%; background:#f0fdf4; border:1.5px solid #10b981; border-radius:10px; padding:9px 11px; margin-top:4px; font-size:0.83rem; line-height:1.75; color:#064e3b;';
+
+    var ADVICE_MAP = {
+      'مشتری|زہرہ': 'یہ ساعات محبت، صلح، نکاح، کشائشِ رزق اور خیر کے تمام جمالی اعمال کے لیے نہایت موزوں ہیں۔',
+      'شمس|مشتری': 'یہ ساعات دفعِ سحر، حفاظت، حکام سے ملاقات، عزت و ترقی اور روحانی فتوحات کے لیے بہترین ہیں۔',
+      'عطارد|قمر': 'یہ ساعات تعویذات و نقوش کی کتابت، حصولِ علم، امتحان، استخارہ اور سفر کے لیے مناسب ہیں۔',
+      'مریخ|زحل': 'یہ ساعات صرف سخت دفاع، ردِ سحر، بندشِ شر اور جلالی حفاظت کے اعمال کے لیے ہیں (نرم/محبت کے کاموں سے پرہیز کریں)۔'
+    };
+
+    window.applySaaatPurposeFilterV2205 = function() {
       var val = sel.value;
       var keys = val ? val.split('|') : [];
-      Array.prototype.forEach.call(scr.querySelectorAll('#offDaySaatBody tr, #offNightSaatBody tr'), function(tr) {
-        if (!keys.length) { tr.style.background = ''; return; }
+      var dayMatches = [], nightMatches = [];
+
+      Array.prototype.forEach.call(scr.querySelectorAll('#offDaySaatBody tr'), function(tr) {
+        if (!keys.length) { tr.style.background = tr.getAttribute('data-qbg') || ''; tr.style.opacity = ''; tr.style.fontWeight = ''; return; }
         var txt = tr.textContent || '';
         var match = keys.some(function(k){ return txt.indexOf(k) !== -1; });
-        tr.style.background = match ? '#ecfdf5' : '';
+        tr.style.background = match ? '#dcfce7' : '';
+        tr.style.opacity = match ? '1' : '0.35';
+        tr.style.fontWeight = match ? '800' : '';
+        if (match) {
+          var tds = tr.querySelectorAll('td');
+          if (tds.length >= 4) dayMatches.push('ساعت ' + tds[0].textContent.trim() + ' (' + tds[1].textContent.trim() + '): <span dir="ltr">' + tds[3].textContent.trim() + '</span>');
+        }
       });
+
+      Array.prototype.forEach.call(scr.querySelectorAll('#offNightSaatBody tr'), function(tr) {
+        if (!keys.length) { tr.style.background = tr.getAttribute('data-qbg') || ''; tr.style.opacity = ''; tr.style.fontWeight = ''; return; }
+        var txt = tr.textContent || '';
+        var match = keys.some(function(k){ return txt.indexOf(k) !== -1; });
+        tr.style.background = match ? '#dcfce7' : '';
+        tr.style.opacity = match ? '1' : '0.35';
+        tr.style.fontWeight = match ? '800' : '';
+        if (match) {
+          var tds = tr.querySelectorAll('td');
+          if (tds.length >= 4) nightMatches.push('ساعت ' + tds[0].textContent.trim() + ' (' + tds[1].textContent.trim() + '): <span dir="ltr">' + tds[3].textContent.trim() + '</span>');
+        }
+      });
+
+      if (!keys.length) {
+        resBox.style.display = 'none';
+        resBox.innerHTML = '';
+        return;
+      }
+
+      var label = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].textContent : '';
+      resBox.style.display = 'block';
+      resBox.innerHTML =
+        '<div style="font-weight:900; color:#065f46; margin-bottom:4px;">✅ ' + label + '</div>' +
+        '<div style="font-size:0.80rem; color:#1e293b; margin-bottom:6px;">' + (ADVICE_MAP[val] || '') + '</div>' +
+        '<div style="margin-bottom:3px;"><b>☀️ دن کی موزوں ساعات:</b> ' + (dayMatches.length ? dayMatches.join(' &nbsp;|&nbsp; ') : 'کوئی نہیں') + '</div>' +
+        '<div><b>🌙 رات کی موزوں ساعات:</b> ' + (nightMatches.length ? nightMatches.join(' &nbsp;|&nbsp; ') : 'کوئی نہیں') + '</div>';
     };
+
+    sel.onchange = window.applySaaatPurposeFilterV2205;
     citySel.parentNode.appendChild(sel);
+    citySel.parentNode.appendChild(resBox);
+    if (typeof window.renderOfflineSaat === 'function' && !window.renderOfflineSaat._purposeWrapped) {
+      var origSaat = window.renderOfflineSaat;
+      window.renderOfflineSaat = function() {
+        var r = origSaat.apply(this, arguments);
+        if (typeof window.applySaaatPurposeFilterV2205 === 'function') window.applySaaatPurposeFilterV2205();
+        return r;
+      };
+      window.renderOfflineSaat._purposeWrapped = true;
+    }
   }
 
   /* 8. Tasbeeh: Haptic Vibration Toggle */
@@ -18028,6 +18111,313 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
 })();
 </script>
 
-  <script src="alraqi_phase2_ui.js?v=2205"></script>
+  <script src="alraqi_phase2_ui.js?v=2206"></script>
+
+<script id="arBlueV2207MasterFixes">
+(function() {
+  'use strict';
+
+  /* === 1. Bulletproof Hardware Back Button Guard (v2.2.07) === */
+  var _lastBackExitTryV2207 = 0;
+  function seedGuardV2207() {
+    try { history.pushState({ arGuardV2207: true }, '', location.href); } catch(e) {}
+  }
+  if (!history.state || !history.state.arGuardV2207) {
+    seedGuardV2207();
+  }
+
+  function closeTopOverlayV2207() {
+    var ids = [
+      'arMushafFsOverlayV2207',
+      'v32_khawasOverlay',
+      'arP2FsOverlay',
+      'arUnifiedItemModal',
+      'arPhase2Modal',
+      'arMuraqabaFsV38',
+      'arHowToUseModalV38',
+      'arAadadBuroojModalV32',
+      'v31_fullSurahReaderOverlay',
+      'mualijRequestsModalV2157',
+      'fsT'
+    ];
+    for (var i = 0; i < ids.length; i++) {
+      var el = document.getElementById(ids[i]);
+      if (!el) continue;
+      if (ids[i] === 'fsT' || ids[i] === 'arP2FsOverlay' || ids[i] === 'arUnifiedItemModal') {
+        if (el.classList.contains('open')) {
+          el.classList.remove('open', 'clean-shot');
+          return true;
+        }
+      } else if (el.style && el.style.display && el.style.display !== 'none') {
+        el.style.display = 'none';
+        return true;
+      }
+    }
+    return false;
+  }
+
+  window.addEventListener('popstate', function(ev) {
+    if (ev && ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+    if (closeTopOverlayV2207()) {
+      seedGuardV2207();
+      return;
+    }
+    var activeScr = document.querySelector('.screen.active');
+    var curId = activeScr ? activeScr.id.replace(/^scr_/, '') : 'home';
+    if (curId !== 'home') {
+      if (typeof window.goBackOneScreen === 'function') {
+        window.goBackOneScreen();
+      } else if (typeof window.openScreen === 'function') {
+        window.openScreen('home', true);
+      }
+      seedGuardV2207();
+      return;
+    }
+    var now = Date.now();
+    if (now - _lastBackExitTryV2207 > 2000) {
+      _lastBackExitTryV2207 = now;
+      seedGuardV2207();
+      if (typeof window.showToast === 'function') {
+        window.showToast('ایپ بند کرنے کے لیے دوبارہ بیک دبائیں');
+      }
+    }
+  }, true);
+
+  /* === 2. Quran Mushaf Fullscreen Overlay (v2.2.07) === */
+  window.openMushafFullscreenV2207 = function() {
+    var ov = document.getElementById('arMushafFsOverlayV2207');
+    if (!ov) {
+      ov = document.createElement('div');
+      ov.id = 'arMushafFsOverlayV2207';
+      ov.style.cssText = 'display:none; position:fixed; inset:0; z-index:99995; background:#fffdf5; color:#0f172a; flex-direction:column; width:100vw; height:100dvh; overflow:hidden;';
+      ov.innerHTML =
+        '<div id="arMushafFsHdrV2207" style="display:flex; align-items:center; justify-content:space-between; gap:6px; padding:10px 12px; background:linear-gradient(135deg,#0b1936,#1e3a8a); color:#fff; border-bottom:2px solid #d4af37; flex-shrink:0;">' +
+          '<button type="button" onclick="window.closeMushafFullscreenV2207()" style="padding:5px 11px; border-radius:8px; border:1px solid #fde047; background:rgba(255,255,255,0.12); color:#fde047; font-family:inherit; font-weight:800; font-size:0.84rem; cursor:pointer;">✕ بند کریں</button>' +
+          '<b id="arMushafFsTitleV2207" style="font-size:0.94rem; color:#fde047; text-align:center; flex:1;">مصحف</b>' +
+          '<button type="button" id="arMushafFsNightBtnV2207" onclick="window.toggleMushafNightV2207()" style="padding:5px 10px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; color:#0f172a; font-family:inherit; font-weight:800; font-size:0.80rem; cursor:pointer;">🌙 نائٹ</button>' +
+        '</div>' +
+        '<div id="arMushafFsBodyV2207" class="ar-arabic-text" style="flex:1; overflow-y:auto; padding:16px 14px; font-family:\'IndoPakQuranMushaf\',\'Amiri\',serif; font-size:1.68rem; line-height:2.45; text-align:justify; direction:rtl; -webkit-overflow-scrolling:touch;"></div>' +
+        '<div style="display:flex; gap:8px; padding:9px 12px; background:#f8fafc; border-top:1px solid #cbd5e1; flex-shrink:0;">' +
+          '<button type="button" class="ar-unibtn" style="flex:1; min-height:40px;" onclick="window.stepBlueQuranPageV2199 && window.stepBlueQuranPageV2199(-1)">پچھلا صفحہ ▶</button>' +
+          '<button type="button" class="ar-unibtn" style="flex:1; min-height:40px;" onclick="window.stepBlueQuranPageV2199 && window.stepBlueQuranPageV2199(1)">◀ اگلا صفحہ</button>' +
+        '</div>';
+      document.body.appendChild(ov);
+    }
+    window.syncMushafFullscreenV2207();
+    ov.style.display = 'flex';
+  };
+  window.closeMushafFullscreenV2207 = function() {
+    var ov = document.getElementById('arMushafFsOverlayV2207');
+    if (ov) ov.style.display = 'none';
+  };
+  window.toggleMushafNightV2207 = function() {
+    var ov = document.getElementById('arMushafFsOverlayV2207');
+    var bd = document.getElementById('arMushafFsBodyV2207');
+    var btn = document.getElementById('arMushafFsNightBtnV2207');
+    if (!ov || !bd) return;
+    var isNight = ov.dataset.night === '1';
+    ov.dataset.night = isNight ? '0' : '1';
+    ov.style.background = isNight ? '#fffdf5' : '#0f172a';
+    bd.style.color = isNight ? '#0f172a' : '#f8fafc';
+    if (btn) btn.textContent = isNight ? '🌙 نائٹ' : '☀️ ڈے';
+  };
+  window.syncMushafFullscreenV2207 = function() {
+    var ov = document.getElementById('arMushafFsOverlayV2207');
+    if (!ov) return;
+    var tSrc = document.getElementById('arBlueQuranMushafTitleV2199');
+    var bSrc = document.getElementById('arBlueQuranMushafBodyV2199');
+    var tDst = document.getElementById('arMushafFsTitleV2207');
+    var bDst = document.getElementById('arMushafFsBodyV2207');
+    if (tDst && tSrc) tDst.textContent = tSrc.textContent || 'مصحف';
+    if (bDst && bSrc) bDst.innerHTML = bSrc.innerHTML;
+  };
+  var _origOpenQ = window.openBlueQuranPageV2199;
+  if (typeof _origOpenQ === 'function') {
+    window.openBlueQuranPageV2199 = function() {
+      var r = _origOpenQ.apply(this, arguments);
+      setTimeout(window.syncMushafFullscreenV2207, 150);
+      setTimeout(window.syncMushafFullscreenV2207, 900);
+      setTimeout(window.syncMushafFullscreenV2207, 2000);
+      return r;
+    };
+  }
+
+  /* === 3. Pure Uploaded Naqsh + Camera Scan + Drive/Sheet Backend Sync (v2.2.07) === */
+  var UP_KEY = 'ALRAQI_UPLOADED_NAQSH_V2207';
+  var _pendingImgDataV2207 = '';
+
+  function getUploadedNaqshListV2207() {
+    try { return JSON.parse(localStorage.getItem(UP_KEY) || '[]'); } catch(e) { return []; }
+  }
+  function setUploadedNaqshListV2207(arr) {
+    try { localStorage.setItem(UP_KEY, JSON.stringify(arr.slice(0, 60))); } catch(e) {}
+  }
+
+  window.onNaqshUploadFileChangeV2207 = function(inp) {
+    var file = inp && inp.files && inp.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(ev) {
+      var img = new Image();
+      img.onload = function() {
+        var maxD = 1200;
+        var w = img.width, h = img.height;
+        if (w > maxD || h > maxD) {
+          if (w >= h) { h = Math.round(h * maxD / w); w = maxD; }
+          else { w = Math.round(w * maxD / h); h = maxD; }
+        }
+        var c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        var ctx = c.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        _pendingImgDataV2207 = c.toDataURL('image/jpeg', 0.78);
+        var pWrap = document.getElementById('arNaqshUploadPreviewWrapV2207');
+        var pImg = document.getElementById('arNaqshUploadPreviewImgV2207');
+        if (pImg) pImg.src = _pendingImgDataV2207;
+        if (pWrap) pWrap.style.display = 'block';
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  };
+
+  window.saveUploadedNaqshV2207 = function() {
+    var titleEl = document.getElementById('arNaqshUploadTitleV2207');
+    var noteEl = document.getElementById('arNaqshUploadNoteV2207');
+    var title = (titleEl ? titleEl.value : '').trim();
+    var note = (noteEl ? noteEl.value : '').trim();
+    if (!_pendingImgDataV2207) {
+      if (window.showToast) window.showToast('⚠️ پہلے نقش کی تصویر کھینچیں یا منتخب کریں');
+      return;
+    }
+    if (!title) {
+      if (window.showToast) window.showToast('⚠️ براہِ کرم نقش کا عنوان یا مقصد درج کریں');
+      return;
+    }
+    var item = {
+      id: 'upn_' + Date.now(),
+      title: title,
+      note: note || 'ذاتی / کتابی اپلوڈ کردہ نقش',
+      imgData: _pendingImgDataV2207,
+      createdAt: new Date().toISOString().slice(0, 10),
+      mualijCode: localStorage.getItem('alraqi_mualij_code_v2') || 'AL-RAQI',
+      synced: false
+    };
+    var list = getUploadedNaqshListV2207();
+    list.unshift(item);
+    setUploadedNaqshListV2207(list);
+    _pendingImgDataV2207 = '';
+    if (titleEl) titleEl.value = '';
+    if (noteEl) noteEl.value = '';
+    var pWrap = document.getElementById('arNaqshUploadPreviewWrapV2207');
+    if (pWrap) pWrap.style.display = 'none';
+    var fInp = document.getElementById('arNaqshUploadFileV2207');
+    if (fInp) fInp.value = '';
+    window.renderUploadedNaqshListV2207();
+    if (window.showToast) window.showToast('✅ نقش مقامی لائبریری میں محفوظ ہو گیا');
+
+    if (window.APPS_SCRIPT_URL) {
+      fetch(window.APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'saveUploadedNaqsh',
+          id: item.id,
+          title: item.title,
+          note: item.note,
+          imageBase64: item.imgData,
+          mualijCode: item.mualijCode,
+          createdAt: item.createdAt
+        })
+      }).then(function(r){ return r.json(); }).then(function(res){
+        if (res && (res.ok || res.status === 'ok' || res.driveUrl)) {
+          var cur = getUploadedNaqshListV2207();
+          cur.forEach(function(x){ if (x.id === item.id) { x.synced = true; if (res.driveUrl) x.driveUrl = res.driveUrl; } });
+          setUploadedNaqshListV2207(cur);
+          window.renderUploadedNaqshListV2207();
+          if (window.showToast) window.showToast('☁️ نقش بیک اینڈ (ڈرائیو / شیٹ) پر بھی محفوظ ہو گیا');
+        }
+      }).catch(function(){});
+    }
+  };
+
+  window.syncUploadedNaqshFromCloudV2207 = function(showMsg) {
+    if (!window.APPS_SCRIPT_URL) { window.renderUploadedNaqshListV2207(); return; }
+    fetch(window.APPS_SCRIPT_URL + '?action=listUploadedNaqsh')
+      .then(function(r){ return r.json(); })
+      .then(function(res){
+        var cloudItems = (res && Array.isArray(res.items)) ? res.items : (Array.isArray(res) ? res : []);
+        if (cloudItems.length) {
+          var local = getUploadedNaqshListV2207();
+          var seen = {};
+          local.forEach(function(x){ seen[x.id] = true; });
+          cloudItems.forEach(function(ci){
+            if (ci && ci.id && !seen[ci.id]) {
+              local.push({
+                id: ci.id,
+                title: ci.title || 'اپلوڈ کردہ نقش',
+                note: ci.note || '',
+                imgData: ci.imageUrl || ci.driveUrl || ci.imgData || '',
+                driveUrl: ci.driveUrl || '',
+                createdAt: ci.createdAt || '',
+                synced: true
+              });
+            }
+          });
+          setUploadedNaqshListV2207(local);
+        }
+        window.renderUploadedNaqshListV2207();
+        if (showMsg && window.showToast) window.showToast('✅ اپلوڈ کردہ نقوش کی فہرست اپڈیٹ ہو گئی');
+      })
+      .catch(function(){ window.renderUploadedNaqshListV2207(); });
+  };
+
+  window.deleteUploadedNaqshV2207 = function(id) {
+    var list = getUploadedNaqshListV2207().filter(function(x){ return x.id !== id; });
+    setUploadedNaqshListV2207(list);
+    window.renderUploadedNaqshListV2207();
+    if (window.showToast) window.showToast('🗑️ نقش حذف کر دیا گیا');
+  };
+
+  window.printUploadedNaqshV2207 = function(id) {
+    var item = getUploadedNaqshListV2207().find(function(x){ return x.id === id; });
+    if (!item || !item.imgData) return;
+    var w = window.open('', '_blank');
+    if (!w) return;
+    w.document.write('<html dir="rtl"><head><title>' + item.title + '</title></head><body style="text-align:center;font-family:sans-serif;padding:20px;"><h2>' + item.title + '</h2><img src="' + item.imgData + '" style="max-width:95%;max-height:80vh;"><p>' + (item.note || '') + '</p><script>setTimeout(function(){window.print();},400);<\/script></body></html>');
+    w.document.close();
+  };
+
+  window.renderUploadedNaqshListV2207 = function() {
+    var host = document.getElementById('arUploadedNaqshListV2207');
+    if (!host) return;
+    var list = getUploadedNaqshListV2207();
+    if (!list.length) {
+      host.innerHTML = '<div style="text-align:center; padding:16px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:10px; color:#64748b; font-size:0.84rem;">ابھی تک کوئی نقش اپلوڈ نہیں کیا گیا۔ اوپر دیے گئے بٹن سے تصویر کھینچیں یا گیلری سے اپلوڈ کریں۔</div>';
+      return;
+    }
+    host.innerHTML = list.map(function(it) {
+      return '<div style="background:#fff; border:1.5px solid #cbd5e1; border-right:4px solid #065f46; border-radius:11px; padding:10px 12px;">' +
+        '<div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">' +
+          '<b style="color:#0b1936; font-size:0.94rem;">' + it.title + '</b>' +
+          '<span style="font-size:0.72rem; font-weight:800; padding:2px 7px; border-radius:999px; background:' + (it.synced ? '#dcfce7' : '#fef3c7') + '; color:' + (it.synced ? '#166534' : '#92400e') + ';">' + (it.synced ? '☁️ محفوظ شدہ' : '📱 مقامی') + '</span>' +
+        '</div>' +
+        (it.imgData ? '<div style="text-align:center; margin:6px 0;"><img src="' + it.imgData + '" alt="' + it.title + '" style="max-width:100%; max-height:240px; border-radius:8px; border:1px solid #e2e8f0;"></div>' : '') +
+        (it.note ? '<div style="font-size:0.82rem; color:#334155; margin-bottom:7px; line-height:1.7;">🛠️ ' + it.note + '</div>' : '') +
+        '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
+          '<button type="button" class="ar-unibtn" style="flex:1; min-height:34px; font-size:0.78rem;" onclick="window.printUploadedNaqshV2207(\'' + it.id + '\')">🖨️ پرنٹ</button>' +
+          '<button type="button" class="ar-unibtn" style="flex:1; min-height:34px; font-size:0.78rem; color:#991b1b !important; border-color:#fecaca !important;" onclick="window.deleteUploadedNaqshV2207(\'' + it.id + '\')">🗑️ حذف</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  };
+
+  setTimeout(function() {
+    window.renderUploadedNaqshListV2207();
+    window.syncUploadedNaqshFromCloudV2207(false);
+  }, 500);
+})();
+</script>
+
 </body>
 </html>

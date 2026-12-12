@@ -3055,36 +3055,36 @@ window.AL_RAQI_DIGITAL_BOOKS_V23 = {"bk_qawaid": {"title": "قواعدِ عمل�
       key:'آتشی', icon:'🔥', dir:'مشرق', letters:'ا، ہ، ط، م، ف، ش، ذ (اہطمفشذ)', saad:'ا، ہ، ط، م', nahs:'ف، ش، ذ',
       nature:'نورانی، جلالی، گرم و خشک — تیز اثر، جوش، ہمت اور فوری حرکت۔',
       taweez:'آتشی تعویذات آگ میں جلائے جاتے ہیں، آگ کے نیچے دفن کیے جاتے ہیں یا بتی بنا کر چراغ میں جلائے جاتے ہیں۔',
-      muwafiq:'بادی (دوست / موافق — ہوا کے بغیر آگ نہیں جل سکتی) اور ہم عنصر آتشی۔',
-      mutawazin:'خاکی (میمن / مصادق — آتش سینۂ خاک میں امان پاتی ہے)۔',
-      mukhalif:'آبی (دشمن / ناموافق — پانی آگ کو بجھا دیتا ہے)۔',
+      muwafiq:'موافق حروف: بادی (ب، و، ی، ن، ص، ت، ض) اور ہم عنصر آتشی (ا، ہ، ط، م، ف، ش، ذ) — ہوا آگ کو تیز کرتی ہے۔',
+      mutawazin:'متوازن حروف: خاکی (د، ح، ل، ع، ر، خ، غ) — آتش سینۂ خاک میں امان پاتی ہے۔',
+      mukhalif:'مخالف حروف: آبی (ج، ز، ک، س، ق، ث، ظ) — پانی آگ کو بجھا دیتا ہے؛ ان سے پرہیز یا علیحدگی رکھیں۔',
       src:'قواعدِ عملیات (باب چہارم و ششم — کاش البرنی)'
     },
     {
       key:'بادی', icon:'💨', dir:'مغرب', letters:'ب، و، ی، ن، ص، ت، ض (بوینصتض)', saad:'و، ی، ص، ت', nahs:'ب، ن، ض',
       nature:'جلالی، گرم و تر — فتوحات، ترقی، ذہانت، گفتگو، سفر اور تیز پھیلاؤ۔',
       taweez:'بادی تعویذات ہوا میں لٹکائے جاتے ہیں (خیر کے لیے پھل دار درخت انار/شہتوت؛ شر کے لیے کانٹے دار درخت کیکر/نیم)۔',
-      muwafiq:'آتشی (دوست / موافق) اور ہم عنصر بادی۔',
-      mutawazin:'آبی (میمن / مصادق — معتدل توازن)۔',
-      mukhalif:'خاکی (دشمن / ناموافق — مٹی اور ہوا میں تضاد ہے)۔',
+      muwafiq:'موافق حروف: آتشی (ا، ہ، ط، م، ف، ش، ذ) اور ہم عنصر بادی (ب، و، ی، ن، ص، ت، ض)۔',
+      mutawazin:'متوازن حروف: آبی (ج، ز، ک، س، ق، ث، ظ) — معتدل توازن۔',
+      mukhalif:'مخالف حروف: خاکی (د، ح، ل، ع، ر، خ، غ) — مٹی اور ہوا میں تضاد ہے۔',
       src:'قواعدِ عملیات (باب چہارم و ششم — کاش البرنی)'
     },
     {
       key:'آبی', icon:'💧', dir:'شمال', letters:'ج، ز، ک، س، ق، ث، ظ (جزکسقثظ)', saad:'ک، س، ق، ث', nahs:'ج، ز، ظ',
       nature:'جمالی، سرد و تر — محبت، شفا، سکون، نرمی، رہائی اور قضائے حاجات۔',
       taweez:'آبی تعویذات کاغذ یا چینی کی طشتری پر زعفران سے لکھ کر پلائے جاتے ہیں، پانی کنارے دفن یا جاری پانی میں بہائے جاتے ہیں۔',
-      muwafiq:'خاکی (دوست / موافق — پانی مٹی کو حیات دیتا ہے) اور ہم عنصر آبی۔',
-      mutawazin:'بادی (میمن / مصادق — معتدل توازن)۔',
-      mukhalif:'آتشی (دشمن / ناموافق)۔',
+      muwafiq:'موافق حروف: خاکی (د، ح، ل، ع، ر، خ، غ) اور ہم عنصر آبی (ج، ز، ک، س، ق، ث، ظ) — پانی مٹی کو حیات دیتا ہے۔',
+      mutawazin:'متوازن حروف: بادی (ب، و، ی، ن، ص، ت، ض) — معتدل توازن۔',
+      mukhalif:'مخالف حروف: آتشی (ا، ہ، ط، م، ف، ش، ذ) — آگ اور پانی آپس میں ضد ہیں۔',
       src:'قواعدِ عملیات (باب چہارم و ششم — کاش البرنی)'
     },
     {
       key:'خاکی', icon:'🪨', dir:'جنوب', letters:'د، ح، ل، ع، ر، خ، غ (دحلعرخغ)', saad:'د، ح، ل، ع', nahs:'ر، خ، غ',
       nature:'ظلمانی، جمالی، سرد و خشک — ثبات، قیام، بردباری، جائیداد، حفاظت اور زبان بندی۔',
       taweez:'خاکی تعویذات زمین میں، بھاری پتھر کے نیچے یا مطلوب کی گزرگاہ/چوکھٹ میں دفن کیے جاتے ہیں۔',
-      muwafiq:'آبی (دوست / موافق) اور ہم عنصر خاکی۔',
-      mutawazin:'آتشی (میمن / مصادق — معتدل توازن)۔',
-      mukhalif:'بادی (دشمن / ناموافق)۔',
+      muwafiq:'موافق حروف: آبی (ج، ز، ک، س، ق، ث، ظ) اور ہم عنصر خاکی (د، ح، ل، ع، ر، خ، غ)۔',
+      mutawazin:'متوازن حروف: آتشی (ا، ہ، ط، م، ف، ش، ذ) — معتدل توازن۔',
+      mukhalif:'مخالف حروف: بادی (ب، و، ی، ن، ص، ت، ض) — ہوا مٹی کو اڑاتی ہے، آپس میں مخالفت ہے۔',
       src:'قواعدِ عملیات (باب چہارم و ششم — کاش البرنی)'
     }
   ];
@@ -3212,16 +3212,17 @@ window.AL_RAQI_DIGITAL_BOOKS_V23 = {"bk_qawaid": {"title": "قواعدِ عمل�
           '</div>' +
           (_m20Sub === 'all' ? ('<div style="margin-top:4px;"><b>خواص:</b> ' + escH(a.traits) + '</div><div><b>پتھر:</b> ' + escH(a.stone) + ' | <b>رنگ:</b> ' + escH(a.color) + '</div><div><b>صحت کی احتیاط:</b> ' + escH(a.health) + '</div>') : '') +
           buildRelationBlock(a) +
-          '<div style="font-size:0.75rem; color:#475569; margin-top:4px;">📚 ماخذ: ' + escH(a.src) + '</div>' +
+          '<div style="margin-top:5px;"><button type="button" style="background:#eff6ff; border:1px solid #bfdbfe; color:#1e3a8a; border-radius:7px; padding:2px 8px; font-family:inherit; font-size:0.74rem; font-weight:700; cursor:pointer;" onclick="var nx=this.nextElementSibling;if(nx)nx.style.display=(nx.style.display===\'none\'?\'block\':\'none\')">📖 حوالہ</button><div style="display:none; font-size:0.75rem; color:#475569; margin-top:3px;">' + escH(a.src) + '</div></div>' +
         '</div>';
       }).join('');
     } else if (_m20Main === 'anasir') {
       body.innerHTML = ANASIR_4.map(function(e){
         return '<div style="background:#fff; border:1.5px solid #cbd5e1; border-right:4px solid #b45309; border-radius:10px; padding:10px 12px; margin-bottom:8px; font-size:0.88rem; line-height:1.9;">' +
           '<div style="font-weight:800; color:#09152e; font-size:1.04rem;">' + e.icon + ' مزاج / عنصر: ' + escH(e.key) + ' (سمت: ' + escH(e.dir) + ')</div>' +
-          (_m20Sub === 'all' ? ('<div style="margin-top:4px;"><b>حروف:</b> ' + escH(e.letters) + ' | <b>سعد:</b> ' + escH(e.saad) + ' | <b>نحس:</b> ' + escH(e.nahs) + '</div><div><b>طبعی خواص:</b> ' + escH(e.nature) + '</div><div><b>تعویذ کا طریقہ:</b> ' + escH(e.taweez) + '</div>') : '') +
+          '<div style="margin-top:4px; background:#f8fafc; padding:4px 8px; border-radius:6px; border:1px solid #e2e8f0;"><b>حروف:</b> ' + escH(e.letters) + ' | <b>سعد:</b> ' + escH(e.saad) + ' | <b>نحس:</b> ' + escH(e.nahs) + '</div>' +
+          (_m20Sub === 'all' ? ('<div style="margin-top:4px;"><b>طبعی خواص:</b> ' + escH(e.nature) + '</div><div><b>تعویذ کا طریقہ:</b> ' + escH(e.taweez) + '</div>') : '') +
           buildRelationBlock(e) +
-          '<div style="font-size:0.75rem; color:#475569; margin-top:4px;">📚 ماخذ: ' + escH(e.src) + '</div>' +
+          '<div style="margin-top:5px;"><button type="button" style="background:#eff6ff; border:1px solid #bfdbfe; color:#1e3a8a; border-radius:7px; padding:2px 8px; font-family:inherit; font-size:0.74rem; font-weight:700; cursor:pointer;" onclick="var nx=this.nextElementSibling;if(nx)nx.style.display=(nx.style.display===\'none\'?\'block\':\'none\')">📖 حوالہ</button><div style="display:none; font-size:0.75rem; color:#475569; margin-top:3px;">' + escH(e.src) + '</div></div>' +
         '</div>';
       }).join('');
     } else {
@@ -3231,9 +3232,10 @@ window.AL_RAQI_DIGITAL_BOOKS_V23 = {"bk_qawaid": {"title": "قواعدِ عمل�
             '<b style="color:#09152e; font-size:1.02rem;">' + (idx + 1) + '. برج ' + escH(b.name) + ' (' + escH(b.dates) + ')</b>' +
             '<span style="background:#f0fdf4; color:#065f46; border:1px solid #6ee7b7; border-radius:999px; padding:2px 10px; font-size:0.78rem; font-weight:800;">' + escH(b.elem) + ' • ' + escH(b.mahiyat) + ' • ' + escH(b.planet) + '</span>' +
           '</div>' +
-          (_m20Sub === 'all' ? ('<div style="margin-top:4px;"><b>حروف:</b> ' + escH(b.letters) + ' | <b>سمت:</b> ' + escH(b.dir) + ' | <b>رنگ:</b> ' + escH(b.color) + ' | <b>مزہ:</b> ' + escH(b.taste) + '</div><div><b>خواص:</b> ' + escH(b.traits) + '</div>') : '') +
+          '<div style="margin-top:4px; background:#f8fafc; padding:4px 8px; border-radius:6px; border:1px solid #e2e8f0;"><b>حروف:</b> ' + escH(b.letters) + ' | <b>سمت:</b> ' + escH(b.dir) + '</div>' +
+          (_m20Sub === 'all' ? ('<div style="margin-top:4px;"><b>رنگ:</b> ' + escH(b.color) + ' | <b>مزہ:</b> ' + escH(b.taste) + '</div><div><b>خواص:</b> ' + escH(b.traits) + '</div>') : '') +
           buildRelationBlock(b) +
-          '<div style="font-size:0.75rem; color:#475569; margin-top:4px;">📚 ماخذ: قواعدِ عملیات (باب ۲، ۹، ۱۰) و عاملِ کامل — کاش البرنی</div>' +
+          '<div style="margin-top:5px;"><button type="button" style="background:#eff6ff; border:1px solid #bfdbfe; color:#1e3a8a; border-radius:7px; padding:2px 8px; font-family:inherit; font-size:0.74rem; font-weight:700; cursor:pointer;" onclick="var nx=this.nextElementSibling;if(nx)nx.style.display=(nx.style.display===\'none\'?\'block\':\'none\')">📖 حوالہ</button><div style="display:none; font-size:0.75rem; color:#475569; margin-top:3px;">قواعدِ عملیات (باب ۲، ۹، ۱۰) و عاملِ کامل — کاش البرنی</div></div>' +
         '</div>';
       }).join('');
     }
@@ -3281,7 +3283,7 @@ window.AL_RAQI_DIGITAL_BOOKS_V23 = {"bk_qawaid": {"title": "قواعدِ عمل�
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.id = 'v32_maktabaKhawasBtn';
-    btn.className = kutubBtn ? kutubBtn.className.replace(/active/g, '').trim() : 'ar-unibtn';
+    btn.className = kutubBtn ? kutubBtn.className.replace(/\bactive\b/g, '').trim() : 'ar-unibtn';
     btn.textContent = 'خواصِ اعداد';
     btn.onclick = function(){ if (typeof window.openKhawasModalV32 === 'function') window.openKhawasModalV32(); };
     if (tabGrid) {
