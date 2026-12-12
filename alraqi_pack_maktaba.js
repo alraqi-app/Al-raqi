@@ -2625,17 +2625,21 @@ window.AL_RAQI_DIGITAL_BOOKS_V23 = {"bk_qawaid": {"title": "قواعدِ عمل�
     return segs;
   }
 
-  // Authentic Elemental Chaal Latin-Square rotation (every row & column contains all N segments exactly once!)
+  // Authentic Elemental Chaal Latin-Square rotation for ALL orders 3x3 to 10x10
   function buildZulkitabatMatrixV34(segs, n, chaal){
     var rows = [];
     var shiftDir = (chaal === 'badi' || chaal === 'khaki') ? -1 : 1;
     var rowOrder = [];
     if (n === 3) {
       rowOrder = (chaal === 'atishi') ? [0,1,2] : (chaal === 'badi') ? [1,2,0] : (chaal === 'abi') ? [2,0,1] : [0,2,1];
-    } else if (n === 4) {
-      rowOrder = (chaal === 'atishi') ? [0,1,2,3] : (chaal === 'badi') ? [1,2,3,0] : (chaal === 'abi') ? [2,3,0,1] : [3,0,1,2];
     } else {
-      rowOrder = [0,1,2,3,4];
+      var startRow = (chaal === 'atishi') ? 0 : (chaal === 'badi') ? 1 : (chaal === 'abi') ? Math.floor(n / 2) : (n - 1);
+      for (var i = 0; i < n; i++) {
+        rowOrder.push((startRow + i) % n);
+      }
+      if (chaal === 'khaki' && n >= 4) {
+        rowOrder = rowOrder.slice().reverse();
+      }
     }
     for (var r = 0; r < n; r++) {
       var row = [];
@@ -2649,6 +2653,12 @@ window.AL_RAQI_DIGITAL_BOOKS_V23 = {"bk_qawaid": {"title": "قواعدِ عمل�
     return rows;
   }
 
+  window.setZulChaalQuickV34 = function(chaal){
+    var sel = document.getElementById('zulChaalSelV34');
+    if (sel) sel.value = chaal;
+    window.renderDedicatedZulkitabatV34();
+  };
+
   window.renderDedicatedZulkitabatV34 = function(){
     var inp = document.getElementById('zulDirectInputV34');
     var out = document.getElementById('zulDirectPreviewV34');
@@ -2658,7 +2668,7 @@ window.AL_RAQI_DIGITAL_BOOKS_V23 = {"bk_qawaid": {"title": "قواعدِ عمل�
 
     var raw = (inp.value || '').trim();
     if (!raw) {
-      out.innerHTML = '<div style="text-align:center; color:#64748b; padding:12px;">پہلے اوپر کوئی قرآنی آیت، اسمِ الٰہی یا وظیفہ درج کریں یا منتخب کریں۔</div>';
+      out.innerHTML = '<div style="text-align:center; color:#64748b; padding:12px;">پہلے اوپر کوئی قرآنی آیت، اسمِ الٰہی، اسمِ نبی ﷺ یا وظیفہ درج کریں یا منتخب کریں۔</div>';
       return;
     }
     var clean = (typeof stripQuranicSignsForNaqsh === 'function') ? stripQuranicSignsForNaqsh(raw) : raw;
@@ -2666,37 +2676,63 @@ window.AL_RAQI_DIGITAL_BOOKS_V23 = {"bk_qawaid": {"title": "قواعدِ عمل�
       out.innerHTML = '<div style="text-align:center; color:#b91c1c; padding:12px;">خالص عربی عبارت موجود نہیں — براہِ کرم عربی آیت یا اسم درج کریں۔</div>';
       return;
     }
-    var n = parseInt((sizeSel && sizeSel.value) || '4', 10);
+    var words = clean.split(/\s+/).filter(Boolean);
+    var n = Math.max(3, Math.min(10, parseInt((sizeSel && sizeSel.value) || '4', 10) || 4));
     var chaal = (chaalSel && chaalSel.value) || 'atishi';
-    var chaalNames = { atishi:'آتشی چال (ناری)', badi:'بادی چال (ہوائی)', abi:'آبی چال (مائی)', khaki:'خاکی چال (ترابی)' };
-    var sizeNames = { 3:'مثلثِ ذوالکتابت (۳×۳)', 4:'مربعِ ذوالکتابت (۴×۴)', 5:'مخمسِ ذوالکتابت (۵×۵)' };
+    var chaalNames = {
+      atishi: 'آتشی چال (ناری — مشرق)',
+      badi: 'بادی چال (ہوائی — مغرب)',
+      abi: 'آبی چال (مائی — شمال)',
+      khaki: 'خاکی چال (ترابی — جنوب)'
+    };
+    var sizeNames = {
+      3:'مثلثِ ذوالکتابت (۳×۳)',
+      4:'مربعِ ذوالکتابت (۴×۴)',
+      5:'مخمسِ ذوالکتابت (۵×۵)',
+      6:'مسدسِ ذوالکتابت (۶×۶)',
+      7:'مسبعِ ذوالکتابت (۷×۷)',
+      8:'مثمنِ ذوالکتابت (۸×۸)',
+      9:'متسعِ ذوالکتابت (۹×۹)',
+      10:'معشرِ ذوالکتابت (۱۰×۱۰)'
+    };
 
     var abjad = calcAbjadV34(clean);
     var segs = splitIntoBalancedSegmentsV34(clean, n);
     var mat = buildZulkitabatMatrixV34(segs, n, chaal);
+    var cellFont = n >= 9 ? '0.68rem' : (n >= 7 ? '0.76rem' : (n >= 5 ? '0.90rem' : '1.08rem'));
+    var cellPad = n >= 8 ? '5px 2px' : (n >= 6 ? '7px 3px' : '9px 5px');
 
-    var tblHtml = '<table style="width:100%; border-collapse:collapse; direction:rtl; table-layout:fixed; border:2px solid #0f172a; background:#fff;">';
+    var tblHtml = '<div style="overflow-x:auto;"><table style="width:100%; border-collapse:collapse; direction:rtl; table-layout:fixed; border:2px solid #0f172a; background:#fff; min-width:' + (n >= 7 ? (n * 42) + 'px' : '100%') + ';">';
     mat.forEach(function(row){
       tblHtml += '<tr>';
       row.forEach(function(cell){
-        tblHtml += '<td data-ar-quran="1" style="border:1.5px solid #0f172a; padding:9px 5px; text-align:center; font-family:\'IndoPakQuranMushaf\',\'Amiri Quran\',serif !important; font-size:' + (n === 5 ? '0.94rem' : '1.08rem') + '; line-height:2.05; color:#09152e; font-weight:700; word-break:keep-all;">' + cell + '</td>';
+        tblHtml += '<td data-ar-quran="1" style="border:1.5px solid #0f172a; padding:' + cellPad + '; text-align:center; font-family:\'IndoPakQuranMushaf\',\'Amiri Quran\',serif !important; font-size:' + cellFont + '; line-height:1.95; color:#09152e; font-weight:700; word-break:keep-all;">' + cell + '</td>';
       });
       tblHtml += '</tr>';
     });
-    tblHtml += '</table>';
+    tblHtml += '</table></div>';
+
+    var show786 = !(typeof window.getInclude786PrintV38 === 'function' && !window.getInclude786PrintV38());
+    var pureBoxHtml =
+      '<div class="ar-naqsh-786-hdr" style="font-size:1.05rem; font-weight:800; color:#000; margin-bottom:6px; letter-spacing:2px; display:' + (show786 ? 'block' : 'none') + ';">786</div>' +
+      tblHtml +
+      '<div style="text-align:right; font-size:0.74rem; color:#475569; margin-top:5px;">' + (chaalNames[chaal] || '') + '</div>';
+
+    var chaalBtns = ['atishi','badi','abi','khaki'].map(function(ck){
+      var lbl = { atishi:'🔥 آتشی', badi:'🌬️ بادی', abi:'💧 آبی', khaki:'🏔️ خاکی' }[ck];
+      var activeStyle = (ck === chaal) ? 'background:#1e3a8a; color:#fde047; border-color:#1e3a8a;' : 'background:#f8fafc; color:#0b1936; border-color:#cbd5e1;';
+      return '<button type="button" onclick="window.setZulChaalQuickV34(\'' + ck + '\')" style="flex:1; padding:6px 4px; border-radius:8px; border:1.5px solid; font-family:inherit; font-size:0.78rem; font-weight:800; cursor:pointer; ' + activeStyle + '">' + lbl + '</button>';
+    }).join('');
 
     out.innerHTML =
-      '<div id="zulPrintBoxV34" class="ar-naqsh-ar-box" style="background:#fff; border:2px solid #d4af37; border-radius:12px; padding:12px; margin-top:10px; text-align:center;">' +
-        '</div>' +
       '<div class="no-print" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:8px 10px; margin-top:8px; text-align:center;">' +
-        '<div style="font-size:0.82rem; font-weight:800; color:#1e3a8a;">' + (sizeNames[n] || 'ذوالکتابت') + ' | کل ابجد: <span dir="ltr">' + abjad + '</span></div>' +
+        '<div style="font-size:0.84rem; font-weight:800; color:#1e3a8a;">' + (sizeNames[n] || 'ذوالکتابت') + ' | ' + (chaalNames[chaal] || '') + ' | کل ابجد: <span dir="ltr">' + abjad + '</span></div>' +
         '<div data-ar-quran="1" style="font-family:\'NoorehudaMushaf\',\'IndoPakQuranMushaf\',serif !important; font-size:0.98rem; color:#065f46; margin-top:4px;">' + clean + '</div>' +
         (words.length > 15 ? '<div style="margin-top:6px; font-size:0.76rem; color:#92400e; background:#fffbeb; border:1px solid #f59e0b; border-radius:7px; padding:5px 8px;">💡 مشورہ: چوکور اور خوبصورت ذوالکتابت کے لیے 1 مختصر آیت (3 تا 12 الفاظ) منتخب کریں، یا پوری سورت کے لیے عددی اوفاقی نقش بنائیں۔</div>' : '') +
       '</div>' +
-      '<div class="ar-pure-naqsh-box" style="background:#fff; border:2px solid #0f172a; border-radius:10px; padding:10px; margin-top:8px; text-align:center;">' +
-        '<div class="ar-naqsh-786-hdr" style="font-size:1.05rem; font-weight:800; color:#000; margin-bottom:6px; letter-spacing:2px; display:' + ((typeof window.getInclude786PrintV38==='function' && !window.getInclude786PrintV38()) ? 'none' : 'block') + ';">786</div>' +
-        tblHtml +
-        '<div style="text-align:right; font-size:0.70rem; color:#475569; margin-top:5px;">' + (chaalNames[chaal] || '') + '</div>' +
+      '<div style="display:flex; gap:5px; margin-top:8px;">' + chaalBtns + '</div>' +
+      '<div id="zulPrintBoxV34" class="ar-pure-naqsh-box" style="background:#fff; border:2px solid #0f172a; border-radius:10px; padding:10px; margin-top:8px; text-align:center;">' +
+        pureBoxHtml +
       '</div>' +
       '<div style="margin-top:8px; padding:7px 10px; background:#ecfdf5; border:1px solid #86efac; border-radius:8px; font-size:0.82rem; color:#065f46; font-weight:700;">' +
         '✅ قانونِ ذوالکتابت کی تصدیق: تمام ' + n + ' اجزاء بغیر کسی لفظ کو توڑے ہر افقی سطر اور ہر عمودی کالم میں بالکل ایک بار (تکسیرِ مربع/مثلث) مکمل موجود ہیں۔' +
@@ -2739,27 +2775,85 @@ window.AL_RAQI_DIGITAL_BOOKS_V23 = {"bk_qawaid": {"title": "قواعدِ عمل�
     }, 120);
   };
 
+  var _zulSurahAyahsCacheV34 = [];
+  window.onZulSurahPickChangeV34 = function(surahNum){
+    var num = parseInt(surahNum, 10);
+    var aSel = document.getElementById('zulAyahPickV34');
+    if (!aSel) return;
+    _zulSurahAyahsCacheV34 = [];
+    if (!num) {
+      aSel.innerHTML = '<option value="">-- آیت منتخب کریں --</option>';
+      return;
+    }
+    aSel.innerHTML = '<option value="">آیات لوڈ ہو رہی ہیں...</option>';
+    if (typeof window.getSurahAyahsList === 'function') {
+      window.getSurahAyahsList(num, function(ayahs){
+        _zulSurahAyahsCacheV34 = Array.isArray(ayahs) ? ayahs : [];
+        aSel.innerHTML = '<option value="">-- آیت منتخب کریں --</option>' +
+          _zulSurahAyahsCacheV34.map(function(a){
+            return '<option value="' + a.n + '">آیت ' + a.n + ' — ' + String(a.t || '').slice(0, 30) + '...</option>';
+          }).join('');
+      });
+    }
+  };
+  window.onZulAyahPickChangeV34 = function(aVal){
+    var aNum = parseInt(aVal, 10);
+    if (!aNum) return;
+    var ay = _zulSurahAyahsCacheV34.find(function(x){ return Number(x.n) === aNum; });
+    if (!ay || !ay.t) return;
+    var inp = document.getElementById('zulDirectInputV34');
+    if (inp) inp.value = ay.t;
+    window.renderDedicatedZulkitabatV34();
+  };
+
   function populateZulPickersV34(){
     var asmaSel = document.getElementById('zulAsmaPickV34');
     if (asmaSel && asmaSel.options.length <= 1 && typeof FULL_ASMA_LIST !== 'undefined' && Array.isArray(FULL_ASMA_LIST)) {
-      asmaSel.innerHTML = '<option value="">-- اسمائے حسنیٰ سے منتخب کریں --</option>' +
+      asmaSel.innerHTML = '<option value="">-- اسمائے حسنیٰ (۹۹) --</option>' +
         FULL_ASMA_LIST.map(function(a){
           var ar = a.ar || a.name || '';
           var abj = a.abjad || a.num || '';
           return '<option value="' + ar.replace(/"/g,'') + '">' + ar + (abj ? (' (' + abj + ')') : '') + '</option>';
         }).join('');
     }
+    var nabiSel = document.getElementById('zulAsmaNabiPickV34');
+    if (nabiSel && nabiSel.options.length <= 1 && typeof window.FULL_99_ASMA_UN_NABI_V45 !== 'undefined' && Array.isArray(window.FULL_99_ASMA_UN_NABI_V45)) {
+      nabiSel.innerHTML = '<option value="">-- اسمائے نبی ﷺ (۹۹) --</option>' +
+        window.FULL_99_ASMA_UN_NABI_V45.map(function(a){
+          var ar = a.name || '';
+          var abj = a.abjad || '';
+          return '<option value="' + ar.replace(/"/g,'') + '">' + a.id + '. ' + ar + (abj ? (' (' + abj + ')') : '') + '</option>';
+        }).join('');
+    }
+    var surahSel = document.getElementById('zulSurahPickV34');
+    if (surahSel && surahSel.options.length <= 1 && typeof QURAN_114_SURAHS !== 'undefined' && Array.isArray(QURAN_114_SURAHS)) {
+      surahSel.innerHTML = '<option value="">-- قرآنِ کریم سورت (۱۱۴) --</option>' +
+        QURAN_114_SURAHS.map(function(s){
+          return '<option value="' + s.num + '">' + s.num + '. ' + (s.urdu || s.name) + ' (' + (s.ayahs || '') + ')</option>';
+        }).join('');
+    }
     var wazSel = document.getElementById('zulWazifaPickV34');
-    if (wazSel && wazSel.options.length <= 1 && typeof collectAllBookWazaifGrouped === 'function') {
-      var groups = collectAllBookWazaifGrouped();
-      var opts = ['<option value="">-- وظائف کی فہرست سے منتخب کریں --</option>'];
-      groups.forEach(function(g){
-        g.items.forEach(function(it){
-          if (it.ar && it.ar.length >= 4) {
-            opts.push('<option value="' + it.ar.replace(/"/g,'').slice(0, 180) + '">' + it.title.slice(0, 52) + '</option>');
+    if (wazSel && wazSel.options.length <= 1) {
+      var opts = ['<option value="">-- وظائف سے منتخب کریں --</option>'];
+      if (typeof collectAllBookWazaifGrouped === 'function') {
+        var groups = collectAllBookWazaifGrouped();
+        groups.forEach(function(g){
+          g.items.forEach(function(it){
+            if (it.ar && it.ar.length >= 4) {
+              opts.push('<option value="' + it.ar.replace(/"/g,'').slice(0, 180) + '">' + it.title.slice(0, 52) + '</option>');
+            }
+          });
+        });
+      }
+      if (opts.length <= 1 && typeof SIX_CATEGORY_QURANIC_WAZAIF !== 'undefined') {
+        Object.keys(SIX_CATEGORY_QURANIC_WAZAIF).forEach(function(k){
+          var w = SIX_CATEGORY_QURANIC_WAZAIF[k];
+          var txt = (w && (w.arabic || w.text || w.title)) || '';
+          if (txt.length >= 4) {
+            opts.push('<option value="' + txt.replace(/"/g,'').slice(0, 180) + '">' + (w.title || k).slice(0, 52) + '</option>');
           }
         });
-      });
+      }
       wazSel.innerHTML = opts.join('');
     }
   }
@@ -2789,22 +2883,34 @@ window.AL_RAQI_DIGITAL_BOOKS_V23 = {"bk_qawaid": {"title": "قواعدِ عمل�
     zulPane.innerHTML =
       '<div style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:10px; margin-bottom:10px;">' +
         '<div style="font-size:0.86rem; font-weight:800; color:#0b1936; margin-bottom:7px;">✍️ نقشِ ذوالکتابت (آیت، اسم یا وظیفہ پیسٹ کریں یا نیچے سے منتخب کریں):</div>' +
-        '<textarea id="zulDirectInputV34" rows="2" placeholder="قرآنی آیت، اسمِ الٰہی یا عربی عبارت یہاں پیسٹ کریں..." style="width:100%; border:1.5px solid #1e3a8a; border-radius:9px; padding:8px; font-family:\'IndoPakQuranMushaf\',\'Amiri Quran\',serif; font-size:1.05rem; margin-bottom:7px;"></textarea>' +
+        '<textarea id="zulDirectInputV34" rows="2" placeholder="قرآنی آیت، اسمِ الٰہی، اسمِ نبی ﷺ یا عربی عبارت یہاں پیسٹ کریں..." style="width:100%; border:1.5px solid #1e3a8a; border-radius:9px; padding:8px; font-family:\'IndoPakQuranMushaf\',\'Amiri Quran\',serif; font-size:1.05rem; margin-bottom:7px;"></textarea>' +
         '<div class="ar-eq-grid-2" style="gap:6px; margin-bottom:7px;">' +
-          '<select id="zulAsmaPickV34" onchange="if(this.value){document.getElementById(\'zulDirectInputV34\').value=this.value; renderDedicatedZulkitabatV34();}"><option value="">-- اسمائے حسنیٰ سے منتخب کریں --</option></select>' +
-          '<select id="zulWazifaPickV34" onchange="if(this.value){document.getElementById(\'zulDirectInputV34\').value=this.value; renderDedicatedZulkitabatV34();}"><option value="">-- وظائف سے منتخب کریں --</option></select>' +
+          '<select id="zulSurahPickV34" onchange="window.onZulSurahPickChangeV34(this.value)"><option value="">-- قرآنِ کریم سورت (۱۱۴) --</option></select>' +
+          '<select id="zulAyahPickV34" onchange="window.onZulAyahPickChangeV34(this.value)"><option value="">-- آیت منتخب کریں --</option></select>' +
+        '</div>' +
+        '<div class="ar-eq-grid-2" style="gap:6px; margin-bottom:7px;">' +
+          '<select id="zulAsmaPickV34" onchange="if(this.value){document.getElementById(\'zulDirectInputV34\').value=this.value; renderDedicatedZulkitabatV34();}"><option value="">-- اسمائے حسنیٰ (۹۹) --</option></select>' +
+          '<select id="zulAsmaNabiPickV34" onchange="if(this.value){document.getElementById(\'zulDirectInputV34\').value=this.value.replace(/ﷺ/g,\'\').trim(); renderDedicatedZulkitabatV34();}"><option value="">-- اسمائے نبی ﷺ (۹۹) --</option></select>' +
+        '</div>' +
+        '<div style="margin-bottom:7px;">' +
+          '<select id="zulWazifaPickV34" style="width:100%;" onchange="if(this.value){document.getElementById(\'zulDirectInputV34\').value=this.value; renderDedicatedZulkitabatV34();}"><option value="">-- وظائف سے منتخب کریں --</option></select>' +
         '</div>' +
         '<div class="ar-eq-grid-2" style="gap:6px; margin-bottom:8px;">' +
           '<select id="zulGridSizeV34" onchange="renderDedicatedZulkitabatV34()">' +
-            '<option value="4" selected>مربعِ ذوالکتابت (۴×۴)</option>' +
             '<option value="3">مثلثِ ذوالکتابت (۳×۳)</option>' +
+            '<option value="4" selected>مربعِ ذوالکتابت (۴×۴)</option>' +
             '<option value="5">مخمسِ ذوالکتابت (۵×۵)</option>' +
+            '<option value="6">مسدسِ ذوالکتابت (۶×۶)</option>' +
+            '<option value="7">مسبعِ ذوالکتابت (۷×۷)</option>' +
+            '<option value="8">مثمنِ ذوالکتابت (۸×۸)</option>' +
+            '<option value="9">متسعِ ذوالکتابت (۹×۹)</option>' +
+            '<option value="10">معشرِ ذوالکتابت (۱۰×۱۰)</option>' +
           '</select>' +
           '<select id="zulChaalSelV34" onchange="renderDedicatedZulkitabatV34()">' +
-            '<option value="atishi">آتشی چال (ناری)</option>' +
-            '<option value="badi">بادی چال (ہوائی)</option>' +
-            '<option value="abi">آبی چال (مائی)</option>' +
-            '<option value="khaki">خاکی چال (ترابی)</option>' +
+            '<option value="atishi">آتشی چال (ناری — مشرق)</option>' +
+            '<option value="badi">بادی چال (ہوائی — مغرب)</option>' +
+            '<option value="abi">آبی چال (مائی — شمال)</option>' +
+            '<option value="khaki">خاکی چال (ترابی — جنوب)</option>' +
           '</select>' +
         '</div>' +
         '<button type="button" class="ar-unibtn active" onclick="renderDedicatedZulkitabatV34()">✍️ نقشِ ذوالکتابت تیار کریں</button>' +

@@ -2712,6 +2712,18 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
         <button type="button" class="folder-btn" id="fbtn_kutub" onclick="openFolder4('kutub')"><span>کتب</span></button>
       </div>
 
+      <!-- اہم اصولِ اجازتِ استاد و رہنمائی (ایڈمن نوٹ) -->
+      <div id="arMaktabaIjazatNoticeV2202" style="background:linear-gradient(135deg,#fffbeb,#fef3c7); border:2px solid #d4af37; border-radius:12px; padding:11px 13px; margin:8px 0 11px; box-shadow:0 2px 8px rgba(180,83,9,0.10);">
+        <div style="font-size:0.96rem; font-weight:900; color:#78350f; margin-bottom:5px;">📜 اہم اصولِ اجازت و رہنمائی (توجہ فرمائیں)</div>
+        <div style="font-size:0.88rem; line-height:1.85; color:#1e293b; font-weight:700;">
+          اس مکتبۂ علمی میں موجود تمام <b style="color:#0b1936;">وظائف، نقوش، تعویذات اور مجربات</b> محض آپ کی علمی و عملی سہولت کے لیے مستند کتابی حوالوں کے ساتھ مرتب کیے گئے ہیں؛ ان کا براہِ راست اجازتِ عمل سے کوئی تعلق نہیں۔ <b style="color:#991b1b;">کوئی بھی وظیفہ، عمل یا نقش استعمال کرنے کے لیے اپنے استادِ محترم کی اجازت لازمی ہے</b> — لہٰذا ہر عمل اپنے استاد کی اجازت اور انہی کی بتائی ہوئی شرائط کے مطابق جاری فرمائیں۔
+        </div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-top:8px; padding-top:7px; border-top:1px dashed #d97706;">
+          <span style="font-size:0.82rem; font-weight:800; color:#78350f;">اگر کسی صاحب کے پاس استاد کی اجازت موجود نہ ہو تو براہِ راست ایڈمن سے رابطہ کریں:</span>
+          <button type="button" onclick="openScreen('chat'); setTimeout(function(){ if(typeof switchInAppChatChannel==='function') switchInAppChatChannel('admin'); }, 90);" style="background:#0b1936; color:#fde047; border:1.5px solid #d4af37; border-radius:8px; padding:6px 12px; font-family:inherit; font-size:0.82rem; font-weight:800; cursor:pointer;">📞 ایڈمن سے رابطہ (برائے اجازت)</button>
+        </div>
+      </div>
+
       <!-- فولڈر ۱: قرآنِ کریم -->
       <div id="fpane_quran" class="folder-pane open card">
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
@@ -4119,7 +4131,7 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
     var file = (packName === 'maktaba') ? 'alraqi_pack_maktaba.js' : 'alraqi_pack_tabeer.js';
     _packPromises[packName] = new Promise(function(resolve) {
       var sc = document.createElement('script');
-      sc.src = './' + file + '?v=2167';
+      sc.src = './' + file + '?v=2205';
       sc.async = true;
       sc.onload = function() { resolve(true); };
       sc.onerror = function() {
@@ -10870,6 +10882,75 @@ window.MASTER_THREE_BOOKS_DREAMS = [
         '</div>' +
       '</details>';
     wrap.appendChild(card);
+
+    var RIJAL_8_DIRS = [
+      { key:'شمال', sub:'ش', dates:'۳، ۱۱، ۱۸، ۲۶', opp:'جنوب', angle:0, gridArea:'1 / 2' },
+      { key:'شمال مشرق', sub:'ایسان (ا)', dates:'۲، ۱۰، ۱۷، ۲۵', opp:'جنوب مغرب', angle:45, gridArea:'1 / 3' },
+      { key:'مشرق', sub:'م', dates:'۱، ۹، ۱۶، ۲۴', opp:'مغرب', angle:90, gridArea:'2 / 3' },
+      { key:'جنوب مشرق', sub:'اگنی (ک)', dates:'۸، ۲۳', opp:'شمال مغرب', angle:135, gridArea:'3 / 3' },
+      { key:'جنوب', sub:'ج', dates:'۷، ۱۵، ۲۲، ۳۰', opp:'شمال', angle:180, gridArea:'3 / 2' },
+      { key:'جنوب مغرب', sub:'نیرت (ن)', dates:'۶، ۱۴، ۲۱، ۲۹', opp:'شمال مشرق', angle:225, gridArea:'3 / 1' },
+      { key:'مغرب', sub:'غ', dates:'۵، ۱۳، ۲۰، ۲۸', opp:'مشرق', angle:270, gridArea:'2 / 1' },
+      { key:'شمال مغرب', sub:'بائب (ب)', dates:'۴، ۱۲، ۱۹، ۲۷', opp:'جنوب مشرق', angle:315, gridArea:'1 / 1' }
+    ];
+
+    window.renderRijalCompassV2203 = function(selDay){
+      var host = document.getElementById('v23_rijalCompassHost');
+      if (!host) return;
+      var dNum = Math.max(1, Math.min(30, parseInt(selDay || hDay, 10) || 1));
+      var activeDir = getRijalDirV23(dNum);
+      var dirObj = RIJAL_8_DIRS.find(function(x){ return x.key === activeDir; }) || RIJAL_8_DIRS[0];
+      var topLbl = document.getElementById('v23_rijalTopLbl');
+      if (topLbl && dNum === hDay) topLbl.textContent = activeDir;
+
+      var dayOpts = '';
+      for (var i = 1; i <= 30; i++) {
+        dayOpts += '<option value="' + i + '"' + (i === dNum ? ' selected' : '') + '>قمری تاریخ ' + i + (i === hDay ? ' (آج)' : '') + '</option>';
+      }
+
+      var cellsHtml = RIJAL_8_DIRS.map(function(d){
+        var isOn = (d.key === activeDir);
+        var st = isOn
+          ? 'grid-area:' + d.gridArea + '; background:linear-gradient(135deg,#fef08a,#fde047); border:2.5px solid #b45309; color:#0b1936; box-shadow:0 0 18px rgba(245,158,11,0.72), inset 0 0 6px rgba(180,83,9,0.25); transform:scale(1.03); z-index:2;'
+          : 'grid-area:' + d.gridArea + '; background:#ffffff; border:1px solid #cbd5e1; color:#334155;';
+        return '<div style="' + st + ' border-radius:10px; padding:7px 4px; text-align:center; transition:all 0.2s;">' +
+          '<div style="font-size:0.82rem; font-weight:900;">' + (isOn ? '🔆 ' : '') + d.key + '</div>' +
+          '<div style="font-size:0.68rem; color:' + (isOn ? '#78350f' : '#64748b') + '; font-weight:700;">' + d.sub + '</div>' +
+          '<div style="font-size:0.74rem; font-weight:800; margin-top:2px; color:' + (isOn ? '#991b1b' : '#1e3a8a') + ';">تاریخ: ' + d.dates + '</div>' +
+          (isOn ? '<div style="margin-top:2px; font-size:0.68rem; font-weight:900; background:#991b1b; color:#fff; border-radius:999px; padding:1px 5px; display:inline-block;">📍 یہاں ہیں</div>' : '') +
+        '</div>';
+      }).join('');
+
+      var centerHtml =
+        '<div style="grid-area:2 / 2; background:linear-gradient(135deg,#0b1936,#1e3a8a); color:#fde047; border:2px solid #d4af37; border-radius:50%; width:84px; height:84px; margin:auto; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; box-shadow:0 3px 12px rgba(11,25,54,0.28);">' +
+          '<svg width="28" height="28" viewBox="0 0 24 24" style="transform:rotate(' + dirObj.angle + 'deg); transition:transform 0.3s;">' +
+            '<polygon points="12,2 16,13 12,10 8,13" fill="#fde047"/>' +
+            '<polygon points="12,22 15,13 12,15 9,13" fill="#94a3b8"/>' +
+          '</svg>' +
+          '<div style="font-size:0.68rem; font-weight:900; line-height:1.2; margin-top:2px;">' + activeDir + '</div>' +
+        '</div>';
+
+      host.innerHTML =
+        '<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; margin-bottom:8px;">' +
+          '<select id="v23_rijalDaySel" onchange="window.renderRijalCompassV2203(this.value)" style="flex:1; min-width:160px; font-weight:800;">' + dayOpts + '</select>' +
+          '<button type="button" class="ar-unibtn" style="width:auto !important; min-height:36px !important; padding:0 11px !important; font-size:0.78rem !important;" onclick="window.renderRijalCompassV2203(' + hDay + ')">آج کی تاریخ (' + hDay + ')</button>' +
+        '</div>' +
+        '<div dir="ltr" style="display:grid; grid-template-columns:1fr 1fr 1fr; grid-template-rows:auto auto auto; gap:6px; background:#f1f5f9; border:1.5px solid #cbd5e1; border-radius:12px; padding:8px;">' +
+          cellsHtml + centerHtml +
+        '</div>' +
+        '<div style="margin-top:8px; background:#ecfdf5; border:1px solid #86efac; border-radius:9px; padding:8px 10px; font-size:0.82rem; color:#064e3b; line-height:1.7;">' +
+          '✅ <b>عمل و کتابت کی ہدایت:</b> قمری تاریخ <b>' + dNum + '</b> کو رجال الغیب <b>' + activeDir + '</b> میں ہیں؛ لہٰذا آپ <b>' + dirObj.opp + '</b> کی طرف منہ کر کے بیٹھیں (تاکہ رجال الغیب پشت پر رہیں، سامنے ہرگز نہ ہوں)۔' +
+        '</div>' +
+        '<details style="margin-top:7px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:9px; padding:7px 10px;">' +
+          '<summary style="cursor:pointer; font-weight:800; color:#1e3a8a; font-size:0.82rem;">🤲 رجال الغیب کی سلامی کی دعا اور یاددہانی شعر (کنجغ بامش)</summary>' +
+          '<div class="ar-arabic-text" style="font-size:1.05rem; line-height:2.05; color:#0f172a; background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:8px; margin-top:6px; text-align:center;">' +
+            'اَلسَّلَامُ عَلَیْکُمْ یَا رِجَالَ الْغَیْبِ، اَلسَّلَامُ عَلَیْکُمْ یَا أَیُّهَا الْأَرْوَاحُ الْمُقَدَّسَةُ، أَعِینُونِی بِقُوَّةٍ وَانْظُرُونِی بِنَظْرَةٍ، یَا نُقَبَاءُ یَا نُجَبَاءُ یَا رُقَبَاءُ یَا أَبْدَالُ یَا أَوْتَادُ یَا غَوْثُ یَا قُطْبُ أَغِیثُونِی بِحَقِّ مُحَمَّدٍ صَلَّى اللّٰهُ عَلَیْهِ وَسَلَّمَ۔' +
+          '</div>' +
+          '<div style="font-size:0.78rem; color:#475569; margin-top:5px;"><b>شعرِ سمت:</b> «کنجغ بامش کنجغ بمس» — ک (اگنی/جنوب مشرق)، ن (نیرت/جنوب مغرب)، ج (جنوب)، غ (مغرب)، ب (بائب/شمال مغرب)، ا (ایسان/شمال مشرق)، م (مشرق)، ش (شمال)۔</div>' +
+        '</details>';
+    };
+
+    window.renderRijalCompassV2203(hDay);
   }
 
   
@@ -11157,11 +11238,15 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
           '<div style="margin-top:4px; font-size:0.78rem; color:#1e3a8a;">' + escH(urooj) + '</div>' +
         '</div>' +
         '<div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:9px 11px; font-size:0.83rem;">' +
-          '<div style="font-weight:800; color:#1e3a8a;">🧭 رجال الغیب (قمری تاریخ ' + hDay + '): <span style="color:#b45309;">' + escH(rijal) + '</span></div>' +
+          '<div style="font-weight:800; color:#1e3a8a;">🧭 رجال الغیب (قمری تاریخ ' + hDay + '): <span id="v23_rijalTopLbl" style="color:#b45309;">' + escH(rijal) + '</span></div>' +
           '<div style="margin-top:3px; color:#334155; font-size:0.78rem;">قواعدِ عملیات: تعویذ لکھتے وقت رجال الغیب کو اپنی <b>پشت پر یا بائیں جانب</b> رکھیں (سامنے نہ ہوں)۔</div>' +
           '<div style="margin-top:5px; font-weight:700; color:#065f46;">🕋 قبلہ رخ (اسلام آباد): ' + escH(qibla) + '</div>' +
         '</div>' +
       '</div>' +
+      '<details open style="background:#fffdf5; border:1.5px solid #d4af37; border-radius:12px; padding:10px 11px; margin-bottom:9px;">' +
+        '<summary style="cursor:pointer; font-weight:900; color:#0b1936; font-size:0.90rem;">🧭 لائیو روشن نقشِ رجال الغیب (الساعات و قواعدِ عملیات ص ۱۱۷)</summary>' +
+        '<div id="v23_rijalCompassHost" style="margin-top:9px;"></div>' +
+      '</details>' +
       '<details style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:8px 11px;">' +
         '<summary style="cursor:pointer; font-weight:800; color:#92400e; font-size:0.86rem;">🌘 سورج اور چاند گرہن شیڈول اور اعمالِ گرہن</summary>' +
         '<div style="margin-top:8px; font-size:0.8rem; color:#334155; background:#fffbeb; border-right:3px solid #d97706; padding:7px 9px; border-radius:6px; margin-bottom:8px;"><b>اعمالِ گرہن:</b> گرہن کے دوران نمازِ کسوف/خسوف، کثرتِ استغفار، صدقہ، سورہ اخلاص، آیت الکرسی اور خصوصی دفاعی/شفائی اعمال (بمطابق شریعت و قواعدِ عملیات) نہایت مؤثر ہوتے ہیں۔</div>' +
@@ -13847,7 +13932,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
         if (!host || host.querySelector('.ar-trad-intro-v46')) return;
         var activeBtn = host.querySelector('.ar-unibtn.active');
         var lbl = activeBtn ? (activeBtn.textContent || '') : '';
-        var intro = 'برصغیر کے روایتی عملیاتی و ابجدی نظام میں مریض کے نام اور سوال کے دن کے مجموعے کو 4 پر تقسیم کر کے ابتدائی اشارہ دیکھا جاتا ہے۔';
+        var intro = 'برصغیر کے روایتی عملیاتی و ابجدی نظام میں مریض کے نام اور سوال کے دن کے مجموعے پر ابجدِ قمری، ۱۲ بروج، ۱ تا ۹ مفرد عدد، اسقاطِ ۳، ۴، ۷ و ۲۸ (منازلِ قمر) اور چار عناصر کے حروف سے مکمل تشخیصی اشارہ نکالا جاتا ہے۔ (حوالہ: قواعدِ عملیات، کاش البرنیؒ و شمس المعارف)';
         if (lbl.indexOf('7') !== -1 || lbl.indexOf('۷') !== -1) intro = 'اسلامی طبِ روحانی کی مستند تحقیقی روایت (Nieber 2020) میں نام اور ہفتے کے دن کو 7 سیاروی و طبعی اثرات پر پرکھا جاتا ہے۔';
         else if (lbl.indexOf('فال') !== -1) intro = 'جنوبی ایشیائی روحانی معالجین کی کتابی روایت (Flueckiger 2006) میں نام، والدہ اور قمری تاریخ کے مجموعے سے 4 بنیادی امکانات دیکھے جاتے ہیں۔';
         var p = document.createElement('div');
@@ -14448,20 +14533,29 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
 
   function populateAzkarDropdownV54() {
     var sel = document.getElementById('arAzkarPickForNaqshV54');
-    if (!sel) return;
-    var list = window.WAZAIF_DATA || window.MAKTABA_WAZAIF || window.ALRAQI_WAZAIF_LIST || [];
-    if (!list.length && window.ALRAQI_PACK_MAKTABA && Array.isArray(window.ALRAQI_PACK_MAKTABA.wazaif)) {
-      list = window.ALRAQI_PACK_MAKTABA.wazaif;
+    if (!sel || sel.options.length > 2) return;
+    var items = [];
+    if (typeof collectAllBookWazaifGrouped === 'function') {
+      try {
+        collectAllBookWazaifGrouped().forEach(function(g) {
+          (g.items || []).forEach(function(it) {
+            if (it.ar && it.ar.length >= 4) items.push({ title: it.title || g.cat, ar: it.ar });
+          });
+        });
+      } catch (e) {}
     }
-    if (!list.length) return;
-    if (sel.options.length > 2) return;
-    list.slice(0, 120).forEach(function(item, idx) {
-      var title = item.title || item.name || ('وظیفہ ' + (idx + 1));
-      var ar = item.arabic || item.ayah || item.text || '';
-      if (!ar) return;
+    if (!items.length && typeof SIX_CATEGORY_QURANIC_WAZAIF !== 'undefined') {
+      Object.keys(SIX_CATEGORY_QURANIC_WAZAIF).forEach(function(k) {
+        var w = SIX_CATEGORY_QURANIC_WAZAIF[k];
+        var ar = (w && (w.arabic || w.text || '')) || '';
+        if (ar) items.push({ title: (w && w.title) || k, ar: ar });
+      });
+    }
+    if (!items.length) return;
+    items.slice(0, 140).forEach(function(item) {
       var o = document.createElement('option');
-      o.value = ar;
-      o.textContent = title;
+      o.value = item.ar;
+      o.textContent = item.title;
       sel.appendChild(o);
     });
   }
@@ -14487,13 +14581,18 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
       // Also populate any Zul-Kitabat / Naqsh text input & auto-trigger generation
       setTimeout(function() {
         ensureAzkarSelectorInNaqshV54();
-        var inp = document.getElementById('zkAyahInput') || document.getElementById('naqshTextInput') || document.getElementById('customNaqshInput');
+        populateAzkarDropdownV54();
+        if (typeof window.switchNaqshSubMode === 'function') {
+          try { window.switchNaqshSubMode('zul'); } catch (e) {}
+        }
+        var inp = document.getElementById('zulDirectInputV34') || document.getElementById('naqshSoftInput');
         if (inp && arabicText) {
           inp.value = arabicText;
           inp.dispatchEvent(new Event('input', { bubbles: true }));
         }
-        var genBtn = document.getElementById('zkGenerateBtn') || document.querySelector('#fpane_naqsh button[onclick*="Zulkitabat"], #fpane_naqsh button[onclick*="generateNaqsh"]');
-        if (genBtn) { try { genBtn.click(); } catch (e) {} }
+        if (typeof window.renderDedicatedZulkitabatV34 === 'function') {
+          try { window.renderDedicatedZulkitabatV34(); } catch (e) {}
+        }
       }, 220);
     };
     window.sendToZulKitabatV34 = unifiedSend;
@@ -15815,8 +15914,8 @@ if (window._arUserNavigatedV2199) return;
   };
   var T = {
     ur: {
-      toolsBtn: '✨ فیز 2 ٹولز',
-      toolsTitle: 'الراقی — معالج فیز 2 ٹولز',
+      toolsBtn: '✨ معالج ٹولز',
+      toolsTitle: 'الراقی — معالج کے اضافی ٹولز',
       tabSearch: '🔍 عالمی تلاش',
       tabTemplates: '📝 وظائف ٹیمپلیٹس',
       tabTimeline: '📋 کیس ٹائم لائن',
@@ -15836,8 +15935,8 @@ if (window._arUserNavigatedV2199) return;
       close: 'بند کریں'
     },
     ar: {
-      toolsBtn: '✨ أدوات المرحلة ٢',
-      toolsTitle: 'الراقي — أدوات المعالج (المرحلة ٢)',
+      toolsBtn: '✨ أدوات المعالج',
+      toolsTitle: 'الراقي — أدوات المعالج الإضافية',
       tabSearch: '🔍 بحث شامل',
       tabTemplates: '📝 قوالب الأوراد',
       tabTimeline: '📋 سجل الحالة',
@@ -15857,8 +15956,8 @@ if (window._arUserNavigatedV2199) return;
       close: 'إغلاق'
     },
     'en-GB': {
-      toolsBtn: '✨ Phase 2 Tools',
-      toolsTitle: 'Al-Raqi — Practitioner Phase 2 Tools',
+      toolsBtn: '✨ Practitioner Tools',
+      toolsTitle: 'Al-Raqi — Practitioner Additional Tools',
       tabSearch: '🔍 Global Search',
       tabTemplates: '📝 Wazaif Templates',
       tabTimeline: '📋 Case Timeline',
@@ -15878,8 +15977,8 @@ if (window._arUserNavigatedV2199) return;
       close: 'Close'
     },
     'en-US': {
-      toolsBtn: '✨ Phase 2 Tools',
-      toolsTitle: 'Al-Raqi — Practitioner Phase 2 Tools',
+      toolsBtn: '✨ Practitioner Tools',
+      toolsTitle: 'Al-Raqi — Practitioner Additional Tools',
       tabSearch: '🔍 Global Search',
       tabTemplates: '📝 Wazaif Templates',
       tabTimeline: '📋 Case Timeline',
@@ -17929,6 +18028,6 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
 })();
 </script>
 
-  <script src="alraqi_phase2_ui.js"></script>
+  <script src="alraqi_phase2_ui.js?v=2205"></script>
 </body>
 </html>

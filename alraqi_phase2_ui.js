@@ -210,6 +210,7 @@
     return data;
   }
 
+
   function injectPhase2Styles() {
     if (document.getElementById('arPhase2Css')) return;
     const st = document.createElement('style');
@@ -238,11 +239,39 @@
       .ar-p2-fs-stage table.ar-p2-wafq { width:100%; table-layout:fixed; }
       .ar-p2-fs-stage table.ar-p2-wafq td { padding:clamp(4px,1.2vw,9px) 1px; min-width:0; font-size:clamp(0.56rem,2.75vw,1.02rem); }
       .ar-p2-fs-stage table.ar-p2-wafq.lg td { padding:clamp(3px,0.9vw,7px) 1px; font-size:clamp(0.50rem,2.35vw,0.90rem); }
-      .ar-p2-tiles { display:grid; grid-template-columns:repeat(auto-fit, minmax(148px, 1fr)); gap:8px; margin-top:8px; }
-      .ar-p2-tile { background:#fff; border:1.5px solid #cbd5e1; border-right:4px solid #0b4f3a; border-radius:10px; padding:9px 10px; cursor:pointer; text-align:right; }
-      .ar-p2-tile:hover { background:#f0fdf4; }
-      .ar-p2-card { background:#fff; border:1px solid #cbd5e1; border-radius:10px; padding:10px 12px; margin-bottom:8px; text-align:right; }
-      .ar-p2-badge-app { display:inline-block; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:1px 7px; font-size:0.72rem; font-weight:700; margin-left:4px; }
+
+      /* Unified Library UI (Zero-Scroll + Pinned Chips + Pagination + Detail Modal) */
+      .ar-lib-wrap { margin-top:4px; }
+      .ar-lib-hdr { font-weight:800; color:#0b4f3a; font-size:1rem; margin-bottom:8px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+      .ar-lib-search-row { display:flex; gap:6px; margin-bottom:8px; align-items:center; }
+      .ar-lib-search-row input { flex:1; padding:9px 11px; border:1.5px solid #cbd5e1; border-radius:9px; font-family:inherit; font-size:16px !important; background:#fff; }
+      .ar-lib-chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+      .ar-lib-chip { padding:5px 10px; border-radius:999px; border:1px solid #cbd5e1; background:#f8fafc; color:#0f172a; font-family:inherit; font-size:0.8rem; font-weight:600; cursor:pointer; white-space:nowrap; }
+      .ar-lib-chip.active { background:#0b4f3a; color:#fff; border-color:#0b4f3a; }
+      .ar-lib-chip.hot { border-color:#f59e0b; background:#fffbeb; color:#92400e; }
+      .ar-lib-chip.hot.active { background:#b45309; color:#fff; border-color:#b45309; }
+      .ar-p2-tiles { display:grid; grid-template-columns:repeat(auto-fit, minmax(145px, 1fr)); gap:7px; margin-top:6px; margin-bottom:10px; }
+      .ar-p2-tile { background:#fff; border:1.5px solid #cbd5e1; border-right:4px solid #0b4f3a; border-radius:10px; padding:8px 10px; cursor:pointer; text-align:right; }
+      .ar-p2-tile:hover { background:#f0fdf4; border-color:#0b4f3a; }
+      .ar-p2-card { background:#fff; border:1px solid #cbd5e1; border-right:3px solid #1e3a8a; border-radius:10px; padding:9px 12px; margin-bottom:7px; text-align:right; cursor:pointer; transition:background 0.15s; }
+      .ar-p2-card:hover { background:#f8fafc; }
+      .ar-p2-badge-app { display:inline-block; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:1px 7px; font-size:0.7rem; font-weight:700; margin-left:4px; }
+      .ar-lib-pager { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:10px; padding:8px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; }
+      .ar-lib-pager button { padding:6px 12px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; color:#0f172a; font-family:inherit; font-size:0.84rem; font-weight:700; cursor:pointer; }
+      .ar-lib-pager button:disabled { opacity:0.4; cursor:not-allowed; }
+      .ar-lib-modal { position:fixed; inset:0; background:rgba(2,6,23,0.68); z-index:99990; display:none; align-items:center; justify-content:center; padding:10px; }
+      .ar-lib-modal.open { display:flex; }
+      .ar-lib-modal-box { background:#fff; border:2px solid #d4af37; border-radius:14px; width:100%; max-width:680px; max-height:92vh; overflow-y:auto; padding:16px; text-align:right; box-shadow:0 20px 50px rgba(0,0,0,0.35); position:relative; }
+      .ar-lib-modal-hdr { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; border-bottom:1.5px solid #e2e8f0; padding-bottom:10px; margin-bottom:12px; }
+      .ar-lib-modal-body { font-size:1rem; line-height:2.05; color:#0f172a; white-space:pre-wrap; margin-bottom:12px; }
+      .ar-lib-modal-ref { background:#f8fafc; border:1px solid #cbd5e1; border-radius:9px; padding:8px 11px; font-size:0.84rem; line-height:1.8; color:#334155; margin-bottom:12px; }
+      .ar-lib-modal-acts { display:grid; grid-template-columns:repeat(2, 1fr); gap:8px; margin-top:10px; }
+      .ar-lib-modal-acts button { padding:9px 10px; border-radius:9px; border:none; font-family:inherit; font-size:0.86rem; font-weight:700; cursor:pointer; color:#fff; }
+      .ar-lib-modal.clean-shot { background:#fff; padding:12px; }
+      .ar-lib-modal.clean-shot .ar-lib-modal-box { border:2px solid #0f172a; box-shadow:none; max-height:none; }
+      .ar-lib-modal.clean-shot .ar-lib-modal-acts, .ar-lib-modal.clean-shot .ar-lib-modal-close { display:none !important; }
+      .ar-lib-shot-exit { display:none; position:fixed; bottom:12px; left:12px; background:rgba(15,23,42,0.18); color:#0f172a; border:none; border-radius:999px; padding:6px 13px; font-size:0.78rem; cursor:pointer; z-index:99995; }
+      .ar-lib-modal.clean-shot .ar-lib-shot-exit { display:block; }
     `;
     document.head.appendChild(st);
   }
@@ -274,215 +303,285 @@
     document.getElementById('arP2FsRestoreBtn').onclick = () => div.classList.remove('clean-shot');
   }
 
+  function ensureDetailModal() {
+    if (document.getElementById('arUnifiedItemModal')) return;
+    const m = document.createElement('div');
+    m.id = 'arUnifiedItemModal';
+    m.className = 'ar-lib-modal';
+    m.innerHTML = `
+      <div class="ar-lib-modal-box">
+        <div class="ar-lib-modal-hdr">
+          <div>
+            <div id="arModBadge" style="font-size:0.76rem; color:#0b4f3a; font-weight:700; margin-bottom:2px;"></div>
+            <div id="arModTitle" style="font-size:1.08rem; font-weight:800; color:#1e3a8a;"></div>
+          </div>
+          <button type="button" class="ar-lib-modal-close" id="arModCloseBtn" style="background:#e2e8f0; color:#0f172a; border:none; border-radius:8px; padding:5px 11px; font-weight:700; cursor:pointer;">✕</button>
+        </div>
+        <div id="arModVisual" style="text-align:center; margin-bottom:10px;"></div>
+        <div id="arModBody" class="ar-lib-modal-body"></div>
+        <div id="arModRef" class="ar-lib-modal-ref"></div>
+        <div class="ar-lib-modal-acts">
+          <button type="button" id="arModReportBtn" style="background:#065f46;">📋 رپورٹ کارڈ میں بھیجیں</button>
+          <button type="button" id="arModWaBtn" style="background:#16a34a;">💬 واٹس ایپ / کاپی</button>
+          <button type="button" id="arModShotBtn" style="background:#1e3a8a;">📸 صاف اسکرین شاٹ</button>
+          <button type="button" id="arModPrintBtn" style="background:#475569;">🖨️ پرنٹ</button>
+        </div>
+        <button type="button" id="arModFsGridBtn" style="display:none; width:100%; margin-top:8px; padding:9px; border-radius:9px; border:none; background:#b45309; color:#fff; font-family:inherit; font-weight:700; cursor:pointer;">⛶ فل سکرین لائیو نقش (چال / ۷۸۶)</button>
+      </div>
+      <button type="button" id="arModExitShotBtn" class="ar-lib-shot-exit">👁️ واپس</button>
+    `;
+    document.body.appendChild(m);
+    document.getElementById('arModCloseBtn').onclick = () => m.classList.remove('open', 'clean-shot');
+    document.getElementById('arModExitShotBtn').onclick = () => m.classList.remove('clean-shot');
+    document.getElementById('arModShotBtn').onclick = () => m.classList.add('clean-shot');
+    m.onclick = (e) => { if (e.target === m && !m.classList.contains('clean-shot')) m.classList.remove('open'); };
+  }
+
   function renderNaqshHtml(num, orderVal, chaal, show786, showMizan, sourceRef, textForZul, refId, khaliOpts) {
     const strVal = String(orderVal);
     const isZul = strVal.startsWith('zul');
     const isKhali = strVal.startsWith('khali');
-    const n = isZul ? Number(strVal.replace('zul', '')) : (isKhali ? Number(strVal.replace('khali', '')) : Number(strVal));
-    const tarh = TARH_MAP[n] || 12;
-    let rem = num - tarh;
-    if (rem < n) rem = n;
-    const q = Math.floor(rem / n);
-    const kasr = rem % n;
-    const base = getBaseGrid(n, chaal);
-    let grid;
-    if (n === 3) {
-      const ks = kasr > 0 ? (n * n - kasr * n + 1) : 999;
-      grid = base.map(row => row.map(idx => q + (idx - 1) + (idx >= ks ? 1 : 0)));
+    const order = parseInt(strVal.replace(/\D/g, ''), 10) || 3;
+    const normChaal = normalizeChaalKey(chaal);
+    let mat;
+    if (isKhali) {
+      mat = generateKhaliUlBatn(order, num, normChaal, khaliOpts || {});
+    } else if (isZul) {
+      const tk = splitTextForGrid(textForZul || '', order * order);
+      mat = rotateMatrix(tk, normChaal);
     } else {
-      const mask = getKasrMask(n);
-      grid = base.map((row, r) => row.map((idx, c) => q + (idx - 1) + (mask[r][c] < kasr ? 1 : 0)));
+      mat = generateAwfaq(order, num, normChaal);
     }
-    let letters = stripDiacritics(textForZul || '').replace(/\s+/g, '').split('');
-    if (!letters.length) letters = ['ا','ل','ل','ہ'];
-
-    const center = Math.floor(n / 2);
-    const maqsadTxt = (khaliOpts && khaliOpts.maqsad) ? khaliOpts.maqsad : 'مقصد';
-    const extraVals = (khaliOpts && Array.isArray(khaliOpts.extraNums)) ? khaliOpts.extraNums.filter(v => v > 0) : [];
-
-    // Multi-Ayah / Multi-Number Khali-ul-Batn: if extraNums provided, place them in corner/outer houses around center!
-    const corners = [[0,0],[0,n-1],[n-1,0],[n-1,n-1]];
-    const cornerMap = {};
-    if (isKhali && extraVals.length) {
-      extraVals.slice(0, 4).forEach((v, i) => {
-        cornerMap[corners[i][0] + ',' + corners[i][1]] = v;
-      });
-    }
-
-    const rowSums = grid.map(r => r.reduce((a,b)=>a+b,0));
-    const colSums = Array.from({length:n}, (_,c)=> grid.reduce((a,r)=>a+r[c],0));
-    const d1 = grid.reduce((a,r,i)=>a+r[i],0);
-    const d2 = grid.reduce((a,r,i)=>a+r[n-1-i],0);
-
-    let rowsHtml = grid.map((row, r) => {
-      let tds = row.map((v, c) => {
-        if (isKhali && r === center && c === center) {
-          return `<td class="maqsad-cell">${maqsadTxt}</td>`;
+    const n = mat.length;
+    const isLg = n >= 8;
+    const rowsHtml = mat.map(row => {
+      const cells = row.map(val => {
+        if (val && typeof val === 'object' && val.__maqsad) {
+          return `<td class="maqsad-cell">${val.text}</td>`;
         }
-        if (isKhali && cornerMap[r + ',' + c] !== undefined) {
-          return `<td style="background:#eff6ff;">${toUrduDigits(cornerMap[r + ',' + c])}</td>`;
-        }
-        if (!isZul) return `<td>${toUrduDigits(v)}</td>`;
-        const pos = base[r][c];
-        const ch = letters[(pos - 1) % letters.length];
-        return `<td style="background:#fffbeb;"><div>${ch}</div><div style="font-size:0.7em;color:#475569;">${toUrduDigits(v)}</div></td>`;
+        return `<td>${typeof val === 'number' ? toUrduDigits(val) : val}</td>`;
       }).join('');
-      if (showMizan && !isKhali) tds += `<td class="sum no-print">= ${toUrduDigits(rowSums[r])}</td>`;
-      return `<tr>${tds}</tr>`;
+      const rSum = showMizan && !isZul && !isKhali ? `<td class="sum">${toUrduDigits(row.reduce((a, b) => a + (Number(b) || 0), 0))}</td>` : '';
+      return `<tr>${cells}${rSum}</tr>`;
     }).join('');
-    if (showMizan && !isKhali) {
-      rowsHtml += `<tr class="no-print">` + colSums.map(cs => `<td class="sum">${toUrduDigits(cs)}</td>`).join('') + `<td class="sum">↘${toUrduDigits(d1)} ↙${toUrduDigits(d2)}</td></tr>`;
+    let colRow = '';
+    if (showMizan && !isZul && !isKhali) {
+      const cols = Array.from({ length: n }, (_, c) => `<td class="sum">${toUrduDigits(mat.reduce((s, r) => s + (Number(r[c]) || 0), 0))}</td>`).join('');
+      colRow = `<tr>${cols}<td class="sum">✓</td></tr>`;
     }
-
-    const chaalLabel = {atishi:'آتشی چال (شرقی)', badi:'بادی چال (غربی)', aabi:'آبی چال (شمالی)', khaki:'خاکی چال (جنوبی)'}[normalizeChaalKey(chaal)];
-    let ruleBook = (n === 3)
-      ? 'چالِ مثلث: جفر الجامع (ص ۲۱) | طرح و کسر: مکاشفاتِ اسرار (ص ۳۲۹)'
-      : (n <= 5 ? 'چالِ مربع و مخمس: عاملِ کامل (ص ۵۱) | طرح و کسر: مکاشفاتِ اسرار (ص ۳۲۹)'
-                : 'اوفاقی طرح و کسر: مکاشفاتِ اسرار (ص ۳۲۹) و عاملِ کامل (حصہ دوم، ص ۱۳۶–۱۵۹)');
-    if (isZul) ruleBook += ' | قاعدۂ ذوالکتابت: عاملِ کامل (ص ۱۲۷–۱۵۹)';
-    if (isKhali) ruleBook += ' | قاعدۂ خالی البطن: تحفۃ العاملین (ص ۱۱۰–۱۲۶)';
-
+    const chaalLabel = { atishi: 'آتشی', badi: 'بادی', aabi: 'آبی', khaki: 'خاکی' }[normChaal] || 'آتشی';
+    const typeLabel = isKhali ? `خالی البطن (${toUrduDigits(n)}×${toUrduDigits(n)})` : (isZul ? `ذوالکتابت (${toUrduDigits(n)}×${toUrduDigits(n)})` : `${toUrduDigits(n)}×${toUrduDigits(n)}`);
+    const rid = refId || 'arP2RefBox_' + Math.random().toString(36).slice(2, 7);
     return `
       <div class="ar-p2-box">
         ${show786 ? '<div class="ar-p2-786">۷۸۶</div>' : ''}
-        <table class="ar-p2-wafq ${n >= 8 ? 'lg' : ''}">${rowsHtml}</table>
+        <table class="ar-p2-wafq ${isLg ? 'lg' : ''}">${rowsHtml}${colRow}</table>
       </div>
-      <div class="ar-p2-meta ar-p2-fs-meta no-print">
-        <div>چال: <strong>${chaalLabel}</strong></div>
-        <div class="ar-p2-refbtn" onclick="document.getElementById('${refId}').classList.toggle('open')">📖 حوالہ ▼</div>
+      <div class="ar-p2-meta">
+        <span>نقش: ${typeLabel} | چال: ${chaalLabel}</span>
+        <span class="ar-p2-refbtn" onclick="document.getElementById('${rid}').classList.toggle('open')">📖 حوالہ و تفصیل ▼</span>
       </div>
-      <div id="${refId}" class="ar-p2-refbox ar-p2-fs-meta no-print">
-        <div><strong>ماخذ:</strong> ${sourceRef}</div>
-        <div><strong>کتابی قاعدہ:</strong> ${ruleBook}</div>
-      </div>
+      <div id="${rid}" class="ar-p2-refbox">${sourceRef || 'مستند قواعدِ اوفاق کے مطابق مرتب'}</div>
     `;
   }
 
-  let loadedSurahAyahs = [];
   function initBlueAppPhase2Integration() {
     injectPhase2Styles();
     ensureFullscreenOverlay();
+    ensureDetailModal();
 
     const typeSel = document.getElementById('naqshTypeSel');
-    if (typeSel && !typeSel.dataset.p2Upgraded) {
-      typeSel.dataset.p2Upgraded = '1';
+    const chaalSel = document.getElementById('naqshChaalSel');
+    if (typeSel && !document.getElementById('arP2SoftToolbar')) {
       typeSel.innerHTML = `
-        <option value="3">مثلث (۳×۳ — طرح ۱۲)</option>
-        <option value="4">مربع (۴×۴ — طرح ۳۰)</option>
-        <option value="5">مخمس (۵×۵ — طرح ۶۰)</option>
-        <option value="6">مسدس (۶×۶ — طرح ۱۰۵)</option>
-        <option value="7">مسبع (۷×۷ — طرح ۱۶۸)</option>
-        <option value="8">مثمن (۸×۸ — طرح ۲۵۲)</option>
-        <option value="9">متسع (۹×۹ — طرح ۳۶۰)</option>
-        <option value="10">معشر (۱۰×۱۰ — طرح ۴۹۵)</option>
-        <option value="khali3">مثلث خالی البطن (۳×۳)</option>
-        <option value="khali5">مخمس خالی البطن (۵×۵)</option>
-        <option value="khali7">مسبع خالی البطن (۷×۷)</option>
-        <option value="zul3">ذوالکتابت مثلث (۳×۳)</option>
-        <option value="zul4">ذوالکتابت مربع (۴×۴)</option>
-        <option value="zul5">ذوالکتابت مخمس (۵×۵)</option>
-        <option value="zul6">ذوالکتابت مسدس (۶×۶)</option>
-        <option value="zul7">ذوالکتابت مسبع (۷×۷)</option>
-        <option value="zul8">ذوالکتابت مثمن (۸×۸)</option>
+        <optgroup label="اوفاقِ عددی (مکمل چال و کسر)">
+          <option value="3">مثلث (۳×۳)</option>
+          <option value="4">مربع (۴×۴)</option>
+          <option value="5">مخمس (۵×۵)</option>
+          <option value="6">مسدس (۶×۶)</option>
+          <option value="7">مسبع (۷×۷)</option>
+          <option value="8">مثمن (۸×۸)</option>
+          <option value="9">متسع (۹×۹)</option>
+          <option value="10">معشر (۱۰×۱۰)</option>
+        </optgroup>
+        <optgroup label="نقشِ ذوالکتابت (آیات / اسماء)">
+          <option value="zul_3">ذوالکتابت مثلث (۳×۳)</option>
+          <option value="zul_4">ذوالکتابت مربع (۴×۴)</option>
+          <option value="zul_5">ذوالکتابت مخمس (۵×۵)</option>
+          <option value="zul_6">ذوالکتابت مسدس (۶×۶)</option>
+          <option value="zul_7">ذوالکتابت مسبع (۷×۷)</option>
+          <option value="zul_8">ذوالکتابت مثمن (۸×۸)</option>
+          <option value="zul_9">ذوالکتابت متسع (۹×۹)</option>
+          <option value="zul_10">ذوالکتابت معشر (۱۰×۱۰)</option>
+        </optgroup>
+        <optgroup label="خالی البطن (مرکز برائے مقصد)">
+          <option value="khali_3">مثلث خالی البطن (۳×۳)</option>
+          <option value="khali_5">مخمس خالی البطن (۵×۵)</option>
+          <option value="khali_7">مسبع خالی البطن (۷×۷)</option>
+        </optgroup>
       `;
-    }
 
-    const softDiv = document.getElementById('nSub_soft');
-    if (softDiv && !document.getElementById('arP2ControlsBar')) {
       const bar = document.createElement('div');
-      bar.id = 'arP2ControlsBar';
-      bar.style.cssText = 'background:#f0fdf4; border:1px solid #a7f3d0; border-radius:10px; padding:9px; margin-bottom:9px;';
+      bar.id = 'arP2SoftToolbar';
+      bar.style.cssText = 'margin:8px 0; display:flex; flex-direction:column; gap:7px;';
       bar.innerHTML = `
-        <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:6px;">
-          <label style="font-size:0.84rem; cursor:pointer;"><input type="checkbox" id="arP2Chk786" checked> ۷۸۶ لگائیں</label>
-          <label style="font-size:0.84rem; cursor:pointer;"><input type="checkbox" id="arP2ChkMizan"> میزانِ ضلع</label>
-          <button type="button" id="arP2OpenFsBtn" class="ar-unibtn active" style="padding:5px 10px; font-size:0.82rem;">⛶ فل سکرین / اسکرین شاٹ</button>
-        </div>
-        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
-          <select id="arP2SurahSel" style="flex:1; min-width:140px; padding:5px; font-size:0.82rem;"><option value="">-- سورت منتخب کریں (۱۱۴) --</option></select>
-          <button type="button" id="arP2FullSurahBtn" style="background:#0b4f3a; color:#fff; border:none; border-radius:7px; padding:5px 9px; font-size:0.78rem; cursor:pointer;">پوری سورت</button>
-          <select id="arP2AyahSel" style="flex:1; min-width:140px; padding:5px; font-size:0.82rem;"><option value="">-- آیت منتخب کریں --</option></select>
-        </div>
-        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
-          <select id="arP2AsmaHusnaSel" style="flex:1; min-width:140px; padding:5px; font-size:0.82rem;"><option value="">-- اسمائے حسنیٰ (۹۹) --</option></select>
-          <select id="arP2AsmaNabiSel" style="flex:1; min-width:140px; padding:5px; font-size:0.82rem;"><option value="">-- اسمائے نبی ﷺ (۹۹) --</option></select>
-        </div>
-        <div id="arP2KhaliBox" style="display:none; background:#fffbeb; border:1px solid #fcd34d; border-radius:8px; padding:7px; margin-top:4px;">
-          <div style="font-size:0.78rem; font-weight:700; color:#92400e; margin-bottom:4px;">خالی البطن ترتیبات (درمیان میں مقصد + اطراف کے الگ اعداد/آیات اختیاری):</div>
-          <div style="display:flex; flex-wrap:wrap; gap:5px;">
-            <input type="text" id="arP2KhaliMaqsad" placeholder="درمیانی خانہ: مقصد لکھیں..." value="مقصد" style="flex:1; min-width:140px; padding:4px 7px; font-size:0.82rem;">
-            <input type="text" id="arP2KhaliExtras" placeholder="اضافی اعداد/آیات (کوما سے الگ: مثلاً 786, 66, 298)" style="flex:1; min-width:160px; padding:4px 7px; font-size:0.82rem;">
+        <div id="arP2KhaliBox" style="display:none; background:#fffbeb; border:1px solid #fcd34d; border-radius:8px; padding:8px;">
+          <div style="font-size:0.8rem; font-weight:700; color:#92400e; margin-bottom:4px;">خالی البطن — مرکزی خانہ برائے مقصد و اضافی اعداد:</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+            <input type="text" id="arP2KhaliMaqsad" placeholder="مرکزی مقصد (مثلاً شفاء / رزق)" value="مقصد">
+            <input type="text" id="arP2KhaliExtras" placeholder="اضافی آیات/اعداد (کوما سے الگ)">
           </div>
         </div>
+        <div style="display:grid; grid-template-columns:1fr auto; gap:6px; align-items:center;">
+          <select id="arP2SurahSel"><option value="">📖 سورت منتخب کریں (۱۱۴)...</option></select>
+          <button type="button" id="arP2WholeSurahBtn" style="background:#065f46; color:#fff; border:none; border-radius:8px; padding:7px 11px; font-weight:800; cursor:pointer; white-space:nowrap;">پوری سورت</button>
+        </div>
+        <div>
+          <select id="arP2AyahSel" style="width:100%;"><option value="">آیت منتخب کریں...</option></select>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+          <select id="arP2AsmaHusnaSel"><option value="">✨ اسمائے حسنیٰ (۹۹)...</option></select>
+          <select id="arP2AsmaNabiSel"><option value="">🌙 اسمائے نبی ﷺ (۹۹)...</option></select>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;">
+          <div style="display:flex; gap:10px;">
+            <label style="font-size:0.84rem; cursor:pointer;"><input type="checkbox" id="arP2Chk786" checked> ۷۸۶</label>
+            <label style="font-size:0.84rem; cursor:pointer;"><input type="checkbox" id="arP2ChkMizan"> میزانِ ضلع</label>
+          </div>
+          <button type="button" id="arP2OpenFsBtn" style="background:#0b4f3a; color:#fff; border:none; border-radius:8px; padding:6px 12px; font-weight:700; cursor:pointer;">⛶ فل سکرین + اسکرین شاٹ</button>
+        </div>
       `;
-      softDiv.insertBefore(bar, softDiv.firstChild);
+      chaalSel.parentElement.insertAdjacentElement('afterend', bar);
 
-      // Quran 114 Surahs + Ayahs
-      if (typeof QURAN_114_SURAHS !== 'undefined') {
-        const ss = document.getElementById('arP2SurahSel');
-        ss.innerHTML += QURAN_114_SURAHS.map(s => `<option value="${s.num}">${toUrduDigits(s.num)}. ${s.urdu} (${toUrduDigits(s.totalAbjad)})</option>`).join('');
-        ss.onchange = () => {
-          const num = Number(ss.value);
-          const as = document.getElementById('arP2AyahSel');
-          if (!num) { as.innerHTML = '<option value="">-- آیت منتخب کریں --</option>'; return; }
+      let loadedSurahAyahs = [];
+      const applyValueToSoftInput = (abjVal, textVal, refText) => {
+        const inp = document.getElementById('naqshSoftInput');
+        const curType = document.getElementById('naqshTypeSel')?.value || '3';
+        const isZulMode = String(curType).startsWith('zul');
+        const cleanZulText = String(textVal || '').replace(/ﷺ/g, '').trim();
+        if (inp) inp.value = (isZulMode && cleanZulText) ? cleanZulText : String(abjVal || cleanZulText || '786');
+        window._arP2LastRef = refText || '';
+        window._arP2LastText = textVal || String(abjVal || '');
+        renderP2BlueNaqsh();
+      };
+
+      const applyWholeSurahAbjad = (num) => {
+        if (!num || typeof QURAN_114_SURAHS === 'undefined') return false;
+        const s = QURAN_114_SURAHS.find(x => Number(x.num) === Number(num));
+        if (!s) return false;
+        const abj = s.totalAbjad || s.abjad || calcAbjadPure(s.name || s.urdu || '');
+        if (!abj) return false;
+        applyValueToSoftInput(abj, s.name || s.urdu, `قرآنِ کریم: ${s.urdu} — پوری سورت (مجموعی ابجد: ${toUrduDigits(abj)})`);
+        if (typeof window.showToast === 'function') window.showToast(`✅ ${s.urdu} کا مجموعی عدد (${toUrduDigits(abj)}) منتقل ہو گیا`);
+        return true;
+      };
+
+      const populateP2SoftPickers = () => {
+        const sSel = document.getElementById('arP2SurahSel');
+        if (sSel && sSel.options.length <= 1 && typeof QURAN_114_SURAHS !== 'undefined' && Array.isArray(QURAN_114_SURAHS)) {
+          sSel.innerHTML = '<option value="">📖 سورت منتخب کریں (۱۱۴)...</option>' +
+            QURAN_114_SURAHS.map(s => `<option value="${s.num}">${toUrduDigits(s.num)}. ${s.urdu} (${toUrduDigits(s.ayahs)})</option>`).join('');
+        }
+        const hs = document.getElementById('arP2AsmaHusnaSel');
+        if (hs && hs.options.length <= 1 && typeof FULL_ASMA_LIST !== 'undefined' && Array.isArray(FULL_ASMA_LIST)) {
+          hs.innerHTML = '<option value="">✨ اسمائے حسنیٰ (۹۹)...</option>' +
+            FULL_ASMA_LIST.map(a => `<option value="${a.abjad}|${a.name}">${toUrduDigits(a.id)}. ${a.name} (${toUrduDigits(a.abjad)})</option>`).join('');
+        }
+        const ns = document.getElementById('arP2AsmaNabiSel');
+        if (ns && ns.options.length <= 1 && typeof window.FULL_99_ASMA_UN_NABI_V45 !== 'undefined' && Array.isArray(window.FULL_99_ASMA_UN_NABI_V45)) {
+          ns.innerHTML = '<option value="">🌙 اسمائے نبی ﷺ (۹۹)...</option>' +
+            window.FULL_99_ASMA_UN_NABI_V45.map(a => `<option value="${a.abjad}|${a.name}">${toUrduDigits(a.id)}. ${a.name} (${toUrduDigits(a.abjad)})</option>`).join('');
+        }
+      };
+      window.populateP2SoftPickers = populateP2SoftPickers;
+      if (typeof window.ensurePackLoaded === 'function' && (typeof window.FULL_99_ASMA_UN_NABI_V45 === 'undefined' || typeof FULL_ASMA_LIST === 'undefined')) {
+        try { window.ensurePackLoaded('maktaba').then(() => populateP2SoftPickers()); } catch (e) {}
+      }
+      populateP2SoftPickers();
+
+      // Retry until lazy-loaded alraqi_pack_maktaba.js populates all 3 pickers
+      const _p2PickerTimer = setInterval(() => {
+        populateP2SoftPickers();
+        const sSel = document.getElementById('arP2SurahSel');
+        const hs = document.getElementById('arP2AsmaHusnaSel');
+        const ns = document.getElementById('arP2AsmaNabiSel');
+        if (sSel && sSel.options.length > 10 && hs && hs.options.length > 10 && ns && ns.options.length > 10) {
+          clearInterval(_p2PickerTimer);
+        }
+      }, 600);
+
+      const sSel = document.getElementById('arP2SurahSel');
+      const aSel = document.getElementById('arP2AyahSel');
+      const wholeBtn = document.getElementById('arP2WholeSurahBtn');
+
+      if (wholeBtn) {
+        wholeBtn.onclick = () => {
+          const num = parseInt(sSel?.value || '0', 10);
+          if (!num) {
+            if (typeof window.showToast === 'function') window.showToast('پہلے سورت منتخب کریں');
+            return;
+          }
+          if (aSel) aSel.value = 'all';
+          applyWholeSurahAbjad(num);
+        };
+      }
+
+      if (sSel && aSel) {
+        sSel.onchange = () => {
+          const num = parseInt(sSel.value, 10);
+          loadedSurahAyahs = [];
+          if (!num) {
+            aSel.innerHTML = '<option value="">آیت منتخب کریں...</option>';
+            return;
+          }
+          const s = (typeof QURAN_114_SURAHS !== 'undefined') ? QURAN_114_SURAHS.find(x => Number(x.num) === num) : null;
+          const totalAbj = s ? (s.totalAbjad || s.abjad || 0) : 0;
+          aSel.innerHTML = `<option value="all">📖 پوری سورت (${toUrduDigits(totalAbj)})</option><option value="" disabled>آیات لوڈ ہو رہی ہیں...</option>`;
+          // Immediately apply whole-surah abjad so user gets instant result even offline
+          applyWholeSurahAbjad(num);
           if (typeof window.getSurahAyahsList === 'function') {
-            as.innerHTML = '<option value="">لوڈ ہو رہی ہیں...</option>';
-            window.getSurahAyahsList(num, arr => {
-              loadedSurahAyahs = arr || [];
-              as.innerHTML = '<option value="">-- آیت منتخب کریں --</option>' +
-                loadedSurahAyahs.map(a => `<option value="${a.n}">آیت ${toUrduDigits(a.n)}: ${a.t.slice(0,32)}...</option>`).join('');
+            window.getSurahAyahsList(num, (ayahs) => {
+              loadedSurahAyahs = Array.isArray(ayahs) ? ayahs : [];
+              aSel.innerHTML = `<option value="all">📖 پوری سورت (${toUrduDigits(totalAbj)})</option>` +
+                loadedSurahAyahs.map(x => `<option value="${x.n}">آیت ${toUrduDigits(x.n)} — ${String(x.t || '').slice(0, 34)}...</option>`).join('');
             });
           }
         };
-        document.getElementById('arP2FullSurahBtn').onclick = () => {
-          const num = Number(ss.value);
-          const s = QURAN_114_SURAHS.find(x => x.num === num);
-          if (!s) return;
-          const inp = document.getElementById('naqshSoftInput');
-          if (inp) inp.value = s.totalAbjad;
-          window._arP2LastRef = `قرآنِ کریم: ${s.urdu} (مکمل سورت — کل عدد ${toUrduDigits(s.totalAbjad)})`;
-          window._arP2LastText = s.urdu;
-          renderP2BlueNaqsh();
-        };
-        document.getElementById('arP2AyahSel').onchange = () => {
-          const num = Number(ss.value);
-          const aNum = Number(document.getElementById('arP2AyahSel').value);
-          const s = QURAN_114_SURAHS.find(x => x.num === num);
-          const ay = loadedSurahAyahs.find(x => x.n === aNum);
-          if (!s || !ay) return;
+
+        aSel.onchange = () => {
+          const num = parseInt(sSel.value, 10);
+          if (!num) return;
+          if (aSel.value === 'all' || !aSel.value) {
+            applyWholeSurahAbjad(num);
+            return;
+          }
+          const aNum = parseInt(aSel.value, 10);
+          const s = (typeof QURAN_114_SURAHS !== 'undefined') ? QURAN_114_SURAHS.find(x => Number(x.num) === num) : null;
+          const ay = loadedSurahAyahs.find(x => Number(x.n) === aNum);
+          if (!ay) return;
           const abj = calcAbjadPure(ay.t);
-          const inp = document.getElementById('naqshSoftInput');
-          if (inp) inp.value = abj;
-          window._arP2LastRef = `قرآنِ کریم: ${s.urdu} (آیت ${toUrduDigits(aNum)}) — «${ay.t}» (ابجد: ${toUrduDigits(abj)})`;
-          window._arP2LastText = ay.t;
-          renderP2BlueNaqsh();
+          applyValueToSoftInput(abj, ay.t, `قرآنِ کریم: ${s ? s.urdu : ('سورت ' + num)} (آیت ${toUrduDigits(aNum)}) — «${ay.t}» (ابجد: ${toUrduDigits(abj)})`);
+          if (typeof window.showToast === 'function') window.showToast(`✅ آیت ${toUrduDigits(aNum)} منتقل ہو گئی (ابجد: ${toUrduDigits(abj)})`);
         };
       }
 
-      if (typeof FULL_ASMA_LIST !== 'undefined') {
-        const hs = document.getElementById('arP2AsmaHusnaSel');
-        hs.innerHTML += FULL_ASMA_LIST.map(a => `<option value="${a.abjad}|${a.name}">${toUrduDigits(a.id)}. ${a.name} (${toUrduDigits(a.abjad)})</option>`).join('');
+      const hs = document.getElementById('arP2AsmaHusnaSel');
+      if (hs) {
         hs.onchange = () => {
           if (!hs.value) return;
           const [abj, nm] = hs.value.split('|');
-          const inp = document.getElementById('naqshSoftInput');
-          if (inp) inp.value = abj;
-          window._arP2LastRef = `اسمائے حسنیٰ: ${nm} (${toUrduDigits(abj)})`;
-          window._arP2LastText = nm;
-          renderP2BlueNaqsh();
+          applyValueToSoftInput(abj, nm, `اسمائے حسنیٰ: ${nm} (${toUrduDigits(abj)})`);
+          if (typeof window.showToast === 'function') window.showToast(`✅ ${nm} (${toUrduDigits(abj)}) منتقل ہو گیا`);
         };
       }
-      if (typeof window.FULL_99_ASMA_UN_NABI_V45 !== 'undefined') {
-        const ns = document.getElementById('arP2AsmaNabiSel');
-        ns.innerHTML += window.FULL_99_ASMA_UN_NABI_V45.map(a => `<option value="${a.abjad}|${a.name}">${toUrduDigits(a.id)}. ${a.name} (${toUrduDigits(a.abjad)})</option>`).join('');
+
+      const ns = document.getElementById('arP2AsmaNabiSel');
+      if (ns) {
         ns.onchange = () => {
           if (!ns.value) return;
           const [abj, nm] = ns.value.split('|');
-          const inp = document.getElementById('naqshSoftInput');
-          if (inp) inp.value = abj;
-          window._arP2LastRef = `اسمائے نبی ﷺ: ${nm} (${toUrduDigits(abj)})`;
-          window._arP2LastText = nm;
-          renderP2BlueNaqsh();
+          applyValueToSoftInput(abj, nm, `اسمائے نبی ﷺ: ${nm} (${toUrduDigits(abj)})`);
+          if (typeof window.showToast === 'function') window.showToast(`✅ ${nm} (${toUrduDigits(abj)}) منتقل ہو گیا`);
         };
       }
 
@@ -495,18 +594,31 @@
 
     window.renderClassicGridNaqshPreview = renderP2BlueNaqsh;
 
+    // Cleanly separate Wazaif (#fpane_wazaif) and Naqsh (#nSub_uploaded) into Unified Paginated Libraries
+    const wPane = document.getElementById('fpane_wazaif');
+    if (wPane && !document.getElementById('arUnifiedWazaifHost')) {
+      ['wazaifUnifiedSearch', 'wazaifFolderList'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+      });
+      const wHost = document.createElement('div');
+      wHost.id = 'arUnifiedWazaifHost';
+      wHost.className = 'ar-lib-wrap';
+      wPane.appendChild(wHost);
+      mountUnifiedLibrary('wazaif', wHost);
+    }
+
     const upDiv = document.getElementById('nSub_uploaded');
-    if (upDiv && !document.getElementById('arP2TopicExplorerHost')) {
-      const host = document.createElement('div');
-      host.id = 'arP2TopicExplorerHost';
-      host.style.cssText = 'margin-top:10px; border-top:1px dashed #cbd5e1; padding-top:10px;';
-      host.innerHTML = `
-        <div style="font-weight:800; color:#0b4f3a; margin-bottom:6px;">📚 فیز ۲ مکمل کتابی خزانہ (علاج و مقاصد وار)</div>
-        <div id="arP2TilesArea" class="ar-p2-tiles"></div>
-        <div id="arP2TopicDetailArea" style="display:none;"></div>
-      `;
-      upDiv.appendChild(host);
-      loadShardsManifest();
+    if (upDiv && !document.getElementById('arUnifiedNaqshHost')) {
+      ['naqshTopicSearchInp', 'naqshTopicBar', 'naqshFolderList'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+      });
+      const nHost = document.createElement('div');
+      nHost.id = 'arUnifiedNaqshHost';
+      nHost.className = 'ar-lib-wrap';
+      upDiv.appendChild(nHost);
+      mountUnifiedLibrary('naqsh', nHost);
     }
   }
 
@@ -558,170 +670,649 @@
     ov.classList.remove('clean-shot');
   }
 
-  function getMergedAppItemsForTopic(topicKey, kind) {
+  function classifyTopicKey(hay) {
+    if (/سحر مسلسل|سحرِ مسلسل|تجدید سحر|جادو|سحر|jadu/.test(hay)) return 'jadu';
+    if (/نظر|حسد|nazar/.test(hay)) return 'nazar';
+    if (/جنات|آسیب|همزاد|شیاطین|jinn/.test(hay)) return 'jinn';
+    if (/بندش|رکاوٹ|عقد|bandish/.test(hay)) return 'bandish';
+    if (/بخار|تپ|bukhar/.test(hay)) return 'bukhar';
+    if (/سر درد|درد سر|شقیقہ/.test(hay)) return 'sardard';
+    if (/کمر|درد کمر|پشت/.test(hay)) return 'kamardard';
+    if (/رزق|کاروبار|قرض|دولت|rizq/.test(hay)) return 'rizq';
+    if (/شادی|محبت|نکاح|حب|رشتہ|shadi|mohabbat/.test(hay)) return 'mohabbat';
+    if (/حفاظت|حصار|امن|hifazat/.test(hay)) return 'hisar';
+    if (/شفاء|بیماری|مرض|درد|shifa/.test(hay)) return 'shifa';
+    return 'general';
+  }
+
+  function getAllMergedLegacyItems(kind) {
     const list = [];
+    const seen = new Set();
+    const pushItem = (it) => {
+      const key = (it.t || '') + '|' + (it.c || '').slice(0, 40);
+      if (!it.t || seen.has(key)) return;
+      seen.add(key);
+      list.push(it);
+    };
     if (kind === 'naqsh') {
-      // Crisp SVG vector special-shape Mujarrab Naqsh
-      SPECIAL_VECTOR_NAQSH.filter(v => v.tp === topicKey).forEach(v => list.push({ ...v, fromApp: true }));
-      // Existing Blue App SPECIAL_VAULT_NAQSH_ITEMS
+      SPECIAL_VECTOR_NAQSH.forEach(v => pushItem({ ...v, tp: v.tp || classifyTopicKey(v.t + ' ' + v.c) }));
       if (typeof SPECIAL_VAULT_NAQSH_ITEMS !== 'undefined') {
         Object.values(SPECIAL_VAULT_NAQSH_ITEMS).forEach(item => {
-          const hay = (item.title || '') + ' ' + (item.practitionerNote || '');
-          const match = (topicKey === 'jadu' && /جادو|بندش|علی/.test(hay)) ||
-                        (topicKey === 'rizq' && /رزق|کاروبار/.test(hay)) ||
-                        (topicKey === 'mohabbat' && /محبت|رشتہ/.test(hay)) ||
-                        (topicKey === 'shifa' && /شفاء|بیماری/.test(hay)) ||
-                        (topicKey === 'hisar' && /حفاظت|حصار/.test(hay));
-          if (match) {
-            list.push({
-              id: item.id,
-              t: item.title,
-              c: item.practitionerNote || item.patientTariqa || '',
-              s: [{ b: 'ایپ کا محفوظ شدہ مجرب نقش', p: 'خاص' }],
-              fromApp: true,
-              renderHtml: typeof item.renderCleanSlip === 'function' ? item.renderCleanSlip() : ''
-            });
-          }
+          const hay = (item.title || '') + ' ' + (item.practitionerNote || '') + ' ' + (item.patientTariqa || '');
+          pushItem({
+            id: item.id,
+            t: item.title,
+            c: [item.practitionerNote, item.patientTariqa].filter(Boolean).join('\n'),
+            s: [{ b: item.sourceRef || 'مستند کتابی حوالہ (مکتبۂ الراقی)', p: '' }],
+            tp: classifyTopicKey(hay),
+            renderHtml: typeof item.renderCleanSlip === 'function' ? item.renderCleanSlip() : ''
+          });
         });
       }
-    } else if (kind === 'wazaif' && typeof SIX_CATEGORY_QURANIC_WAZAIF !== 'undefined') {
-      Object.entries(SIX_CATEGORY_QURANIC_WAZAIF).forEach(([k, w]) => {
-        const hay = k + ' ' + (w.title || '') + ' ' + (w.text || '');
-        const match = (topicKey === 'rizq' && /رزق|قرض|rizq/.test(hay)) ||
-                      (topicKey === 'mohabbat' && /شادی|محبت|shadi/.test(hay)) ||
-                      (topicKey === 'jadu' && /جادو|سحر|jadu/.test(hay)) ||
-                      (topicKey === 'shifa' && /شفاء|بیماری|shifa/.test(hay)) ||
-                      (topicKey === 'hisar' && /حفاظت|حصار|hifazat/.test(hay));
-        if (match) {
-          list.push({ id: k, t: w.title, c: w.text, b: 'ایپ کا محفوظ شدہ قرآنی وظیفہ', p: 'مجرب', fromApp: true });
-        }
+      if (Array.isArray(window.NAQSH_DATA)) {
+        window.NAQSH_DATA.forEach((n, idx) => {
+          const hay = (n.title || n.name || '') + ' ' + (n.topic || '') + ' ' + (n.note || n.desc || '');
+          pushItem({
+            id: n.id || 'leg_n_' + idx,
+            t: n.title || n.name,
+            c: n.note || n.desc || n.tariqa || '',
+            s: [{ b: n.source || n.ref || 'مکتبۂ الراقی', p: n.page || '' }],
+            tp: classifyTopicKey(hay),
+            g: n.grid || n.g || null
+          });
+        });
+      }
+    } else {
+      if (typeof SIX_CATEGORY_QURANIC_WAZAIF !== 'undefined') {
+        Object.entries(SIX_CATEGORY_QURANIC_WAZAIF).forEach(([k, w]) => {
+          const hay = k + ' ' + (w.title || '') + ' ' + (w.text || '');
+          pushItem({
+            id: k,
+            t: w.title,
+            c: w.text || '',
+            b: w.source || 'قرآنی و مسنون وظائف (مکتبۂ الراقی)',
+            p: '',
+            tp: classifyTopicKey(hay)
+          });
+        });
+      }
+      ['MASTER_WAZAIF_CATALOG_V25', 'SPECIAL_DISEASE_WAZAIF', 'AL_RAQI_WAZAIF_DB', 'AHZAB_WAZAIF_LIST', 'WAZAIF_DATA'].forEach(varName => {
+        const raw = window[varName];
+        if (!raw) return;
+        const arr = Array.isArray(raw) ? raw : Object.values(raw);
+        arr.forEach((w, idx) => {
+          if (!w || typeof w !== 'object') return;
+          const title = w.title || w.name || w.t || '';
+          const body = w.text || w.wazifa || w.arabic || w.urdu || w.desc || w.c || '';
+          if (!title && !body) return;
+          pushItem({
+            id: w.id || `${varName}_${idx}`,
+            t: title || body.slice(0, 48),
+            c: body,
+            b: w.source || w.book || w.ref || 'مستند کتابی حوالہ (مکتبۂ الراقی)',
+            p: w.page || w.p || '',
+            tp: classifyTopicKey(title + ' ' + body + ' ' + (w.cat || w.purpose || ''))
+          });
+        });
       });
     }
     return list;
   }
 
-  let manifestData = null;
-  async function loadShardsManifest() {
-    const area = document.getElementById('arP2TilesArea');
-    if (!area) return;
-    try {
-      manifestData = await fetchShardJson('shards/shards_manifest.json');
-      area.innerHTML = manifestData.topics.map(t => `
-        <div class="ar-p2-tile" onclick="window._arP2OpenTopic('${t.k}')">
-          <div style="font-weight:800; color:#0b4f3a; font-size:0.9rem;">${t.l}</div>
-          <div style="font-size:0.76rem; color:#475569;">نقوش: ${toUrduDigits(t.naqsh_count)} | وظائف: ${toUrduDigits(t.wazaif_count)}</div>
-        </div>
-      `).join('');
-    } catch (e) {
-      area.innerHTML = '<div style="font-size:0.82rem; color:#64748b;">شارڈز لوڈ کرنے کے لیے HTTP سرور درکار ہے۔</div>';
-    }
+  let manifestPromise = null;
+  function getManifestOnce() {
+    if (!manifestPromise) manifestPromise = fetchShardJson('shards/shards_manifest.json');
+    return manifestPromise;
   }
 
-  window._arP2OpenTopic = async function (topicKey) {
-    if (!manifestData) return;
-    const topic = manifestData.topics.find(t => t.k === topicKey);
-    if (!topic) return;
-    document.getElementById('arP2TilesArea').style.display = 'none';
-    const det = document.getElementById('arP2TopicDetailArea');
-    det.style.display = 'block';
-    det.innerHTML = `
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <strong style="color:#0b4f3a;">${topic.l}</strong>
-        <button type="button" onclick="document.getElementById('arP2TopicDetailArea').style.display='none'; document.getElementById('arP2TilesArea').style.display='grid';" style="padding:4px 10px; border-radius:7px; border:1px solid #cbd5e1; background:#fff; cursor:pointer;">⬅️ تمام عنوانات</button>
+  const PINNED_CHIPS = [
+    { k: 'all', l: 'سب', q: '' },
+    { k: 'sihr_musalsal', l: '🔥 سحرِ مسلسل', q: 'سحر مسلسل|سحرِ مسلسل|مسلسل|تجدید|جادو', hot: true },
+    { k: 'jadu', l: 'جادو و سحر', q: 'جادو|سحر' },
+    { k: 'nazar', l: 'نظرِ بد', q: 'نظر بد|نظرِ بد|حسد' },
+    { k: 'jinn', l: 'جنات و آسیب', q: 'جنات|آسیب|همزاد' },
+    { k: 'bandish', l: 'بندش', q: 'بندش|رکاوٹ' },
+    { k: 'bukhar', l: 'بخار', q: 'بخار|تپ' },
+    { k: 'sardard', l: 'سر درد', q: 'سر درد|شقیقہ' },
+    { k: 'kamardard', l: 'کمر درد', q: 'کمر' },
+    { k: 'rizq', l: 'رزق و برکت', q: 'رزق|قرض|کاروبار|برکت' },
+    { k: 'mohabbat', l: 'شادی و محبت', q: 'شادی|محبت|نکاح|رشتہ' },
+    { k: 'shifa', l: 'شفاء و امراض', q: 'شفاء|بیماری|درد|مرض' },
+    { k: 'hisar', l: 'حفاظت و حصار', q: 'حفاظت|حصار|امن' }
+  ];
+
+  async function mountUnifiedLibrary(kind, host) {
+    const isNaqsh = kind === 'naqsh';
+    const titleLabel = isNaqsh ? '📚 مکمل خزانۂ نقوش و تعویذات' : '📚 مکمل خزانۂ وظائف و اذکار';
+    host.innerHTML = `
+      <div class="ar-lib-hdr">
+        <span>${titleLabel}</span>
+        <span id="arLibCount_${kind}" style="font-size:0.78rem; color:#475569; font-weight:600;"></span>
       </div>
-      <div style="display:flex; gap:6px; margin-bottom:8px;">
-        <button type="button" id="arP2TabN" class="ar-unibtn active" style="flex:1;">نقوش (${toUrduDigits(topic.naqsh_count)})</button>
-        <button type="button" id="arP2TabW" class="ar-unibtn" style="flex:1;">وظائف و اذکار (${toUrduDigits(topic.wazaif_count)})</button>
+      <div class="ar-lib-search-row">
+        <input type="text" id="arLibSearch_${kind}" placeholder="${isNaqsh ? 'نقش، مرض، سورت یا مثلث/مربع تلاش کریں...' : 'وظیفہ، مرض، سورت یا کتاب کا نام تلاش کریں...'}">
+        <button type="button" id="arLibClear_${kind}" style="padding:8px 11px; border-radius:9px; border:1px solid #cbd5e1; background:#fff; cursor:pointer; font-family:inherit;">صاف</button>
       </div>
-      <input type="text" id="arP2TopicSearch" placeholder="اس عنوان میں تلاش کریں..." style="width:100%; margin-bottom:8px;">
-      <div id="arP2TopicList"></div>
+      <div class="ar-lib-chips" id="arLibChips_${kind}">
+        ${PINNED_CHIPS.map((ch, idx) => `<button type="button" class="ar-lib-chip ${ch.hot ? 'hot' : ''} ${idx === 0 ? 'active' : ''}" data-chip="${ch.k}">${ch.l}</button>`).join('')}
+      </div>
+      <div id="arLibTiles_${kind}" class="ar-p2-tiles"></div>
+      <div id="arLibListArea_${kind}"></div>
     `;
 
-    let activeKind = 'naqsh';
-    let items = [];
-    let limit = 20;
-
-    async function loadKind(kind) {
-      activeKind = kind;
-      limit = 20;
-      document.getElementById('arP2TabN').classList.toggle('active', kind === 'naqsh');
-      document.getElementById('arP2TabW').classList.toggle('active', kind === 'wazaif');
-      const listEl = document.getElementById('arP2TopicList');
-      listEl.innerHTML = '<div style="text-align:center; padding:12px;">لوڈ ہو رہا ہے...</div>';
-      const mergedTop = getMergedAppItemsForTopic(topicKey, kind);
-      const shards = kind === 'naqsh' ? topic.naqsh_shards : topic.wazaif_shards;
-      const shardItems = shards.length ? await fetchShardJson('shards/' + shards[0].f) : [];
-      items = [...mergedTop, ...shardItems];
-      drawList();
+    let manifest = null;
+    try {
+      manifest = await getManifestOnce();
+    } catch (e) {
+      document.getElementById(`arLibTiles_${kind}`).innerHTML = '<div style="font-size:0.82rem; color:#64748b;">شارڈز لوڈ کرنے کے لیے لائیو سرور درکار ہے۔</div>';
+      return;
     }
 
-    function drawList() {
-      const q = (document.getElementById('arP2TopicSearch').value || '').trim();
-      const filtered = q ? items.filter(x => (x.t + ' ' + x.c).includes(q)) : items;
-      const slice = filtered.slice(0, limit);
-      const listEl = document.getElementById('arP2TopicList');
-      listEl.innerHTML = slice.map((it, idx) => {
-        const refId = `arP2ItemRef_${idx}`;
-        const srcHtml = activeKind === 'naqsh'
-          ? (it.s || []).map(s => `<div>• ${s.b} ${s.p ? `(ص ${s.p})` : ''}</div>`).join('')
-          : `<div>• ${it.b || ''} ${it.p ? `(ص ${it.p})` : ''}</div>`;
-        const hasVisual = Boolean(it.g || it.svg || it.renderHtml);
-        return `<div class="ar-p2-card">
-          <div style="font-weight:700; color:#0b4f3a; font-size:0.9rem;">
-            ${it.fromApp ? '<span class="ar-p2-badge-app">مجربِ خاص (ایپ)</span>' : ''}
-            ${it.t || it.nt || it.cat}
-          </div>
-          <div style="font-size:0.82rem; color:#334155; margin:4px 0;">${(it.c || '').slice(0, 220)}${(it.c || '').length > 220 ? '...' : ''}</div>
-          <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.78rem;">
-            <span class="ar-p2-refbtn" onclick="document.getElementById('${refId}').classList.toggle('open')">📖 حوالہ ▼</span>
-            ${hasVisual ? `<button type="button" onclick="window._arP2OpenShardGrid(${idx})" style="background:#1e3a8a; color:#fff; border:none; border-radius:6px; padding:3px 9px; font-size:0.76rem; cursor:pointer;">⛶ لائیو / فل سکرین</button>` : ''}
-          </div>
-          <div id="${refId}" class="ar-p2-refbox">${srcHtml || 'کتابی حوالہ موجود ہے'}</div>
-        </div>`;
-      }).join('') + (filtered.length > limit ? `<button type="button" id="arP2MoreBtn" class="ar-unibtn" style="width:100%;">مزید ۲۰ دیکھیں</button>` : '');
-      const mb = document.getElementById('arP2MoreBtn');
-      if (mb) mb.onclick = () => { limit += 20; drawList(); };
+    const legacyItems = getAllMergedLegacyItems(kind);
+    const topicCache = {};
+    let activeTopic = null;
+    let activeChip = 'all';
+    let currentPage = 1;
+    const PAGE_SIZE = 10;
 
-      window._arP2OpenShardGrid = (idx) => {
-        const it = slice[idx];
-        if (!it) return;
-        const ov = document.getElementById('arP2FsOverlay');
-        const fsChaal = document.getElementById('arP2FsChaal');
-        const fs786 = document.getElementById('arP2Fs786');
-        const fsMizan = document.getElementById('arP2FsMizan');
-        const redraw = () => {
-          const srcHtml = (it.s || []).map(s => `${s.b} ${s.p ? `(ص ${s.p})` : ''}`).join(' | ');
-          if (it.svg || it.renderHtml) {
-            document.getElementById('arP2FsStage').innerHTML = `
-              <div class="ar-p2-box">${fs786.checked ? '<div class="ar-p2-786">۷۸۶</div>' : ''}${it.svg || it.renderHtml}</div>
-              <div class="ar-p2-meta ar-p2-fs-meta"><div>${it.t}</div><div class="ar-p2-refbtn" onclick="document.getElementById('arP2FsRefBox').classList.toggle('open')">📖 حوالہ ▼</div></div>
-              <div id="arP2FsRefBox" class="ar-p2-refbox ar-p2-fs-meta">${srcHtml}</div>
-            `;
-            return;
-          }
-          let m = it.g.map(r => r.slice());
-          if (m.length === m[0].length) m = applyRotation(m, fsChaal.value);
-          const rows = m.map(r => `<tr>${r.map(v => `<td>${toUrduDigits(v)}</td>`).join('')}</tr>`).join('');
-          document.getElementById('arP2FsStage').innerHTML = `
-            <div class="ar-p2-box">${fs786.checked ? '<div class="ar-p2-786">۷۸۶</div>' : ''}<table class="ar-p2-wafq ${m.length >= 8 ? 'lg' : ''}">${rows}</table></div>
-            <div class="ar-p2-meta ar-p2-fs-meta"><div>${it.t}</div><div class="ar-p2-refbtn" onclick="document.getElementById('arP2FsRefBox').classList.toggle('open')">📖 حوالہ ▼</div></div>
-            <div id="arP2FsRefBox" class="ar-p2-refbox ar-p2-fs-meta">${srcHtml}</div>
-          `;
+    async function loadTopicItems(topicKey) {
+      if (topicCache[topicKey]) return topicCache[topicKey];
+      const topic = manifest.topics.find(t => t.k === topicKey);
+      if (!topic) return [];
+      const shards = isNaqsh ? topic.naqsh_shards : topic.wazaif_shards;
+      const arr = shards.length ? await fetchShardJson('shards/' + shards[0].f) : [];
+      const leg = legacyItems.filter(x => x.tp === topicKey);
+      topicCache[topicKey] = [...leg, ...arr];
+      return topicCache[topicKey];
+    }
+
+    async function loadAllPrimaryShards() {
+      await Promise.all(manifest.topics.map(t => loadTopicItems(t.k)));
+      const all = [];
+      manifest.topics.forEach(t => {
+        (topicCache[t.k] || []).forEach(it => all.push({ ...it, _topicLabel: t.l }));
+      });
+      return all;
+    }
+
+    function renderTiles() {
+      const tilesEl = document.getElementById(`arLibTiles_${kind}`);
+      if (!tilesEl) return;
+      tilesEl.innerHTML = manifest.topics.map(t => {
+        const legCount = legacyItems.filter(x => x.tp === t.k).length;
+        const cnt = (isNaqsh ? t.naqsh_count : t.wazaif_count) + legCount;
+        return `<div class="ar-p2-tile" data-topic="${t.k}">
+          <div style="font-weight:800; color:#0b4f3a; font-size:0.88rem;">${t.l}</div>
+          <div style="font-size:0.74rem; color:#475569;">کل: ${toUrduDigits(cnt)}</div>
+        </div>`;
+      }).join('');
+      tilesEl.querySelectorAll('.ar-p2-tile').forEach(el => {
+        el.onclick = () => {
+          activeTopic = el.getAttribute('data-topic');
+          activeChip = 'all';
+          currentPage = 1;
+          updateChipUi();
+          refreshResults();
         };
-        fsChaal.onchange = redraw;
-        fs786.onchange = redraw;
-        fsMizan.onchange = redraw;
-        redraw();
-        ov.classList.add('open');
-        ov.classList.remove('clean-shot');
+      });
+    }
+
+    function updateChipUi() {
+      document.querySelectorAll(`#arLibChips_${kind} .ar-lib-chip`).forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-chip') === activeChip);
+      });
+    }
+
+    async function refreshResults() {
+      const q = (document.getElementById(`arLibSearch_${kind}`).value || '').trim();
+      const tilesEl = document.getElementById(`arLibTiles_${kind}`);
+      const listArea = document.getElementById(`arLibListArea_${kind}`);
+      const countEl = document.getElementById(`arLibCount_${kind}`);
+
+      // Show topic tiles only on default home state (no search, no chip, no activeTopic)
+      if (!q && activeChip === 'all' && !activeTopic) {
+        tilesEl.style.display = 'grid';
+        listArea.innerHTML = '';
+        if (countEl) countEl.textContent = '';
+        return;
+      }
+
+      tilesEl.style.display = 'none';
+      listArea.innerHTML = '<div style="text-align:center; padding:14px; color:#475569;">تلاش جاری ہے...</div>';
+
+      let pool = [];
+      let headerTitle = '';
+      if (activeTopic && !q && activeChip === 'all') {
+        const tObj = manifest.topics.find(t => t.k === activeTopic);
+        headerTitle = tObj ? tObj.l : '';
+        pool = (await loadTopicItems(activeTopic)).map(it => ({ ...it, _topicLabel: headerTitle }));
+      } else {
+        pool = await loadAllPrimaryShards();
+        if (activeChip !== 'all') {
+          const chObj = PINNED_CHIPS.find(c => c.k === activeChip);
+          headerTitle = chObj ? chObj.l : '';
+          if (chObj && chObj.q) {
+            const rx = new RegExp(chObj.q);
+            pool = pool.filter(it => rx.test((it.t || '') + ' ' + (it.c || '') + ' ' + (it._topicLabel || '')));
+          }
+        }
+        if (q) {
+          const qLow = q.toLowerCase();
+          pool = pool.filter(it => {
+            const srcText = isNaqsh
+              ? (it.s || []).map(s => s.b).join(' ')
+              : (it.b || '');
+            return ((it.t || '') + ' ' + (it.c || '') + ' ' + srcText).toLowerCase().includes(qLow);
+          });
+        }
+      }
+
+      const total = pool.length;
+      const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = totalPages;
+      const start = (currentPage - 1) * PAGE_SIZE;
+      const slice = pool.slice(start, start + PAGE_SIZE);
+      if (countEl) countEl.textContent = `کل نتائج: ${toUrduDigits(total)}`;
+
+      const backBar = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <strong style="color:#0b4f3a; font-size:0.9rem;">${headerTitle || 'تلاش کے نتائج'} (${toUrduDigits(total)})</strong>
+          <button type="button" id="arLibBackTiles_${kind}" style="padding:4px 10px; border-radius:7px; border:1px solid #cbd5e1; background:#fff; cursor:pointer; font-family:inherit; font-size:0.8rem;">⬅️ تمام ۱۲ موضوعات</button>
+        </div>
+      `;
+
+      if (!slice.length) {
+        listArea.innerHTML = backBar + '<div style="text-align:center; padding:18px; color:#64748b; background:#f8fafc; border-radius:10px;">کوئی نتیجہ نہیں ملا۔ کوئی اور لفظ لکھ کر تلاش کریں۔</div>';
+      } else {
+        const cardsHtml = slice.map((it, idx) => {
+          const refText = isNaqsh
+            ? ((it.s || [])[0]?.b ? `${it.s[0].b}${it.s[0].p ? ` (ص ${it.s[0].p})` : ''}` : 'مکتبۂ الراقی')
+            : (`${it.b || 'مکتبۂ الراقی'}${it.p ? ` (ص ${it.p})` : ''}`);
+          return `<div class="ar-p2-card" data-idx="${idx}">
+            <div style="font-weight:700; color:#0b4f3a; font-size:0.92rem;">${it.t || it.nt || it.cat || 'عمل'}</div>
+            <div style="font-size:0.8rem; color:#475569; margin:3px 0;">${(it.c || '').slice(0, 110)}${(it.c || '').length > 110 ? '...' : ''}</div>
+            <div style="font-size:0.74rem; color:#1e3a8a; font-weight:600;">📖 ${refText}</div>
+          </div>`;
+        }).join('');
+
+        const pagerHtml = totalPages > 1 ? `
+          <div class="ar-lib-pager">
+            <button type="button" id="arLibPrev_${kind}" ${currentPage <= 1 ? 'disabled' : ''}>⬅️ پچھلا صفحہ</button>
+            <span style="font-size:0.84rem; font-weight:700; color:#0f172a;">صفحہ ${toUrduDigits(currentPage)} / ${toUrduDigits(totalPages)}</span>
+            <button type="button" id="arLibNext_${kind}" ${currentPage >= totalPages ? 'disabled' : ''}>اگلا صفحہ ➡️</button>
+          </div>
+        ` : '';
+
+        listArea.innerHTML = backBar + cardsHtml + pagerHtml;
+
+        listArea.querySelectorAll('.ar-p2-card').forEach(card => {
+          card.onclick = () => {
+            const it = slice[parseInt(card.getAttribute('data-idx'), 10)];
+            if (it) openItemDetailModal(it, kind);
+          };
+        });
+        const prevBtn = document.getElementById(`arLibPrev_${kind}`);
+        const nextBtn = document.getElementById(`arLibNext_${kind}`);
+        if (prevBtn) prevBtn.onclick = () => { if (currentPage > 1) { currentPage--; refreshResults(); listArea.scrollIntoView({ behavior: 'smooth', block: 'start' }); } };
+        if (nextBtn) nextBtn.onclick = () => { if (currentPage < totalPages) { currentPage++; refreshResults(); listArea.scrollIntoView({ behavior: 'smooth', block: 'start' }); } };
+      }
+
+      const backBtn = document.getElementById(`arLibBackTiles_${kind}`);
+      if (backBtn) backBtn.onclick = () => {
+        activeTopic = null;
+        activeChip = 'all';
+        document.getElementById(`arLibSearch_${kind}`).value = '';
+        updateChipUi();
+        refreshResults();
       };
     }
 
-    document.getElementById('arP2TabN').onclick = () => loadKind('naqsh');
-    document.getElementById('arP2TabW').onclick = () => loadKind('wazaif');
-    document.getElementById('arP2TopicSearch').oninput = drawList;
-    loadKind('naqsh');
+    document.querySelectorAll(`#arLibChips_${kind} .ar-lib-chip`).forEach(btn => {
+      btn.onclick = () => {
+        activeChip = btn.getAttribute('data-chip');
+        activeTopic = null;
+        currentPage = 1;
+        updateChipUi();
+        refreshResults();
+      };
+    });
+
+    let searchTimer = null;
+    document.getElementById(`arLibSearch_${kind}`).oninput = () => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => { currentPage = 1; refreshResults(); }, 200);
+    };
+    document.getElementById(`arLibClear_${kind}`).onclick = () => {
+      document.getElementById(`arLibSearch_${kind}`).value = '';
+      activeTopic = null;
+      activeChip = 'all';
+      currentPage = 1;
+      updateChipUi();
+      refreshResults();
+    };
+
+    renderTiles();
+  }
+
+  function openItemDetailModal(it, kind) {
+    ensureDetailModal();
+    const m = document.getElementById('arUnifiedItemModal');
+    const isNaqsh = kind === 'naqsh';
+    const title = it.t || it.nt || it.cat || 'عمل';
+    const body = it.c || '';
+    const refLines = isNaqsh
+      ? (it.s || []).map(s => `• ${s.b}${s.p ? ` (صفحہ ${s.p})` : ''}`).join('<br>')
+      : `• ${it.b || 'مکتبۂ الراقی'}${it.p ? ` (صفحہ ${it.p})` : ''}`;
+
+    document.getElementById('arModBadge').textContent = (it._topicLabel ? it._topicLabel + ' • ' : '') + (isNaqsh ? 'نقش و تعویذ' : 'وظیفہ و عمل');
+    document.getElementById('arModTitle').textContent = title;
+    document.getElementById('arModBody').textContent = body;
+    document.getElementById('arModRef').innerHTML = `<b>📖 مستند حوالہ:</b><br>${refLines || 'کتابی حوالہ موجود ہے'}`;
+
+    const visEl = document.getElementById('arModVisual');
+    const fsBtn = document.getElementById('arModFsGridBtn');
+    visEl.innerHTML = '';
+    fsBtn.style.display = 'none';
+
+    if (it.svg || it.renderHtml) {
+      visEl.innerHTML = `<div class="ar-p2-box"><div class="ar-p2-786">۷۸۶</div>${it.svg || it.renderHtml}</div>`;
+      fsBtn.style.display = 'block';
+    } else if (Array.isArray(it.g) && it.g.length) {
+      const rows = it.g.map(r => `<tr>${r.map(v => `<td>${toUrduDigits(v)}</td>`).join('')}</tr>`).join('');
+      visEl.innerHTML = `<div class="ar-p2-box"><div class="ar-p2-786">۷۸۶</div><table class="ar-p2-wafq ${it.g.length >= 8 ? 'lg' : ''}">${rows}</table></div>`;
+      fsBtn.style.display = 'block';
+    }
+
+    const plainShare = `📌 *${title}*\n\n${body}\n\n📖 حوالہ: ${refLines.replace(/<br>/g, ' | ').replace(/• /g, '')}`;
+
+    document.getElementById('arModReportBtn').onclick = () => {
+      if (typeof window.sendPractitionerSelectionToReportV31 === 'function') {
+        window.sendPractitionerSelectionToReportV31(`${title}\n${body}`);
+      } else if (typeof window.attachWazifaToReport === 'function') {
+        window.attachWazifaToReport(title);
+      }
+      if (typeof window.showToast === 'function') window.showToast('✅ رپورٹ کارڈ میں شامل ہو گیا');
+      m.classList.remove('open');
+    };
+
+    document.getElementById('arModWaBtn').onclick = () => {
+      try { navigator.clipboard.writeText(plainShare); } catch (e) {}
+      if (typeof window.showToast === 'function') window.showToast('📋 کاپی ہو گیا — واٹس ایپ کھل رہا ہے');
+      window.open('https://wa.me/?text=' + encodeURIComponent(plainShare), '_blank');
+    };
+
+    document.getElementById('arModPrintBtn').onclick = () => {
+      const w = window.open('', '_blank', 'width=760,height=900');
+      if (!w) { window.print(); return; }
+      w.document.write(`<html dir="rtl" lang="ur"><head><meta charset="UTF-8"><title>${title}</title><style>body{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif;padding:24px;line-height:2;color:#0f172a;} h2{color:#0b4f3a;border-bottom:2px solid #d4af37;padding-bottom:6px;} .vis{text-align:center;margin:14px 0;} table{border-collapse:collapse;margin:0 auto;direction:ltr;} td{border:1.5px solid #0f172a;padding:6px 10px;text-align:center;font-weight:700;} .ref{background:#f8fafc;border:1px solid #cbd5e1;padding:10px;border-radius:8px;margin-top:16px;font-size:0.9rem;}</style></head><body><h2>${title}</h2><div class="vis">${visEl.innerHTML}</div><div style="white-space:pre-wrap;font-size:1.1rem;">${body}</div><div class="ref"><b>📖 مستند حوالہ:</b><br>${refLines}</div><script>setTimeout(function(){window.print();},300);<\/script></body></html>`);
+      w.document.close();
+    };
+
+    fsBtn.onclick = () => {
+      const ov = document.getElementById('arP2FsOverlay');
+      const fsChaal = document.getElementById('arP2FsChaal');
+      const fs786 = document.getElementById('arP2Fs786');
+      const fsMizan = document.getElementById('arP2FsMizan');
+      const redraw = () => {
+        if (it.svg || it.renderHtml) {
+          document.getElementById('arP2FsStage').innerHTML = `
+            <div class="ar-p2-box">${fs786.checked ? '<div class="ar-p2-786">۷۸۶</div>' : ''}${it.svg || it.renderHtml}</div>
+            <div class="ar-p2-meta ar-p2-fs-meta"><div>${title}</div><div class="ar-p2-refbtn" onclick="document.getElementById('arP2FsRefBox').classList.toggle('open')">📖 حوالہ ▼</div></div>
+            <div id="arP2FsRefBox" class="ar-p2-refbox ar-p2-fs-meta">${refLines}</div>
+          `;
+          return;
+        }
+        let mat = it.g.map(r => r.slice());
+        if (mat.length === mat[0].length) mat = applyRotation(mat, fsChaal.value);
+        const rows = mat.map(r => `<tr>${r.map(v => `<td>${toUrduDigits(v)}</td>`).join('')}</tr>`).join('');
+        document.getElementById('arP2FsStage').innerHTML = `
+          <div class="ar-p2-box">${fs786.checked ? '<div class="ar-p2-786">۷۸۶</div>' : ''}<table class="ar-p2-wafq ${mat.length >= 8 ? 'lg' : ''}">${rows}</table></div>
+          <div class="ar-p2-meta ar-p2-fs-meta"><div>${title}</div><div class="ar-p2-refbtn" onclick="document.getElementById('arP2FsRefBox').classList.toggle('open')">📖 حوالہ ▼</div></div>
+          <div id="arP2FsRefBox" class="ar-p2-refbox ar-p2-fs-meta">${refLines}</div>
+        `;
+      };
+      fsChaal.onchange = redraw;
+      fs786.onchange = redraw;
+      fsMizan.onchange = redraw;
+      redraw();
+      ov.classList.add('open');
+      ov.classList.remove('clean-shot');
+    };
+
+    m.classList.remove('clean-shot');
+    m.classList.add('open');
+  }
+
+
+
+  // === v2.2.02: مجربات (خصوصی ہیئت و مجرب نقوش) + قواعدِ عملیات، ہدایات و شرائط ===
+  function mountMujarrabatAndQawaidV2202() {
+    // 1. Mount ✨ مجربات tab inside #fpane_naqsh
+    const naqshPane = document.getElementById('fpane_naqsh');
+    const upBtn = document.getElementById('nModeUpBtn');
+    if (naqshPane && upBtn && !document.getElementById('nModeMujarrabatBtn')) {
+      const bar = upBtn.parentElement;
+      if (bar) {
+        bar.style.gridTemplateColumns = 'repeat(2, minmax(0, 1fr))';
+        bar.style.gap = '6px';
+        const mBtn = document.createElement('button');
+        mBtn.type = 'button';
+        mBtn.id = 'nModeMujarrabatBtn';
+        mBtn.className = 'btn-outline';
+        mBtn.textContent = '✨ مجربات';
+        mBtn.onclick = () => window.switchNaqshSubMode && window.switchNaqshSubMode('mujarrabat');
+        bar.appendChild(mBtn);
+      }
+
+      const mPane = document.createElement('div');
+      mPane.id = 'nSub_mujarrabat';
+      mPane.style.display = 'none';
+      naqshPane.appendChild(mPane);
+
+      // Wrap switchNaqshSubMode cleanly for all 4 tabs
+      const prevSwitch = window.switchNaqshSubMode;
+      window.switchNaqshSubMode = function(mode) {
+        const pM = document.getElementById('nSub_mujarrabat');
+        const bM = document.getElementById('nModeMujarrabatBtn');
+        if (mode === 'mujarrabat') {
+          ['nSub_uploaded', 'nSub_soft', 'nSub_zul'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.style.display = 'none';
+          });
+          ['nModeUpBtn', 'nModeSoftBtn', 'nModeZulBtn'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.className = 'btn-outline';
+          });
+          if (pM) pM.style.display = 'block';
+          if (bM) bM.className = 'btn-sm';
+          renderMujarrabatPaneV2202();
+        } else {
+          if (pM) pM.style.display = 'none';
+          if (bM) bM.className = 'btn-outline';
+          if (typeof prevSwitch === 'function') prevSwitch(mode);
+        }
+      };
+    }
+
+    // 2. Mount 📖 قواعد، طریقہِ کار، ہدایات و شرائط inside #fpane_kutub
+    const kutubPane = document.getElementById('fpane_kutub');
+    if (kutubPane && !document.getElementById('arQawaidHidayatHostV2202')) {
+      const host = document.createElement('div');
+      host.id = 'arQawaidHidayatHostV2202';
+      host.style.cssText = 'margin-bottom:12px;';
+      kutubPane.insertBefore(host, kutubPane.firstChild);
+      renderQawaidHidayatV2202();
+    }
+  }
+
+  function renderMujarrabatPaneV2202() {
+    const pane = document.getElementById('nSub_mujarrabat');
+    if (!pane) return;
+
+    const practical = (window.AL_RAQI_AAMIL_PRACTICAL_V23 && Array.isArray(window.AL_RAQI_AAMIL_PRACTICAL_V23.taweez))
+      ? window.AL_RAQI_AAMIL_PRACTICAL_V23.taweez : [];
+    const specialVault = (typeof SPECIAL_VAULT_NAQSH_ITEMS !== 'undefined')
+      ? Object.values(SPECIAL_VAULT_NAQSH_ITEMS) : [];
+
+    const cards = [];
+
+    // Special shape / vector Naqsh
+    SPECIAL_VECTOR_NAQSH.forEach((v, idx) => {
+      cards.push({
+        id: 'vec_' + idx,
+        cat: 'خصوصی ہیئت و طلسم',
+        title: v.t,
+        ref: (v.s && v.s[0]) ? `${v.s[0].b}${v.s[0].p ? ' — ص ' + v.s[0].p : ''}` : 'مستند کتابی حوالہ (مکتبۂ الراقی)',
+        method: v.c || 'موافق ساعت و طہارت کے ساتھ تحریر کریں۔',
+        cond: 'باوضو، حصارِ حفاظت اور استادِ محترم کی اجازت سے استعمال کریں۔',
+        svg: v.svg || '',
+        seed: '',
+        type: '3'
+      });
+    });
+
+    // Practical book Taweez items
+    practical.forEach((p, idx) => {
+      cards.push({
+        id: 'prac_' + idx,
+        cat: p.cat || 'مجربات',
+        title: p.title,
+        ref: 'عاملِ کامل / قواعدِ عملیات (کاش البرنیؒ)',
+        method: `${p.naqsh ? p.naqsh + ' — ' : ''}${p.note || ''}`,
+        cond: 'باوضو، قبل از عمل حصار (الحمد، آیت الکرسی، چاروں قل ۳-۳ بار) اور استاد کی اجازت لازم ہے۔',
+        svg: '',
+        seed: p.seed || '',
+        type: p.type || '3'
+      });
+    });
+
+    // Special vault items
+    specialVault.forEach((sv, idx) => {
+      cards.push({
+        id: 'sv_' + idx,
+        cat: 'مجرب نقش',
+        title: sv.title,
+        ref: sv.sourceRef || 'مستند کتابی حوالہ',
+        method: sv.patientTariqa || sv.practitionerNote || '',
+        cond: sv.practitionerNote || 'طہارت، اکلِ حلال اور استاد کی اجازت کے ساتھ عمل کریں۔',
+        renderHtml: typeof sv.renderCleanSlip === 'function' ? sv.renderCleanSlip() : '',
+        seed: '',
+        type: '3'
+      });
+    });
+
+    if (!cards.length) {
+      pane.innerHTML = '<div style="text-align:center; padding:16px; color:#64748b;">مجربات لوڈ ہو رہے ہیں...</div>';
+      return;
+    }
+
+    const cats = ['سب', ...Array.from(new Set(cards.map(c => c.cat)))];
+    const activeCat = pane.dataset.activeCat || 'سب';
+    const q = (pane.dataset.query || '').trim();
+
+    const filtered = cards.filter(c => {
+      if (activeCat !== 'سب' && c.cat !== activeCat) return false;
+      if (q && !(c.title + ' ' + c.cat + ' ' + c.method + ' ' + c.ref).includes(q)) return false;
+      return true;
+    });
+
+    pane.innerHTML = `
+      <div style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:10px; margin-bottom:10px;">
+        <div style="font-size:0.9rem; font-weight:800; color:#0b1936; margin-bottom:6px;">✨ مجربات (خصوصی ہیئت کے نقوش مع حوالہ، طریقہ و شرائط)</div>
+        <div style="background:#fffbeb; border:1.5px solid #f59e0b; border-right:4px solid #b45309; border-radius:9px; padding:7px 10px; margin-bottom:8px; font-size:0.80rem; color:#78350f; line-height:1.7;">
+          ⚖️ <b>ایڈمن کی طرف سے اہم شرط و اجازت نامہ:</b> یہاں پر موجود تمام نقوش، تعویذات اور وظائف صرف آپ کی علمی سہولت کے لیے مستند کتابوں سے مرتب کیے گئے ہیں۔ کوئی بھی عمل، وظیفہ یا تعویذ اپنے <b>استاد کی اجازت</b> کے ساتھ استعمال کریں؛ بے اجازت یا ناجائز استعمال کی ذمہ داری خود عامل پر ہوگی۔
+        </div>
+        <input type="text" id="arMujarrabSearchV2202" value="${q.replace(/"/g, '&quot;')}" placeholder="مجرب نقش، مرض یا مقصد تلاش کریں..." style="width:100%; margin-bottom:7px;">
+        <div style="display:flex; flex-wrap:wrap; gap:5px;">
+          ${cats.map(c => `<button type="button" class="ar-lib-chip ${c === activeCat ? 'active' : ''}" data-mcat="${c}">${c}</button>`).join('')}
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:9px;">
+        ${filtered.map(c => `
+          <div style="background:#ffffff; border:1.5px solid #cbd5e1; border-right:4px solid #b45309; border-radius:11px; padding:10px 12px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:5px;">
+              <b style="color:#0b1936; font-size:0.95rem;">${c.title}</b>
+              <span style="background:#fef3c7; color:#92400e; font-size:0.74rem; font-weight:800; padding:2px 8px; border-radius:999px; white-space:nowrap;">${c.cat}</span>
+            </div>
+            ${c.svg || c.renderHtml ? `<div style="text-align:center; margin:8px 0; overflow-x:auto;">${c.svg || c.renderHtml}</div>` : ''}
+            <div style="font-size:0.82rem; color:#065f46; font-weight:700; margin-bottom:4px;">📖 <b>حوالہ:</b> ${c.ref}</div>
+            <div style="font-size:0.84rem; color:#1e293b; line-height:1.75; margin-bottom:4px;">🛠️ <b>طریقہِ استعمال:</b> ${c.method}</div>
+            <div style="font-size:0.80rem; color:#991b1b; background:#fef2f2; border:1px solid #fecaca; border-radius:7px; padding:5px 8px; margin-bottom:7px;">⚠️ <b>مختصر شرائط:</b> ${c.cond}</div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              ${c.seed ? `<button type="button" class="ar-unibtn active" style="flex:1; min-height:34px !important; font-size:0.80rem !important;" onclick="window.sendToZulKitabatV34 && window.sendToZulKitabatV34('${c.seed.replace(/'/g, '')}', '${c.title.replace(/'/g, '')}')">✍️ ذوالکتابت بنائیں</button>` : ''}
+              <button type="button" class="ar-unibtn" style="flex:1; min-height:34px !important; font-size:0.80rem !important;" onclick="if(window.attachWazifaToReport){ window.attachWazifaToReport('${c.title.replace(/'/g, '')}: ${c.method.replace(/'/g, '').slice(0, 120)}'); if(window.showToast) window.showToast('✅ رپورٹ کارڈ میں شامل ہو گیا'); }">📋 رپورٹ کارڈ</button>
+            </div>
+          </div>
+        `).join('') || '<div style="text-align:center; padding:14px; color:#64748b;">کوئی متعلقہ مجرب نقش نہیں ملا۔</div>'}
+      </div>
+    `;
+
+    const sInp = document.getElementById('arMujarrabSearchV2202');
+    if (sInp) {
+      sInp.oninput = () => {
+        pane.dataset.query = sInp.value;
+        renderMujarrabatPaneV2202();
+      };
+    }
+    pane.querySelectorAll('[data-mcat]').forEach(btn => {
+      btn.onclick = () => {
+        pane.dataset.activeCat = btn.getAttribute('data-mcat');
+        renderMujarrabatPaneV2202();
+      };
+    });
+  }
+
+  function renderQawaidHidayatV2202() {
+    const host = document.getElementById('arQawaidHidayatHostV2202');
+    if (!host) return;
+    const prac = window.AL_RAQI_AAMIL_PRACTICAL_V23 || {};
+    const precautions = Array.isArray(prac.precautions) ? prac.precautions : [];
+    const chaals = Array.isArray(prac.chaals) ? prac.chaals : [];
+    const orders = Array.isArray(prac.orders) ? prac.orders : [];
+
+    host.innerHTML = `
+      <div style="background:#f8fafc; border:1.5px solid #93c5fd; border-radius:12px; padding:10px 12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; cursor:pointer;" onclick="var b=document.getElementById('arQawaidBodyV2202'); if(b){ b.style.display = (b.style.display==='none'?'block':'none'); }">
+          <b style="color:#0b1936; font-size:0.96rem;">📜 قواعدِ عملیات، ہدایاتِ عامل اور شرائط و احتیاط (مستند کتابی خلاصہ)</b>
+          <span style="font-size:0.82rem; font-weight:800; color:#1e3a8a;">کھولیں / بند کریں ▼</span>
+        </div>
+        <div id="arQawaidBodyV2202" style="display:block; margin-top:9px;">
+          <div style="background:#fffbeb; border:1.5px solid #f59e0b; border-right:4px solid #b45309; border-radius:9px; padding:8px 10px; margin-bottom:8px; font-size:0.82rem; color:#78350f; line-height:1.75;">
+            ⚖️ <b>ایڈمن کی طرف سے اہم ہدایت و شرط:</b> یہاں پر درج تمام علمی خزانہ، نقوش، تعویذات اور وظائف محض آپ کی سہولت اور مستند حوالوں کی حفاظت کے لیے مرتب کیے گئے ہیں۔ ہر عمل، وظیفہ یا تعویذ صرف اپنے <b>استادِ محترم کی اجازت</b> اور شرعی حدود کے اندر رہ کر استعمال کریں۔
+          </div>
+          <div style="font-size:0.80rem; color:#475569; margin-bottom:8px;">مآخذ: <b>قواعدِ عملیات</b>، <b>عاملِ کامل (ج ۱ و ۲)</b> اور <b>الساعات</b> (مصنف: کاش البرنیؒ) — صرف مستند علمی نکات مع حوالہ، کاپی رائٹ سے محفوظ خلاصہ:</div>
+          <div style="display:flex; flex-direction:column; gap:7px;">
+            ${precautions.map(p => `
+              <div style="background:#ffffff; border:1px solid #cbd5e1; border-right:3px solid #1e3a8a; border-radius:9px; padding:8px 10px;">
+                <div style="font-size:0.86rem; font-weight:800; color:#1e3a8a; margin-bottom:3px;">• ${p.t}</div>
+                <div style="font-size:0.82rem; color:#1e293b; line-height:1.75;">${p.d}</div>
+              </div>
+            `).join('')}
+          </div>
+          ${chaals.length ? `
+            <div style="margin-top:9px; font-size:0.86rem; font-weight:800; color:#065f46; margin-bottom:5px;">🧭 چاروں عناصر اور چالوں کا استعمال (قواعدِ عملیات ص ۴۵–۶۰):</div>
+            <div style="display:grid; grid-template-columns:1fr; gap:6px;">
+              ${chaals.map(c => `<div style="background:#ecfdf5; border:1px solid #86efac; border-radius:8px; padding:7px 9px; font-size:0.81rem; color:#064e3b;"><b>${c.name}:</b> ${c.use}</div>`).join('')}
+            </div>
+          ` : ''}
+          ${orders.length ? `
+            <div style="margin-top:9px; font-size:0.86rem; font-weight:800; color:#78350f; margin-bottom:5px;">🔢 مراتبِ نقوش، طرح اور زکوٰۃِ اصغر (عاملِ کامل ج ۲):</div>
+            <div style="display:grid; grid-template-columns:1fr; gap:5px;">
+              ${orders.map(o => `<div style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:6px 9px; font-size:0.80rem; color:#78350f;"><b>${o.order}:</b> ${o.use}</div>`).join('')}
+            </div>
+          ` : ''}
+        </div>
+      </div>
+    `;
+  }
+
+  // Run v2.2.02 mounts once DOM + lazy maktaba are ready
+  const _origInitP2 = initBlueAppPhase2Integration;
+  initBlueAppPhase2Integration = function() {
+    _origInitP2();
+    mountMujarrabatAndQawaidV2202();
   };
+  setTimeout(mountMujarrabatAndQawaidV2202, 700);
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initBlueAppPhase2Integration);

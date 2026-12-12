@@ -1,5 +1,5 @@
 // AL-RAQI blue PWA offline shell; no private API response caching.
-const CACHE = 'alraqi-blue-shell-2200';
+const CACHE = 'alraqi-blue-shell-2205';
 const CORE = ['./index.html','./manifest.json','./jameel-noori.woff2','./icon-192.png','./icon-512.png'];
 const EXTRA = ["./icon-maskable-512.png","./alraqi_pack_maktaba.js","./alraqi_pack_tabeer.js","./alraqi_phase2_ui.js"];
 self.addEventListener('install', event => event.waitUntil(
