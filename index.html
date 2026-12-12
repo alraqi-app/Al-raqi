@@ -832,7 +832,8 @@ html, body {
 }
 
 /* Batch 3 Fixes: Corner Sign-Out + 100% One-Screen Home Fit + Modal Equal Grid Buttons */
-#alRaqiV2Root #alRaqiV2Root #scr_home .ar-hero-header {
+#alRaqiV2Root #arBlueCompanionIntroV2155, #arBlueCompanionIntroV2155 * { text-decoration: none !important; border-bottom: none !important; }
+  #alRaqiV2Root #scr_home .ar-hero-header {
   position: relative !important;
   margin: calc(env(safe-area-inset-top, 0px) + 8px) 10px 8px 10px !important;
   padding: 10px 12px 9px !important;
@@ -1724,7 +1725,7 @@ body{font-family:Tahoma,"Noto Nastaliq Urdu",sans-serif;background:#f1f5f9;color
     border-radius: 12px !important;
     padding: 6px !important;
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45) !important;
-    z-index: 9999 !important;
+    z-index: 99999 !important;
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -1955,6 +1956,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   /* Home Header Designer Refinement: Full-bleed top width, compact vertical height, all 10 tiles visible */
   #alRaqiV2Root #scr_home .ar-hero-header {
     position: relative !important;
+    overflow: visible !important;
+    z-index: 60 !important;
     width: 100% !important;
     margin: 0 !important;
     border-radius: 0 0 18px 18px !important;
@@ -2712,17 +2715,22 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
         <button type="button" class="folder-btn" id="fbtn_kutub" onclick="openFolder4('kutub')"><span>کتب</span></button>
       </div>
 
-      <!-- اہم اصولِ اجازتِ استاد و رہنمائی (ایڈمن نوٹ) -->
-      <div id="arMaktabaIjazatNoticeV2202" style="background:linear-gradient(135deg,#fffbeb,#fef3c7); border:2px solid #d4af37; border-radius:12px; padding:11px 13px; margin:8px 0 11px; box-shadow:0 2px 8px rgba(180,83,9,0.10);">
-        <div style="font-size:0.96rem; font-weight:900; color:#78350f; margin-bottom:5px;">📜 اہم اصولِ اجازت و رہنمائی (توجہ فرمائیں)</div>
-        <div style="font-size:0.88rem; line-height:1.85; color:#1e293b; font-weight:700;">
-          اس مکتبۂ علمی میں موجود تمام <b style="color:#0b1936;">وظائف، نقوش، تعویذات اور مجربات</b> محض آپ کی علمی و عملی سہولت کے لیے مستند کتابی حوالوں کے ساتھ مرتب کیے گئے ہیں؛ ان کا براہِ راست اجازتِ عمل سے کوئی تعلق نہیں۔ <b style="color:#991b1b;">کوئی بھی وظیفہ، عمل یا نقش استعمال کرنے کے لیے اپنے استادِ محترم کی اجازت لازمی ہے</b> — لہٰذا ہر عمل اپنے استاد کی اجازت اور انہی کی بتائی ہوئی شرائط کے مطابق جاری فرمائیں۔
+      <!-- اہم اصولِ اجازتِ استاد و رہنمائی (مختصر کلک ایبل نوٹ) -->
+      <details id="arMaktabaIjazatNoticeV2202" style="background:linear-gradient(135deg,#fffbeb,#fef3c7); border:1.5px solid #d4af37; border-radius:10px; padding:7px 11px; margin:6px 0 9px;">
+        <summary style="cursor:pointer; font-size:0.86rem; font-weight:900; color:#78350f; list-style:none; display:flex; align-items:center; justify-content:space-between;">
+          <span>📜 اہم اصولِ اجازت و رہنمائی (استاد کی اجازت لازم ہے)</span>
+          <span style="font-size:0.78rem; color:#92400e;">تفصیل ▼</span>
+        </summary>
+        <div style="margin-top:7px; padding-top:7px; border-top:1px dashed #d97706;">
+          <div style="font-size:0.85rem; line-height:1.85; color:#1e293b; font-weight:700;">
+            اس مکتبۂ علمی میں موجود تمام <b style="color:#0b1936;">وظائف، نقوش، تعویذات اور مجربات</b> محض آپ کی علمی و عملی سہولت کے لیے مستند کتابی حوالوں کے ساتھ مرتب کیے گئے ہیں؛ <b style="color:#991b1b;">کوئی بھی وظیفہ، عمل یا نقش استعمال کرنے کے لیے اپنے استادِ محترم کی اجازت لازمی ہے</b>۔
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-top:7px;">
+            <span style="font-size:0.80rem; font-weight:800; color:#78350f;">استاد کی اجازت نہ ہو تو ایڈمن سے رابطہ کریں:</span>
+            <button type="button" onclick="openScreen('chat'); setTimeout(function(){ if(typeof switchInAppChatChannel==='function') switchInAppChatChannel('admin'); }, 90);" style="background:#0b1936; color:#fde047; border:1.5px solid #d4af37; border-radius:8px; padding:5px 11px; font-family:inherit; font-size:0.80rem; font-weight:800; cursor:pointer;">📞 ایڈمن سے رابطہ</button>
+          </div>
         </div>
-        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-top:8px; padding-top:7px; border-top:1px dashed #d97706;">
-          <span style="font-size:0.82rem; font-weight:800; color:#78350f;">اگر کسی صاحب کے پاس استاد کی اجازت موجود نہ ہو تو براہِ راست ایڈمن سے رابطہ کریں:</span>
-          <button type="button" onclick="openScreen('chat'); setTimeout(function(){ if(typeof switchInAppChatChannel==='function') switchInAppChatChannel('admin'); }, 90);" style="background:#0b1936; color:#fde047; border:1.5px solid #d4af37; border-radius:8px; padding:6px 12px; font-family:inherit; font-size:0.82rem; font-weight:800; cursor:pointer;">📞 ایڈمن سے رابطہ (برائے اجازت)</button>
-        </div>
-      </div>
+      </details>
 
       <!-- فولڈر ۱: قرآنِ کریم -->
       <div id="fpane_quran" class="folder-pane open card">
@@ -4280,9 +4288,7 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
       if (dx > 0) { goBackOneScreen(); } else { goForwardOneScreen(); }
     }
   }, { passive: true });
-  window.addEventListener('popstate', function(ev) {
-    if (ev.state && ev.state.scr) window.openScreen(ev.state.scr, true);
-  });
+  /* [v2.2.08] unified popstate guard handles all back navigation */
   document.addEventListener('keydown', function(ev) {
     if (ev.key === 'Backspace') {
       var tag = (ev.target && ev.target.tagName) ? ev.target.tagName.toLowerCase() : '';
@@ -9735,11 +9741,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   /* [Cleaned dead goBackOneScreen] */
 
-  // Capture-phase SINGLE popstate handler that ALWAYS intercepts Android Back
-  window.addEventListener('popstate', function(ev){
-    ev.stopImmediatePropagation();
-    window.goBackOneScreen();
-  }, true);
+  /* [v2.2.08] replaced by unified v2.2.08 popstate guard */
 
   // Subscribe to AlRaqiBus to record every screen and Maktaba tab step cleanly
   if (window.AlRaqiBus && typeof window.AlRaqiBus.on === 'function') {
@@ -10969,6 +10971,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
     };
 
     window._arRijalHDayV2207 = hDay;
+    if (document.getElementById('v23_rijalCompassHost')) window.renderRijalCompassV2203(hDay);
   }
 
   
@@ -11420,8 +11423,10 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
       '#scr_saaat .saat-table { width: 100% !important; border-collapse: separate !important; border-spacing: 0 !important; border-radius: 12px !important; overflow: hidden !important; border: 1px solid #cbd5e1 !important; }',
       '#scr_saaat .card:nth-of-type(3) .saat-table thead th { background: linear-gradient(135deg, #92400e, #b45309) !important; color: #ffffff !important; font-size: 0.92rem !important; padding: 10px 6px !important; font-weight: 700 !important; }',
       '#scr_saaat .card:nth-of-type(4) .saat-table thead th { background: linear-gradient(135deg, #0b1936, #1e3a8a) !important; color: #fde047 !important; font-size: 0.92rem !important; padding: 10px 6px !important; font-weight: 700 !important; }',
-      '#scr_saaat .saat-table tbody tr:nth-child(even) { background: #f8fafc; }',
-      '#scr_saaat .saat-table tbody tr:nth-child(odd) { background: #ffffff; }',
+      '#scr_saaat .saat-table tbody tr.saat-q-good, #scr_saaat .saat-table tbody tr.saat-q-good td { background: #f0fdf4 !important; }',
+      '#scr_saaat .saat-table tbody tr.saat-q-mix, #scr_saaat .saat-table tbody tr.saat-q-mix td { background: #fefce8 !important; }',
+      '#scr_saaat .saat-table tbody tr.saat-q-bad, #scr_saaat .saat-table tbody tr.saat-q-bad td { background: #fef2f2 !important; }',
+      '#scr_saaat .saat-table tbody tr.saat-row-now, #scr_saaat .saat-table tbody tr.saat-row-now td { background: #fef08a !important; font-weight: 800; }',
       '#scr_saaat .saat-table tbody td { padding: 9px 6px !important; font-size: 0.94rem !important; border-bottom: 1px solid #e2e8f0 !important; vertical-align: middle !important; text-align: center !important; }',
       '#scr_saaat .saat-table tbody td:first-child { font-weight: 800; color: #1e3a8a; width: 34px; }',
       '#scr_saaat .saat-table tbody td:nth-child(2) { font-weight: 800; font-size: 1.02rem !important; color: #0f172a; }',
@@ -11451,7 +11456,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
         var txt = (qCell.textContent || '').trim();
         var cls = 'ar-saat-mix';
         if (txt.indexOf('نحس') !== -1) cls = 'ar-saat-bad';
-        else if (txt.indexOf('شاہی') !== -1 || txt.indexOf('جلالی') !== -1) cls = 'ar-saat-gold';
+        else if (txt.indexOf('ممتزج') !== -1) cls = 'ar-saat-gold';
         else if (txt.indexOf('سعد') !== -1) cls = 'ar-saat-good';
         qCell.innerHTML = '<span class="ar-saat-badge-v24 ' + cls + '">' + escH(txt) + '</span>';
       });
@@ -14969,7 +14974,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
       strip.id = 'arBlueCompanionIntroV2155';
       strip.className = 'ar-companion-strip-v2155';
       strip.style.cssText = 'line-height:2.15 !important; padding:10px 12px !important; text-decoration:none !important;';
-      strip.innerHTML = '🌿 <b>مریضوں / سائلین کے لیے:</b> اپنے سائلین کو <a href="https://alraqi-app.github.io/" target="_blank" rel="noopener" style="text-decoration:none !important; border-bottom:1px dotted #065f46; color:#065f46; font-weight:800;">الراقی شفاء (گرین ایپ)</a> کا لنک اور اپنا معالج کوڈ دیں تاکہ وہ براہِ راست آپ سے جڑ سکیں۔';
+      strip.innerHTML = '🌿 <b>مریضوں / سائلین کے لیے:</b> اپنے سائلین کو <a href="https://alraqi-app.github.io/" target="_blank" rel="noopener" style="text-decoration:none !important; border-bottom:none !important; color:#065f46; font-weight:800;">الراقی شفاء (گرین ایپ)</a> کا لنک اور اپنا معالج کوڈ دیں تاکہ وہ براہِ راست آپ سے جڑ سکیں۔';
       homeWrap.appendChild(strip);
     }
     // Add Unified Admin Inbox button inside Settings/Admin area when admin
@@ -15895,21 +15900,21 @@ if (window._arUserNavigatedV2199) return;
     if (isToday && nowM < sr) effDow = (effDow + 6) % 7;
     var si = ds[effDow], dh = '', nh = '', live = pl[si], livePeriod = 'دن';
     var qStyle = function(q) {
-      if (q.indexOf('نحس') !== -1) return { bg: '#fef2f2', fg: '#991b1b' };
-      if (q.indexOf('ممتزج') !== -1) return { bg: '#fefce8', fg: '#854d0e' };
-      return { bg: '#f0fdf4', fg: '#166534' };
+      if (q.indexOf('نحس') !== -1) return { bg: '#fef2f2', fg: '#991b1b', cls: 'saat-q-bad' };
+      if (q.indexOf('ممتزج') !== -1) return { bg: '#fefce8', fg: '#854d0e', cls: 'saat-q-mix' };
+      return { bg: '#f0fdf4', fg: '#166534', cls: 'saat-q-good' };
     };
     for (var i = 0; i < 12; i++) {
       var p = pl[(si + i) % 7], a = sr + i * dLen, b = sr + (i + 1) * dLen, cur = isToday && (nowM >= a && nowM < b);
       if (cur) { live = p; livePeriod = 'دن'; }
       var qs = qStyle(p[1]);
-      dh += '<tr class="' + (cur ? 'saat-row-now' : '') + '" data-qbg="' + qs.bg + '" style="background:' + qs.bg + ';"><td>' + (i + 1) + '</td><td><b>' + p[0] + '</b></td><td style="color:' + qs.fg + '; font-weight:800;">' + p[1] + '</td><td dir="ltr">' + fmt(a) + ' - ' + fmt(b) + '</td></tr>';
+      dh += '<tr class="' + qs.cls + (cur ? ' saat-row-now' : '') + '" data-qbg="' + qs.bg + '" style="background:' + qs.bg + ';"><td>' + (i + 1) + '</td><td><b>' + p[0] + '</b></td><td style="color:' + qs.fg + '; font-weight:800;">' + p[1] + '</td><td dir="ltr">' + fmt(a) + ' - ' + fmt(b) + '</td></tr>';
     }
     for (var j = 0; j < 12; j++) {
       var p2 = pl[(si + 12 + j) % 7], a2 = ss + j * nLen, b2 = ss + (j + 1) * nLen, nNow = (nowM < sr) ? (nowM + 1440) : nowM, cur2 = isToday && (nNow >= a2 && nNow < b2);
       if (cur2) { live = p2; livePeriod = 'رات'; }
       var qs2 = qStyle(p2[1]);
-      nh += '<tr class="' + (cur2 ? 'saat-row-now' : '') + '" data-qbg="' + qs2.bg + '" style="background:' + qs2.bg + ';"><td>' + (j + 1) + '</td><td><b>' + p2[0] + '</b></td><td style="color:' + qs2.fg + '; font-weight:800;">' + p2[1] + '</td><td dir="ltr">' + fmt(a2) + ' - ' + fmt(b2) + '</td></tr>';
+      nh += '<tr class="' + qs2.cls + (cur2 ? ' saat-row-now' : '') + '" data-qbg="' + qs2.bg + '" style="background:' + qs2.bg + ';"><td>' + (j + 1) + '</td><td><b>' + p2[0] + '</b></td><td style="color:' + qs2.fg + '; font-weight:800;">' + p2[1] + '</td><td dir="ltr">' + fmt(a2) + ' - ' + fmt(b2) + '</td></tr>';
     }
     var dBody = document.getElementById('offDaySaatBody'), nBody = document.getElementById('offNightSaatBody');
     if (dBody) dBody.innerHTML = dh;
@@ -17407,7 +17412,7 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
       window.onQuranPickerSurahChange._v2193Wrapped = true;
     }
 
-    /* [v2.2.07] Legacy 6-button bar removed in favor of Unified Library chips */
+    /* [v2.2.08] Legacy 6-button bar removed in favor of Unified Library chips */
   }
 
   /* 5. Report Card: WhatsApp Copy Summary + Previous Visits Timeline */
@@ -17486,7 +17491,7 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
     if (!citySel) return;
     var sel = document.createElement('select');
     sel.id = 'arSaatPurposeSelV2193';
-    sel.style.cssText = 'width:100% !important; flex:1 1 100%; border:1.5px solid #1e3a8a; font-weight:700;';
+    sel.style.cssText = 'grid-column:1 / -1 !important; width:100% !important; flex:1 1 100% !important; border:1.5px solid #1e3a8a; font-weight:700;';
     sel.innerHTML =
       '<option value="">⏰ ساعتِ عمل فلٹر: تمام ساعات</option>' +
       '<option value="مشتری|زہرہ">💖 محبت، رشتہ، شادی و برکتِ رزق (مشتری / زہرہ)</option>' +
@@ -17496,7 +17501,7 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
 
     var resBox = document.createElement('div');
     resBox.id = 'arSaatPurposeResultV2205';
-    resBox.style.cssText = 'display:none; width:100%; flex:1 1 100%; background:#f0fdf4; border:1.5px solid #10b981; border-radius:10px; padding:9px 11px; margin-top:4px; font-size:0.83rem; line-height:1.75; color:#064e3b;';
+    resBox.style.cssText = 'display:none; grid-column:1 / -1 !important; width:100% !important; flex:1 1 100% !important; background:#f0fdf4; border:1.5px solid #10b981; border-radius:10px; padding:9px 11px; margin-top:4px; font-size:0.83rem; line-height:1.75; color:#064e3b;';
 
     var ADVICE_MAP = {
       'مشتری|زہرہ': 'یہ ساعات محبت، صلح، نکاح، کشائشِ رزق اور خیر کے تمام جمالی اعمال کے لیے نہایت موزوں ہیں۔',
@@ -17552,6 +17557,7 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
     };
 
     sel.onchange = window.applySaaatPurposeFilterV2205;
+    sel.oninput = window.applySaaatPurposeFilterV2205;
     citySel.parentNode.appendChild(sel);
     citySel.parentNode.appendChild(resBox);
     if (typeof window.renderOfflineSaat === 'function' && !window.renderOfflineSaat._purposeWrapped) {
@@ -17817,13 +17823,7 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
     }
   });
 
-  // 5. Fullscreen Tasbeeh Back Guard (popstate closes #fsT instead of exiting app)
-  window.addEventListener('popstate', function() {
-    var fs = document.getElementById('fsT');
-    if (fs && fs.classList.contains('open')) {
-      fs.classList.remove('open');
-    }
-  });
+  /* [v2.2.08] #fsT handled by unified v2.2.08 popstate guard */
 })();
 </script>
 
@@ -18111,19 +18111,24 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
 })();
 </script>
 
-  <script src="alraqi_phase2_ui.js?v=2206"></script>
+  <script src="alraqi_phase2_ui.js?v=2208"></script>
 
 <script id="arBlueV2207MasterFixes">
 (function() {
   'use strict';
 
-  /* === 1. Bulletproof Hardware Back Button Guard (v2.2.07) === */
+  /* === 1. Bulletproof Hardware Back Button Guard (v2.2.08) === */
   var _lastBackExitTryV2207 = 0;
   function seedGuardV2207() {
     try { history.pushState({ arGuardV2207: true }, '', location.href); } catch(e) {}
   }
   if (!history.state || !history.state.arGuardV2207) {
     seedGuardV2207();
+  }
+  if (window.AlRaqiBus && typeof window.AlRaqiBus.on === 'function') {
+    window.AlRaqiBus.on('screen:open', function(p) {
+      if (p && p.name && p.name !== 'home') seedGuardV2207();
+    });
   }
 
   function closeTopOverlayV2207() {
@@ -18183,7 +18188,7 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
     }
   }, true);
 
-  /* === 2. Quran Mushaf Fullscreen Overlay (v2.2.07) === */
+  /* === 2. Quran Mushaf Fullscreen Overlay (v2.2.08) === */
   window.openMushafFullscreenV2207 = function() {
     var ov = document.getElementById('arMushafFsOverlayV2207');
     if (!ov) {
@@ -18242,7 +18247,7 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
     };
   }
 
-  /* === 3. Pure Uploaded Naqsh + Camera Scan + Drive/Sheet Backend Sync (v2.2.07) === */
+  /* === 3. Pure Uploaded Naqsh + Camera Scan + Drive/Sheet Backend Sync (v2.2.08) === */
   var UP_KEY = 'ALRAQI_UPLOADED_NAQSH_V2207';
   var _pendingImgDataV2207 = '';
 
