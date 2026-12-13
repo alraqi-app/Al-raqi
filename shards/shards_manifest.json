@@ -4,56 +4,56 @@
     {
       "k": "bukhar",
       "l": "بخار و تپ",
-      "naqsh_count": 0,
-      "wazaif_count": 83,
+      "naqsh_count": 4,
+      "wazaif_count": 69,
       "naqsh_shards": [
         {
           "f": "b1/naqsh_bukhar_0.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 4,
+          "kb": 7.8,
+          "count": 4
         }
       ],
       "wazaif_shards": [
         {
           "f": "b2/wazaif_bukhar_0.json",
-          "n": 28,
-          "kb": 43.1,
-          "count": 28
+          "n": 23,
+          "kb": 54.5,
+          "count": 23
         },
         {
           "f": "b2/wazaif_bukhar_1.json",
-          "n": 44,
-          "kb": 96.2,
-          "count": 44
+          "n": 23,
+          "kb": 94.3,
+          "count": 23
         },
         {
           "f": "b2/wazaif_bukhar_2.json",
-          "n": 11,
-          "kb": 15.8,
-          "count": 11
+          "n": 23,
+          "kb": 32.1,
+          "count": 23
         }
       ]
     },
     {
       "k": "sardard",
       "l": "سر درد و شقیقہ",
-      "naqsh_count": 0,
-      "wazaif_count": 25,
+      "naqsh_count": 4,
+      "wazaif_count": 27,
       "naqsh_shards": [
         {
           "f": "b1/naqsh_sardard_0.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 4,
+          "kb": 8.5,
+          "count": 4
         }
       ],
       "wazaif_shards": [
         {
           "f": "b3/wazaif_sardard_0.json",
-          "n": 25,
-          "kb": 34.3,
-          "count": 25
+          "n": 27,
+          "kb": 78.1,
+          "count": 27
         }
       ]
     },
@@ -61,7 +61,7 @@
       "k": "kamardard",
       "l": "کمر درد و جوڑ",
       "naqsh_count": 0,
-      "wazaif_count": 14,
+      "wazaif_count": 7,
       "naqsh_shards": [
         {
           "f": "b1/naqsh_kamardard_0.json",
@@ -73,73 +73,73 @@
       "wazaif_shards": [
         {
           "f": "b3/wazaif_kamardard_0.json",
-          "n": 14,
-          "kb": 26.4,
-          "count": 14
+          "n": 7,
+          "kb": 23.8,
+          "count": 7
         }
       ]
     },
     {
       "k": "jadu",
       "l": "جادو و سحر",
-      "naqsh_count": 0,
-      "wazaif_count": 142,
+      "naqsh_count": 25,
+      "wazaif_count": 162,
       "naqsh_shards": [
         {
           "f": "b1/naqsh_jadu_0.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 9,
+          "kb": 13.8,
+          "count": 9
         },
         {
           "f": "b1/naqsh_jadu_1.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 9,
+          "kb": 18.9,
+          "count": 9
         },
         {
           "f": "b1/naqsh_jadu_2.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 7,
+          "kb": 14.6,
+          "count": 7
         }
       ],
       "wazaif_shards": [
         {
           "f": "b3/wazaif_jadu_0.json",
-          "n": 32,
-          "kb": 47.5,
-          "count": 32
+          "n": 27,
+          "kb": 130.3,
+          "count": 27
         },
         {
           "f": "b3/wazaif_jadu_1.json",
-          "n": 20,
-          "kb": 28.1,
-          "count": 20
+          "n": 27,
+          "kb": 88.7,
+          "count": 27
         },
         {
           "f": "b3/wazaif_jadu_2.json",
-          "n": 28,
-          "kb": 63.7,
-          "count": 28
+          "n": 27,
+          "kb": 78.2,
+          "count": 27
         },
         {
           "f": "b3/wazaif_jadu_3.json",
-          "n": 19,
-          "kb": 29.7,
-          "count": 19
+          "n": 27,
+          "kb": 125.9,
+          "count": 27
         },
         {
           "f": "b3/wazaif_jadu_4.json",
-          "n": 26,
-          "kb": 56.4,
-          "count": 26
+          "n": 27,
+          "kb": 57.7,
+          "count": 27
         },
         {
           "f": "b3/wazaif_jadu_5.json",
-          "n": 17,
-          "kb": 38.3,
-          "count": 17
+          "n": 27,
+          "kb": 46.1,
+          "count": 27
         }
       ]
     },
@@ -147,7 +147,7 @@
       "k": "nazar",
       "l": "نظرِ بد",
       "naqsh_count": 0,
-      "wazaif_count": 38,
+      "wazaif_count": 52,
       "naqsh_shards": [
         {
           "f": "b1/naqsh_nazar_0.json",
@@ -159,156 +159,156 @@
       "wazaif_shards": [
         {
           "f": "b3/wazaif_nazar_0.json",
-          "n": 38,
-          "kb": 68.4,
-          "count": 38
+          "n": 52,
+          "kb": 186.0,
+          "count": 52
         }
       ]
     },
     {
       "k": "jinnat",
       "l": "جنات و آسیب",
-      "naqsh_count": 0,
-      "wazaif_count": 417,
+      "naqsh_count": 15,
+      "wazaif_count": 259,
       "naqsh_shards": [
         {
           "f": "b1/naqsh_jinnat_0.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 3,
+          "kb": 4.9,
+          "count": 3
         },
         {
           "f": "b1/naqsh_jinnat_1.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 3,
+          "kb": 5.7,
+          "count": 3
         },
         {
           "f": "b1/naqsh_jinnat_2.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 3,
+          "kb": 6.7,
+          "count": 3
         },
         {
           "f": "b1/naqsh_jinnat_3.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 3,
+          "kb": 6.4,
+          "count": 3
         },
         {
           "f": "b1/naqsh_jinnat_4.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 3,
+          "kb": 5.9,
+          "count": 3
         }
       ],
       "wazaif_shards": [
         {
           "f": "b3/wazaif_jinnat_0.json",
-          "n": 16,
-          "kb": 17.3,
-          "count": 16
+          "n": 15,
+          "kb": 32.0,
+          "count": 15
         },
         {
           "f": "b3/wazaif_jinnat_1.json",
-          "n": 17,
-          "kb": 23.0,
-          "count": 17
+          "n": 15,
+          "kb": 59.9,
+          "count": 15
         },
         {
           "f": "b3/wazaif_jinnat_2.json",
-          "n": 31,
-          "kb": 52.4,
-          "count": 31
+          "n": 15,
+          "kb": 56.2,
+          "count": 15
         },
         {
           "f": "b3/wazaif_jinnat_3.json",
-          "n": 28,
-          "kb": 37.9,
-          "count": 28
+          "n": 15,
+          "kb": 52.1,
+          "count": 15
         },
         {
           "f": "b3/wazaif_jinnat_4.json",
-          "n": 23,
-          "kb": 21.8,
-          "count": 23
+          "n": 15,
+          "kb": 69.2,
+          "count": 15
         },
         {
           "f": "b3/wazaif_jinnat_5.json",
-          "n": 35,
-          "kb": 38.8,
-          "count": 35
+          "n": 15,
+          "kb": 15.6,
+          "count": 15
         },
         {
           "f": "b3/wazaif_jinnat_6.json",
-          "n": 22,
-          "kb": 53.8,
-          "count": 22
+          "n": 15,
+          "kb": 22.7,
+          "count": 15
         },
         {
           "f": "b3/wazaif_jinnat_7.json",
-          "n": 31,
-          "kb": 64.5,
-          "count": 31
+          "n": 15,
+          "kb": 21.9,
+          "count": 15
         },
         {
           "f": "b3/wazaif_jinnat_8.json",
-          "n": 50,
-          "kb": 87.4,
-          "count": 50
+          "n": 15,
+          "kb": 19.6,
+          "count": 15
         },
         {
           "f": "b3/wazaif_jinnat_9.json",
-          "n": 37,
-          "kb": 61.4,
-          "count": 37
+          "n": 15,
+          "kb": 23.9,
+          "count": 15
         },
         {
           "f": "b3/wazaif_jinnat_10.json",
-          "n": 21,
-          "kb": 41.0,
-          "count": 21
+          "n": 15,
+          "kb": 24.9,
+          "count": 15
         },
         {
           "f": "b3/wazaif_jinnat_11.json",
-          "n": 21,
-          "kb": 45.6,
-          "count": 21
+          "n": 15,
+          "kb": 13.6,
+          "count": 15
         },
         {
           "f": "b3/wazaif_jinnat_12.json",
-          "n": 16,
-          "kb": 30.1,
-          "count": 16
+          "n": 15,
+          "kb": 14.3,
+          "count": 15
         },
         {
           "f": "b3/wazaif_jinnat_13.json",
-          "n": 29,
-          "kb": 47.8,
-          "count": 29
+          "n": 15,
+          "kb": 16.5,
+          "count": 15
         },
         {
           "f": "b3/wazaif_jinnat_14.json",
-          "n": 21,
-          "kb": 34.4,
-          "count": 21
+          "n": 15,
+          "kb": 17.8,
+          "count": 15
         },
         {
           "f": "b3/wazaif_jinnat_15.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 15,
+          "kb": 21.8,
+          "count": 15
         },
         {
           "f": "b3/wazaif_jinnat_16.json",
           "n": 15,
-          "kb": 29.6,
+          "kb": 20.1,
           "count": 15
         },
         {
           "f": "b3/wazaif_jinnat_17.json",
           "n": 4,
-          "kb": 3.6,
+          "kb": 7.7,
           "count": 4
         }
       ]
@@ -316,256 +316,256 @@
     {
       "k": "bandish",
       "l": "بندش و رکاوٹ",
-      "naqsh_count": 0,
-      "wazaif_count": 42,
+      "naqsh_count": 3,
+      "wazaif_count": 29,
       "naqsh_shards": [
         {
           "f": "b1/naqsh_bandish_0.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 3,
+          "kb": 6.3,
+          "count": 3
         }
       ],
       "wazaif_shards": [
         {
           "f": "b1/wazaif_bandish_0.json",
-          "n": 37,
-          "kb": 50.6,
-          "count": 37
+          "n": 15,
+          "kb": 60.9,
+          "count": 15
         },
         {
           "f": "b2/wazaif_bandish_1.json",
-          "n": 5,
-          "kb": 7.8,
-          "count": 5
+          "n": 14,
+          "kb": 39.9,
+          "count": 14
         }
       ]
     },
     {
       "k": "rizq",
       "l": "رزق، برکت و قرض",
-      "naqsh_count": 0,
-      "wazaif_count": 234,
+      "naqsh_count": 10,
+      "wazaif_count": 205,
       "naqsh_shards": [
         {
           "f": "b1/naqsh_rizq_0.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 10,
+          "kb": 20.1,
+          "count": 10
         }
       ],
       "wazaif_shards": [
         {
           "f": "b3/wazaif_rizq_0.json",
-          "n": 17,
-          "kb": 19.2,
-          "count": 17
+          "n": 26,
+          "kb": 67.4,
+          "count": 26
         },
         {
           "f": "b3/wazaif_rizq_1.json",
-          "n": 51,
-          "kb": 65.4,
-          "count": 51
+          "n": 26,
+          "kb": 99.9,
+          "count": 26
         },
         {
           "f": "b3/wazaif_rizq_2.json",
-          "n": 28,
-          "kb": 37.5,
-          "count": 28
+          "n": 26,
+          "kb": 86.6,
+          "count": 26
         },
         {
           "f": "b3/wazaif_rizq_3.json",
-          "n": 41,
-          "kb": 61.2,
-          "count": 41
+          "n": 26,
+          "kb": 105.0,
+          "count": 26
         },
         {
           "f": "b3/wazaif_rizq_4.json",
-          "n": 56,
-          "kb": 92.7,
-          "count": 56
+          "n": 26,
+          "kb": 75.5,
+          "count": 26
         },
         {
           "f": "b3/wazaif_rizq_5.json",
-          "n": 30,
-          "kb": 44.0,
-          "count": 30
+          "n": 26,
+          "kb": 30.4,
+          "count": 26
         },
         {
           "f": "b3/wazaif_rizq_6.json",
-          "n": 9,
-          "kb": 15.1,
-          "count": 9
+          "n": 26,
+          "kb": 32.6,
+          "count": 26
         },
         {
           "f": "b3/wazaif_rizq_7.json",
-          "n": 2,
-          "kb": 2.1,
-          "count": 2
+          "n": 23,
+          "kb": 28.0,
+          "count": 23
         }
       ]
     },
     {
       "k": "mohabbat",
       "l": "محبت، صلح و تسخیر",
-      "naqsh_count": 0,
-      "wazaif_count": 124,
+      "naqsh_count": 9,
+      "wazaif_count": 162,
       "naqsh_shards": [
         {
           "f": "b1/naqsh_mohabbat_0.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 5,
+          "kb": 7.9,
+          "count": 5
         },
         {
           "f": "b1/naqsh_mohabbat_1.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 4,
+          "kb": 9.4,
+          "count": 4
         }
       ],
       "wazaif_shards": [
         {
           "f": "b3/wazaif_mohabbat_0.json",
-          "n": 16,
-          "kb": 12.0,
-          "count": 16
+          "n": 33,
+          "kb": 107.6,
+          "count": 33
         },
         {
           "f": "b3/wazaif_mohabbat_1.json",
-          "n": 15,
-          "kb": 25.6,
-          "count": 15
+          "n": 33,
+          "kb": 87.6,
+          "count": 33
         },
         {
           "f": "b3/wazaif_mohabbat_2.json",
-          "n": 34,
-          "kb": 57.2,
-          "count": 34
+          "n": 33,
+          "kb": 109.7,
+          "count": 33
         },
         {
           "f": "b3/wazaif_mohabbat_3.json",
-          "n": 45,
-          "kb": 74.6,
-          "count": 45
+          "n": 33,
+          "kb": 120.3,
+          "count": 33
         },
         {
           "f": "b3/wazaif_mohabbat_4.json",
-          "n": 14,
-          "kb": 23.8,
-          "count": 14
+          "n": 30,
+          "kb": 44.7,
+          "count": 30
         }
       ]
     },
     {
       "k": "shifa",
       "l": "شفاء و جسمانی امراض",
-      "naqsh_count": 0,
-      "wazaif_count": 350,
+      "naqsh_count": 7,
+      "wazaif_count": 370,
       "naqsh_shards": [
         {
           "f": "b1/naqsh_shifa_0.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 4,
+          "kb": 7.1,
+          "count": 4
         },
         {
           "f": "b1/naqsh_shifa_1.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 3,
+          "kb": 6.1,
+          "count": 3
         }
       ],
       "wazaif_shards": [
         {
           "f": "b3/wazaif_shifa_0.json",
-          "n": 13,
-          "kb": 15.3,
-          "count": 13
+          "n": 25,
+          "kb": 58.5,
+          "count": 25
         },
         {
           "f": "b3/wazaif_shifa_1.json",
-          "n": 49,
-          "kb": 67.8,
-          "count": 49
+          "n": 25,
+          "kb": 64.9,
+          "count": 25
         },
         {
           "f": "b3/wazaif_shifa_2.json",
-          "n": 37,
-          "kb": 49.1,
-          "count": 37
+          "n": 25,
+          "kb": 110.1,
+          "count": 25
         },
         {
           "f": "b3/wazaif_shifa_3.json",
-          "n": 17,
-          "kb": 17.5,
-          "count": 17
+          "n": 25,
+          "kb": 79.1,
+          "count": 25
         },
         {
           "f": "b3/wazaif_shifa_4.json",
-          "n": 37,
-          "kb": 38.1,
-          "count": 37
+          "n": 25,
+          "kb": 50.1,
+          "count": 25
         },
         {
           "f": "b3/wazaif_shifa_5.json",
-          "n": 26,
-          "kb": 29.9,
-          "count": 26
+          "n": 25,
+          "kb": 116.9,
+          "count": 25
         },
         {
           "f": "b3/wazaif_shifa_6.json",
-          "n": 16,
-          "kb": 30.2,
-          "count": 16
+          "n": 25,
+          "kb": 124.4,
+          "count": 25
         },
         {
           "f": "b3/wazaif_shifa_7.json",
-          "n": 43,
-          "kb": 62.1,
-          "count": 43
+          "n": 25,
+          "kb": 23.4,
+          "count": 25
         },
         {
           "f": "b3/wazaif_shifa_8.json",
           "n": 25,
-          "kb": 45.7,
+          "kb": 44.6,
           "count": 25
         },
         {
           "f": "b3/wazaif_shifa_9.json",
-          "n": 16,
-          "kb": 26.6,
-          "count": 16
+          "n": 25,
+          "kb": 31.7,
+          "count": 25
         },
         {
           "f": "b3/wazaif_shifa_10.json",
-          "n": 21,
-          "kb": 38.9,
-          "count": 21
+          "n": 25,
+          "kb": 38.8,
+          "count": 25
         },
         {
           "f": "b3/wazaif_shifa_11.json",
-          "n": 17,
-          "kb": 25.8,
-          "count": 17
+          "n": 25,
+          "kb": 22.8,
+          "count": 25
         },
         {
           "f": "b3/wazaif_shifa_12.json",
-          "n": 22,
-          "kb": 42.8,
-          "count": 22
+          "n": 25,
+          "kb": 22.4,
+          "count": 25
         },
         {
           "f": "b3/wazaif_shifa_13.json",
-          "n": 8,
-          "kb": 9.3,
-          "count": 8
+          "n": 25,
+          "kb": 28.5,
+          "count": 25
         },
         {
           "f": "b3/wazaif_shifa_14.json",
-          "n": 3,
-          "kb": 4.2,
-          "count": 3
+          "n": 20,
+          "kb": 30.2,
+          "count": 20
         }
       ]
     },
@@ -573,7 +573,7 @@
       "k": "hisar",
       "l": "حفاظت و حصار",
       "naqsh_count": 0,
-      "wazaif_count": 236,
+      "wazaif_count": 227,
       "naqsh_shards": [
         {
           "f": "b1/naqsh_hisar_0.json",
@@ -591,341 +591,341 @@
       "wazaif_shards": [
         {
           "f": "b3/wazaif_hisar_0.json",
-          "n": 18,
-          "kb": 17.3,
-          "count": 18
+          "n": 29,
+          "kb": 78.3,
+          "count": 29
         },
         {
           "f": "b3/wazaif_hisar_1.json",
-          "n": 56,
-          "kb": 85.8,
-          "count": 56
+          "n": 29,
+          "kb": 70.8,
+          "count": 29
         },
         {
           "f": "b3/wazaif_hisar_2.json",
-          "n": 43,
-          "kb": 36.6,
-          "count": 43
+          "n": 29,
+          "kb": 86.5,
+          "count": 29
         },
         {
           "f": "b3/wazaif_hisar_3.json",
-          "n": 36,
-          "kb": 65.1,
-          "count": 36
+          "n": 29,
+          "kb": 88.2,
+          "count": 29
         },
         {
           "f": "b3/wazaif_hisar_4.json",
-          "n": 35,
-          "kb": 52.3,
-          "count": 35
+          "n": 29,
+          "kb": 47.6,
+          "count": 29
         },
         {
           "f": "b3/wazaif_hisar_5.json",
-          "n": 22,
-          "kb": 43.7,
-          "count": 22
+          "n": 29,
+          "kb": 29.3,
+          "count": 29
         },
         {
           "f": "b3/wazaif_hisar_6.json",
-          "n": 24,
-          "kb": 37.0,
-          "count": 24
+          "n": 29,
+          "kb": 31.6,
+          "count": 29
         },
         {
           "f": "b3/wazaif_hisar_7.json",
-          "n": 2,
-          "kb": 3.4,
-          "count": 2
+          "n": 24,
+          "kb": 32.6,
+          "count": 24
         }
       ]
     },
     {
       "k": "general",
       "l": "متفرق و عمومی اعمال",
-      "naqsh_count": 1,
-      "wazaif_count": 1255,
+      "naqsh_count": 47,
+      "wazaif_count": 873,
       "naqsh_shards": [
         {
           "f": "b1/naqsh_general_0.json",
           "n": 1,
-          "kb": 0.4,
+          "kb": 0.6,
           "count": 1
         },
         {
           "f": "b1/naqsh_general_1.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 0.7,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_2.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 0.8,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_3.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 0.8,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_4.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 0.5,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_5.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 0.5,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_6.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 0.5,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_7.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 0.5,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_8.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 0.7,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_9.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 0.7,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_10.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 0.8,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_11.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 0.7,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_12.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 0.7,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_13.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 1.0,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_14.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 0.9,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_15.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 1.6,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_16.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 1.1,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_17.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 1.6,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_18.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 0.8,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_19.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 0.6,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_20.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 0.6,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_21.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 0.6,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_22.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 0.6,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_23.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 0.9,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_24.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 0.9,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_25.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 0.9,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_26.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 0.9,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_27.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 0.9,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_28.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 0.9,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_29.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 0.9,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_30.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 1.0,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_31.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 1.0,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_32.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 0.9,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_33.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 0.9,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_34.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 0.9,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_35.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 1.0,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_36.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 0.8,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_37.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 1.0,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_38.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 1.7,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_39.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 2.2,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_40.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 1.9,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_41.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 1.2,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_42.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 1.1,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_43.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 1.2,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_44.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 1.2,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_45.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 1.2,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_46.json",
-          "n": 0,
-          "kb": 0.0,
-          "count": 0
+          "n": 1,
+          "kb": 1.2,
+          "count": 1
         },
         {
           "f": "b1/naqsh_general_47.json",
@@ -1063,543 +1063,543 @@
       "wazaif_shards": [
         {
           "f": "b2/wazaif_general_0.json",
-          "n": 27,
-          "kb": 26.4,
-          "count": 27
+          "n": 10,
+          "kb": 47.2,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_1.json",
           "n": 10,
-          "kb": 11.7,
+          "kb": 25.7,
           "count": 10
         },
         {
           "f": "b2/wazaif_general_2.json",
-          "n": 1,
-          "kb": 2.5,
-          "count": 1
+          "n": 10,
+          "kb": 21.2,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_3.json",
-          "n": 3,
-          "kb": 3.0,
-          "count": 3
+          "n": 10,
+          "kb": 19.4,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_4.json",
-          "n": 25,
-          "kb": 21.0,
-          "count": 25
+          "n": 10,
+          "kb": 18.6,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_5.json",
-          "n": 15,
-          "kb": 18.3,
-          "count": 15
+          "n": 10,
+          "kb": 23.4,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_6.json",
-          "n": 5,
-          "kb": 5.5,
-          "count": 5
+          "n": 10,
+          "kb": 41.8,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_7.json",
-          "n": 9,
-          "kb": 8.0,
-          "count": 9
+          "n": 10,
+          "kb": 44.5,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_8.json",
-          "n": 7,
-          "kb": 6.5,
-          "count": 7
+          "n": 10,
+          "kb": 30.9,
+          "count": 10
         },
         {
           "f": "b3/wazaif_general_9.json",
-          "n": 4,
-          "kb": 2.8,
-          "count": 4
+          "n": 10,
+          "kb": 49.3,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_10.json",
-          "n": 6,
-          "kb": 7.9,
-          "count": 6
+          "n": 10,
+          "kb": 36.9,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_11.json",
-          "n": 19,
-          "kb": 19.0,
-          "count": 19
+          "n": 10,
+          "kb": 28.8,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_12.json",
-          "n": 3,
-          "kb": 3.6,
-          "count": 3
+          "n": 10,
+          "kb": 22.7,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_13.json",
-          "n": 5,
-          "kb": 6.7,
-          "count": 5
+          "n": 10,
+          "kb": 41.2,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_14.json",
-          "n": 42,
-          "kb": 65.6,
-          "count": 42
+          "n": 10,
+          "kb": 12.0,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_15.json",
-          "n": 60,
-          "kb": 81.4,
-          "count": 60
+          "n": 10,
+          "kb": 17.5,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_16.json",
-          "n": 34,
-          "kb": 22.8,
-          "count": 34
+          "n": 10,
+          "kb": 17.8,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_17.json",
-          "n": 9,
-          "kb": 8.1,
-          "count": 9
+          "n": 10,
+          "kb": 40.8,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_18.json",
-          "n": 16,
-          "kb": 13.0,
-          "count": 16
+          "n": 10,
+          "kb": 24.2,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_19.json",
-          "n": 28,
-          "kb": 54.8,
-          "count": 28
+          "n": 10,
+          "kb": 25.2,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_20.json",
-          "n": 51,
-          "kb": 141.4,
-          "count": 51
+          "n": 10,
+          "kb": 18.7,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_21.json",
-          "n": 22,
-          "kb": 20.0,
-          "count": 22
+          "n": 10,
+          "kb": 31.3,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_22.json",
-          "n": 5,
-          "kb": 6.7,
-          "count": 5
+          "n": 10,
+          "kb": 49.1,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_23.json",
-          "n": 9,
-          "kb": 9.7,
-          "count": 9
+          "n": 10,
+          "kb": 36.9,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_24.json",
-          "n": 25,
-          "kb": 23.2,
-          "count": 25
+          "n": 10,
+          "kb": 21.4,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_25.json",
-          "n": 6,
-          "kb": 4.0,
-          "count": 6
+          "n": 10,
+          "kb": 23.9,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_26.json",
-          "n": 11,
-          "kb": 8.0,
-          "count": 11
+          "n": 10,
+          "kb": 40.3,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_27.json",
-          "n": 3,
-          "kb": 2.5,
-          "count": 3
+          "n": 10,
+          "kb": 49.5,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_28.json",
-          "n": 16,
-          "kb": 18.4,
-          "count": 16
+          "n": 10,
+          "kb": 3.0,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_29.json",
-          "n": 3,
-          "kb": 3.9,
-          "count": 3
+          "n": 10,
+          "kb": 2.9,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_30.json",
-          "n": 2,
-          "kb": 1.7,
-          "count": 2
+          "n": 10,
+          "kb": 3.4,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_31.json",
-          "n": 21,
-          "kb": 16.6,
-          "count": 21
+          "n": 10,
+          "kb": 6.7,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_32.json",
-          "n": 19,
-          "kb": 18.4,
-          "count": 19
+          "n": 10,
+          "kb": 9.0,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_33.json",
-          "n": 5,
-          "kb": 6.5,
-          "count": 5
+          "n": 10,
+          "kb": 13.0,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_34.json",
-          "n": 13,
-          "kb": 12.3,
-          "count": 13
+          "n": 10,
+          "kb": 12.4,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_35.json",
-          "n": 13,
-          "kb": 16.2,
-          "count": 13
+          "n": 10,
+          "kb": 9.6,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_36.json",
-          "n": 29,
-          "kb": 32.8,
-          "count": 29
+          "n": 10,
+          "kb": 10.7,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_37.json",
-          "n": 29,
-          "kb": 34.7,
-          "count": 29
+          "n": 10,
+          "kb": 18.5,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_38.json",
-          "n": 11,
-          "kb": 11.1,
-          "count": 11
+          "n": 10,
+          "kb": 20.2,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_39.json",
-          "n": 17,
-          "kb": 13.8,
-          "count": 17
+          "n": 10,
+          "kb": 18.1,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_40.json",
-          "n": 1,
-          "kb": 1.0,
-          "count": 1
+          "n": 10,
+          "kb": 12.8,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_41.json",
-          "n": 11,
-          "kb": 12.3,
-          "count": 11
+          "n": 10,
+          "kb": 5.8,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_42.json",
-          "n": 12,
-          "kb": 18.4,
-          "count": 12
+          "n": 10,
+          "kb": 8.2,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_43.json",
-          "n": 11,
-          "kb": 34.4,
-          "count": 11
+          "n": 10,
+          "kb": 13.3,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_44.json",
-          "n": 11,
-          "kb": 21.8,
-          "count": 11
+          "n": 10,
+          "kb": 28.9,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_45.json",
-          "n": 26,
-          "kb": 32.1,
-          "count": 26
+          "n": 10,
+          "kb": 30.0,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_46.json",
-          "n": 17,
-          "kb": 21.0,
-          "count": 17
+          "n": 10,
+          "kb": 28.8,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_47.json",
-          "n": 23,
-          "kb": 36.5,
-          "count": 23
+          "n": 10,
+          "kb": 23.3,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_48.json",
-          "n": 23,
-          "kb": 33.5,
-          "count": 23
+          "n": 10,
+          "kb": 14.4,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_49.json",
-          "n": 42,
-          "kb": 50.7,
-          "count": 42
+          "n": 10,
+          "kb": 10.4,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_50.json",
+          "n": 10,
+          "kb": 8.5,
+          "count": 10
+        },
+        {
+          "f": "b2/wazaif_general_51.json",
+          "n": 10,
+          "kb": 9.9,
+          "count": 10
+        },
+        {
+          "f": "b2/wazaif_general_52.json",
+          "n": 10,
+          "kb": 9.9,
+          "count": 10
+        },
+        {
+          "f": "b2/wazaif_general_53.json",
+          "n": 10,
+          "kb": 9.2,
+          "count": 10
+        },
+        {
+          "f": "b2/wazaif_general_54.json",
+          "n": 10,
+          "kb": 9.9,
+          "count": 10
+        },
+        {
+          "f": "b2/wazaif_general_55.json",
+          "n": 10,
+          "kb": 8.4,
+          "count": 10
+        },
+        {
+          "f": "b2/wazaif_general_56.json",
+          "n": 10,
+          "kb": 14.1,
+          "count": 10
+        },
+        {
+          "f": "b2/wazaif_general_57.json",
+          "n": 10,
+          "kb": 11.3,
+          "count": 10
+        },
+        {
+          "f": "b2/wazaif_general_58.json",
+          "n": 10,
+          "kb": 10.5,
+          "count": 10
+        },
+        {
+          "f": "b2/wazaif_general_59.json",
+          "n": 10,
+          "kb": 8.4,
+          "count": 10
+        },
+        {
+          "f": "b2/wazaif_general_60.json",
+          "n": 10,
+          "kb": 8.8,
+          "count": 10
+        },
+        {
+          "f": "b2/wazaif_general_61.json",
+          "n": 10,
+          "kb": 11.2,
+          "count": 10
+        },
+        {
+          "f": "b2/wazaif_general_62.json",
+          "n": 10,
+          "kb": 14.4,
+          "count": 10
+        },
+        {
+          "f": "b2/wazaif_general_63.json",
+          "n": 10,
+          "kb": 14.0,
+          "count": 10
+        },
+        {
+          "f": "b2/wazaif_general_64.json",
           "n": 10,
           "kb": 12.5,
           "count": 10
         },
         {
-          "f": "b2/wazaif_general_51.json",
-          "n": 26,
-          "kb": 28.6,
-          "count": 26
-        },
-        {
-          "f": "b2/wazaif_general_52.json",
-          "n": 25,
-          "kb": 26.7,
-          "count": 25
-        },
-        {
-          "f": "b2/wazaif_general_53.json",
-          "n": 30,
-          "kb": 39.2,
-          "count": 30
-        },
-        {
-          "f": "b2/wazaif_general_54.json",
-          "n": 15,
-          "kb": 17.2,
-          "count": 15
-        },
-        {
-          "f": "b2/wazaif_general_55.json",
+          "f": "b2/wazaif_general_65.json",
           "n": 10,
-          "kb": 15.8,
+          "kb": 14.7,
           "count": 10
         },
         {
-          "f": "b2/wazaif_general_56.json",
-          "n": 20,
-          "kb": 28.3,
-          "count": 20
-        },
-        {
-          "f": "b2/wazaif_general_57.json",
-          "n": 22,
-          "kb": 38.6,
-          "count": 22
-        },
-        {
-          "f": "b2/wazaif_general_58.json",
-          "n": 15,
-          "kb": 22.2,
-          "count": 15
-        },
-        {
-          "f": "b2/wazaif_general_59.json",
-          "n": 14,
-          "kb": 25.1,
-          "count": 14
-        },
-        {
-          "f": "b2/wazaif_general_60.json",
-          "n": 7,
-          "kb": 13.8,
-          "count": 7
-        },
-        {
-          "f": "b2/wazaif_general_61.json",
-          "n": 28,
-          "kb": 43.0,
-          "count": 28
-        },
-        {
-          "f": "b2/wazaif_general_62.json",
-          "n": 4,
-          "kb": 5.5,
-          "count": 4
-        },
-        {
-          "f": "b2/wazaif_general_63.json",
-          "n": 12,
-          "kb": 23.7,
-          "count": 12
-        },
-        {
-          "f": "b2/wazaif_general_64.json",
-          "n": 15,
-          "kb": 25.6,
-          "count": 15
-        },
-        {
-          "f": "b2/wazaif_general_65.json",
-          "n": 15,
-          "kb": 35.8,
-          "count": 15
-        },
-        {
           "f": "b2/wazaif_general_66.json",
-          "n": 6,
-          "kb": 10.4,
-          "count": 6
+          "n": 10,
+          "kb": 10.1,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_67.json",
-          "n": 11,
-          "kb": 16.8,
-          "count": 11
+          "n": 10,
+          "kb": 9.1,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_68.json",
-          "n": 22,
-          "kb": 34.7,
-          "count": 22
+          "n": 10,
+          "kb": 9.6,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_69.json",
-          "n": 12,
-          "kb": 12.1,
-          "count": 12
+          "n": 10,
+          "kb": 11.2,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_70.json",
-          "n": 6,
-          "kb": 8.0,
-          "count": 6
+          "n": 10,
+          "kb": 12.2,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_71.json",
-          "n": 3,
-          "kb": 4.5,
-          "count": 3
+          "n": 10,
+          "kb": 11.1,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_72.json",
-          "n": 4,
-          "kb": 3.1,
-          "count": 4
+          "n": 10,
+          "kb": 16.7,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_73.json",
-          "n": 18,
-          "kb": 16.2,
-          "count": 18
+          "n": 10,
+          "kb": 13.7,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_74.json",
-          "n": 7,
-          "kb": 6.4,
-          "count": 7
+          "n": 10,
+          "kb": 13.7,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_75.json",
-          "n": 2,
-          "kb": 2.6,
-          "count": 2
+          "n": 10,
+          "kb": 17.4,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_76.json",
-          "n": 3,
-          "kb": 4.1,
-          "count": 3
+          "n": 10,
+          "kb": 13.3,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_77.json",
-          "n": 7,
-          "kb": 7.8,
-          "count": 7
+          "n": 10,
+          "kb": 15.5,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_78.json",
-          "n": 13,
-          "kb": 26.1,
-          "count": 13
+          "n": 10,
+          "kb": 14.5,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_79.json",
-          "n": 6,
-          "kb": 6.8,
-          "count": 6
+          "n": 10,
+          "kb": 11.7,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_80.json",
-          "n": 6,
-          "kb": 6.3,
-          "count": 6
+          "n": 10,
+          "kb": 12.9,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_81.json",
-          "n": 6,
-          "kb": 8.9,
-          "count": 6
+          "n": 10,
+          "kb": 10.6,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_82.json",
-          "n": 19,
-          "kb": 26.6,
-          "count": 19
+          "n": 10,
+          "kb": 12.3,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_83.json",
-          "n": 7,
-          "kb": 8.5,
-          "count": 7
+          "n": 10,
+          "kb": 8.3,
+          "count": 10
         },
         {
           "f": "b2/wazaif_general_84.json",
+          "n": 10,
+          "kb": 11.1,
+          "count": 10
+        },
+        {
+          "f": "b2/wazaif_general_85.json",
+          "n": 10,
+          "kb": 11.5,
+          "count": 10
+        },
+        {
+          "f": "b2/wazaif_general_86.json",
+          "n": 10,
+          "kb": 13.2,
+          "count": 10
+        },
+        {
+          "f": "b3/wazaif_general_87.json",
+          "n": 3,
+          "kb": 2.4,
+          "count": 3
+        },
+        {
+          "f": "b3/wazaif_general_88.json",
           "n": 0,
           "kb": 0.0,
           "count": 0
         },
         {
-          "f": "b2/wazaif_general_85.json",
-          "n": 7,
-          "kb": 10.1,
-          "count": 7
-        },
-        {
-          "f": "b2/wazaif_general_86.json",
-          "n": 2,
-          "kb": 5.2,
-          "count": 2
-        },
-        {
-          "f": "b3/wazaif_general_87.json",
-          "n": 1,
-          "kb": 2.4,
-          "count": 1
-        },
-        {
-          "f": "b3/wazaif_general_88.json",
-          "n": 3,
-          "kb": 8.1,
-          "count": 3
-        },
-        {
           "f": "b3/wazaif_general_89.json",
-          "n": 1,
-          "kb": 1.0,
-          "count": 1
+          "n": 0,
+          "kb": 0.0,
+          "count": 0
         }
       ]
     }
@@ -1618,7 +1618,7 @@
     "معشر (10×10)": 21
   },
   "totals": {
-    "wazaif": 2960,
-    "naqsh_unique": 1
+    "wazaif": 2442,
+    "naqsh_unique": 124
   }
 }
