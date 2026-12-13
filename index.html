@@ -2417,6 +2417,7 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
 }
 </style>
 
+<style id="arSaaatTimeLtrV2215">#scr_saaat .saat-table td:nth-child(4), #scr_saaat .saat-time { direction: ltr; unicode-bidi: embed; text-align: center; }</style>
 </head>
 <body>
 <div id="alRaqiV2Root" dir="rtl">
@@ -11297,7 +11298,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
       '</div>' +
       '<details open ontoggle="if(this.open && window.renderRijalCompassV2203) window.renderRijalCompassV2203(window._arRijalHDayV2207 || ' + hDay + ')" style="background:#fffdf5; border:1.5px solid #d4af37; border-radius:12px; padding:10px 11px; margin-bottom:9px;">' +
         '<summary style="cursor:pointer; font-weight:900; color:#0b1936; font-size:0.90rem;">🧭 لائیو روشن نقشِ رجال الغیب (الساعات و قواعدِ عملیات ص ۱۱۷)</summary>' +
-        '<div id="v23_rijalCompassHost" style="margin-top:9px;"></div>' +
+        '<div style="background:#fffbeb;border:1px solid #fcd34d;border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:0.92rem;line-height:1.85;color:#78350f;"><b>🧭 رجال الغیب کی رہنمائی:</b> رجال الغیب اللہ تعالیٰ کے مقرر کردہ غیبی اولیاء ہیں جن کی سمت ہر قمری (ہجری) تاریخ کے مطابق بدلتی رہتی ہے۔ سفر، علاج یا عملیات و نقوش کرتے وقت انہیں اپنی <b>پشت (پیچھے) یا بائیں جانب</b> رکھنا مستحب اور سامنے رکھنا مکروہ سمجھا جاتا ہے۔</div><div id="v23_rijalCompassHost" style="margin-top:9px;overflow:visible;"></div>' +
       '</details>' +
       '<details style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:8px 11px;">' +
         '<summary style="cursor:pointer; font-weight:800; color:#92400e; font-size:0.86rem;">🌘 سورج اور چاند گرہن شیڈول اور اعمالِ گرہن</summary>' +
@@ -14662,7 +14663,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
         }
       }, 220);
     };
-    window.sendToZulKitabatV34 = unifiedSend;
+    window.sendToZulkitabatV34 = window.sendToZulKitabatV34 = unifiedSend;
     window.sendWazifaToZulkitabatV34 = unifiedSend;
   }
 
@@ -18145,7 +18146,7 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
 })();
 </script>
 
-  <script src="alraqi_phase2_ui.js?v=2214"></script>
+  <script src="alraqi_phase2_ui.js"></script>
 
 <script id="arBlueV2207MasterFixes">
 (function() {
