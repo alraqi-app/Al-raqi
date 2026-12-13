@@ -1798,17 +1798,37 @@ window.AL_RAQI_DIGITAL_BOOKS_V23 = {"bk_qawaid": {"title": "قواعدِ عمل�
 
     function fetchDirectApiV32(num, cb){
       var k = String(num);
-      fetch('https://api.alquran.cloud/v1/surah/' + num + '/quran-uthmani')
-        .then(function(r){ return r.json(); })
+      var fetchWithTimeout = function(url, ms){
+        var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+        var tmr = ctrl ? setTimeout(function(){ try { ctrl.abort(); } catch(e){} }, ms || 8000) : null;
+        return fetch(url, ctrl ? { signal: ctrl.signal } : {}).then(function(r){
+          if (tmr) clearTimeout(tmr);
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        }).catch(function(err){
+          if (tmr) clearTimeout(tmr);
+          throw err;
+        });
+      };
+      fetchWithTimeout('https://api.alquran.cloud/v1/surah/' + num + '/quran-uthmani', 8000)
         .then(function(res){
           if (res && res.data && Array.isArray(res.data.ayahs) && res.data.ayahs.length) {
-            var arr2 = res.data.ayahs.map(function(a){ return { n: a.numberInSurah, t: a.text }; });
-            _fsLocalCache[k] = arr2;
-            try { localStorage.setItem('alraqi_surah_ayahs_' + k, JSON.stringify(arr2)); } catch(e){}
-            cb(arr2);
-          } else {
-            cb([]);
+            return res.data.ayahs.map(function(a){ return { n: a.numberInSurah, t: a.text }; });
           }
+          throw new Error('empty');
+        })
+        .catch(function(){
+          return fetchWithTimeout('https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/ara-quranuthmani/' + num + '.json', 8000)
+            .then(function(res2){
+              var list = (res2 && Array.isArray(res2.chapter)) ? res2.chapter : [];
+              if (!list.length) throw new Error('empty2');
+              return list.map(function(a){ return { n: a.verse || a.ayah, t: a.text }; });
+            });
+        })
+        .then(function(arr2){
+          _fsLocalCache[k] = arr2;
+          try { localStorage.setItem('alraqi_surah_ayahs_' + k, JSON.stringify(arr2)); } catch(e){}
+          cb(arr2);
         })
         .catch(function(){ cb([]); });
     }
@@ -2672,7 +2692,7 @@ window.AL_RAQI_DIGITAL_BOOKS_V23 = {"bk_qawaid": {"title": "قواعدِ عمل�
       return;
     }
     var extractPureArabicV2209 = function(txt) {
-      var s = String(txt || '').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu, ' ').replace(/ﷺ/g, ' ').trim();
+      var s = String(txt || '').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu, ' ').replace(/\u0640\u0654/g, 'ئ').replace(/\u0640/g, '').replace(/ﷺ/g, ' ').trim();
       var qm = s.match(/[«﴿"]([\s\S]{3,180}?)[»﴾"]/g);
       if (qm && qm.length) {
         var joined = qm.map(function(x){ return x.replace(/[«»﴿﴾"]/g, '').trim(); }).filter(function(x){ return !/[پٹڈڑژگچ]/.test(x); }).join(' ');
@@ -2722,7 +2742,8 @@ window.AL_RAQI_DIGITAL_BOOKS_V23 = {"bk_qawaid": {"title": "قواعدِ عمل�
     mat.forEach(function(row){
       tblHtml += '<tr>';
       row.forEach(function(cell){
-        tblHtml += '<td style="border:1.5px solid #0f172a; padding:' + cellPad + '; text-align:center; font-family:\'Jameel Noori Nastaleeq\',\'Amiri Quran\',\'IndoPakQuranMushaf\',serif !important; font-size:' + cellFont + '; line-height:1.75; color:#09152e; font-weight:700; word-break:break-word; overflow-wrap:anywhere;">' + cell + '</td>';
+        var cellFontFam = /[پٹڈڑژگچںے]/.test(cell) ? "\'Jameel Noori Nastaleeq\',\'Amiri Quran\',serif" : "\'IndoPakQuranMushaf\',\'Amiri Quran\',\'NoorehudaMushaf\',serif";
+        tblHtml += '<td style="border:1.5px solid #0f172a; padding:' + cellPad + '; text-align:center; font-family:' + cellFontFam + ' !important; font-size:' + cellFont + '; line-height:1.85; color:#09152e; font-weight:700; word-break:break-word; overflow-wrap:anywhere;">' + cell + '</td>';
       });
       tblHtml += '</tr>';
     });
@@ -2751,7 +2772,9 @@ window.AL_RAQI_DIGITAL_BOOKS_V23 = {"bk_qawaid": {"title": "قواعدِ عمل�
         pureBoxHtml +
       '</div>' +
       '<div style="margin-top:8px; padding:7px 10px; background:#ecfdf5; border:1px solid #86efac; border-radius:8px; font-size:0.82rem; color:#065f46; font-weight:700;">' +
-        '✅ قانونِ ذوالکتابت کی تصدیق: تمام ' + n + ' اجزاء بغیر کسی لفظ کو توڑے ہر افقی سطر اور ہر عمودی کالم میں بالکل ایک بار (تکسیرِ مربع/مثلث) مکمل موجود ہیں۔' +
+        (words.length >= n
+          ? '✅ قانونِ ذوالکتابت کی تصدیق: تمام ' + n + ' اجزاء بغیر کسی لفظ کو توڑے ہر افقی سطر اور ہر عمودی کالم میں مکمل موجود ہیں۔'
+          : '✅ تقسیمِ حروفِ ذوالکتابت: عبارت کے ' + words.length + ' الفاظ کو ' + n + '×' + n + ' خانوں کے لیے ' + n + ' متوازن اجزاء میں رکھا گیا ہے (لفظ نہ ٹوٹنے کے لیے ' + Math.max(3, Math.min(words.length, 6)) + '×' + Math.max(3, Math.min(words.length, 6)) + ' چنیں)۔') +
       '</div>' +
       '<div class="ar-eq-grid-2" style="gap:7px; margin-top:8px;">' +
         '<button type="button" class="ar-unibtn active" onclick="window.printZulkitabatBoxV34(4)">🖨️ A4 پرنٹ (4 نقوش)</button>' +
@@ -2899,20 +2922,20 @@ window.AL_RAQI_DIGITAL_BOOKS_V23 = {"bk_qawaid": {"title": "قواعدِ عمل�
     zulPane.innerHTML =
       '<div style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:10px; margin-bottom:10px;">' +
         '<div style="font-size:0.86rem; font-weight:800; color:#0b1936; margin-bottom:7px;">✍️ نقشِ ذوالکتابت (آیت، اسم یا وظیفہ پیسٹ کریں یا نیچے سے منتخب کریں):</div>' +
-        '<textarea id="zulDirectInputV34" rows="2" placeholder="قرآنی آیت، اسمِ الٰہی، اسمِ نبی ﷺ یا عربی عبارت یہاں پیسٹ کریں..." style="width:100%; border:1.5px solid #1e3a8a; border-radius:9px; padding:8px; font-family:\'Jameel Noori Nastaleeq\',\'Amiri Quran\',serif; font-size:1.05rem; margin-bottom:7px;"></textarea>' +
+        '<textarea id="zulDirectInputV34" rows="2" placeholder="قرآنی آیت، اسمِ الٰہی، اسمِ نبی ﷺ یا عربی عبارت یہاں پیسٹ کریں..." style="width:100%; border:1.5px solid #1e3a8a; border-radius:9px; padding:8px; font-family:\'IndoPakQuranMushaf\',\'Amiri Quran\',\'NoorehudaMushaf\',serif; font-size:1.12rem; margin-bottom:7px;"></textarea>' +
         '<div class="ar-eq-grid-2" style="gap:6px; margin-bottom:7px;">' +
           '<select id="zulSurahPickV34" onchange="window.onZulSurahPickChangeV34(this.value)"><option value="">-- قرآنِ کریم سورت (۱۱۴) --</option></select>' +
           '<select id="zulAyahPickV34" onchange="window.onZulAyahPickChangeV34(this.value)"><option value="">-- آیت منتخب کریں --</option></select>' +
         '</div>' +
         '<div class="ar-eq-grid-2" style="gap:6px; margin-bottom:7px;">' +
-          '<select id="zulAsmaPickV34" onchange="if(this.value){document.getElementById(\'zulDirectInputV34\').value=this.value; renderDedicatedZulkitabatV34();}"><option value="">-- اسمائے حسنیٰ (99) --</option></select>' +
+          '<select id="zulAsmaPickV34" style="padding-left:22px;" onchange="if(this.value){document.getElementById(\'zulDirectInputV34\').value=this.value; renderDedicatedZulkitabatV34();}"><option value="">-- اسمائے حسنیٰ (99) --</option></select>' +
           '<select id="zulAsmaNabiPickV34" onchange="if(this.value){document.getElementById(\'zulDirectInputV34\').value=this.value.replace(/ﷺ/g,\'\').trim(); renderDedicatedZulkitabatV34();}"><option value="">-- اسمائے نبی ﷺ (99) --</option></select>' +
         '</div>' +
         '<div style="margin-bottom:7px;">' +
           '<select id="zulWazifaPickV34" style="width:100%;" onchange="if(this.value){document.getElementById(\'zulDirectInputV34\').value=this.value; renderDedicatedZulkitabatV34();}"><option value="">-- وظائف سے منتخب کریں --</option></select>' +
         '</div>' +
         '<div class="ar-eq-grid-2" style="gap:6px; margin-bottom:8px;">' +
-          '<select id="zulGridSizeV34" onchange="renderDedicatedZulkitabatV34()">' +
+          '<select id="zulGridSizeV34" style="padding-left:22px;" onchange="renderDedicatedZulkitabatV34()">' +
             '<option value="3">مثلثِ ذوالکتابت (3×3)</option>' +
             '<option value="4" selected>مربعِ ذوالکتابت (4×4)</option>' +
             '<option value="5">مخمسِ ذوالکتابت (5×5)</option>' +

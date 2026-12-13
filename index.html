@@ -2171,6 +2171,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 body{font-family:Tahoma,Arial,sans-serif;background:#f1f5f9;margin:0;padding:16px;color:#0f172a;direction:rtl;}.sheet{max-width:740px;margin:0 auto;background:#fff;border:1.5px solid #cbd5e1;border-radius:14px;padding:18px;box-shadow:0 6px 20px rgba(15,23,42,.08);}.hdr{background:linear-gradient(135deg,#09152e,#1e3a8a);color:#fef08a;border-radius:12px;padding:14px;margin-bottom:14px;}.hdr p{margin:4px 0 0;color:#e2e8f0;font-size:.9rem;}.box{background:#f8fafc;border:1px solid #cbd5e1;border-right:4px solid #1e3a8a;border-radius:10px;padding:10px 12px;margin-bottom:10px;}.pbtn{display:block;width:100%;padding:10px;margin-bottom:12px;background:#0b1936;color:#fef08a;border:none;border-radius:9px;font-weight:700;cursor:pointer;}.ftr{text-align:center;margin-top:14px;padding-top:12px;border-top:1px dashed #cbd5e1;}.btn{display:inline-block;margin-top:8px;padding:10px 18px;background:#065f46;color:#fff;text-decoration:none;border-radius:10px;font-weight:700;}@media print{.pbtn,.ftr{display:none!important;}body{background:#fff;padding:0;}.sheet{border:none;box-shadow:none;}}
 
 #arNaqshSubTabsBarV2209 button { width:100% !important; min-height:40px !important; margin:0 !important; display:flex !important; align-items:center !important; justify-content:center !important; text-align:center !important; }
+
+select { padding-left: 24px !important; text-overflow: ellipsis; }
+#fpane_naqsh > #arNaqshSubTabsBarV2209 { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 6px !important; }
+
 </style>
 
 <style id="arBlueV2199MasterCSS">
@@ -4154,7 +4158,7 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
     var flag = (packName === 'maktaba') ? '_ALRAQI_MAKTABA_LOADED' : '_ALRAQI_TABEER_LOADED';
     if (window[flag]) { if (cb) cb(); return; }
     if (_packPromises[packName]) { _packPromises[packName].then(function(){ if (cb) cb(); }); return; }
-    var file = (packName === 'maktaba') ? 'alraqi_pack_maktaba.js?v=2209' : 'alraqi_pack_tabeer.js?v=2209';
+    var file = (packName === 'maktaba') ? 'alraqi_pack_maktaba.js?v=2210' : 'alraqi_pack_tabeer.js?v=2210';
     _packPromises[packName] = new Promise(function(resolve) {
       var sc = document.createElement('script');
       sc.src = './' + file + '?v=2206';
@@ -4303,7 +4307,7 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
       if (dx > 0) { goBackOneScreen(); } else { goForwardOneScreen(); }
     }
   }, { passive: true });
-  /* [v2.2.09] unified popstate guard handles all back navigation */
+  /* [v2.2.10] unified popstate guard handles all back navigation */
   document.addEventListener('keydown', function(ev) {
     if (ev.key === 'Backspace') {
       var tag = (ev.target && ev.target.tagName) ? ev.target.tagName.toLowerCase() : '';
@@ -5894,7 +5898,7 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
       if (arr.length) { _surahAyahsCache[k] = arr; cb(arr); return; }
     }
     // Fetch complete authentic Surah from api.alquran.cloud and cache locally!
-    fetch('https://api.alquran.cloud/v1/surah/' + num + '/quran-uthmani')
+    (function(u1,u2){var c=(typeof AbortController!=='undefined')?new AbortController():null;var t=c?setTimeout(function(){try{c.abort();}catch(e){}},8000):null;return fetch(u1,c?{signal:c.signal}:{}).then(function(r){if(t)clearTimeout(t);if(!r.ok)throw 1;return r.json();}).catch(function(){if(t)clearTimeout(t);return fetch(u2).then(function(r2){return r2.json();}).then(function(d2){if(d2&&Array.isArray(d2.chapter)){return {data:{ayahs:d2.chapter.map(function(a){return {numberInSurah:a.verse||a.ayah,text:a.text};})}};}return {};});});})('https://api.alquran.cloud/v1/surah/'+num+'/quran-uthmani','https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/ara-quranuthmani/'+num+'.json')
       .then(function(r){ return r.json(); })
       .then(function(res){
         if (res && res.data && Array.isArray(res.data.ayahs)) {
@@ -8032,7 +8036,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
       var cached = JSON.parse(localStorage.getItem('alraqi_surah_ayahs_' + k) || 'null');
       if (Array.isArray(cached) && cached.length) { cb(cached); return; }
     } catch (e) {}
-    fetch('https://api.alquran.cloud/v1/surah/' + num + '/quran-uthmani')
+    (function(u1,u2){var c=(typeof AbortController!=='undefined')?new AbortController():null;var t=c?setTimeout(function(){try{c.abort();}catch(e){}},8000):null;return fetch(u1,c?{signal:c.signal}:{}).then(function(r){if(t)clearTimeout(t);if(!r.ok)throw 1;return r.json();}).catch(function(){if(t)clearTimeout(t);return fetch(u2).then(function(r2){return r2.json();}).then(function(d2){if(d2&&Array.isArray(d2.chapter)){return {data:{ayahs:d2.chapter.map(function(a){return {numberInSurah:a.verse||a.ayah,text:a.text};})}};}return {};});});})('https://api.alquran.cloud/v1/surah/'+num+'/quran-uthmani','https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/ara-quranuthmani/'+num+'.json')
       .then(function(r) { return r.json(); })
       .then(function(res) {
         if (res && res.data && Array.isArray(res.data.ayahs) && res.data.ayahs.length) {
@@ -9743,7 +9747,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   /* [Cleaned dead goBackOneScreen] */
 
-  /* [v2.2.09] replaced by unified v2.2.09 popstate guard */
+  /* [v2.2.10] replaced by unified v2.2.10 popstate guard */
 
   // Subscribe to AlRaqiBus to record every screen and Maktaba tab step cleanly
   if (window.AlRaqiBus && typeof window.AlRaqiBus.on === 'function') {
@@ -17434,7 +17438,7 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
       window.onQuranPickerSurahChange._v2193Wrapped = true;
     }
 
-    /* [v2.2.09] Legacy 6-button bar removed in favor of Unified Library chips */
+    /* [v2.2.10] Legacy 6-button bar removed in favor of Unified Library chips */
   }
 
   /* 5. Report Card: WhatsApp Copy Summary + Previous Visits Timeline */
@@ -17845,7 +17849,7 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
     }
   });
 
-  /* [v2.2.09] #fsT handled by unified v2.2.09 popstate guard */
+  /* [v2.2.10] #fsT handled by unified v2.2.10 popstate guard */
 })();
 </script>
 
@@ -18133,13 +18137,13 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
 })();
 </script>
 
-  <script src="alraqi_phase2_ui.js?v=2209"></script>
+  <script src="alraqi_phase2_ui.js?v=2210"></script>
 
 <script id="arBlueV2207MasterFixes">
 (function() {
   'use strict';
 
-  /* === 1. Bulletproof Hardware Back Button Guard (v2.2.09) === */
+  /* === 1. Bulletproof Hardware Back Button Guard (v2.2.10) === */
   var _lastBackExitTryV2207 = 0;
   function seedGuardV2207() {
     try { history.pushState({ arGuardV2207: true }, '', location.href); } catch(e) {}
@@ -18210,7 +18214,7 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
     }
   }, true);
 
-  /* === 2. Quran Mushaf Fullscreen Overlay (v2.2.09) === */
+  /* === 2. Quran Mushaf Fullscreen Overlay (v2.2.10) === */
   window.openMushafFullscreenV2207 = function() {
     var ov = document.getElementById('arMushafFsOverlayV2207');
     if (!ov) {
@@ -18269,7 +18273,7 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
     };
   }
 
-  /* === 3. Pure Uploaded Naqsh + Camera Scan + Drive/Sheet Backend Sync (v2.2.09) === */
+  /* === 3. Pure Uploaded Naqsh + Camera Scan + Drive/Sheet Backend Sync (v2.2.10) === */
   var UP_KEY = 'ALRAQI_UPLOADED_NAQSH_V2207';
   var _pendingImgDataV2207 = '';
 

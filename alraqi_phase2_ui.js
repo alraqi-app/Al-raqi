@@ -167,7 +167,7 @@
   ];
 
   // === IndexedDB Shard Cache ===
-  const DB_NAME = 'AlRaqiPhase2ShardsDB_v2209';
+  const DB_NAME = 'AlRaqiPhase2ShardsDB_v2210';
   const STORE_NAME = 'shards';
   function openShardDB() {
     return new Promise(resolve => {
@@ -202,11 +202,15 @@
   }
   async function fetchShardJson(path) {
     const cached = await getCachedShard(path);
-    if (cached) return cached;
-    const res = await fetch(path + (path.includes('?') ? '&' : '?') + 'v=2209');
-    if (!res.ok) throw new Error('Shard fetch failed: ' + path);
+    if (cached && (!Array.isArray(cached) || cached.length > 0)) return cached;
+    let res = await fetch(path + (path.includes('?') ? '&' : '?') + 'v=2210').catch(() => null);
+    if ((!res || !res.ok) && /shards\/b[123]\//.test(path)) {
+      const flatPath = path.replace(/shards\/b[123]\//, 'shards/');
+      res = await fetch(flatPath + (flatPath.includes('?') ? '&' : '?') + 'v=2210').catch(() => null);
+    }
+    if (!res || !res.ok) throw new Error('Shard fetch failed: ' + path);
     const data = await res.json();
-    setCachedShard(path, data);
+    if (!Array.isArray(data) || data.length > 0) setCachedShard(path, data);
     return data;
   }
 
@@ -250,7 +254,7 @@
       .ar-lib-chip.active { background:#0b4f3a; color:#fff; border-color:#0b4f3a; }
       .ar-lib-chip.hot { border-color:#f59e0b; background:#fffbeb; color:#92400e; }
       .ar-lib-chip.hot.active { background:#b45309; color:#fff; border-color:#b45309; }
-      .ar-p2-tiles { display:grid; grid-template-columns:repeat(auto-fit, minmax(145px, 1fr)); gap:7px; margin-top:6px; margin-bottom:10px; }
+      .ar-p2-tiles { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:7px; margin-top:6px; margin-bottom:10px; }
       .ar-p2-tile { background:#fff; border:1.5px solid #cbd5e1; border-right:4px solid #0b4f3a; border-radius:10px; padding:8px 10px; cursor:pointer; text-align:right; }
       .ar-p2-tile:hover { background:#f0fdf4; border-color:#0b4f3a; }
       .ar-p2-card { background:#fff; border:1px solid #cbd5e1; border-right:3px solid #1e3a8a; border-radius:10px; padding:9px 12px; margin-bottom:7px; text-align:right; cursor:pointer; transition:background 0.15s; }
@@ -781,9 +785,6 @@
         <button type="button" id="arLibGo_${kind}" style="padding:8px 11px; min-height:38px; border-radius:9px; border:1.5px solid #0b4f3a; background:#0b4f3a; color:#fff; cursor:pointer; font-family:inherit; font-weight:700;">تلاش</button>
         <button type="button" id="arLibClear_${kind}" style="padding:8px 11px; min-height:38px; border-radius:9px; border:1.5px solid #cbd5e1; background:#fff; cursor:pointer; font-family:inherit; font-weight:700;">صاف</button>
       </div>
-      <div class="ar-lib-chips" id="arLibChips_${kind}">
-        ${PINNED_CHIPS.map((ch, idx) => `<button type="button" class="ar-lib-chip ${ch.hot ? 'hot' : ''} ${idx === 0 ? 'active' : ''}" data-chip="${ch.k}">${ch.l}</button>`).join('')}
-      </div>
       <div id="arLibTiles_${kind}" class="ar-p2-tiles"></div>
       <div id="arLibListArea_${kind}"></div>
     `;
@@ -809,15 +810,17 @@
       if (!topic) return [];
       const shards = isNaqsh ? topic.naqsh_shards : topic.wazaif_shards;
       let arr = [];
+      let hadFailure = false;
       if (shards.length) {
         const chunks = await Promise.all(
-          shards.map(s => fetchShardJson('shards/' + s.f).catch(() => []))
+          shards.map(s => fetchShardJson('shards/' + s.f).catch(() => { hadFailure = true; return []; }))
         );
         chunks.forEach(c => { if (Array.isArray(c)) arr = arr.concat(c); });
       }
       const leg = legacyItems.filter(x => x.tp === topicKey);
-      topicCache[topicKey] = [...leg, ...arr];
-      return topicCache[topicKey];
+      const merged = [...leg, ...arr];
+      if (!hadFailure || merged.length > 0) topicCache[topicKey] = merged;
+      return merged;
     }
 
     async function loadAllPrimaryShards() {
@@ -832,7 +835,10 @@
     function renderTiles() {
       const tilesEl = document.getElementById(`arLibTiles_${kind}`);
       if (!tilesEl) return;
-      tilesEl.innerHTML = manifest.topics.map(t => {
+      const hotTile = `<div class="ar-p2-tile" data-chip-tile="sihr_musalsal" style="grid-column:1 / -1; background:#fffbeb; border-color:#f59e0b; border-right:4px solid #b45309; text-align:center;">
+        <div style="font-weight:900; color:#92400e; font-size:0.92rem;">🔥 سحرِ مسلسل و تجدیدِ سحر کے خصوصی اعمال</div>
+      </div>`;
+      tilesEl.innerHTML = hotTile + manifest.topics.map(t => {
         const legCount = legacyItems.filter(x => x.tp === t.k).length;
         const cnt = (isNaqsh ? t.naqsh_count : t.wazaif_count) + legCount;
         return `<div class="ar-p2-tile" data-topic="${t.k}">
@@ -842,8 +848,14 @@
       }).join('');
       tilesEl.querySelectorAll('.ar-p2-tile').forEach(el => {
         el.onclick = () => {
-          activeTopic = el.getAttribute('data-topic');
-          activeChip = 'all';
+          const ct = el.getAttribute('data-chip-tile');
+          if (ct) {
+            activeChip = ct;
+            activeTopic = null;
+          } else {
+            activeTopic = el.getAttribute('data-topic');
+            activeChip = 'all';
+          }
           currentPage = 1;
           updateChipUi();
           refreshResults();
@@ -881,7 +893,11 @@
         headerTitle = tObj ? tObj.l : '';
         pool = (await loadTopicItems(activeTopic)).map(it => ({ ...it, _topicLabel: headerTitle }));
       } else {
-        pool = await loadAllPrimaryShards();
+        if (activeChip === 'sihr_musalsal' && !q) {
+          pool = (await loadTopicItems('jadu')).map(it => ({ ...it, _topicLabel: '🔥 سحرِ مسلسل' }));
+        } else {
+          pool = await loadAllPrimaryShards();
+        }
         if (activeChip !== 'all') {
           const chObj = PINNED_CHIPS.find(c => c.k === activeChip);
           headerTitle = chObj ? chObj.l : '';
@@ -1149,6 +1165,22 @@
     }
   }
 
+
+  window.openNumericAwfaqFromCardV2210 = function(seedStr, orderType, methodHint) {
+    const mNum = String(methodHint || '').match(/\b(\d{2,6})\b/);
+    const numVal = mNum ? mNum[1] : (/^\d+$/.test(String(seedStr || '').trim()) ? String(seedStr).trim() : String(calcAbjadPure(seedStr || '786') || 786));
+    if (typeof window.openFolder4 === 'function') window.openFolder4('naqsh');
+    if (typeof window.switchNaqshSubMode === 'function') window.switchNaqshSubMode('soft');
+    setTimeout(() => {
+      const inp = document.getElementById('naqshSoftInput');
+      const tSel = document.getElementById('naqshTypeSel');
+      if (inp) inp.value = numVal;
+      if (tSel && orderType) tSel.value = String(orderType);
+      if (typeof window.renderClassicGridNaqshPreview === 'function') window.renderClassicGridNaqshPreview();
+      if (typeof window.showToast === 'function') window.showToast('✅ سادہ عددی نقش (' + numVal + ') تیار ہے');
+    }, 90);
+  };
+
   function renderMujarrabatPaneV2202() {
     const pane = document.getElementById('nSub_mujarrabat');
     if (!pane) return;
@@ -1210,6 +1242,13 @@
       return;
     }
 
+    const toEnDig = (s) => String(s || '').replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+    cards.forEach(c => {
+      if (c.cat === 'مجرب نقوش') c.cat = 'مجرب نقش';
+      c.title = toEnDig(c.title);
+      c.method = toEnDig(c.method);
+      c.ref = toEnDig(c.ref);
+    });
     const cats = ['سب', ...Array.from(new Set(cards.map(c => c.cat)))];
     const activeCat = pane.dataset.activeCat || 'سب';
     const q = (pane.dataset.query || '').trim();
@@ -1224,13 +1263,13 @@
       <div style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:10px; margin-bottom:10px;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:7px;">
           <div style="font-size:0.92rem; font-weight:800; color:#0b1936;">✨ مجربات (مجرب نقوش اور مستند کتابی خزانہ)</div>
-          <button type="button" id="arToggleBookNaqshBtnV2207" class="ar-lib-chip hot" style="font-size:0.78rem;">📚 کتابی نقوش (<span dir="ltr" style="font-family:system-ui,sans-serif;font-weight:900;">16,216</span>)</button>
+          <button type="button" id="arToggleBookNaqshBtnV2207" class="ar-lib-chip hot" style="width:auto; padding:5px 10px; font-size:0.78rem;">📚 کتابی نقوش</button>
         </div>
         <div id="arBookNaqshDrawerV2207" style="display:none; background:#fff; border:1.5px solid #d4af37; border-radius:11px; padding:10px; margin-bottom:9px;">
           <div id="arUnifiedNaqshHost" class="ar-lib-wrap"></div>
         </div>
         <input type="text" id="arMujarrabSearchV2202" value="${q.replace(/"/g, '&quot;')}" placeholder="مجرب نقش، مرض یا مقصد تلاش کریں..." style="width:100%; margin-bottom:7px;">
-        <div style="display:flex; flex-wrap:wrap; gap:5px;">
+        <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:5px;">
           ${cats.map(c => `<button type="button" class="ar-lib-chip ${c === activeCat ? 'active' : ''}" data-mcat="${c}">${c}</button>`).join('')}
         </div>
       </div>
@@ -1247,8 +1286,9 @@
               <div style="display:none; font-size:0.78rem; color:#065f46; font-weight:700; margin-top:4px; background:#f8fafc; padding:5px 8px; border-radius:7px; border:1px solid #e2e8f0;">${c.ref}</div>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:6px;">
-              ${c.seed ? `<button type="button" class="ar-unibtn active" style="flex:1; min-height:34px !important; font-size:0.80rem !important;" onclick="window.sendToZulKitabatV34 && window.sendToZulKitabatV34('${c.seed.replace(/'/g, '')}', '${c.title.replace(/'/g, '')}')">✍️ ذوالکتابت بنائیں</button>` : ''}
-              <button type="button" class="ar-unibtn" style="flex:1; min-height:34px !important; font-size:0.80rem !important;" onclick="if(window.attachWazifaToReport){ window.attachWazifaToReport('${c.title.replace(/'/g, '')}: ${c.method.replace(/'/g, '').slice(0, 120)}'); if(window.showToast) window.showToast('✅ رپورٹ کارڈ میں شامل ہو گیا'); }">📋 رپورٹ کارڈ</button>
+              <button type="button" class="ar-unibtn active" style="flex:1; min-width:110px; min-height:36px !important; font-size:0.78rem !important;" onclick="window.openNumericAwfaqFromCardV2210('${(c.seed || c.title).replace(/'/g, '')}', '${c.type || '3'}', '${c.method.replace(/'/g, '').slice(0, 80)}')">🔢 عددی نقش بنائیں</button>
+              ${c.seed ? `<button type="button" class="ar-unibtn active" style="flex:1; min-width:110px; min-height:36px !important; font-size:0.78rem !important; background:#065f46 !important;" onclick="window.sendToZulKitabatV34 && window.sendToZulKitabatV34('${c.seed.replace(/'/g, '')}', '${c.title.replace(/'/g, '')}')">✍️ ذوالکتابت بنائیں</button>` : ''}
+              <button type="button" class="ar-unibtn" style="flex:1; min-width:100px; min-height:36px !important; font-size:0.78rem !important;" onclick="if(window.attachWazifaToReport){ window.attachWazifaToReport('${c.title.replace(/'/g, '')}: ${c.method.replace(/'/g, '').slice(0, 120)}'); if(window.showToast) window.showToast('✅ رپورٹ کارڈ میں شامل ہو گیا'); }">📋 رپورٹ کارڈ</button>
             </div>
           </div>
         `).join('') || '<div style="text-align:center; padding:14px; color:#64748b;">کوئی متعلقہ مجرب نقش نہیں ملا۔</div>'}
