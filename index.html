@@ -2746,7 +2746,7 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
         </div>
 
         <div id="qSub_text">
-          <div style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:11px; padding:9px 10px; margin-bottom:10px;"><div style="font-size:0.84rem; font-weight:800; color:#0b1936; margin-bottom:6px;">سورت اور آیت منتخب کریں (آیت کاپی کرنے کے لیے):</div><div class="ar-eq-grid-2" style="margin-bottom:7px;"><select id="qPickerSurahSel" onchange="onQuranPickerSurahChange(this.value)"><option value="">-- سورت منتخب کریں --</option></select><select id="qPickerAyahSel" onchange="onQuranPickerAyahChange(this.value)"><option value="all">پوری سورت</option></select></div><div id="qSelectedAyahBox" style="display:none; background:#fffdf5; border:2px solid #d4af37; border-radius:10px; padding:10px; margin-top:6px;"><div id="qSelectedAyahMeta" style="font-size:0.82rem; font-weight:700; color:#065f46; margin-bottom:5px;"></div><div id="qSelectedAyahText" class="ar-arabic-text" style="font-size:1.42rem; line-height:2.2; color:#0f172a; background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:10px; text-align:center; margin-bottom:8px;"></div><div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;"><button type="button" class="ar-unibtn active" style="flex:1; min-width:110px;" onclick="copyPickedAyahOnly()">📋 آیت کاپی کریں</button><input type="number" id="qPickedAyahTargetInp" value="100" min="1" placeholder="تعداد (مثلاً 125000)" style="width:118px; min-height:38px; background:#fff; text-align:center; font-weight:700;"><button type="button" class="ar-unibtn" style="flex:1; min-width:130px; background:#ecfdf5 !important; border-color:#10b981 !important; color:#065f46 !important; font-weight:800;" onclick="sendPickedAyahToTasbeeh()">📿 تسبیح میں شامل کریں</button></div></div></div><div id="arBlueIndoPakMushafBoxV2199" style="display:none !important; background:#f0fdf4; border:1.5px solid #86efac; border-radius:12px; padding:10px; margin-bottom:10px;">
+          <div style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:11px; padding:9px 10px; margin-bottom:10px;"><div style="font-size:0.84rem; font-weight:800; color:#0b1936; margin-bottom:6px;">سورت اور آیت منتخب کریں (کاپی، تسبیح یا نقش کے لیے):</div><div class="ar-eq-grid-2" style="margin-bottom:7px; gap:7px;"><div><div style="font-size:0.74rem; font-weight:800; color:#0b4f3a; margin-bottom:3px;">📖 سورت منتخب کریں:</div><select id="qPickerSurahSel" onchange="onQuranPickerSurahChange(this.value)"><option value="">-- سورت منتخب کریں --</option></select></div><div><div style="font-size:0.74rem; font-weight:800; color:#1e3a8a; margin-bottom:3px;">✨ آیت منتخب کریں:</div><select id="qPickerAyahSel" onchange="onQuranPickerAyahChange(this.value)"><option value="">-- پہلے سورت منتخب کریں --</option></select></div></div><div id="qSelectedAyahBox" style="display:none; background:#fffdf5; border:2px solid #d4af37; border-radius:10px; padding:10px; margin-top:6px;"><div id="qSelectedAyahMeta" style="font-size:0.82rem; font-weight:700; color:#065f46; margin-bottom:5px;"></div><div id="qSelectedAyahText" class="ar-arabic-text" style="font-size:1.42rem; line-height:2.2; color:#0f172a; background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:10px; text-align:center; margin-bottom:8px;"></div><div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;"><button type="button" class="ar-unibtn active" style="flex:1; min-width:110px;" onclick="copyPickedAyahOnly()">📋 آیت کاپی کریں</button><input type="number" id="qPickedAyahTargetInp" value="100" min="1" placeholder="تعداد" style="width:92px; min-height:38px; background:#fff; text-align:center; font-weight:700;"><button type="button" class="ar-unibtn" style="flex:1; min-width:120px; background:#ecfdf5 !important; border-color:#10b981 !important; color:#065f46 !important; font-weight:800;" onclick="sendPickedAyahToTasbeeh()">📿 تسبیح میں شامل کریں</button><button type="button" class="ar-unibtn active" style="flex:1; min-width:120px;" onclick="if(window.openNumericAwfaqFromCardV2210){window.openNumericAwfaqFromCardV2210(window._activePickedAyahText||'', '3', window._activePickedAyahRef||'');}">🔢 عددی نقش بنائیں</button><button type="button" class="ar-unibtn active" style="flex:1; min-width:120px; background:#065f46 !important;" onclick="if(window.sendToZulkitabatV34){window.sendToZulkitabatV34(window._activePickedAyahText||'', window._activePickedAyahRef||'');}">✍️ ذوالکتابت بنائیں</button></div></div></div><div id="arBlueIndoPakMushafBoxV2199" style="display:none !important; background:#f0fdf4; border:1.5px solid #86efac; border-radius:12px; padding:10px; margin-bottom:10px;">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:7px;">
               <b style="color:#065f46; font-size:0.95rem;">📖 انڈو پاک مصحف ریڈر (پارہ / سورت / صفحہ وار)</b>
               <span id="arBlueQuranPageNumV2199" style="font-size:0.82rem; font-weight:800; color:#047857;" dir="ltr">صفحہ 1 / 604</span>
@@ -4158,7 +4158,7 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
     var flag = (packName === 'maktaba') ? '_ALRAQI_MAKTABA_LOADED' : '_ALRAQI_TABEER_LOADED';
     if (window[flag]) { if (cb) cb(); return; }
     if (_packPromises[packName]) { _packPromises[packName].then(function(){ if (cb) cb(); }); return; }
-    var file = (packName === 'maktaba') ? 'alraqi_pack_maktaba.js?v=2211' : 'alraqi_pack_tabeer.js?v=2211';
+    var file = (packName === 'maktaba') ? 'alraqi_pack_maktaba.js?v=2214' : 'alraqi_pack_tabeer.js?v=2214';
     _packPromises[packName] = new Promise(function(resolve) {
       var sc = document.createElement('script');
       sc.src = './' + file + '?v=2206';
@@ -5898,8 +5898,24 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
       if (arr.length) { _surahAyahsCache[k] = arr; cb(arr); return; }
     }
     // Fetch complete authentic Surah from api.alquran.cloud and cache locally!
-    (function(u1,u2){var c=(typeof AbortController!=='undefined')?new AbortController():null;var t=c?setTimeout(function(){try{c.abort();}catch(e){}},8000):null;return fetch(u1,c?{signal:c.signal}:{}).then(function(r){if(t)clearTimeout(t);if(!r.ok)throw 1;return r.json();}).catch(function(){if(t)clearTimeout(t);return fetch(u2).then(function(r2){return r2.json();}).then(function(d2){if(d2&&Array.isArray(d2.chapter)){return {data:{ayahs:d2.chapter.map(function(a){return {numberInSurah:a.verse||a.ayah,text:a.text};})}};}return {};});});})('https://api.alquran.cloud/v1/surah/'+num+'/quran-uthmani','https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/ara-quranuthmani/'+num+'.json')
-      .then(function(r){ return r.json(); })
+    (function(u1,u2){
+      var fTout = function(url){
+        var c=(typeof AbortController!=='undefined')?new AbortController():null;
+        var t=c?setTimeout(function(){try{c.abort();}catch(e){}},8000):null;
+        return fetch(url,c?{signal:c.signal}:{}).then(function(r){if(t)clearTimeout(t);if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).catch(function(err){if(t)clearTimeout(t);throw err;});
+      };
+      return fTout(u1).then(function(d1){
+        if(d1&&d1.data&&Array.isArray(d1.data.ayahs)&&d1.data.ayahs.length) return d1;
+        throw new Error('empty1');
+      }).catch(function(){
+        return fTout(u2).then(function(d2){
+          if(d2&&Array.isArray(d2.chapter)&&d2.chapter.length){
+            return {data:{ayahs:d2.chapter.map(function(a){return {numberInSurah:a.verse||a.ayah,text:a.text};})}};
+          }
+          return {};
+        });
+      });
+    })('https://api.alquran.cloud/v1/surah/'+num+'/quran-uthmani','https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/ara-quranuthmani/'+num+'.json')
       .then(function(res){
         if (res && res.data && Array.isArray(res.data.ayahs)) {
           var arr2 = res.data.ayahs.map(function(a){ return { n: a.numberInSurah, t: a.text }; });
@@ -5947,13 +5963,8 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
 
   window.onQuranPickerAyahChange = function(val) {
     var num = parseInt(($('qPickerSurahSel') || {}).value || '0', 10);
-    if (!num) return;
-    if (val === 'all') {
-      if ($('qSelectedAyahBox')) $('qSelectedAyahBox').style.display = 'none';
-      window.toggleInlineSurah(num);
-    } else {
-      window.pickSpecificAyah(num, parseInt(val, 10));
-    }
+    if (!num || !val) return;
+    window.pickSpecificAyah(num, parseInt(val, 10));
   };
 
   window.pickSpecificAyah = function(surahNum, ayahNum) {
@@ -5962,7 +5973,7 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
       if (!found) return;
       var s = (typeof QURAN_114_SURAHS !== 'undefined') ? QURAN_114_SURAHS.find(function(x){ return Number(x.num) === Number(surahNum); }) : null;
       var sName = s ? (s.urdu || s.name) : ('سورت ' + surahNum);
-      _activePickedAyahText = found.t;
+      _activePickedAyahText = found.t; window._activePickedAyahText = found.t; window._activePickedAyahRef = sName + ' — آیت ' + found.n;
       _activePickedAyahRef = sName + ' — آیت ' + found.n;
       var abj = (typeof window.calculatePureAbjadTotal === 'function') ? window.calculatePureAbjadTotal(found.t) : 0;
       if ($('qPickerSurahSel')) $('qPickerSurahSel').value = String(surahNum);
@@ -6002,10 +6013,7 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
     window.showToast('✅ منتخب آیت کا نقشِ ذوالکتابت تیار ہو گیا');
   };
 
-  window.sendPickedAyahToTasbeeh = function() {
-    if (!_activePickedAyahText) return;
-    window.addItemToTasbeehPlaylist(_activePickedAyahText, 41);
-  };
+
 
   var _origRenderQuran = window.renderQuranFolder;
   window.renderQuranFolder = function() {
@@ -18137,7 +18145,7 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
 })();
 </script>
 
-  <script src="alraqi_phase2_ui.js?v=2211"></script>
+  <script src="alraqi_phase2_ui.js?v=2214"></script>
 
 <script id="arBlueV2207MasterFixes">
 (function() {

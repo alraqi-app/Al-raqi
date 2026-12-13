@@ -167,7 +167,7 @@
   ];
 
   // === IndexedDB Shard Cache ===
-  const DB_NAME = 'AlRaqiPhase2ShardsDB_v2211';
+  const DB_NAME = 'AlRaqiPhase2ShardsDB_v2214';
   const STORE_NAME = 'shards';
   function openShardDB() {
     return new Promise(resolve => {
@@ -203,10 +203,10 @@
   async function fetchShardJson(path) {
     const cached = await getCachedShard(path);
     if (cached && (!Array.isArray(cached) || cached.length > 0)) return cached;
-    let res = await fetch(path + (path.includes('?') ? '&' : '?') + 'v=2211').catch(() => null);
+    let res = await fetch(path + (path.includes('?') ? '&' : '?') + 'v=2214').catch(() => null);
     if ((!res || !res.ok) && /shards\/b[123]\//.test(path)) {
       const flatPath = path.replace(/shards\/b[123]\//, 'shards/');
-      res = await fetch(flatPath + (flatPath.includes('?') ? '&' : '?') + 'v=2211').catch(() => null);
+      res = await fetch(flatPath + (flatPath.includes('?') ? '&' : '?') + 'v=2214').catch(() => null);
     }
     if (!res || !res.ok) throw new Error('Shard fetch failed: ' + path);
     const data = await res.json();
@@ -540,13 +540,13 @@
           }
           const s = (typeof QURAN_114_SURAHS !== 'undefined') ? QURAN_114_SURAHS.find(x => Number(x.num) === num) : null;
           const totalAbj = s ? (s.totalAbjad || s.abjad || 0) : 0;
-          aSel.innerHTML = `<option value="all">📖 پوری سورت (${String(totalAbj)})</option><option value="" disabled>آیات لوڈ ہو رہی ہیں...</option>`;
+          aSel.innerHTML = `<option value="">-- آیات لوڈ ہو رہی ہیں... --</option>`;
           // Immediately apply whole-surah abjad so user gets instant result even offline
           applyWholeSurahAbjad(num);
           if (typeof window.getSurahAyahsList === 'function') {
             window.getSurahAyahsList(num, (ayahs) => {
               loadedSurahAyahs = Array.isArray(ayahs) ? ayahs : [];
-              aSel.innerHTML = `<option value="all">📖 پوری سورت (${String(totalAbj)})</option>` +
+              aSel.innerHTML = `<option value="">-- آیت منتخب کریں (کل ${loadedSurahAyahs.length}) --</option>` +
                 loadedSurahAyahs.map(x => `<option value="${x.n}">آیت ${String(x.n)} — ${String(x.t || '').slice(0, 34)}...</option>`).join('');
             });
           }
@@ -947,9 +947,15 @@
             methodTxt = methodTxt.replace(actionTxt, '').replace(/^[\s،؛۔:\-]+|[\s،؛۔:\-]+$/g, '').trim();
           }
           const actionLbl = isNaqsh ? '🧿 نقش / عمل:' : '📿 عمل / وظیفہ:';
+          let gridHtml = '';
+          if (isNaqsh && Array.isArray(it.g) && it.g.length) {
+            const gRows = it.g.map(r => `<tr>${r.map(v => `<td style="border:1.5px solid #0f172a; padding:4px 8px; text-align:center; font-weight:800; font-size:0.88rem; font-family:system-ui,sans-serif;">${escU(v)}</td>`).join('')}</tr>`).join('');
+            gridHtml = `<div style="text-align:center; margin:6px 0; overflow-x:auto;"><div style="display:inline-block; background:#fffdf5; border:1.5px solid #0f172a; border-radius:8px; padding:6px 10px;"><div style="font-size:0.78rem; font-weight:800; color:#0f172a; margin-bottom:3px;" dir="ltr">786</div><table style="border-collapse:collapse; margin:0 auto; direction:ltr;">${gRows}</table></div></div>`;
+          }
           return `<div class="ar-p2-card" data-idx="${idx}" style="padding:11px 13px; border-right:4px solid #0b4f3a;">
             <div style="font-weight:800; color:#0b1936; font-size:0.95rem; margin-bottom:6px;"><span style="color:#0b4f3a;">🎯 مقصدِ عمل:</span> ${escU(titleTxt)}</div>
             ${actionTxt ? `<div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:6px 9px; margin-bottom:6px; font-size:0.92rem; font-weight:700; color:#065f46; line-height:1.85;"><b>${actionLbl}</b> ${escU(actionTxt)}</div>` : ''}
+            ${gridHtml}
             ${methodTxt ? `<div style="font-size:0.84rem; color:#1e293b; line-height:1.8; margin-bottom:6px;"><b>🛠️ طریقہ:</b> ${escU(methodTxt)}</div>` : ''}
             <div>
               <button type="button" style="background:#eff6ff; border:1px solid #bfdbfe; color:#1e3a8a; border-radius:7px; padding:3px 10px; font-family:inherit; font-size:0.75rem; font-weight:700; cursor:pointer;" onclick="event.stopPropagation(); var nx=this.nextElementSibling; if(nx) nx.style.display=(nx.style.display==='none'?'block':'none');">📖 حوالہ</button>
