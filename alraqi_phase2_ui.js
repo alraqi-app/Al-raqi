@@ -167,7 +167,7 @@
   ];
 
   // === IndexedDB Shard Cache ===
-  const DB_NAME = 'AlRaqiPhase2ShardsDB_v2210';
+  const DB_NAME = 'AlRaqiPhase2ShardsDB_v2211';
   const STORE_NAME = 'shards';
   function openShardDB() {
     return new Promise(resolve => {
@@ -203,10 +203,10 @@
   async function fetchShardJson(path) {
     const cached = await getCachedShard(path);
     if (cached && (!Array.isArray(cached) || cached.length > 0)) return cached;
-    let res = await fetch(path + (path.includes('?') ? '&' : '?') + 'v=2210').catch(() => null);
+    let res = await fetch(path + (path.includes('?') ? '&' : '?') + 'v=2211').catch(() => null);
     if ((!res || !res.ok) && /shards\/b[123]\//.test(path)) {
       const flatPath = path.replace(/shards\/b[123]\//, 'shards/');
-      res = await fetch(flatPath + (flatPath.includes('?') ? '&' : '?') + 'v=2210').catch(() => null);
+      res = await fetch(flatPath + (flatPath.includes('?') ? '&' : '?') + 'v=2211').catch(() => null);
     }
     if (!res || !res.ok) throw new Error('Shard fetch failed: ' + path);
     const data = await res.json();
@@ -934,20 +934,26 @@
       if (!slice.length) {
         listArea.innerHTML = backBar + '<div style="text-align:center; padding:18px; color:#64748b; background:#f8fafc; border-radius:10px;">کوئی نتیجہ نہیں ملا۔ کوئی اور لفظ لکھ کر تلاش کریں۔</div>';
       } else {
+        const escU = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
         const cardsHtml = slice.map((it, idx) => {
           const refText = isNaqsh
             ? ((it.s || [])[0]?.b ? `${it.s[0].b}${it.s[0].p ? ` (ص ${it.s[0].p})` : ''}` : 'مکتبۂ الراقی')
             : (`${it.b || 'مکتبۂ الراقی'}${it.p ? ` (ص ${it.p})` : ''}`);
           const titleTxt = (it.t && it.t !== 'عمل') ? it.t : (it.nt || it.cat || 'مقصد و عمل');
-          const actionTxt = (it.w || '').trim();
-          const methodTxt = (it.m || it.c || '').trim();
+          let actionTxt = (it.w || '').trim();
+          if (!actionTxt && isNaqsh) actionTxt = (it.nt || 'نقشِ مبارک').trim();
+          let methodTxt = (it.m || it.c || '').trim();
+          if (actionTxt && actionTxt.length >= 12 && methodTxt.includes(actionTxt)) {
+            methodTxt = methodTxt.replace(actionTxt, '').replace(/^[\s،؛۔:\-]+|[\s،؛۔:\-]+$/g, '').trim();
+          }
+          const actionLbl = isNaqsh ? '🧿 نقش / عمل:' : '📿 عمل / وظیفہ:';
           return `<div class="ar-p2-card" data-idx="${idx}" style="padding:11px 13px; border-right:4px solid #0b4f3a;">
-            <div style="font-weight:800; color:#0b1936; font-size:0.96rem; margin-bottom:5px;">📌 ${titleTxt}</div>
-            ${actionTxt ? `<div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:6px 9px; margin-bottom:6px; font-size:0.92rem; font-weight:700; color:#065f46; line-height:1.85;">📿 <b>وظیفہ / عمل:</b> ${actionTxt}</div>` : ''}
-            ${methodTxt ? `<div style="font-size:0.84rem; color:#1e293b; line-height:1.8; margin-bottom:6px;"><b>🛠️ طریقہ:</b> ${methodTxt}</div>` : ''}
+            <div style="font-weight:800; color:#0b1936; font-size:0.95rem; margin-bottom:6px;"><span style="color:#0b4f3a;">🎯 مقصدِ عمل:</span> ${escU(titleTxt)}</div>
+            ${actionTxt ? `<div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:6px 9px; margin-bottom:6px; font-size:0.92rem; font-weight:700; color:#065f46; line-height:1.85;"><b>${actionLbl}</b> ${escU(actionTxt)}</div>` : ''}
+            ${methodTxt ? `<div style="font-size:0.84rem; color:#1e293b; line-height:1.8; margin-bottom:6px;"><b>🛠️ طریقہ:</b> ${escU(methodTxt)}</div>` : ''}
             <div>
               <button type="button" style="background:#eff6ff; border:1px solid #bfdbfe; color:#1e3a8a; border-radius:7px; padding:3px 10px; font-family:inherit; font-size:0.75rem; font-weight:700; cursor:pointer;" onclick="event.stopPropagation(); var nx=this.nextElementSibling; if(nx) nx.style.display=(nx.style.display==='none'?'block':'none');">📖 حوالہ</button>
-              <div style="display:none; font-size:0.76rem; color:#1e3a8a; margin-top:4px; background:#f8fafc; padding:5px 9px; border-radius:6px; border:1px solid #e2e8f0;">${refText}</div>
+              <div style="display:none; font-size:0.76rem; color:#1e3a8a; margin-top:4px; background:#f8fafc; padding:5px 9px; border-radius:6px; border:1px solid #e2e8f0;">${escU(refText)}</div>
             </div>
           </div>`;
         }).join('');
@@ -1024,9 +1030,14 @@
       ? (it.s || []).map(s => `• ${s.b}${s.p ? ` (صفحہ ${s.p})` : ''}`).join('<br>')
       : `• ${it.b || 'مکتبۂ الراقی'}${it.p ? ` (صفحہ ${it.p})` : ''}`;
 
+    const escM = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    const modAction = (it.w || (isNaqsh ? (it.nt || '') : '') || '').trim();
+    const modMethod = (it.m || body || '').trim();
     document.getElementById('arModBadge').textContent = (it._topicLabel ? it._topicLabel + ' • ' : '') + (isNaqsh ? 'نقش و تعویذ' : 'وظیفہ و عمل');
-    document.getElementById('arModTitle').textContent = title;
-    document.getElementById('arModBody').textContent = body;
+    document.getElementById('arModTitle').textContent = '🎯 مقصدِ عمل: ' + title;
+    document.getElementById('arModBody').innerHTML =
+      (modAction ? `<div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:8px 10px; margin-bottom:8px; color:#065f46; font-weight:700;"><b>${isNaqsh ? '🧿 نقش / عمل:' : '📿 عمل / وظیفہ:'}</b> ${escM(modAction)}</div>` : '') +
+      (modMethod ? `<div><b>🛠️ طریقہ:</b> ${escM(modMethod)}</div>` : '');
     document.getElementById('arModRef').innerHTML = `<b>📖 مستند حوالہ:</b><br>${refLines || 'کتابی حوالہ موجود ہے'}`;
 
     const visEl = document.getElementById('arModVisual');
@@ -1198,6 +1209,7 @@
         id: 'vec_' + idx,
         cat: 'مجرب نقوش',
         title: v.t,
+        amal: 'مخصوص ہندسہ و قرآنی نقش (ذیل میں ملاحظہ کریں)',
         ref: (v.s && v.s[0]) ? `${v.s[0].b}${v.s[0].p ? ' — ص ' + v.s[0].p : ''}` : 'مستند کتابی حوالہ (مکتبۂ الراقی)',
         method: v.c || 'موافق ساعت و طہارت کے ساتھ تحریر کریں۔',
         cond: 'باوضو، حصارِ حفاظت اور استادِ محترم کی اجازت سے استعمال کریں۔',
@@ -1213,9 +1225,10 @@
         id: 'prac_' + idx,
         cat: p.cat || 'مجربات',
         title: p.title,
+        amal: `${p.naqsh || ''}${p.seed ? ' (' + p.seed + ')' : ''}`.trim() || 'مستند قرآنی و عددی نقش',
         ref: 'عاملِ کامل / قواعدِ عملیات (کاش البرنیؒ)',
-        method: `${p.naqsh ? p.naqsh + ' — ' : ''}${p.note || ''}`,
-        cond: 'باوضو، قبل از عمل حصار (الحمد، آیت الکرسی، چاروں قل ۳-۳ بار) اور استاد کی اجازت لازم ہے۔',
+        method: p.note || 'باوضو، موافق ساعت میں زعفران یا پاک سیاہی سے تحریر کر کے استعمال کریں۔',
+        cond: 'باوضو، قبل از عمل حصار (الحمد، آیت الکرسی، چاروں قل 3-3 بار) اور استاد کی اجازت لازم ہے۔',
         svg: '',
         seed: p.seed || '',
         type: p.type || '3'
@@ -1228,8 +1241,9 @@
         id: 'sv_' + idx,
         cat: 'مجرب نقش',
         title: sv.title,
+        amal: sv.practitionerNote || 'مخصوص مجرب نقش (ذیل میں ملاحظہ کریں)',
         ref: sv.sourceRef || 'مستند کتابی حوالہ',
-        method: sv.patientTariqa || sv.practitionerNote || '',
+        method: sv.patientTariqa || sv.practitionerNote || 'طہارت و موافق ساعت کے ساتھ استعمال کریں۔',
         cond: sv.practitionerNote || 'طہارت، اکلِ حلال اور استاد کی اجازت کے ساتھ عمل کریں۔',
         renderHtml: typeof sv.renderCleanSlip === 'function' ? sv.renderCleanSlip() : '',
         seed: '',
@@ -1276,11 +1290,12 @@
       <div style="display:flex; flex-direction:column; gap:9px;">
         ${filtered.map(c => `
           <div style="background:#ffffff; border:1.5px solid #cbd5e1; border-right:4px solid #b45309; border-radius:11px; padding:10px 12px;">
-            <div style="margin-bottom:6px; text-align:center;">
-              <b style="color:#0b1936; font-size:0.98rem;">${c.title}</b>
+            <div style="margin-bottom:6px; text-align:right;">
+              <b style="color:#0b1936; font-size:0.96rem;"><span style="color:#0b4f3a;">🎯 مقصدِ عمل:</span> ${c.title}</b>
             </div>
+            <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:6px 9px; margin-bottom:6px; font-size:0.88rem; font-weight:700; color:#065f46; line-height:1.75;">🧿 <b>نقش / عمل:</b> ${toEnDig(c.amal || '')}</div>
             ${c.svg || c.renderHtml ? `<div style="text-align:center; margin:8px 0; overflow-x:auto;">${c.svg || c.renderHtml}</div>` : ''}
-            <div style="font-size:0.84rem; color:#1e293b; line-height:1.75; margin-bottom:7px;">🛠️ <b>طریقہِ استعمال:</b> ${c.method}</div>
+            <div style="font-size:0.84rem; color:#1e293b; line-height:1.75; margin-bottom:7px;">🛠️ <b>طریقہ:</b> ${c.method}</div>
             <div style="margin-bottom:7px;">
               <button type="button" style="background:#eff6ff; border:1px solid #bfdbfe; color:#1e3a8a; border-radius:7px; padding:3px 9px; font-family:inherit; font-size:0.76rem; font-weight:700; cursor:pointer;" onclick="var nx=this.nextElementSibling; if(nx) nx.style.display=(nx.style.display==='none'?'block':'none');">📖 حوالہ</button>
               <div style="display:none; font-size:0.78rem; color:#065f46; font-weight:700; margin-top:4px; background:#f8fafc; padding:5px 8px; border-radius:7px; border:1px solid #e2e8f0;">${c.ref}</div>

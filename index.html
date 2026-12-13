@@ -4158,7 +4158,7 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
     var flag = (packName === 'maktaba') ? '_ALRAQI_MAKTABA_LOADED' : '_ALRAQI_TABEER_LOADED';
     if (window[flag]) { if (cb) cb(); return; }
     if (_packPromises[packName]) { _packPromises[packName].then(function(){ if (cb) cb(); }); return; }
-    var file = (packName === 'maktaba') ? 'alraqi_pack_maktaba.js?v=2210' : 'alraqi_pack_tabeer.js?v=2210';
+    var file = (packName === 'maktaba') ? 'alraqi_pack_maktaba.js?v=2211' : 'alraqi_pack_tabeer.js?v=2211';
     _packPromises[packName] = new Promise(function(resolve) {
       var sc = document.createElement('script');
       sc.src = './' + file + '?v=2206';
@@ -18137,7 +18137,7 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
 })();
 </script>
 
-  <script src="alraqi_phase2_ui.js?v=2210"></script>
+  <script src="alraqi_phase2_ui.js?v=2211"></script>
 
 <script id="arBlueV2207MasterFixes">
 (function() {
