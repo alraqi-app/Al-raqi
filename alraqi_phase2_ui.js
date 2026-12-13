@@ -167,7 +167,7 @@
   ];
 
   // === IndexedDB Shard Cache ===
-  const DB_NAME = 'AlRaqiPhase2ShardsDB';
+  const DB_NAME = 'AlRaqiPhase2ShardsDB_v2209';
   const STORE_NAME = 'shards';
   function openShardDB() {
     return new Promise(resolve => {
@@ -203,7 +203,7 @@
   async function fetchShardJson(path) {
     const cached = await getCachedShard(path);
     if (cached) return cached;
-    const res = await fetch(path);
+    const res = await fetch(path + (path.includes('?') ? '&' : '?') + 'v=2209');
     if (!res.ok) throw new Error('Shard fetch failed: ' + path);
     const data = await res.json();
     setCachedShard(path, data);
@@ -245,8 +245,8 @@
       .ar-lib-hdr { font-weight:800; color:#0b4f3a; font-size:1rem; margin-bottom:8px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
       .ar-lib-search-row { display:flex; gap:6px; margin-bottom:8px; align-items:center; }
       .ar-lib-search-row input { flex:1; padding:9px 11px; border:1.5px solid #cbd5e1; border-radius:9px; font-family:inherit; font-size:16px !important; background:#fff; }
-      .ar-lib-chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
-      .ar-lib-chip { padding:6px 11px; min-height:36px; border-radius:10px; border:1.5px solid #cbd5e1; background:#f8fafc; color:#0f172a; font-family:inherit; font-size:0.82rem; font-weight:700; cursor:pointer; white-space:nowrap; display:inline-flex; align-items:center; justify-content:center; }
+      .ar-lib-chips { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px; margin-bottom:10px; }
+      .ar-lib-chip { width:100%; padding:6px 5px; min-height:38px; border-radius:10px; border:1.5px solid #cbd5e1; background:#ffffff; color:#0b1936; font-family:inherit; font-size:0.80rem; font-weight:700; cursor:pointer; text-align:center; display:flex; align-items:center; justify-content:center; line-height:1.25; }
       .ar-lib-chip.active { background:#0b4f3a; color:#fff; border-color:#0b4f3a; }
       .ar-lib-chip.hot { border-color:#f59e0b; background:#fffbeb; color:#92400e; }
       .ar-lib-chip.hot.active { background:#b45309; color:#fff; border-color:#b45309; }
@@ -256,8 +256,8 @@
       .ar-p2-card { background:#fff; border:1px solid #cbd5e1; border-right:3px solid #1e3a8a; border-radius:10px; padding:9px 12px; margin-bottom:7px; text-align:right; cursor:pointer; transition:background 0.15s; }
       .ar-p2-card:hover { background:#f8fafc; }
       .ar-p2-badge-app { display:inline-block; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:999px; padding:1px 7px; font-size:0.7rem; font-weight:700; margin-left:4px; }
-      .ar-lib-pager { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:10px; padding:8px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; }
-      .ar-lib-pager button { padding:6px 12px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; color:#0f172a; font-family:inherit; font-size:0.84rem; font-weight:700; cursor:pointer; }
+      .ar-lib-pager { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:8px; margin-top:10px; padding:8px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; }
+      .ar-lib-pager button { width:100%; min-height:38px; padding:6px 10px; border-radius:8px; border:1.5px solid #cbd5e1; background:#fff; color:#0f172a; font-family:inherit; font-size:0.84rem; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; }
       .ar-lib-pager button:disabled { opacity:0.4; cursor:not-allowed; }
       .ar-lib-modal { position:fixed; inset:0; background:rgba(2,6,23,0.68); z-index:99990; display:none; align-items:center; justify-content:center; padding:10px; }
       .ar-lib-modal.open { display:flex; }
@@ -289,7 +289,7 @@
           <option value="aabi">آبی چال (شمالی)</option>
           <option value="khaki">خاکی چال (جنوبی)</option>
         </select>
-        <label style="font-size:0.82rem; cursor:pointer;"><input type="checkbox" id="arP2Fs786" checked> ۷۸۶ لگائیں</label>
+        <label style="font-size:0.82rem; cursor:pointer;"><input type="checkbox" id="arP2Fs786" checked> 786 لگائیں</label>
         <label style="font-size:0.82rem; cursor:pointer;"><input type="checkbox" id="arP2FsMizan"> میزانِ ضلع</label>
         <button type="button" id="arP2FsHideBtn" style="background:#0b4f3a; color:#fff; border:none; border-radius:7px; padding:5px 10px; font-size:0.8rem; cursor:pointer;">📷 اسکرین شاٹ موڈ</button>
         <button type="button" id="arP2FsCloseBtn" style="background:#334155; color:#fff; border:none; border-radius:7px; padding:5px 10px; font-size:0.8rem; cursor:pointer;">✕ بند</button>
@@ -326,7 +326,7 @@
           <button type="button" id="arModShotBtn" style="background:#1e3a8a;">📸 صاف اسکرین شاٹ</button>
           <button type="button" id="arModPrintBtn" style="background:#475569;">🖨️ پرنٹ</button>
         </div>
-        <button type="button" id="arModFsGridBtn" style="display:none; width:100%; margin-top:8px; padding:9px; border-radius:9px; border:none; background:#b45309; color:#fff; font-family:inherit; font-weight:700; cursor:pointer;">⛶ فل سکرین لائیو نقش (چال / ۷۸۶)</button>
+        <button type="button" id="arModFsGridBtn" style="display:none; width:100%; margin-top:8px; padding:9px; border-radius:9px; border:none; background:#b45309; color:#fff; font-family:inherit; font-weight:700; cursor:pointer;">⛶ فل سکرین لائیو نقش (چال / 786)</button>
       </div>
       <button type="button" id="arModExitShotBtn" class="ar-lib-shot-exit">👁️ واپس</button>
     `;
@@ -395,29 +395,29 @@
     if (typeSel && !document.getElementById('arP2SoftToolbar')) {
       typeSel.innerHTML = `
         <optgroup label="اوفاقِ عددی (مکمل چال و کسر)">
-          <option value="3">مثلث (۳×۳)</option>
-          <option value="4">مربع (۴×۴)</option>
-          <option value="5">مخمس (۵×۵)</option>
-          <option value="6">مسدس (۶×۶)</option>
-          <option value="7">مسبع (۷×۷)</option>
-          <option value="8">مثمن (۸×۸)</option>
-          <option value="9">متسع (۹×۹)</option>
-          <option value="10">معشر (۱۰×۱۰)</option>
+          <option value="3">مثلث (3×3)</option>
+          <option value="4">مربع (4×4)</option>
+          <option value="5">مخمس (5×5)</option>
+          <option value="6">مسدس (6×6)</option>
+          <option value="7">مسبع (7×7)</option>
+          <option value="8">مثمن (8×8)</option>
+          <option value="9">متسع (9×9)</option>
+          <option value="10">معشر (10×10)</option>
         </optgroup>
         <optgroup label="نقشِ ذوالکتابت (آیات / اسماء)">
-          <option value="zul_3">ذوالکتابت مثلث (۳×۳)</option>
-          <option value="zul_4">ذوالکتابت مربع (۴×۴)</option>
-          <option value="zul_5">ذوالکتابت مخمس (۵×۵)</option>
-          <option value="zul_6">ذوالکتابت مسدس (۶×۶)</option>
-          <option value="zul_7">ذوالکتابت مسبع (۷×۷)</option>
-          <option value="zul_8">ذوالکتابت مثمن (۸×۸)</option>
-          <option value="zul_9">ذوالکتابت متسع (۹×۹)</option>
-          <option value="zul_10">ذوالکتابت معشر (۱۰×۱۰)</option>
+          <option value="zul_3">ذوالکتابت مثلث (3×3)</option>
+          <option value="zul_4">ذوالکتابت مربع (4×4)</option>
+          <option value="zul_5">ذوالکتابت مخمس (5×5)</option>
+          <option value="zul_6">ذوالکتابت مسدس (6×6)</option>
+          <option value="zul_7">ذوالکتابت مسبع (7×7)</option>
+          <option value="zul_8">ذوالکتابت مثمن (8×8)</option>
+          <option value="zul_9">ذوالکتابت متسع (9×9)</option>
+          <option value="zul_10">ذوالکتابت معشر (10×10)</option>
         </optgroup>
         <optgroup label="خالی البطن (مرکز برائے مقصد)">
-          <option value="khali_3">مثلث خالی البطن (۳×۳)</option>
-          <option value="khali_5">مخمس خالی البطن (۵×۵)</option>
-          <option value="khali_7">مسبع خالی البطن (۷×۷)</option>
+          <option value="khali_3">مثلث خالی البطن (3×3)</option>
+          <option value="khali_5">مخمس خالی البطن (5×5)</option>
+          <option value="khali_7">مسبع خالی البطن (7×7)</option>
         </optgroup>
       `;
 
@@ -433,19 +433,19 @@
           </div>
         </div>
         <div style="display:grid; grid-template-columns:1fr auto; gap:6px; align-items:center;">
-          <select id="arP2SurahSel"><option value="">📖 سورت منتخب کریں (۱۱۴)...</option></select>
+          <select id="arP2SurahSel"><option value="">📖 سورت منتخب کریں (114)...</option></select>
           <button type="button" id="arP2WholeSurahBtn" style="background:#065f46; color:#fff; border:none; border-radius:8px; padding:7px 11px; font-weight:800; cursor:pointer; white-space:nowrap;">پوری سورت</button>
         </div>
         <div>
           <select id="arP2AyahSel" style="width:100%;"><option value="">آیت منتخب کریں...</option></select>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
-          <select id="arP2AsmaHusnaSel"><option value="">✨ اسمائے حسنیٰ (۹۹)...</option></select>
-          <select id="arP2AsmaNabiSel"><option value="">🌙 اسمائے نبی ﷺ (۹۹)...</option></select>
+          <select id="arP2AsmaHusnaSel"><option value="">✨ اسمائے حسنیٰ (99)...</option></select>
+          <select id="arP2AsmaNabiSel"><option value="">🌙 اسمائے نبی ﷺ (99)...</option></select>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;">
           <div style="display:flex; gap:10px;">
-            <label style="font-size:0.84rem; cursor:pointer;"><input type="checkbox" id="arP2Chk786" checked> ۷۸۶</label>
+            <label style="font-size:0.84rem; cursor:pointer;"><input type="checkbox" id="arP2Chk786" checked> 786</label>
             <label style="font-size:0.84rem; cursor:pointer;"><input type="checkbox" id="arP2ChkMizan"> میزانِ ضلع</label>
           </div>
           <button type="button" id="arP2OpenFsBtn" style="background:#0b4f3a; color:#fff; border:none; border-radius:8px; padding:6px 12px; font-weight:700; cursor:pointer;">⛶ فل سکرین + اسکرین شاٹ</button>
@@ -471,26 +471,26 @@
         if (!s) return false;
         const abj = s.totalAbjad || s.abjad || calcAbjadPure(s.name || s.urdu || '');
         if (!abj) return false;
-        applyValueToSoftInput(abj, s.name || s.urdu, `قرآنِ کریم: ${s.urdu} — پوری سورت (مجموعی ابجد: ${toUrduDigits(abj)})`);
-        if (typeof window.showToast === 'function') window.showToast(`✅ ${s.urdu} کا مجموعی عدد (${toUrduDigits(abj)}) منتقل ہو گیا`);
+        applyValueToSoftInput(abj, s.name || s.urdu, `قرآنِ کریم: ${s.urdu} — پوری سورت (مجموعی ابجد: ${String(abj)})`);
+        if (typeof window.showToast === 'function') window.showToast(`✅ ${s.urdu} کا مجموعی عدد (${String(abj)}) منتقل ہو گیا`);
         return true;
       };
 
       const populateP2SoftPickers = () => {
         const sSel = document.getElementById('arP2SurahSel');
         if (sSel && sSel.options.length <= 1 && typeof QURAN_114_SURAHS !== 'undefined' && Array.isArray(QURAN_114_SURAHS)) {
-          sSel.innerHTML = '<option value="">📖 سورت منتخب کریں (۱۱۴)...</option>' +
-            QURAN_114_SURAHS.map(s => `<option value="${s.num}">${toUrduDigits(s.num)}. ${s.urdu} (${toUrduDigits(s.ayahs)})</option>`).join('');
+          sSel.innerHTML = '<option value="">📖 سورت منتخب کریں (114)...</option>' +
+            QURAN_114_SURAHS.map(s => `<option value="${s.num}">${String(s.num)}. ${s.urdu} (${String(s.ayahs)})</option>`).join('');
         }
         const hs = document.getElementById('arP2AsmaHusnaSel');
         if (hs && hs.options.length <= 1 && typeof FULL_ASMA_LIST !== 'undefined' && Array.isArray(FULL_ASMA_LIST)) {
-          hs.innerHTML = '<option value="">✨ اسمائے حسنیٰ (۹۹)...</option>' +
-            FULL_ASMA_LIST.map(a => `<option value="${a.abjad}|${a.name}">${toUrduDigits(a.id)}. ${a.name} (${toUrduDigits(a.abjad)})</option>`).join('');
+          hs.innerHTML = '<option value="">✨ اسمائے حسنیٰ (99)...</option>' +
+            FULL_ASMA_LIST.map(a => `<option value="${a.abjad}|${a.name}">${String(a.id)}. ${a.name} (${String(a.abjad)})</option>`).join('');
         }
         const ns = document.getElementById('arP2AsmaNabiSel');
         if (ns && ns.options.length <= 1 && typeof window.FULL_99_ASMA_UN_NABI_V45 !== 'undefined' && Array.isArray(window.FULL_99_ASMA_UN_NABI_V45)) {
-          ns.innerHTML = '<option value="">🌙 اسمائے نبی ﷺ (۹۹)...</option>' +
-            window.FULL_99_ASMA_UN_NABI_V45.map(a => `<option value="${a.abjad}|${a.name}">${toUrduDigits(a.id)}. ${a.name} (${toUrduDigits(a.abjad)})</option>`).join('');
+          ns.innerHTML = '<option value="">🌙 اسمائے نبی ﷺ (99)...</option>' +
+            window.FULL_99_ASMA_UN_NABI_V45.map(a => `<option value="${a.abjad}|${a.name}">${String(a.id)}. ${a.name} (${String(a.abjad)})</option>`).join('');
         }
       };
       window.populateP2SoftPickers = populateP2SoftPickers;
@@ -536,14 +536,14 @@
           }
           const s = (typeof QURAN_114_SURAHS !== 'undefined') ? QURAN_114_SURAHS.find(x => Number(x.num) === num) : null;
           const totalAbj = s ? (s.totalAbjad || s.abjad || 0) : 0;
-          aSel.innerHTML = `<option value="all">📖 پوری سورت (${toUrduDigits(totalAbj)})</option><option value="" disabled>آیات لوڈ ہو رہی ہیں...</option>`;
+          aSel.innerHTML = `<option value="all">📖 پوری سورت (${String(totalAbj)})</option><option value="" disabled>آیات لوڈ ہو رہی ہیں...</option>`;
           // Immediately apply whole-surah abjad so user gets instant result even offline
           applyWholeSurahAbjad(num);
           if (typeof window.getSurahAyahsList === 'function') {
             window.getSurahAyahsList(num, (ayahs) => {
               loadedSurahAyahs = Array.isArray(ayahs) ? ayahs : [];
-              aSel.innerHTML = `<option value="all">📖 پوری سورت (${toUrduDigits(totalAbj)})</option>` +
-                loadedSurahAyahs.map(x => `<option value="${x.n}">آیت ${toUrduDigits(x.n)} — ${String(x.t || '').slice(0, 34)}...</option>`).join('');
+              aSel.innerHTML = `<option value="all">📖 پوری سورت (${String(totalAbj)})</option>` +
+                loadedSurahAyahs.map(x => `<option value="${x.n}">آیت ${String(x.n)} — ${String(x.t || '').slice(0, 34)}...</option>`).join('');
             });
           }
         };
@@ -560,8 +560,8 @@
           const ay = loadedSurahAyahs.find(x => Number(x.n) === aNum);
           if (!ay) return;
           const abj = calcAbjadPure(ay.t);
-          applyValueToSoftInput(abj, ay.t, `قرآنِ کریم: ${s ? s.urdu : ('سورت ' + num)} (آیت ${toUrduDigits(aNum)}) — «${ay.t}» (ابجد: ${toUrduDigits(abj)})`);
-          if (typeof window.showToast === 'function') window.showToast(`✅ آیت ${toUrduDigits(aNum)} منتقل ہو گئی (ابجد: ${toUrduDigits(abj)})`);
+          applyValueToSoftInput(abj, ay.t, `قرآنِ کریم: ${s ? s.urdu : ('سورت ' + num)} (آیت ${String(aNum)}) — «${ay.t}» (ابجد: ${String(abj)})`);
+          if (typeof window.showToast === 'function') window.showToast(`✅ آیت ${String(aNum)} منتقل ہو گئی (ابجد: ${String(abj)})`);
         };
       }
 
@@ -570,8 +570,8 @@
         hs.onchange = () => {
           if (!hs.value) return;
           const [abj, nm] = hs.value.split('|');
-          applyValueToSoftInput(abj, nm, `اسمائے حسنیٰ: ${nm} (${toUrduDigits(abj)})`);
-          if (typeof window.showToast === 'function') window.showToast(`✅ ${nm} (${toUrduDigits(abj)}) منتقل ہو گیا`);
+          applyValueToSoftInput(abj, nm, `اسمائے حسنیٰ: ${nm} (${String(abj)})`);
+          if (typeof window.showToast === 'function') window.showToast(`✅ ${nm} (${String(abj)}) منتقل ہو گیا`);
         };
       }
 
@@ -580,8 +580,8 @@
         ns.onchange = () => {
           if (!ns.value) return;
           const [abj, nm] = ns.value.split('|');
-          applyValueToSoftInput(abj, nm, `اسمائے نبی ﷺ: ${nm} (${toUrduDigits(abj)})`);
-          if (typeof window.showToast === 'function') window.showToast(`✅ ${nm} (${toUrduDigits(abj)}) منتقل ہو گیا`);
+          applyValueToSoftInput(abj, nm, `اسمائے نبی ﷺ: ${nm} (${String(abj)})`);
+          if (typeof window.showToast === 'function') window.showToast(`✅ ${nm} (${String(abj)}) منتقل ہو گیا`);
         };
       }
 
@@ -620,7 +620,7 @@
     const chaal = document.getElementById('naqshChaalSel')?.value || 'atishi';
     const show786 = document.getElementById('arP2Chk786')?.checked ?? true;
     const showMizan = document.getElementById('arP2ChkMizan')?.checked ?? false;
-    const ref = window._arP2LastRef || `منتخب عبارت/عدد: «${raw}» (ابجد: ${toUrduDigits(num)})`;
+    const ref = window._arP2LastRef || `منتخب عبارت/عدد: «${raw}» (ابجد: ${String(num)})`;
     const txt = window._arP2LastText || raw;
     const maqsad = (document.getElementById('arP2KhaliMaqsad')?.value || 'مقصد').trim();
     const extrasRaw = (document.getElementById('arP2KhaliExtras')?.value || '').split(/[,،]+/).map(x => x.trim()).filter(Boolean);
@@ -772,15 +772,14 @@
 
   async function mountUnifiedLibrary(kind, host) {
     const isNaqsh = kind === 'naqsh';
-    const titleLabel = isNaqsh ? '📚 مکمل خزانۂ نقوش و تعویذات' : '📚 مکمل خزانۂ وظائف و اذکار';
     host.innerHTML = `
-      <div class="ar-lib-hdr">
-        <span>${titleLabel}</span>
-        <span id="arLibCount_${kind}" style="font-size:0.78rem; color:#475569; font-weight:600;"></span>
+      <div class="ar-lib-hdr" style="justify-content:flex-end;">
+        <span id="arLibCount_${kind}" style="font-size:0.80rem; color:#0b4f3a; font-weight:700;"></span>
       </div>
       <div class="ar-lib-search-row">
-        <input type="text" id="arLibSearch_${kind}" placeholder="${isNaqsh ? 'نقش، مرض، سورت یا مثلث/مربع تلاش کریں...' : 'وظیفہ، مرض، سورت یا کتاب کا نام تلاش کریں...'}">
-        <button type="button" id="arLibClear_${kind}" style="padding:8px 11px; border-radius:9px; border:1px solid #cbd5e1; background:#fff; cursor:pointer; font-family:inherit;">صاف</button>
+        <input type="text" id="arLibSearch_${kind}" placeholder="${isNaqsh ? 'نقش، مرض یا سورت تلاش کریں...' : 'وظیفہ، مرض، آیت یا سورت تلاش کریں...'}">
+        <button type="button" id="arLibGo_${kind}" style="padding:8px 11px; min-height:38px; border-radius:9px; border:1.5px solid #0b4f3a; background:#0b4f3a; color:#fff; cursor:pointer; font-family:inherit; font-weight:700;">تلاش</button>
+        <button type="button" id="arLibClear_${kind}" style="padding:8px 11px; min-height:38px; border-radius:9px; border:1.5px solid #cbd5e1; background:#fff; cursor:pointer; font-family:inherit; font-weight:700;">صاف</button>
       </div>
       <div class="ar-lib-chips" id="arLibChips_${kind}">
         ${PINNED_CHIPS.map((ch, idx) => `<button type="button" class="ar-lib-chip ${ch.hot ? 'hot' : ''} ${idx === 0 ? 'active' : ''}" data-chip="${ch.k}">${ch.l}</button>`).join('')}
@@ -910,9 +909,9 @@
       if (countEl) countEl.innerHTML = `کل نتائج: <b dir="ltr" style="font-family:system-ui,sans-serif;">${total.toLocaleString("en-US")}</b>`;
 
       const backBar = `
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px;">
           <strong style="color:#0b4f3a; font-size:0.9rem;">${headerTitle || 'تلاش کے نتائج'} (<span dir="ltr" style="font-family:system-ui,sans-serif;font-weight:900;">${total.toLocaleString("en-US")}</span>)</strong>
-          <button type="button" id="arLibBackTiles_${kind}" style="padding:4px 10px; border-radius:7px; border:1px solid #cbd5e1; background:#fff; cursor:pointer; font-family:inherit; font-size:0.8rem;">⬅️ تمام ۱۲ موضوعات</button>
+          <button type="button" id="arLibBackTiles_${kind}" style="padding:5px 10px; border-radius:8px; border:1.5px solid #cbd5e1; background:#fff; cursor:pointer; font-family:inherit; font-size:0.8rem; font-weight:700;">تمام 12 موضوعات ▶</button>
         </div>
       `;
 
@@ -923,21 +922,25 @@
           const refText = isNaqsh
             ? ((it.s || [])[0]?.b ? `${it.s[0].b}${it.s[0].p ? ` (ص ${it.s[0].p})` : ''}` : 'مکتبۂ الراقی')
             : (`${it.b || 'مکتبۂ الراقی'}${it.p ? ` (ص ${it.p})` : ''}`);
-          return `<div class="ar-p2-card" data-idx="${idx}">
-            <div style="font-weight:700; color:#0b4f3a; font-size:0.92rem;">${it.t || it.nt || it.cat || 'عمل'}</div>
-            <div style="font-size:0.8rem; color:#475569; margin:3px 0;">${(it.c || '').slice(0, 110)}${(it.c || '').length > 110 ? '...' : ''}</div>
-            <div style="margin-top:4px;">
-              <button type="button" style="background:#eff6ff; border:1px solid #bfdbfe; color:#1e3a8a; border-radius:7px; padding:2px 8px; font-family:inherit; font-size:0.74rem; font-weight:700; cursor:pointer;" onclick="event.stopPropagation(); var nx=this.nextElementSibling; if(nx) nx.style.display=(nx.style.display==='none'?'block':'none');">📖 حوالہ</button>
-              <div style="display:none; font-size:0.75rem; color:#1e3a8a; margin-top:4px; background:#f8fafc; padding:4px 8px; border-radius:6px; border:1px solid #e2e8f0;">${refText}</div>
+          const titleTxt = (it.t && it.t !== 'عمل') ? it.t : (it.nt || it.cat || 'مقصد و عمل');
+          const actionTxt = (it.w || '').trim();
+          const methodTxt = (it.m || it.c || '').trim();
+          return `<div class="ar-p2-card" data-idx="${idx}" style="padding:11px 13px; border-right:4px solid #0b4f3a;">
+            <div style="font-weight:800; color:#0b1936; font-size:0.96rem; margin-bottom:5px;">📌 ${titleTxt}</div>
+            ${actionTxt ? `<div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:6px 9px; margin-bottom:6px; font-size:0.92rem; font-weight:700; color:#065f46; line-height:1.85;">📿 <b>وظیفہ / عمل:</b> ${actionTxt}</div>` : ''}
+            ${methodTxt ? `<div style="font-size:0.84rem; color:#1e293b; line-height:1.8; margin-bottom:6px;"><b>🛠️ طریقہ:</b> ${methodTxt}</div>` : ''}
+            <div>
+              <button type="button" style="background:#eff6ff; border:1px solid #bfdbfe; color:#1e3a8a; border-radius:7px; padding:3px 10px; font-family:inherit; font-size:0.75rem; font-weight:700; cursor:pointer;" onclick="event.stopPropagation(); var nx=this.nextElementSibling; if(nx) nx.style.display=(nx.style.display==='none'?'block':'none');">📖 حوالہ</button>
+              <div style="display:none; font-size:0.76rem; color:#1e3a8a; margin-top:4px; background:#f8fafc; padding:5px 9px; border-radius:6px; border:1px solid #e2e8f0;">${refText}</div>
             </div>
           </div>`;
         }).join('');
 
         const pagerHtml = totalPages > 1 ? `
           <div class="ar-lib-pager">
-            <button type="button" id="arLibPrev_${kind}" ${currentPage <= 1 ? 'disabled' : ''}>⬅️ پچھلا صفحہ</button>
+            <button type="button" id="arLibPrev_${kind}" ${currentPage <= 1 ? 'disabled' : ''}>پچھلا صفحہ ▶</button>
             <span style="font-size:0.84rem; font-weight:800; color:#0f172a; font-family:system-ui,sans-serif;">صفحہ <span dir="ltr">${currentPage} / ${totalPages}</span></span>
-            <button type="button" id="arLibNext_${kind}" ${currentPage >= totalPages ? 'disabled' : ''}>اگلا صفحہ ➡️</button>
+            <button type="button" id="arLibNext_${kind}" ${currentPage >= totalPages ? 'disabled' : ''}>◀ اگلا صفحہ</button>
           </div>
         ` : '';
 
@@ -976,10 +979,13 @@
     });
 
     let searchTimer = null;
-    document.getElementById(`arLibSearch_${kind}`).oninput = () => {
-      clearTimeout(searchTimer);
-      searchTimer = setTimeout(() => { currentPage = 1; refreshResults(); }, 200);
-    };
+    const sInp = document.getElementById(`arLibSearch_${kind}`);
+    const runSearchNow = () => { clearTimeout(searchTimer); currentPage = 1; activeTopic = null; refreshResults(); };
+    sInp.oninput = () => { clearTimeout(searchTimer); searchTimer = setTimeout(runSearchNow, 180); };
+    sInp.onpaste = () => { setTimeout(runSearchNow, 60); };
+    sInp.onkeydown = (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); runSearchNow(); } };
+    const sGoBtn = document.getElementById(`arLibGo_${kind}`);
+    if (sGoBtn) sGoBtn.onclick = runSearchNow;
     document.getElementById(`arLibClear_${kind}`).onclick = () => {
       document.getElementById(`arLibSearch_${kind}`).value = '';
       activeTopic = null;
@@ -1288,11 +1294,10 @@
     host.innerHTML = `
       <div style="background:#f8fafc; border:1.5px solid #93c5fd; border-radius:12px; padding:10px 12px;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; cursor:pointer;" onclick="var b=document.getElementById('arQawaidBodyV2202'); if(b){ b.style.display = (b.style.display==='none'?'block':'none'); }">
-          <b style="color:#0b1936; font-size:0.96rem;">📜 قواعدِ عملیات، ہدایاتِ عامل اور شرائط و احتیاط (مستند کتابی خلاصہ)</b>
+          <b style="color:#0b1936; font-size:0.96rem;">📜 اکابرینِ عملیات کی ہدایات</b>
           <span style="font-size:0.82rem; font-weight:800; color:#1e3a8a;">کھولیں / بند کریں ▼</span>
         </div>
-        <div id="arQawaidBodyV2202" style="display:block; margin-top:9px;">
-          <div style="font-size:0.80rem; color:#475569; margin-bottom:8px;">مآخذ: <b>قواعدِ عملیات</b>، <b>عاملِ کامل (ج ۱ و ۲)</b> اور <b>الساعات</b> (مصنف: کاش البرنیؒ) — صرف مستند علمی نکات مع حوالہ، کاپی رائٹ سے محفوظ خلاصہ:</div>
+        <div id="arQawaidBodyV2202" style="display:none; margin-top:9px;">
           <div style="display:flex; flex-direction:column; gap:7px;">
             ${precautions.map(p => `
               <div style="background:#ffffff; border:1px solid #cbd5e1; border-right:3px solid #1e3a8a; border-radius:9px; padding:8px 10px;">
