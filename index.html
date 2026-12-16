@@ -2751,10 +2751,10 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
   <div style="font-size:0.84rem; font-weight:800; color:#1e3a8a; margin-bottom:6px;">🔢 پوری سورت کا نقش بنائیں (مع چالِ نقش):</div>
   <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
     <select id="qSurahNaqshChaalV2219" style="min-width:120px; min-height:38px; background:#fff; border:1.5px solid #93c5fd; border-radius:8px; padding:4px 8px; font-weight:700;">
-      <option value="atishi">آتشی چال</option>
-      <option value="badi">بادی چال</option>
+      <option value="aatishi">آتشی چال</option>
+      <option value="baadi">بادی چال</option>
       <option value="aabi">آبی چال</option>
-      <option value="khaki">خاکی چال</option>
+      <option value="khaaki">خاکی چال</option>
     </select>
     <button type="button" class="ar-unibtn active" style="flex:1; min-width:160px;" onclick="window.openWholeSurahNaqshFromQuranV2219 && window.openWholeSurahNaqshFromQuranV2219()">🔢 پوری سورت کا نقش بنائیں</button>
   </div>
@@ -18830,7 +18830,7 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
       if (window.showToast) window.showToast('پہلے اوپر سے کوئی سورت منتخب کریں');
       return;
     }
-    var chaal = (document.getElementById('qSurahNaqshChaalV2219') || {}).value || 'atishi';
+    var chaal = (document.getElementById('qSurahNaqshChaalV2219') || {}).value || 'aatishi';
     var s = (typeof QURAN_114_SURAHS !== 'undefined') ? QURAN_114_SURAHS.find(function(x){ return Number(x.num) === num; }) : null;
     if (!s) {
       if (window.showToast) window.showToast('سورت کا ڈیٹا نہیں ملا');
@@ -18838,9 +18838,10 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
     }
     var abj = s.totalAbjad || s.abjad || 786;
     var refLbl = 'قرآنِ کریم: ' + (s.urdu || ('سورت ' + num)) + ' — پوری سورت (مجموعی ابجد: ' + abj + ')';
-    if (typeof window.openFolderTab === 'function') window.openFolderTab('naqsh');
-    if (typeof window.switchNaqshSubMode === 'function') window.switchNaqshSubMode('soft');
+    if (typeof window.openScreen === 'function') window.openScreen('folders');
+    if (typeof window.openFolder4 === 'function') window.openFolder4('naqsh');
     setTimeout(function(){
+      if (typeof window.switchNaqshSubMode === 'function') window.switchNaqshSubMode('soft');
       var inp = document.getElementById('naqshSoftInput');
       var cSel = document.getElementById('naqshChaalSel');
       if (inp) inp.value = String(abj);
@@ -18848,6 +18849,8 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
       window._arP2LastRef = refLbl;
       window._arP2LastText = s.name || s.urdu || '';
       if (typeof window.renderClassicGridNaqshPreview === 'function') window.renderClassicGridNaqshPreview();
+      var outBox = document.getElementById('activeGeneratedNaqshBox') || document.getElementById('nSub_soft');
+      if (outBox && outBox.scrollIntoView) outBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
       if (window.showToast) window.showToast('✅ ' + (s.urdu || '') + ' کا نقش مع چال تیار ہو گیا');
     }, 180);
   };
