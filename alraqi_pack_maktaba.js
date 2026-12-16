@@ -130,7 +130,7 @@
         title: 'سورۃ الفاتحہ (مکمل 7 آیات مع بسم الله و تشدیدات/مدات کا حساب = 10,143)',
         arabic: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ الرَّحْمَٰنِ الرَّحِيمِ مَالِكِ يَوْمِ الدِّينِ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ',
         ayatBreakdownHtml:
-          '<div style="background:#f0fdf4; border:1px solid #86efac; border-radius:8px; padding:10px; margin-bottom:10px; font-size:0.92em; line-height:1.85;">' +
+          '<div style="background:#eff6ff; border:1px solid #93c5fd; border-radius:8px; padding:10px; margin-bottom:10px; font-size:0.92em; line-height:1.85;">' +
             '<strong style="color:#06402B; font-size:1.05em;">✅ سورۃ الفاتحہ کی ساتوں آیات کا مستند آیت بہ آیت اور حرف بہ حرف میزان:</strong><br>' +
             '<span>۱. <b>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</b> (19 حروف) ⬅ بسم(102) + الله(66) + الرحمن(329) + الرحیم(289) = <b>786</b></span><br>' +
             '<span>۲. <b>الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</b> (17/18 حروف) ⬅ الحمد(83) + لله(65) + رب(202) + العالمین(231/232) = <b>581 / 582</b></span><br>' +
@@ -2012,13 +2012,13 @@ window.AL_RAQI_DIGITAL_BOOKS_V23 = {"bk_qawaid": {"title": "قواعدِ عمل�
       if (aBar && !_fsState.selectedAyah) aBar.style.display = 'none';
 
       var bismillahHtml = (idx === 0 && Number(_fsState.num) !== 1 && Number(_fsState.num) !== 9)
-        ? '<div data-ar-quran="1" class="ar-arabic-text" style="text-align:center; color:#065f46; font-size:' + rem + 'rem; margin-bottom:12px; padding-bottom:8px; border-bottom:1px dashed #d4af37;">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>'
+        ? '<div data-ar-quran="1" class="ar-arabic-text" style="text-align:center; color:#1e3a8a; font-size:' + rem + 'rem; margin-bottom:12px; padding-bottom:8px; border-bottom:1px dashed #d4af37;">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>'
         : '';
 
       var bodyHtml = curAyahs.map(function(a){
         var isSel = _fsState.selectedAyah && Number(_fsState.selectedAyah.n) === Number(a.n);
         return '<span data-ar-quran="1" class="ar-arabic-text" onclick="selectFullSurahAyahV31(' + a.n + ')" style="font-size:' + rem + 'rem; line-height:2.4; color:#09152e; cursor:pointer; padding:2px 4px; border-radius:6px; background:' + (isSel ? '#fef08a' : 'transparent') + ';">' +
-          a.t + ' <span style="color:#065f46; font-size:0.82em;">﴿' + a.n + '﴾</span> </span>';
+          a.t + ' <span style="color:#1e3a8a; font-size:0.82em;">﴿' + a.n + '﴾</span> </span>';
       }).join('');
 
       box.innerHTML =
@@ -2274,7 +2274,7 @@ window.AL_RAQI_DIGITAL_BOOKS_V23 = {"bk_qawaid": {"title": "قواعدِ عمل�
 
     var vBox = document.createElement('div');
     vBox.id = 'naqshVerificationBoxB23';
-    vBox.style.cssText = 'margin-top:10px; padding:9px 11px; background:#f0fdf4; border:1.5px solid #86efac; border-right:4px solid #065f46; border-radius:10px; text-align:right;';
+    vBox.style.cssText = 'margin-top:10px; padding:9px 11px; background:#eff6ff; border:1.5px solid #93c5fd; border-right:4px solid #065f46; border-radius:10px; text-align:right;';
     vBox.innerHTML = html;
     outEl.appendChild(vBox);
   }
@@ -2403,7 +2403,7 @@ window.AL_RAQI_DIGITAL_BOOKS_V23 = {"bk_qawaid": {"title": "قواعدِ عمل�
           return '<div style="padding:7px 6px; border-bottom:1px dashed #e2e8f0; display:flex; flex-direction:column; gap:5px;">' +
             '<div style="line-height:2.05;">' + ln + '</div>' +
             '<div style="display:flex; gap:5px; align-items:center; justify-content:space-between; flex-wrap:wrap;">' +
-              '<span style="font-size:0.78rem; font-weight:800; color:#065f46; background:#ecfdf5; border:1px solid #86efac; border-radius:999px; padding:1px 9px;" dir="ltr">ابجد: ' + abj + '</span>' +
+              '<span style="font-size:0.78rem; font-weight:800; color:#1e3a8a; background:#eff6ff; border:1px solid #93c5fd; border-radius:999px; padding:1px 9px;" dir="ltr">ابجد: ' + abj + '</span>' +
               '<div style="display:flex; gap:5px; flex-wrap:wrap;">' +
                 '<button type="button" class="ar-unibtn active" style="width:auto !important; min-height:30px !important; padding:1px 9px !important; font-size:0.76rem !important;" onclick="event.stopPropagation(); sendAnyAyahToNaqshB23(\'' + safeArg + '\', \'zul\')">ذوالکتابت</button>' +
                 '<button type="button" class="ar-unibtn" style="width:auto !important; min-height:30px !important; padding:1px 9px !important; font-size:0.76rem !important;" onclick="event.stopPropagation(); sendAnyAyahToNaqshB23(\'' + safeArg + '\', \'awfaq\')">اوفاقی نقش</button>' +
@@ -2764,14 +2764,14 @@ window.AL_RAQI_DIGITAL_BOOKS_V23 = {"bk_qawaid": {"title": "قواعدِ عمل�
     out.innerHTML =
       '<div class="no-print" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:8px 10px; margin-top:8px; text-align:center;">' +
         '<div style="font-size:0.84rem; font-weight:800; color:#1e3a8a;">' + (sizeNames[n] || 'ذوالکتابت') + ' | ' + (chaalNames[chaal] || '') + ' | کل ابجد: <span dir="ltr">' + abjad + '</span></div>' +
-        '<div data-ar-quran="1" style="font-family:\'NoorehudaMushaf\',\'IndoPakQuranMushaf\',serif !important; font-size:0.98rem; color:#065f46; margin-top:4px;">' + clean + '</div>' +
+        '<div data-ar-quran="1" style="font-family:\'NoorehudaMushaf\',\'IndoPakQuranMushaf\',serif !important; font-size:0.98rem; color:#1e3a8a; margin-top:4px;">' + clean + '</div>' +
         (words.length > 15 ? '<div style="margin-top:6px; font-size:0.76rem; color:#92400e; background:#fffbeb; border:1px solid #f59e0b; border-radius:7px; padding:5px 8px;">💡 مشورہ: چوکور اور خوبصورت ذوالکتابت کے لیے 1 مختصر آیت (3 تا 12 الفاظ) منتخب کریں، یا پوری سورت کے لیے عددی اوفاقی نقش بنائیں۔</div>' : '') +
       '</div>' +
       '<div style="display:flex; gap:5px; margin-top:8px;">' + chaalBtns + '</div>' +
       '<div id="zulPrintBoxV34" class="ar-pure-naqsh-box" style="background:#fff; border:2px solid #0f172a; border-radius:10px; padding:10px; margin-top:8px; text-align:center;">' +
         pureBoxHtml +
       '</div>' +
-      '<div style="margin-top:8px; padding:7px 10px; background:#ecfdf5; border:1px solid #86efac; border-radius:8px; font-size:0.82rem; color:#065f46; font-weight:700;">' +
+      '<div style="margin-top:8px; padding:7px 10px; background:#eff6ff; border:1px solid #93c5fd; border-radius:8px; font-size:0.82rem; color:#1e3a8a; font-weight:700;">' +
         (words.length >= n
           ? '✅ قانونِ ذوالکتابت کی تصدیق: تمام ' + n + ' اجزاء بغیر کسی لفظ کو توڑے ہر افقی سطر اور ہر عمودی کالم میں مکمل موجود ہیں۔'
           : '✅ تقسیمِ حروفِ ذوالکتابت: عبارت کے ' + words.length + ' الفاظ کو ' + n + '×' + n + ' خانوں کے لیے ' + n + ' متوازن اجزاء میں رکھا گیا ہے (لفظ نہ ٹوٹنے کے لیے ' + Math.max(3, Math.min(words.length, 6)) + '×' + Math.max(3, Math.min(words.length, 6)) + ' چنیں)۔') +
@@ -3231,7 +3231,7 @@ window.AL_RAQI_DIGITAL_BOOKS_V23 = {"bk_qawaid": {"title": "قواعدِ عمل�
     function buildRelationBlock(item){
       var h = '';
       if (_m20Sub === 'all' || _m20Sub === 'muwafiq') {
-        h += '<div style="background:#f0fdf4; border-right:3px solid #065f46; padding:5px 8px; border-radius:6px; margin-top:5px;"><b>✅ موافقت (دوست):</b> ' + escH(item.muwafiq) + '</div>';
+        h += '<div style="background:#eff6ff; border-right:3px solid #065f46; padding:5px 8px; border-radius:6px; margin-top:5px;"><b>✅ موافقت (دوست):</b> ' + escH(item.muwafiq) + '</div>';
       }
       if (_m20Sub === 'all' || _m20Sub === 'mutawazin') {
         h += '<div style="background:#eff6ff; border-right:3px solid #1e40af; padding:5px 8px; border-radius:6px; margin-top:5px;"><b>⚖️ توازن (متوازن / مصادق):</b> ' + escH(item.mutawazin) + '</div>';
@@ -3269,7 +3269,7 @@ window.AL_RAQI_DIGITAL_BOOKS_V23 = {"bk_qawaid": {"title": "قواعدِ عمل�
         return '<div style="background:#fff; border:1.5px solid #cbd5e1; border-right:4px solid #065f46; border-radius:10px; padding:10px 12px; margin-bottom:8px; font-size:0.88rem; line-height:1.9;">' +
           '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">' +
             '<b style="color:#09152e; font-size:1.02rem;">' + (idx + 1) + '. برج ' + escH(b.name) + ' (' + escH(b.dates) + ')</b>' +
-            '<span style="background:#f0fdf4; color:#065f46; border:1px solid #6ee7b7; border-radius:999px; padding:2px 10px; font-size:0.78rem; font-weight:800;">' + escH(b.elem) + ' • ' + escH(b.mahiyat) + ' • ' + escH(b.planet) + '</span>' +
+            '<span style="background:#eff6ff; color:#1e3a8a; border:1px solid #6ee7b7; border-radius:999px; padding:2px 10px; font-size:0.78rem; font-weight:800;">' + escH(b.elem) + ' • ' + escH(b.mahiyat) + ' • ' + escH(b.planet) + '</span>' +
           '</div>' +
           '<div style="margin-top:4px; background:#f8fafc; padding:4px 8px; border-radius:6px; border:1px solid #e2e8f0;"><b>حروف:</b> ' + escH(b.letters) + ' | <b>سمت:</b> ' + escH(b.dir) + '</div>' +
           (_m20Sub === 'all' ? ('<div style="margin-top:4px;"><b>رنگ:</b> ' + escH(b.color) + ' | <b>مزہ:</b> ' + escH(b.taste) + '</div><div><b>خواص:</b> ' + escH(b.traits) + '</div>') : '') +
@@ -3786,7 +3786,7 @@ window.AL_RAQI_DIGITAL_BOOKS_V23 = {"bk_qawaid": {"title": "قواعدِ عمل�
       '#arWazifaFullReaderV39.ar-w-night .ar-wr-ayah { background:#162440 !important; border-color:#334155 !important; color:#f3ecd8 !important; }',
       '#arWazifaFullReaderV39.ar-w-night .ar-wr-ayah.sel { background:#064e3b !important; border-color:#fde047 !important; }',
       '.ar-wr-ayah { display:block; padding:9px 11px; margin-bottom:8px; border-radius:10px; border:1.5px solid #e2e8f0; background:#ffffff; cursor:pointer; font-family:"NoorehudaMushaf","IndoPakQuranMushaf","Amiri",serif !important; line-height:2.25; transition:background 0.12s, border-color 0.12s; }',
-      '.ar-wr-ayah.sel { background:#ecfdf5 !important; border-color:#059669 !important; box-shadow:0 2px 8px rgba(5,150,105,0.18); }'
+      '.ar-wr-ayah.sel { background:#eff6ff !important; border-color:#1d4ed8 !important; box-shadow:0 2px 8px rgba(5,150,105,0.18); }'
     ].join('\n');
     document.head.appendChild(st);
   }
@@ -3813,7 +3813,7 @@ window.AL_RAQI_DIGITAL_BOOKS_V23 = {"bk_qawaid": {"title": "قواعدِ عمل�
       '</div>' +
       '<div id="arWrHintV39" style="background:#eff6ff; color:#1e3a8a; font-size:0.78rem; font-weight:700; text-align:center; padding:5px 10px; border-bottom:1px solid #bfdbfe;">💡 کسی بھی ایک آیت/حصے پر ٹیپ کر کے صرف اسے منتخب و کاپی کر سکتے ہیں</div>' +
       '<div class="ar-wr-body" id="arWrBodyV39" style="flex:1; overflow-y:auto; padding:12px; -webkit-overflow-scrolling:touch;"></div>' +
-      '<div id="arWrSelBarV39" style="display:none; background:#ecfdf5; border-top:2px solid #059669; padding:8px 10px; gap:6px; align-items:center; justify-content:space-between; flex-shrink:0;">' +
+      '<div id="arWrSelBarV39" style="display:none; background:#eff6ff; border-top:2px solid #1d4ed8; padding:8px 10px; gap:6px; align-items:center; justify-content:space-between; flex-shrink:0;">' +
         '<button type="button" onclick="window.copySelectedWazifaAyahV39()" style="flex:1; padding:8px; border-radius:9px; border:none; background:#065f46; color:#fde047; font-family:inherit; font-weight:800; cursor:pointer;">📋 منتخب آیت کاپی کریں</button>' +
         '<button type="button" onclick="window.sendSelectedAyahToZulV39()" style="flex:1; padding:8px; border-radius:9px; border:none; background:#1e3a8a; color:#fde047; font-family:inherit; font-weight:800; cursor:pointer;">✍️ ذوالکتابت بنائیں</button>' +
       '</div>' +
