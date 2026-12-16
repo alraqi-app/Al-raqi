@@ -2412,6 +2412,12 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
 </style>
 
 <style id="arSaaatTimeLtrV2215">#scr_saaat .saat-table td:nth-child(4), #scr_saaat .saat-time { direction: ltr; unicode-bidi: embed; text-align: center; }</style>
+
+<style id="arBlueV2217GuardCSS">
+  html { overflow-x: clip !important; }
+  main, section, .screen, .card, .flex-item, .grid-item { min-width: 0; max-width: 100%; }
+  h1, h2, h3, h4, .ar-hero-header h1, .ar-hero-header h2 { padding-block: 0.12em; word-spacing: 0.06em; }
+</style>
 </head>
 <body>
 <div id="alRaqiV2Root" dir="rtl">
@@ -2741,7 +2747,18 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
         </div>
 
         <div id="qSub_text">
-          <div style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:11px; padding:9px 10px; margin-bottom:10px;"><div style="font-size:0.84rem; font-weight:800; color:#0b1936; margin-bottom:6px;">سورت اور آیت منتخب کریں (کاپی، تسبیح یا نقش کے لیے):</div><div class="ar-eq-grid-2" style="margin-bottom:7px; gap:7px;"><div><div style="font-size:0.74rem; font-weight:800; color:#0b4f3a; margin-bottom:3px;">📖 سورت منتخب کریں:</div><select id="qPickerSurahSel" onchange="onQuranPickerSurahChange(this.value)"><option value="">-- سورت منتخب کریں --</option></select></div><div><div style="font-size:0.74rem; font-weight:800; color:#1e3a8a; margin-bottom:3px;">✨ آیت منتخب کریں:</div><select id="qPickerAyahSel" onchange="onQuranPickerAyahChange(this.value)"><option value="">-- پہلے سورت منتخب کریں --</option></select></div></div><div id="qSelectedAyahBox" style="display:none; background:#fffdf5; border:2px solid #d4af37; border-radius:10px; padding:10px; margin-top:6px;"><div id="qSelectedAyahMeta" style="font-size:0.82rem; font-weight:700; color:#1e3a8a; margin-bottom:5px;"></div><div id="qSelectedAyahText" class="ar-arabic-text" style="font-size:1.42rem; line-height:2.2; color:#0f172a; background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:10px; text-align:center; margin-bottom:8px;"></div><div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;"><button type="button" class="ar-unibtn active" style="flex:1; min-width:110px;" onclick="copyPickedAyahOnly()">📋 آیت کاپی کریں</button><input type="number" id="qPickedAyahTargetInp" value="100" min="1" placeholder="تعداد" style="width:92px; min-height:38px; background:#fff; text-align:center; font-weight:700;"><button type="button" class="ar-unibtn" style="flex:1; min-width:120px; background:#eff6ff !important; border-color:#2563eb !important; color:#1e3a8a !important; font-weight:800;" onclick="sendPickedAyahToTasbeeh()">📿 تسبیح میں شامل کریں</button><button type="button" class="ar-unibtn active" style="flex:1; min-width:120px;" onclick="if(window.openNumericAwfaqFromCardV2210){window.openNumericAwfaqFromCardV2210(window._activePickedAyahText||'', '3', window._activePickedAyahRef||'');}">🔢 عددی نقش بنائیں</button><button type="button" class="ar-unibtn active" style="flex:1; min-width:120px; background:#065f46 !important;" onclick="if(window.sendToZulkitabatV34){window.sendToZulkitabatV34(window._activePickedAyahText||'', window._activePickedAyahRef||'');}">✍️ ذوالکتابت بنائیں</button></div></div></div><div id="arBlueIndoPakMushafBoxV2199" style="display:none !important; background:#eff6ff; border:1.5px solid #93c5fd; border-radius:12px; padding:10px; margin-bottom:10px;">
+          <div style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:11px; padding:9px 10px; margin-bottom:10px;"><div style="font-size:0.84rem; font-weight:800; color:#0b1936; margin-bottom:6px;">سورت اور آیت منتخب کریں (کاپی، تسبیح یا نقش کے لیے):</div><div class="ar-eq-grid-2" style="margin-bottom:7px; gap:7px;"><div><div style="font-size:0.74rem; font-weight:800; color:#0b4f3a; margin-bottom:3px;">📖 سورت منتخب کریں:</div><select id="qPickerSurahSel" onchange="onQuranPickerSurahChange(this.value)"><option value="">-- سورت منتخب کریں --</option></select></div><div><div style="font-size:0.74rem; font-weight:800; color:#1e3a8a; margin-bottom:3px;">✨ آیت منتخب کریں:</div><select id="qPickerAyahSel" onchange="onQuranPickerAyahChange(this.value)"><option value="">-- پہلے سورت منتخب کریں --</option></select></div></div><div id="qSelectedAyahBox" style="display:none; background:#fffdf5; border:2px solid #d4af37; border-radius:10px; padding:10px; margin-top:6px;"><div id="qSelectedAyahMeta" style="font-size:0.82rem; font-weight:700; color:#1e3a8a; margin-bottom:5px;"></div><div id="qSelectedAyahText" class="ar-arabic-text" style="font-size:1.42rem; line-height:2.2; color:#0f172a; background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:10px; text-align:center; margin-bottom:8px;"></div><div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;"><button type="button" class="ar-unibtn active" style="flex:1; min-width:110px;" onclick="copyPickedAyahOnly()">📋 آیت کاپی کریں</button><input type="number" id="qPickedAyahTargetInp" value="100" min="1" placeholder="تعداد" style="width:92px; min-height:38px; background:#fff; text-align:center; font-weight:700;"><button type="button" class="ar-unibtn" style="flex:1; min-width:120px; background:#eff6ff !important; border-color:#2563eb !important; color:#1e3a8a !important; font-weight:800;" onclick="sendPickedAyahToTasbeeh()">📿 تسبیح میں شامل کریں</button></div></div><div id="qSurahNaqshBarV2219" style="background:#eff6ff; border:1.5px solid #93c5fd; border-radius:10px; padding:9px 10px; margin-top:8px;">
+  <div style="font-size:0.84rem; font-weight:800; color:#1e3a8a; margin-bottom:6px;">🔢 پوری سورت کا نقش بنائیں (مع چالِ نقش):</div>
+  <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+    <select id="qSurahNaqshChaalV2219" style="min-width:120px; min-height:38px; background:#fff; border:1.5px solid #93c5fd; border-radius:8px; padding:4px 8px; font-weight:700;">
+      <option value="atishi">آتشی چال</option>
+      <option value="badi">بادی چال</option>
+      <option value="aabi">آبی چال</option>
+      <option value="khaki">خاکی چال</option>
+    </select>
+    <button type="button" class="ar-unibtn active" style="flex:1; min-width:160px;" onclick="window.openWholeSurahNaqshFromQuranV2219 && window.openWholeSurahNaqshFromQuranV2219()">🔢 پوری سورت کا نقش بنائیں</button>
+  </div>
+</div></div><div id="arBlueIndoPakMushafBoxV2199" style="display:none !important; background:#eff6ff; border:1.5px solid #93c5fd; border-radius:12px; padding:10px; margin-bottom:10px;">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:7px;">
               <b style="color:#1e3a8a; font-size:0.95rem;">📖 انڈو پاک مصحف ریڈر (پارہ / سورت / صفحہ وار)</b>
               <span id="arBlueQuranPageNumV2199" style="font-size:0.82rem; font-weight:800; color:#047857;" dir="ltr">صفحہ 1 / 604</span>
@@ -3096,7 +3113,7 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
           <span style="background:#fef9c3; color:#854d0e; border:1px solid #fde047; border-radius:999px; padding:2px 8px;">🟡 ممتزج (معتدل)</span>
           <span style="background:#fee2e2; color:#991b1b; border:1px solid #fca5a5; border-radius:999px; padding:2px 8px;">🔴 نحس (احتیاط)</span>
         </div>
-        <button type="button" class="btn-outline" style="padding:4px 10px; font-size:0.78rem; font-weight:800; border-color:#b45309; color:#92400e;" onclick="var rh=document.getElementById('v23_rijalCompassHost'); if(rh){ var dt=rh.closest('details'); if(dt){ dt.open=true; if(!dt.dataset.saatBound){ dt.dataset.saatBound='1'; dt.addEventListener('toggle', function(){ var show=dt.open?'none':''; ['offDaySaatBody','offNightSaatBody'].forEach(function(id){ var el=document.getElementById(id); var card=el&&el.closest('.card'); if(card) card.style.display=show; }); }); } } ['offDaySaatBody','offNightSaatBody'].forEach(function(id){ var el=document.getElementById(id); var card=el&&el.closest('.card'); if(card) card.style.display='none'; }); rh.scrollIntoView({behavior:'smooth',block:'center'}); } else if(window.showToast){ showToast('رجال الغیب کا نقشہ لوڈ ہو رہا ہے...'); }">🧭 لائیو رجال الغیب</button>
+        <button type="button" class="btn-outline" style="padding:4px 10px; font-size:0.78rem; font-weight:800; border-color:#b45309; color:#92400e;" onclick="window.openRijalModalV2219 && window.openRijalModalV2219()" >🧭 لائیو رجال الغیب</button>
       </div>
       <div class="card">
         <h3>☀️ دن کی ۱۲ ساعات</h3>
@@ -7789,14 +7806,6 @@ window.MASTER_THREE_BOOKS_DREAMS = [
         line: 'جادو، نظرِ بد اور آسیب کا مسنون علاج',
         available: true, type: 'drive_pdf',
         pdfUrl: 'https://drive.google.com/file/d/1KeUbJ0BieHZ1Vt-CBCEDIoWr5TTrfufJ/preview'
-      },
-      {
-        key: 'bk_ilaj_duain', folder: 'wazaif',
-        title: 'علاج کی مسنون دعائیں',
-        author: 'روحانی و جسمانی شفاء کی دعائیں (پی ڈی ایف)',
-        line: 'قرآن و حدیث سے ماخوذ علاج کی دعائیں',
-        available: true, type: 'drive_pdf',
-        pdfUrl: 'https://drive.google.com/file/d/1VJe4Y3jy7WWsg1nfGxVN_UF6W_5WbSVZ/preview'
       }
     ];
 
@@ -10731,7 +10740,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
     card.className = 'card';
     card.style.cssText = 'border-top:3px solid #065f46; background:#f8fafc; margin-top:10px;';
     card.innerHTML =
-      '<h3 style="margin:0 0 2px; color:#1e3a8a; border:none; padding:0;">⚖️ عملی احکام، صدقات اور احتیاطیں</h3><div style="font-size:0.82rem; color:#475569; margin-bottom:9px; padding-bottom:6px; border-bottom:1.5px solid #d1fae5;">الساعات اور قواعدِ عملیات کے مستند اصول</div>' +
+      '<h3 style="margin:0 0 2px; color:#1e3a8a; border:none; padding:0;">📅 ہفتہ، اتوار، سوموار — ۷ دن کے کرنے والے اعمال و پرہیز</h3><div style="font-size:0.82rem; color:#475569; margin-bottom:9px; padding-bottom:6px; border-bottom:1.5px solid #d1fae5;">ہر دن کے سیارے کے مطابق کرنے والے اعمال، پرہیز، صدقہ اور بخور</div>' +
       '<div style="font-size:0.8rem; color:' + (st.isNahs ? '#991b1b' : '#065f46') + '; background:' + (st.isNahs ? '#fef2f2' : '#eff6ff') + '; border:1px solid ' + (st.isNahs ? '#fecaca' : '#bbf7d0') + '; border-radius:8px; padding:7px 10px; margin-bottom:7px;">' +
         '<b>📅 آج کی قمری تاریخ (' + st.hDay + '):</b> ' + (st.isNahs ? '⚠️ نحس تاریخ (نیا عمل/زکوٰۃ شروع نہ کریں)' : '✅ سعد تاریخ') + ' • ' + escHtml(st.ayyamType) +
         '<div style="font-size:0.75rem; color:#475569; margin-top:2px;">اس ماہ کی نحس تاریخیں: ' + st.nahsList.join('، ') + ' (باقی تاریخیں سعد ہیں)</div>' +
@@ -13901,7 +13910,15 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
         if (_v46RecTimer) { clearInterval(_v46RecTimer); _v46RecTimer = null; }
         try { if (_v46Rec) _v46Rec.stop(); } catch(e) {}
         updateVoiceBtnUiV46();
-        if (window.showToast) window.showToast('✅ خواب کی ریکارڈنگ مکمل اور محفوظ ہو گئی');
+        var dreamTxtNow = ta ? (ta.value || '').trim() : '';
+        if (dreamTxtNow && typeof window.extractAndSearchFromRawDream === 'function') {
+          if (window.showToast) window.showToast('✅ ریکارڈنگ مکمل — خواب کی تعبیر نکالی جا رہی ہے...');
+          setTimeout(function() {
+            if (typeof window.extractAndSearchFromRawDream === 'function') window.extractAndSearchFromRawDream();
+          }, 260);
+        } else if (window.showToast) {
+          window.showToast('✅ خواب کی ریکارڈنگ مکمل ہو گئی');
+        }
         return;
       }
       _v46RecActive = true;
@@ -14151,7 +14168,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
           body: JSON.stringify({
             action: 'tabeer_dream_classical_v44',
             authToken: tokNow || undefined,
-            dreamText: raw + '\n\n[ہدایتِ ترتیب: (1) «۱. خواب کا مرکزی پیغام (خلاصہ)» صرف ۲ سے ۳ مختصر جملوں میں تحریر کریں۔ (2) ہر علامت کی تعبیر میں اور اختتام پر مستند کتاب کا واضح حوالہ (مثلاً: تعبیر الرؤیا از امام ابن سیرینؒ، تعطیر الانام از امام نابلسیؒ، یا کامل التعبیر) مع باب/فصل لازمی درج کریں۔]',
+            dreamText: (typeof window.buildBookGroundedTabeerPromptV2220 === 'function' ? window.buildBookGroundedTabeerPromptV2220(raw) : raw),
             gender: gender,
             status: statusList.slice(0, 6).join('، '),
             dreamTime: dreamTime
@@ -14177,12 +14194,14 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
         var resp = null;
         try { resp = JSON.parse(txt); } catch(pe) { resp = { ok: false, error: 'سرور سے غیر متوقع جواب آیا (ایپس اسکرپٹ ڈپلائمنٹ چیک کریں)' }; }
         if (resp && resp.ok && resp.tabeer) {
-          var formatted = (window.formatTabeerRichHtmlV2190 ? window.formatTabeerRichHtmlV2190(resp.tabeer, raw) : String(resp.tabeer).replace(/</g, '&lt;').replace(/\n/g, '<br>'));
-          var fullPlain = String(resp.tabeer).replace(/\*\*/g, '').replace(/^#{1,4}\s*/gm, '');
+          var cleanTabeerRaw = String(resp.tabeer).replace(/^\s*[*_]*\(?حوالہ\s*:[^\n]*$/gm, '').replace(/\n{3,}/g, '\n\n').trim();
+          var formatted = (window.formatTabeerRichHtmlV2190 ? window.formatTabeerRichHtmlV2190(cleanTabeerRaw, raw) : cleanTabeerRaw.replace(/</g, '&lt;').replace(/\n/g, '<br>'));
+          var fullPlain = cleanTabeerRaw.replace(/\*\*/g, '').replace(/^#{1,4}\s*/gm, '');
           var plain = (typeof window.extractConciseTabeerSummaryV2194 === 'function')
             ? window.extractConciseTabeerSummaryV2194(fullPlain, raw)
             : fullPlain;
           window._lastCloudTabeerPlainV45 = plain;
+          if (typeof window.autoSaveTempDreamV2219 === 'function') window.autoSaveTempDreamV2219(raw, plain, formatted);
           openDedicatedTabeerPageV48(raw, formatted, plain);
           var repTa = document.getElementById('repTabeerTxt');
           if (repTa) repTa.value = plain;
@@ -17214,7 +17233,9 @@ window.findTabeerBookRefsV2194 = function(rawDream) {
       var wd = words[w];
       for (var i = 0; i < idxArr.length; i++) {
         var it = idxArr[i];
+        var chLbl = String(it.l || '').trim();
         var t = String(it.t || '');
+        if (chLbl === 'مقدمہ' || String(it.p || '') === '27' || String(it.p || '') === '28' || /خواب کی اقسام|خواب کس سے بیان|سیرت امام/.test(t)) continue;
         var tToks = t.replace(/[()\/\-:،۔\[\]]/g, ' ').split(/\s+/); if (tToks.indexOf(wd) !== -1 && !seen[t]) {
           seen[t] = true;
           refs.push({ title: t, ref: 'تعبیر الرؤیا (امام محمد بن سیرینؒ) — باب: ' + (it.l || '—') + '، صفحہ ' + it.p });
@@ -18432,13 +18453,59 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
     if (!item || !item.imgData) return;
     var w = window.open('', '_blank');
     if (!w) return;
-    w.document.write('<html dir="rtl"><head><title>' + item.title + '</title>
-<style id="arBlueV2217GuardCSS">
-  html { overflow-x: clip !important; }
-  main, section, .screen, .card, .flex-item, .grid-item { min-width: 0; max-width: 100%; }
-  h1, h2, h3, h4, .ar-hero-header h1, .ar-hero-header h2 { padding-block: 0.12em; word-spacing: 0.06em; }
-</style>
-</head><body style="text-align:center;font-family:sans-serif;padding:20px;"><h2>' + item.title + '</h2><img src="' + item.imgData + '" style="max-width:95%;max-height:80vh;"><p>' + (item.note || '') + '</p><script>setTimeout(function(){window.print();},400);<\/script>
+    w.document.write('<html dir="rtl"><head><title>' + item.title + '</title></head><body style="text-align:center;font-family:sans-serif;padding:20px;"><h2>' + item.title + '</h2><img src="' + item.imgData + '" style="max-width:95%;max-height:80vh;"><p>' + (item.note || '') + '</p><script>setTimeout(function(){window.print();},400);<\/script></body></html>');
+    w.document.close();
+  };
+
+  window.renderUploadedNaqshListV2207 = function() {
+    var host = document.getElementById('arUploadedNaqshListV2207');
+    if (!host) return;
+    var list = getUploadedNaqshListV2207();
+    if (!list.length) {
+      host.innerHTML = '<div style="text-align:center; padding:16px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:10px; color:#64748b; font-size:0.84rem;">ابھی تک کوئی نقش اپلوڈ نہیں کیا گیا۔ اوپر دیے گئے بٹن سے تصویر کھینچیں یا گیلری سے اپلوڈ کریں۔</div>';
+      return;
+    }
+    host.innerHTML = list.map(function(it) {
+      return '<div style="background:#fff; border:1.5px solid #cbd5e1; border-right:4px solid #065f46; border-radius:11px; padding:10px 12px;">' +
+        '<div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">' +
+          '<b style="color:#0b1936; font-size:0.94rem;">' + it.title + '</b>' +
+          '<span style="font-size:0.72rem; font-weight:800; padding:2px 7px; border-radius:999px; background:' + (it.synced ? '#dcfce7' : '#fef3c7') + '; color:' + (it.synced ? '#166534' : '#92400e') + ';">' + (it.synced ? '☁️ محفوظ شدہ' : '📱 مقامی') + '</span>' +
+        '</div>' +
+        (it.imgData ? '<div style="text-align:center; margin:6px 0;"><img src="' + it.imgData + '" alt="' + it.title + '" style="max-width:100%; max-height:240px; border-radius:8px; border:1px solid #e2e8f0;"></div>' : '') +
+        (it.note ? '<div style="font-size:0.82rem; color:#334155; margin-bottom:7px; line-height:1.7;">🛠️ ' + it.note + '</div>' : '') +
+        '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
+          '<button type="button" class="ar-unibtn" style="flex:1; min-height:34px; font-size:0.78rem;" onclick="window.printUploadedNaqshV2207(\'' + it.id + '\')">🖨️ پرنٹ</button>' +
+          '<button type="button" class="ar-unibtn" style="flex:1; min-height:34px; font-size:0.78rem; color:#991b1b !important; border-color:#fecaca !important;" onclick="window.deleteUploadedNaqshV2207(\'' + it.id + '\')">🗑️ حذف</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  };
+
+  setTimeout(function() {
+    window.renderUploadedNaqshListV2207();
+    window.syncUploadedNaqshFromCloudV2207(false);
+  }, 500);
+})();
+</script>
+
+
+<script id="arBlueV2217AuthGuard">
+(function(){
+  if (window._arAuthGuardV2217) return;
+  window._arAuthGuardV2217 = {
+    expired: false,
+    notified: false,
+    markExpired: function(reason) {
+      this.expired = true;
+      if (this.notified) return;
+      this.notified = true;
+      try { window.dispatchEvent(new CustomEvent('app:session-expired', { detail: { reason: reason || 'AUTH_EXPIRED' } })); } catch(e) {}
+    },
+    reset: function() { this.expired = false; this.notified = false; }
+  };
+})();
+</script>
+
 <script id="alraqiWakeLockV46">
 (function(){
   if (window.__arWakeLockInstalledV46) return;
@@ -18524,57 +18591,268 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
 })();
 </script>
 
-</body></html>');
-    w.document.close();
-  };
 
-  window.renderUploadedNaqshListV2207 = function() {
-    var host = document.getElementById('arUploadedNaqshListV2207');
-    if (!host) return;
-    var list = getUploadedNaqshListV2207();
-    if (!list.length) {
-      host.innerHTML = '<div style="text-align:center; padding:16px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:10px; color:#64748b; font-size:0.84rem;">ابھی تک کوئی نقش اپلوڈ نہیں کیا گیا۔ اوپر دیے گئے بٹن سے تصویر کھینچیں یا گیلری سے اپلوڈ کریں۔</div>';
+<script id="arBlueBatchV2219Helpers">
+(function(){
+  var DREAMS_KEY = 'ALRAQI_MUALIJ_DREAMS_V2199';
+  function getDreamsV2219() {
+    try {
+      var arr = JSON.parse(localStorage.getItem(DREAMS_KEY) || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch(e) { return []; }
+  }
+  function fmtDateV2219() {
+    var d = new Date();
+    return String(d.getDate()).padStart(2,'0') + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + d.getFullYear();
+  }
+  function fmtTimeV2219() {
+    var d = new Date();
+    return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+  }
+
+  window.autoSaveTempDreamV2219 = function(rawDream, plainSummary, formattedHtml) {
+    var txt = String(rawDream || '').trim();
+    if (!txt) return;
+    var list = getDreamsV2219();
+    if (list.length && String(list[0].text || '').trim() === txt) {
+      if (plainSummary) list[0].tabeer = plainSummary;
+      if (formattedHtml) list[0].html = formattedHtml;
+      try { localStorage.setItem(DREAMS_KEY, JSON.stringify(list.slice(0, 300))); } catch(e){}
+      window.renderTabeerTempHistoryV2219();
       return;
     }
-    host.innerHTML = list.map(function(it) {
-      return '<div style="background:#fff; border:1.5px solid #cbd5e1; border-right:4px solid #065f46; border-radius:11px; padding:10px 12px;">' +
-        '<div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">' +
-          '<b style="color:#0b1936; font-size:0.94rem;">' + it.title + '</b>' +
-          '<span style="font-size:0.72rem; font-weight:800; padding:2px 7px; border-radius:999px; background:' + (it.synced ? '#dcfce7' : '#fef3c7') + '; color:' + (it.synced ? '#166534' : '#92400e') + ';">' + (it.synced ? '☁️ محفوظ شدہ' : '📱 مقامی') + '</span>' +
-        '</div>' +
-        (it.imgData ? '<div style="text-align:center; margin:6px 0;"><img src="' + it.imgData + '" alt="' + it.title + '" style="max-width:100%; max-height:240px; border-radius:8px; border:1px solid #e2e8f0;"></div>' : '') +
-        (it.note ? '<div style="font-size:0.82rem; color:#334155; margin-bottom:7px; line-height:1.7;">🛠️ ' + it.note + '</div>' : '') +
-        '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
-          '<button type="button" class="ar-unibtn" style="flex:1; min-height:34px; font-size:0.78rem;" onclick="window.printUploadedNaqshV2207(\'' + it.id + '\')">🖨️ پرنٹ</button>' +
-          '<button type="button" class="ar-unibtn" style="flex:1; min-height:34px; font-size:0.78rem; color:#991b1b !important; border-color:#fecaca !important;" onclick="window.deleteUploadedNaqshV2207(\'' + it.id + '\')">🗑️ حذف</button>' +
-        '</div>' +
-      '</div>';
-    }).join('');
+    var num = list.length + 1;
+    list.unshift({
+      id: 'drm_' + Date.now(),
+      date: fmtDateV2219(),
+      time: fmtTimeV2219(),
+      sail: 'خواب ' + num,
+      text: txt,
+      tabeer: String(plainSummary || ''),
+      html: String(formattedHtml || '')
+    });
+    try { localStorage.setItem(DREAMS_KEY, JSON.stringify(list.slice(0, 300))); } catch(e){}
+    var cnt = document.getElementById('mReqCnt_dreams');
+    if (cnt) cnt.textContent = String(list.length);
+    window.renderTabeerTempHistoryV2219();
   };
 
-  setTimeout(function() {
-    window.renderUploadedNaqshListV2207();
-    window.syncUploadedNaqshFromCloudV2207(false);
-  }, 500);
+  window.openSavedDreamFromHistoryV2219 = function(idx) {
+    var list = getDreamsV2219();
+    var item = list[idx];
+    if (!item) return;
+    var ta = document.getElementById('patientRawDreamTextInput');
+    if (ta) ta.value = item.text || '';
+    if (item.html || item.tabeer) {
+      var body = item.html || ('<div style="white-space:pre-line; line-height:1.95;">' + String(item.tabeer || '').replace(/</g,'&lt;') + '</div>');
+      if (typeof window.openDedicatedTabeerPageV48 === 'function') {
+        window.openDedicatedTabeerPageV48(item.text || '', body, item.tabeer || '');
+      }
+    } else if (typeof window.extractAndSearchFromRawDream === 'function') {
+      window.extractAndSearchFromRawDream();
+    }
+  };
+
+  window.renderTabeerTempHistoryV2219 = function() {
+    var scr = document.getElementById('scr_tabeer');
+    if (!scr) return;
+    var wrap = scr.querySelector('.wrap') || scr;
+    var host = document.getElementById('arTabeerTempHistoryV2219');
+    if (!host) {
+      host = document.createElement('div');
+      host.id = 'arTabeerTempHistoryV2219';
+      host.className = 'card';
+      host.style.cssText = 'margin-top:10px; border-right:4px solid #1e3a8a; background:#f8fafc;';
+      wrap.appendChild(host);
+    }
+    var list = getDreamsV2219();
+    var esc = function(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
+    if (!list.length) {
+      host.innerHTML = '<div style="font-weight:800; color:#1e3a8a; font-size:0.9rem;">📜 حالیہ خوابوں کی ہسٹری (خودکار)</div><div style="font-size:0.82rem; color:#64748b; margin-top:4px;">ابھی کوئی خواب چیک نہیں کیا گیا — تعبیر نکالتے ہی خواب خودکار یہاں محفوظ ہو جائے گا۔</div>';
+      return;
+    }
+    host.innerHTML =
+      '<details open>' +
+        '<summary style="cursor:pointer; font-weight:800; color:#1e3a8a; font-size:0.92rem; list-style:none; display:flex; justify-content:space-between; align-items:center;">' +
+          '<span>📜 حالیہ خوابوں کی ہسٹری (' + list.length + ')</span><span style="font-size:0.78rem; color:#64748b;">کلک کر کے دوبارہ کھولیں ▼</span>' +
+        '</summary>' +
+        '<div style="margin-top:8px; display:grid; gap:6px; max-height:260px; overflow-y:auto;">' +
+          list.slice(0, 25).map(function(it, idx){
+            var preview = String(it.text || '').slice(0, 75) + (String(it.text || '').length > 75 ? '...' : '');
+            return '<button type="button" onclick="window.openSavedDreamFromHistoryV2219(' + idx + ')" style="text-align:right; background:#ffffff; border:1px solid #cbd5e1; border-radius:9px; padding:8px 10px; cursor:pointer; font-family:inherit;">' +
+              '<div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:3px;">' +
+                '<b style="color:#1e3a8a; font-size:0.86rem;">🌙 ' + esc(it.sail || ('خواب ' + (idx+1))) + '</b>' +
+                '<span dir="ltr" style="font-size:0.74rem; color:#64748b; font-family:system-ui,sans-serif;">' + esc(it.date || '') + (it.time ? (' • ' + esc(it.time)) : '') + '</span>' +
+              '</div>' +
+              '<div style="font-size:0.82rem; color:#334155; line-height:1.6;">' + esc(preview) + '</div>' +
+            '</button>';
+          }).join('') +
+        '</div>' +
+      '</details>';
+  };
+
+  setTimeout(window.renderTabeerTempHistoryV2219, 900);
+  document.addEventListener('click', function(e){
+    if (e.target && e.target.closest && e.target.closest('[onclick*="tabeer"]')) {
+      setTimeout(window.renderTabeerTempHistoryV2219, 120);
+    }
+  });
+
+  // Point 5: Foreground Modal for Rijal-ul-Ghaib with exact scroll back-navigation
+  window.openRijalModalV2219 = function() {
+    window._arRijalReturnScrollY = window.scrollY || window.pageYOffset || 0;
+    var m = document.getElementById('arRijalModalV2219');
+    if (!m) {
+      m = document.createElement('div');
+      m.id = 'arRijalModalV2219';
+      m.style.cssText = 'display:none; position:fixed; inset:0; z-index:99999; background:rgba(11,25,54,0.78); overflow-y:auto; padding:14px 10px; direction:rtl;';
+      m.innerHTML =
+        '<div style="max-width:620px; margin:0 auto; background:#fffdf7; border:2px solid #d4af37; border-radius:14px; padding:14px; box-shadow:0 12px 32px rgba(0,0,0,0.35);">' +
+          '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; border-bottom:1.5px solid #e2e8f0; padding-bottom:8px; margin-bottom:10px;">' +
+            '<b style="color:#1e3a8a; font-size:1.02rem;">🧭 لائیو روشن نقشِ رجال الغیب</b>' +
+            '<button type="button" onclick="window.closeRijalModalV2219()" style="background:#1e3a8a; color:#fff; border:none; border-radius:8px; padding:6px 12px; font-weight:800; cursor:pointer; font-family:inherit;">🔙 واپس جائیں</button>' +
+          '</div>' +
+          '<div style="background:#fffbeb; border:1px solid #fcd34d; border-radius:10px; padding:9px 11px; margin-bottom:10px; font-size:0.86rem; line-height:1.85; color:#78350f;">' +
+            '<b>🧭 رجال الغیب کی رہنمائی:</b> رجال الغیب کی سمت ہر قمری تاریخ کے مطابق بدلتی رہتی ہے۔ سفر، علاج یا عملیات و نقوش کرتے وقت انہیں اپنی <b>پشت (پیچھے) یا بائیں جانب</b> رکھیں اور سامنے نہ رکھیں۔' +
+          '</div>' +
+          '<div id="arRijalModalHostV2219"></div>' +
+          '<div style="margin-top:12px; text-align:center;">' +
+            '<button type="button" onclick="window.closeRijalModalV2219()" style="width:100%; background:#1e3a8a; color:#fff; border:none; border-radius:10px; padding:10px; font-weight:800; font-size:0.95rem; cursor:pointer; font-family:inherit;">🔙 واپس اسی جگہ پر جائیں</button>' +
+          '</div>' +
+        '</div>';
+      m.addEventListener('click', function(ev){ if (ev.target === m) window.closeRijalModalV2219(); });
+      document.body.appendChild(m);
+    }
+    var inlineHost = document.getElementById('v23_rijalCompassHost');
+    var modalHost = document.getElementById('arRijalModalHostV2219');
+    if (inlineHost && modalHost) {
+      modalHost.innerHTML = '';
+      modalHost.appendChild(inlineHost);
+      inlineHost.style.display = 'block';
+    }
+    m.style.display = 'block';
+    if (typeof window.renderRijalCompassV2203 === 'function') {
+      window.renderRijalCompassV2203(window._arRijalHDayV2207 || 1);
+    }
+    try { history.pushState({ arRijalModal: true }, ''); } catch(e){}
+  };
+
+  window.closeRijalModalV2219 = function(fromPop) {
+    var m = document.getElementById('arRijalModalV2219');
+    if (!m || m.style.display === 'none') return;
+    var inlineHost = document.getElementById('v23_rijalCompassHost');
+    var cardDetails = document.querySelector('#v23_classicAstroCard details');
+    if (inlineHost && cardDetails) cardDetails.appendChild(inlineHost);
+    m.style.display = 'none';
+    var y = window._arRijalReturnScrollY || 0;
+    setTimeout(function(){ window.scrollTo(0, y); }, 40);
+    if (!fromPop && history.state && history.state.arRijalModal) {
+      try { history.back(); } catch(e){}
+    }
+  };
+
+  window.addEventListener('popstate', function(){
+    var m = document.getElementById('arRijalModalV2219');
+    if (m && m.style.display === 'block') window.closeRijalModalV2219(true);
+  });
+
+  // Point 3b (v2.2.20): Book-Grounded Tabeer Prompt Builder + Honest Non-Book Labeling
+  window.collectClassicalBookExcerptsV2220 = function(rawDream) {
+    var out = [];
+    var seen = {};
+    try {
+      var q = String(rawDream || '').trim();
+      if (!q) return out;
+      var stop = {'میں':1,'نے':1,'خواب':1,'دیکھا':1,'دیکھی':1,'دیکھے':1,'دیکھنا':1,'پڑھنا':1,'پڑھتے':1,'پڑھی':1,'کرنا':1,'کرتے':1,'کرانا':1,'کرائی':1,'کہ':1,'اور':1,'کو':1,'کا':1,'کی':1,'کے':1,'سے':1,'پر':1,'ہوں':1,'ہیں':1,'تھا':1,'تھی':1,'تھے':1,'ہے':1,'ہو':1,'ہوتا':1,'ہوتی':1,'ہونا':1,'ایک':1,'اپنے':1,'اپنی':1,'اپنا':1,'کوئی':1,'بہت':1,'گھر':1,'کمرے':1,'شکل':1,'بار':1,'جانا':1,'آنا':1,'دینا':1,'لینا':1,'رکھنا':1,'والا':1,'والے':1,'والی':1,'کون':1,'نہیں':1,'ساتھ':1,'سامنے':1,'اندر':1,'باہر':1,'چھوٹا':1,'بڑا':1,'پورا':1,'مکمل':1,'طرح':1,'سارا':1,'اس':1,'ان':1,'وہ':1,'یہ':1,'جب':1,'پھر':1,'تو':1,'بیان':1,'سب':1,'سارے':1,'باقی':1,'لیٹ':1,'پہنچنا':1,'پہنچے':1,'کرنے':1,'رہا':1,'رہے':1,'رہی':1,'کھڑے':1,'دوسرے':1,'برعکس':1};
+      var words = q.replace(/[،۔؟!,.()\[\]]/g, ' ').split(/\s+/).filter(function(w){ return w.length >= 3 && !stop[w]; });
+
+      var idxArr = (typeof IBN_SIRIN_INDEX !== 'undefined' && Array.isArray(IBN_SIRIN_INDEX)) ? IBN_SIRIN_INDEX : [];
+      var pagesObj = (typeof IBN_SIRIN_DIGITAL_PAGES !== 'undefined' && IBN_SIRIN_DIGITAL_PAGES) ? IBN_SIRIN_DIGITAL_PAGES : {};
+      for (var w = 0; w < words.length && out.length < 4; w++) {
+        var wd = words[w];
+        for (var i = 0; i < idxArr.length && out.length < 4; i++) {
+          var it = idxArr[i];
+          var ch = String(it.l || '').trim();
+          var t = String(it.t || '');
+          var p = String(it.p || '');
+          if (ch === 'مقدمہ' || p === '27' || p === '28' || /خواب کی اقسام|خواب کس سے بیان|سیرت امام/.test(t)) continue;
+          var tToks = t.replace(/[()\/\-:،۔\[\]]/g, ' ').split(/\s+/);
+          if (tToks.indexOf(wd) !== -1 && !seen['p_' + p]) {
+            seen['p_' + p] = true;
+            var pg = pagesObj[p];
+            var pgTxt = (pg && pg.text) ? String(pg.text).replace(/\s+/g, ' ').slice(0, 520) : t;
+            out.push('• [تعبیر الرؤیا (امام ابن سیرینؒ) — باب: ' + (ch || '—') + '، صفحہ ' + p + ']: ' + pgTxt);
+          }
+        }
+      }
+
+      var localLists = [];
+      if (typeof MORE_BOOK_DREAMS !== 'undefined' && Array.isArray(MORE_BOOK_DREAMS)) localLists = localLists.concat(MORE_BOOK_DREAMS);
+      if (typeof DREAM_TABEER_DB !== 'undefined' && Array.isArray(DREAM_TABEER_DB)) localLists = localLists.concat(DREAM_TABEER_DB);
+      for (var w2 = 0; w2 < words.length && out.length < 7; w2++) {
+        var wd2 = words[w2];
+        for (var j = 0; j < localLists.length && out.length < 7; j++) {
+          var d = localLists[j];
+          var dt = String(d.title || '');
+          var dtToks = dt.replace(/[()\/\-:،۔\[\]]/g, ' ').split(/\s+/);
+          if (dtToks.indexOf(wd2) !== -1 && !seen['d_' + dt]) {
+            seen['d_' + dt] = true;
+            var body = String(d.tabeer || d.body || '').replace(/\s+/g, ' ').slice(0, 340);
+            var src = String(d.source || 'تعبیر الرؤیا کلاں — ابن سیرینؒ');
+            out.push('• [' + src + ' — ' + dt + ']: ' + body);
+          }
+        }
+      }
+    } catch(e) {}
+    return out;
+  };
+
+  window.buildBookGroundedTabeerPromptV2220 = function(rawDream) {
+    var excerpts = window.collectClassicalBookExcerptsV2220(rawDream);
+    var head = rawDream + '\n\n[ہدایتِ ترتیب و کتابی پابندی:\n(1) «۱. خواب کا مرکزی پیغام (خلاصہ)» صرف ۲ سے ۳ مختصر جملوں میں تحریر کریں۔\n';
+    if (excerpts.length > 0) {
+      return head +
+        '(2) نیچے ہماری مستند سکین شدہ کتبِ تعبیر کے اصل اقتباسات دیے جا رہے ہیں۔ جن علامات کا ذکر ان اقتباسات میں موجود ہے، ان کی تعبیر عین انہی اقتباسات کے مطابق دیں (ایپ خود نیچے تصدیق شدہ کتابی حوالہ لگا دے گی)۔\n' +
+        '(3) جن علامات کا براہِ راست ذکر ان مہیا کردہ اقتباسات میں نہیں ہے، ان کی تعبیر آپ شرعی و روحانی اصولوں اور ماہرینِ تعبیر کی عمومی رائے کے مطابق ضرور دیں، مگر ان پر کسی کتاب، مصنف، باب یا صفحہ نمبر کا حوالہ ہرگز نہ لگائیں بلکہ اس پوائنٹ پر واضح لکھیں: «یہ تعبیر عمومی شرعی اصولوں اور ماہرین کی رائے کے مطابق دی جا رہی ہے»۔\n' +
+        '(4) اپنی طرف سے *(حوالہ: ...)* والی کوئی فرضی سطر ہرگز شامل نہ کریں۔]\n\n[مستند کتبِ تعبیر کے اصل اقتباسات:]\n' +
+        excerpts.join('\n');
+    }
+    return head +
+      '(2) اس خواب کی علامات کا براہِ راست متن ہماری سکین شدہ کتابوں کے موجودہ اقتباسات میں نہیں ملا۔ آپ تعبیر ضرور دیں، لیکن پوری تعبیر میں کسی بھی کتاب، مصنف، باب یا صفحہ نمبر کا حوالہ ہرگز نہ لکھیں اور *(حوالہ: ...)* بالکل شامل نہ کریں۔\n' +
+      '(3) تعبیر میں واضح طور پر درج کریں کہ: «یہ تعبیر عمومی شرعی اصولوں اور ماہرینِ تعبیر کی رائے کے مطابق دی جا رہی ہے (اس کا براہِ راست حوالہ سکین شدہ کتب میں درج نہیں)»۔]';
+  };
+
+  // Point 6: Whole Surah Naqsh from Quran section with Chaal
+  window.openWholeSurahNaqshFromQuranV2219 = function() {
+    var sSel = document.getElementById('qPickerSurahSel');
+    var num = parseInt((sSel && sSel.value) || '0', 10);
+    if (!num) {
+      if (window.showToast) window.showToast('پہلے اوپر سے کوئی سورت منتخب کریں');
+      return;
+    }
+    var chaal = (document.getElementById('qSurahNaqshChaalV2219') || {}).value || 'atishi';
+    var s = (typeof QURAN_114_SURAHS !== 'undefined') ? QURAN_114_SURAHS.find(function(x){ return Number(x.num) === num; }) : null;
+    if (!s) {
+      if (window.showToast) window.showToast('سورت کا ڈیٹا نہیں ملا');
+      return;
+    }
+    var abj = s.totalAbjad || s.abjad || 786;
+    var refLbl = 'قرآنِ کریم: ' + (s.urdu || ('سورت ' + num)) + ' — پوری سورت (مجموعی ابجد: ' + abj + ')';
+    if (typeof window.openFolderTab === 'function') window.openFolderTab('naqsh');
+    if (typeof window.switchNaqshSubMode === 'function') window.switchNaqshSubMode('soft');
+    setTimeout(function(){
+      var inp = document.getElementById('naqshSoftInput');
+      var cSel = document.getElementById('naqshChaalSel');
+      if (inp) inp.value = String(abj);
+      if (cSel) cSel.value = chaal;
+      window._arP2LastRef = refLbl;
+      window._arP2LastText = s.name || s.urdu || '';
+      if (typeof window.renderClassicGridNaqshPreview === 'function') window.renderClassicGridNaqshPreview();
+      if (window.showToast) window.showToast('✅ ' + (s.urdu || '') + ' کا نقش مع چال تیار ہو گیا');
+    }, 180);
+  };
 })();
 </script>
 
-
-<script id="arBlueV2217AuthGuard">
-(function(){
-  if (window._arAuthGuardV2217) return;
-  window._arAuthGuardV2217 = {
-    expired: false,
-    notified: false,
-    markExpired: function(reason) {
-      this.expired = true;
-      if (this.notified) return;
-      this.notified = true;
-      try { window.dispatchEvent(new CustomEvent('app:session-expired', { detail: { reason: reason || 'AUTH_EXPIRED' } })); } catch(e) {}
-    },
-    reset: function() { this.expired = false; this.notified = false; }
-  };
-})();
-</script>
 </body>
 </html>
