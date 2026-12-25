@@ -18495,12 +18495,11 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
 </script>
 
 
-<script id="arTabeerShardsV2221">
+<script id="arTabeerShardsV2223">
 (function(){
-  if (window._arTabeerShardsLoaded) return;
-  window._arTabeerShardsLoaded = true;
-  var _idxPromise = null;
-  var _dbPromise = null;
+  if (window._arTabeerShardsHookedV2223) return;
+  window._arTabeerShardsHookedV2223 = true;
+  var _idxPromise = null, _dbPromise = null;
   function openIDB(){
     if (_dbPromise) return _dbPromise;
     _dbPromise = new Promise(function(resolve){
@@ -18547,21 +18546,31 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
     }).catch(function(){ return []; });
   }
   function esc(s){ return String(s||'').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-  window.searchTabeerBooksShardsV2221 = async function(rawQuery){
-    var box = document.getElementById('arTabeerShardResults');
+  function ensureResultContainer(){
+    var c = document.getElementById('arTabeerVerifiedBookRefs');
+    if (c) return c;
+    var scr = document.getElementById('scr_tabeer');
+    if (!scr) return null;
+    c = document.createElement('div');
+    c.id = 'arTabeerVerifiedBookRefs';
+    c.style.cssText = 'margin:12px 0;direction:rtl;text-align:right;';
+    scr.appendChild(c);
+    return c;
+  }
+  window.runTabeerShardsLookupV2223 = async function(rawQuery){
+    var box = ensureResultContainer();
     if (!box) return;
     var q = String(rawQuery||'').trim();
     if (!q) { box.innerHTML = ''; return; }
-    box.innerHTML = '<div style="padding:10px;opacity:.8;">تینوں مستند کتب میں تلاش جاری ہے...</div>';
     var idx = await getIndex();
-    var tokens = q.split(/\s+/).filter(function(w){ return w.length >= 2; });
+    var tokens = q.split(/[\s،,۔.؟?]+/).filter(function(w){ return w.length >= 2; });
     var shardSet = {};
     tokens.forEach(function(t){
       if (idx[t]) idx[t].forEach(function(sn){ shardSet[sn] = true; });
     });
     var snList = Object.keys(shardSet);
     if (!snList.length) {
-      box.innerHTML = '<div style="padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;">مستند سکین شدہ کتابوں میں براہِ راست حوالہ نہیں ملا۔</div>';
+      box.innerHTML = '<div style="padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;color:#334155;">مستند سکین شدہ کتابوں میں براہِ راست حوالہ نہیں ملا۔</div>';
       return;
     }
     var hits = [];
@@ -18580,36 +18589,40 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
     }
     hits.sort(function(a,b){ return b.score - a.score; });
     if (!hits.length) {
-      box.innerHTML = '<div style="padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;">مستند سکین شدہ کتابوں میں براہِ راست حوالہ نہیں ملا۔</div>';
+      box.innerHTML = '<div style="padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;color:#334155;">مستند سکین شدہ کتابوں میں براہِ راست حوالہ نہیں ملا۔</div>';
       return;
     }
-    var html = hits.slice(0, 8).map(function(h){
+    var html = hits.slice(0, 6).map(function(h){
       var e = h.e;
       var gKeys = e.urdu_glosses ? Object.keys(e.urdu_glosses) : [];
-      var gHtml = gKeys.length ? ('<div style="margin-top:8px;padding:8px 10px;background:#eff6ff;border-right:3px solid #1d4ed8;border-radius:6px;font-size:13px;"><strong>مشکل الفاظ کے آسان اردو معنی (از الراقی):</strong> ' + gKeys.map(function(k){ return esc(k)+' = '+esc(e.urdu_glosses[k]); }).join('، ') + '</div>') : '';
+      var gHtml = gKeys.length ? ('<div style="margin-top:8px;padding:8px 10px;background:#eff6ff;border-right:3px solid #1d4ed8;border-radius:6px;font-size:13px;"><strong>مشکل الفاظ کے آسان اردو معنی:</strong> ' + gKeys.map(function(k){ return esc(k)+' = '+esc(e.urdu_glosses[k]); }).join('، ') + '</div>') : '';
       return '<div style="border:1px solid #bfdbfe;border-radius:12px;padding:12px;margin-bottom:10px;background:#fff;color:#0f172a;text-align:right;direction:rtl;">' +
         '<div style="font-size:13px;color:#1e3a8a;font-weight:700;margin-bottom:6px;">📖 ' + esc(e.book_name) + ' — ' + esc(e.page_ref) + '</div>' +
         '<div style="line-height:1.9;font-size:15px;white-space:pre-wrap;">' + esc(e.exact_text.slice(0, 700)) + (e.exact_text.length>700?'...':'') + '</div>' +
         gHtml + '</div>';
     }).join('');
-    box.innerHTML = '<div style="margin-bottom:8px;font-size:13px;color:#1e3a8a;font-weight:700;">کل مستند کتابی نتائج: ' + hits.length + ' (اوپری 8 دکھائے گئے)</div>' + html;
+    box.innerHTML = '<div style="margin-bottom:8px;font-size:13px;color:#1e3a8a;font-weight:700;">مصدقہ کتابی حوالے (' + hits.length + ' میں سے اوپری 6)</div>' + html;
   };
-  function mountCard(){
+  function bindExistingButton(){
     var scr = document.getElementById('scr_tabeer');
-    if (!scr || document.getElementById('arTabeerBooksShardsCardV2221')) return;
-    var card = document.createElement('div');
-    card.id = 'arTabeerBooksShardsCardV2221';
-    card.style.cssText = 'margin:12px 0;padding:12px;border:1.5px solid #1e40af;border-radius:14px;background:#f0f6ff;direction:rtl;text-align:right;';
-    card.innerHTML = '<div style="font-weight:700;color:#0a2342;margin-bottom:8px;font-size:15px;">📚 تین مستند کتب میں فوری تلاش (اصل کتابی عبارت — 0 API Key)</div>' +
-      '<div style="display:flex;gap:8px;flex-wrap:wrap;"><input id="arTabeerShardInput" type="search" placeholder="مثال: سانپ، شیطان، دانت، پانی..." style="flex:1;min-width:180px;padding:10px;border:1px solid #93c5fd;border-radius:10px;font-family:inherit;font-size:15px;">' +
-      '<button type="button" id="arTabeerShardBtn" style="padding:10px 16px;background:#0a2342;color:#fff;border:none;border-radius:10px;font-family:inherit;font-size:15px;cursor:pointer;">🔎 کتابوں میں تلاش کریں</button></div>' +
-      '<div id="arTabeerShardResults" style="margin-top:10px;"></div>';
-    scr.insertBefore(card, scr.firstChild.nextSibling || scr.firstChild);
-    card.querySelector('#arTabeerShardBtn').addEventListener('click', function(){ window.searchTabeerBooksShardsV2221(card.querySelector('#arTabeerShardInput').value); });
-    card.querySelector('#arTabeerShardInput').addEventListener('keydown', function(ev){ if (ev.key === 'Enter') window.searchTabeerBooksShardsV2221(ev.target.value); });
+    if (!scr) return;
+    var oldCard = document.getElementById('arTabeerBooksShardsCardV2221');
+    if (oldCard) oldCard.remove();
+    var btns = scr.querySelectorAll('button');
+    btns.forEach(function(btn){
+      if (btn.textContent && btn.textContent.indexOf('تعبیر اور خلاصہ نکالیں') !== -1 && !btn._arHookedV2223) {
+        btn._arHookedV2223 = true;
+        btn.addEventListener('click', function(){
+          var ta = scr.querySelector('textarea');
+          if (ta && ta.value && ta.value.trim()) {
+            window.runTabeerShardsLookupV2223(ta.value);
+          }
+        });
+      }
+    });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountCard);
-  else mountCard();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindExistingButton);
+  else bindExistingButton();
 })();
 </script>
 
