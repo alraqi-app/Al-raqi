@@ -1,6 +1,6 @@
-// AL-RAQI blue PWA offline shell v2.2.17-p1; network-first for HTML & JS so updates never stick in cache.
-const CACHE = 'alraqi-blue-shell-2222';
-const CORE = ['./index.html','./manifest.json','./jameel-noori.woff2','./icon-192.png','./icon-512.png'];
+// AL-RAQI blue PWA offline shell v2.2.17; network-first for HTML & JS so updates never stick in cache.
+const CACHE = 'alraqi-blue-shell-2221';
+const CORE = ['./index.html','./manifest.json','./jameel-noori.woff2','./icon-192.png','./icon-512.png','./icon-512-maskable.png'];
 const EXTRA = ["./alraqi_pack_maktaba.js","./alraqi_pack_tabeer.js","./alraqi_phase2_ui.js"];
 self.addEventListener('install', event => event.waitUntil(
   caches.open(CACHE).then(cache => Promise.allSettled(CORE.map(url => cache.add(new Request(url, { cache: 'reload' }))))).then(() => self.skipWaiting())
@@ -27,7 +27,7 @@ self.addEventListener('fetch', event => {
   const filename = url.pathname.split('/').pop();
   const navigation = req.mode === 'navigate' || filename === '' || filename === 'index.html';
   const isJs = filename.endsWith('.js');
-  const isShard = url.pathname.includes('/shards/');
+  const isShard = url.pathname.includes('/shards/') || url.pathname.includes('/tabeer_shards/') || filename === 'tabeer_index.json' || filename === 'tabeer_topics.json' || filename === 'tabeer_manifest.json';
   const permitted = isShard || CORE.concat(EXTRA).some(x => x.slice(2) === filename);
   if (!navigation && !permitted) return;
   if (navigation || isJs) {

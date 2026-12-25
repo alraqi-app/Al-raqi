@@ -1,0 +1,180 @@
+{
+  "جانور و پرندے": {
+    "total_entries": 862,
+    "shards": [
+      "harf_ain_ghain",
+      "harf_alif",
+      "harf_be_pe",
+      "harf_dal_zay",
+      "harf_fe_qaf",
+      "harf_he",
+      "harf_jeem_khe",
+      "harf_kaf_gaf",
+      "harf_lam_meem",
+      "harf_noon_waw",
+      "harf_sad_zo",
+      "harf_seen_sheen",
+      "harf_te_se",
+      "harf_ye"
+    ]
+  },
+  "جسم و بیماری": {
+    "total_entries": 1004,
+    "shards": [
+      "harf_ain_ghain",
+      "harf_alif",
+      "harf_be_pe",
+      "harf_dal_zay",
+      "harf_fe_qaf",
+      "harf_he",
+      "harf_jeem_khe",
+      "harf_kaf_gaf",
+      "harf_lam_meem",
+      "harf_noon_waw",
+      "harf_sad_zo",
+      "harf_seen_sheen",
+      "harf_te_se",
+      "harf_ye"
+    ]
+  },
+  "رزق و مال": {
+    "total_entries": 990,
+    "shards": [
+      "harf_ain_ghain",
+      "harf_alif",
+      "harf_be_pe",
+      "harf_dal_zay",
+      "harf_fe_qaf",
+      "harf_he",
+      "harf_jeem_khe",
+      "harf_kaf_gaf",
+      "harf_lam_meem",
+      "harf_noon_waw",
+      "harf_sad_zo",
+      "harf_seen_sheen",
+      "harf_te_se",
+      "harf_ye"
+    ]
+  },
+  "رشتے و شادی": {
+    "total_entries": 544,
+    "shards": [
+      "harf_ain_ghain",
+      "harf_alif",
+      "harf_be_pe",
+      "harf_dal_zay",
+      "harf_fe_qaf",
+      "harf_he",
+      "harf_jeem_khe",
+      "harf_kaf_gaf",
+      "harf_lam_meem",
+      "harf_noon_waw",
+      "harf_sad_zo",
+      "harf_seen_sheen",
+      "harf_te_se",
+      "harf_ye"
+    ]
+  },
+  "سفر و مکان": {
+    "total_entries": 717,
+    "shards": [
+      "harf_ain_ghain",
+      "harf_alif",
+      "harf_be_pe",
+      "harf_dal_zay",
+      "harf_fe_qaf",
+      "harf_he",
+      "harf_jeem_khe",
+      "harf_kaf_gaf",
+      "harf_lam_meem",
+      "harf_noon_waw",
+      "harf_sad_zo",
+      "harf_seen_sheen",
+      "harf_te_se",
+      "harf_ye"
+    ]
+  },
+  "شیطان، جادو و خوف": {
+    "total_entries": 756,
+    "shards": [
+      "harf_ain_ghain",
+      "harf_alif",
+      "harf_be_pe",
+      "harf_dal_zay",
+      "harf_fe_qaf",
+      "harf_he",
+      "harf_jeem_khe",
+      "harf_kaf_gaf",
+      "harf_lam_meem",
+      "harf_noon_waw",
+      "harf_sad_zo",
+      "harf_seen_sheen",
+      "harf_te_se",
+      "harf_ye"
+    ]
+  },
+  "عبادات و دین": {
+    "total_entries": 905,
+    "shards": [
+      "harf_ain_ghain",
+      "harf_alif",
+      "harf_be_pe",
+      "harf_dal_zay",
+      "harf_fe_qaf",
+      "harf_he",
+      "harf_jeem_khe",
+      "harf_kaf_gaf",
+      "harf_lam_meem",
+      "harf_noon_waw",
+      "harf_sad_zo",
+      "harf_seen_sheen",
+      "harf_te_se",
+      "harf_ye"
+    ]
+  },
+  "فطرت و موسم": {
+    "total_entries": 604,
+    "shards": [
+      "harf_ain_ghain",
+      "harf_alif",
+      "harf_be_pe",
+      "harf_dal_zay",
+      "harf_fe_qaf",
+      "harf_he",
+      "harf_jeem_khe",
+      "harf_kaf_gaf",
+      "harf_lam_meem",
+      "harf_noon_waw",
+      "harf_sad_zo",
+      "harf_seen_sheen",
+      "harf_te_se",
+      "harf_ye"
+    ]
+  },
+  "متفرق": {
+    "total_entries": 6,
+    "shards": [
+      "harf_alif",
+      "harf_he",
+      "harf_lam_meem"
+    ]
+  },
+  "موت و آخرت": {
+    "total_entries": 313,
+    "shards": [
+      "harf_ain_ghain",
+      "harf_alif",
+      "harf_be_pe",
+      "harf_dal_zay",
+      "harf_fe_qaf",
+      "harf_he",
+      "harf_jeem_khe",
+      "harf_kaf_gaf",
+      "harf_lam_meem",
+      "harf_noon_waw",
+      "harf_sad_zo",
+      "harf_seen_sheen",
+      "harf_te_se"
+    ]
+  }
+}

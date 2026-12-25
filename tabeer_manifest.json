@@ -1,0 +1,101 @@
+{
+  "version": "1.0.0",
+  "generated_at": "2026-12-25",
+  "books": [
+    "تعبیر الرؤیا — امام ابن سیرینؒ",
+    "کامل تعبیر (تعبیر الرؤیا)",
+    "آپ کے خواب اور ان کی تعبیر"
+  ],
+  "total_entries": 1177,
+  "toc_pages_filtered": 28,
+  "empty_pages_skipped": 5,
+  "integrity_rule": "exact_text is 100% verbatim; watermarks stripped; Urdu meanings kept strictly separate in urdu_glosses and keywords.",
+  "index_file": "tabeer_index.json",
+  "topics_file": "tabeer_topics.json",
+  "shards": [
+    {
+      "shard": "harf_ain_ghain",
+      "file": "tabeer_shards/harf_ain_ghain.json",
+      "entries": 154,
+      "bytes": 944279
+    },
+    {
+      "shard": "harf_alif",
+      "file": "tabeer_shards/harf_alif.json",
+      "entries": 292,
+      "bytes": 1010393
+    },
+    {
+      "shard": "harf_be_pe",
+      "file": "tabeer_shards/harf_be_pe.json",
+      "entries": 34,
+      "bytes": 172631
+    },
+    {
+      "shard": "harf_dal_zay",
+      "file": "tabeer_shards/harf_dal_zay.json",
+      "entries": 51,
+      "bytes": 254337
+    },
+    {
+      "shard": "harf_fe_qaf",
+      "file": "tabeer_shards/harf_fe_qaf.json",
+      "entries": 10,
+      "bytes": 42280
+    },
+    {
+      "shard": "harf_he",
+      "file": "tabeer_shards/harf_he.json",
+      "entries": 37,
+      "bytes": 174120
+    },
+    {
+      "shard": "harf_jeem_khe",
+      "file": "tabeer_shards/harf_jeem_khe.json",
+      "entries": 154,
+      "bytes": 758911
+    },
+    {
+      "shard": "harf_kaf_gaf",
+      "file": "tabeer_shards/harf_kaf_gaf.json",
+      "entries": 108,
+      "bytes": 514048
+    },
+    {
+      "shard": "harf_lam_meem",
+      "file": "tabeer_shards/harf_lam_meem.json",
+      "entries": 32,
+      "bytes": 142406
+    },
+    {
+      "shard": "harf_noon_waw",
+      "file": "tabeer_shards/harf_noon_waw.json",
+      "entries": 22,
+      "bytes": 100741
+    },
+    {
+      "shard": "harf_sad_zo",
+      "file": "tabeer_shards/harf_sad_zo.json",
+      "entries": 6,
+      "bytes": 25970
+    },
+    {
+      "shard": "harf_seen_sheen",
+      "file": "tabeer_shards/harf_seen_sheen.json",
+      "entries": 23,
+      "bytes": 109400
+    },
+    {
+      "shard": "harf_te_se",
+      "file": "tabeer_shards/harf_te_se.json",
+      "entries": 251,
+      "bytes": 1627122
+    },
+    {
+      "shard": "harf_ye",
+      "file": "tabeer_shards/harf_ye.json",
+      "entries": 3,
+      "bytes": 16209
+    }
+  ]
+}

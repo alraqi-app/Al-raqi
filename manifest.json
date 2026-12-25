@@ -1,13 +1,13 @@
 {
-  "name": "الراقی روحانی تشخیص و استخارہ",
+  "name": "Al-Raqi Healer — الراقی معالج",
   "short_name": "Al-Raqi Healer",
-  "description": "الراقی روحانی تشخیص و استخارہ",
+  "description": "الراقی روحانی تشخیص، تعبیر الرؤیا و رہنمائی (معالجین)",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#031024",
-  "theme_color": "#031024",
+  "background_color": "#0a2342",
+  "theme_color": "#0a2342",
   "dir": "rtl",
   "lang": "ur",
   "icons": [
@@ -22,6 +22,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "./icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

@@ -2412,12 +2412,6 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
 </style>
 
 <style id="arSaaatTimeLtrV2215">#scr_saaat .saat-table td:nth-child(4), #scr_saaat .saat-time { direction: ltr; unicode-bidi: embed; text-align: center; }</style>
-
-<style id="arBlueV2217GuardCSS">
-  html { overflow-x: clip !important; }
-  main, section, .screen, .card, .flex-item, .grid-item { min-width: 0; max-width: 100%; }
-  h1, h2, h3, h4, .ar-hero-header h1, .ar-hero-header h2 { padding-block: 0.12em; word-spacing: 0.06em; }
-</style>
 </head>
 <body>
 <div id="alRaqiV2Root" dir="rtl">
@@ -2747,18 +2741,7 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
         </div>
 
         <div id="qSub_text">
-          <div style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:11px; padding:9px 10px; margin-bottom:10px;"><div style="font-size:0.84rem; font-weight:800; color:#0b1936; margin-bottom:6px;">سورت اور آیت منتخب کریں (کاپی، تسبیح یا نقش کے لیے):</div><div class="ar-eq-grid-2" style="margin-bottom:7px; gap:7px;"><div><div style="font-size:0.74rem; font-weight:800; color:#0b4f3a; margin-bottom:3px;">📖 سورت منتخب کریں:</div><select id="qPickerSurahSel" onchange="onQuranPickerSurahChange(this.value)"><option value="">-- سورت منتخب کریں --</option></select></div><div><div style="font-size:0.74rem; font-weight:800; color:#1e3a8a; margin-bottom:3px;">✨ آیت منتخب کریں:</div><select id="qPickerAyahSel" onchange="onQuranPickerAyahChange(this.value)"><option value="">-- پہلے سورت منتخب کریں --</option></select></div></div><div id="qSelectedAyahBox" style="display:none; background:#fffdf5; border:2px solid #d4af37; border-radius:10px; padding:10px; margin-top:6px;"><div id="qSelectedAyahMeta" style="font-size:0.82rem; font-weight:700; color:#1e3a8a; margin-bottom:5px;"></div><div id="qSelectedAyahText" class="ar-arabic-text" style="font-size:1.42rem; line-height:2.2; color:#0f172a; background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:10px; text-align:center; margin-bottom:8px;"></div><div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;"><button type="button" class="ar-unibtn active" style="flex:1; min-width:110px;" onclick="copyPickedAyahOnly()">📋 آیت کاپی کریں</button><input type="number" id="qPickedAyahTargetInp" value="100" min="1" placeholder="تعداد" style="width:92px; min-height:38px; background:#fff; text-align:center; font-weight:700;"><button type="button" class="ar-unibtn" style="flex:1; min-width:120px; background:#eff6ff !important; border-color:#2563eb !important; color:#1e3a8a !important; font-weight:800;" onclick="sendPickedAyahToTasbeeh()">📿 تسبیح میں شامل کریں</button></div></div><div id="qSurahNaqshBarV2219" style="background:#eff6ff; border:1.5px solid #93c5fd; border-radius:10px; padding:9px 10px; margin-top:8px;">
-  <div style="font-size:0.84rem; font-weight:800; color:#1e3a8a; margin-bottom:6px;">🔢 پوری سورت کا نقش بنائیں (مع چالِ نقش):</div>
-  <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-    <select id="qSurahNaqshChaalV2219" style="min-width:120px; min-height:38px; background:#fff; border:1.5px solid #93c5fd; border-radius:8px; padding:4px 8px; font-weight:700;">
-      <option value="aatishi">آتشی چال</option>
-      <option value="baadi">بادی چال</option>
-      <option value="aabi">آبی چال</option>
-      <option value="khaaki">خاکی چال</option>
-    </select>
-    <button type="button" class="ar-unibtn active" style="flex:1; min-width:160px;" onclick="window.openWholeSurahNaqshFromQuranV2219 && window.openWholeSurahNaqshFromQuranV2219()">🔢 پوری سورت کا نقش بنائیں</button>
-  </div>
-</div></div><div id="arBlueIndoPakMushafBoxV2199" style="display:none !important; background:#eff6ff; border:1.5px solid #93c5fd; border-radius:12px; padding:10px; margin-bottom:10px;">
+          <div style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:11px; padding:9px 10px; margin-bottom:10px;"><div style="font-size:0.84rem; font-weight:800; color:#0b1936; margin-bottom:6px;">سورت اور آیت منتخب کریں (کاپی، تسبیح یا نقش کے لیے):</div><div class="ar-eq-grid-2" style="margin-bottom:7px; gap:7px;"><div><div style="font-size:0.74rem; font-weight:800; color:#0b4f3a; margin-bottom:3px;">📖 سورت منتخب کریں:</div><select id="qPickerSurahSel" onchange="onQuranPickerSurahChange(this.value)"><option value="">-- سورت منتخب کریں --</option></select></div><div><div style="font-size:0.74rem; font-weight:800; color:#1e3a8a; margin-bottom:3px;">✨ آیت منتخب کریں:</div><select id="qPickerAyahSel" onchange="onQuranPickerAyahChange(this.value)"><option value="">-- پہلے سورت منتخب کریں --</option></select></div></div><div id="qSelectedAyahBox" style="display:none; background:#fffdf5; border:2px solid #d4af37; border-radius:10px; padding:10px; margin-top:6px;"><div id="qSelectedAyahMeta" style="font-size:0.82rem; font-weight:700; color:#1e3a8a; margin-bottom:5px;"></div><div id="qSelectedAyahText" class="ar-arabic-text" style="font-size:1.42rem; line-height:2.2; color:#0f172a; background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:10px; text-align:center; margin-bottom:8px;"></div><div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;"><button type="button" class="ar-unibtn active" style="flex:1; min-width:110px;" onclick="copyPickedAyahOnly()">📋 آیت کاپی کریں</button><input type="number" id="qPickedAyahTargetInp" value="100" min="1" placeholder="تعداد" style="width:92px; min-height:38px; background:#fff; text-align:center; font-weight:700;"><button type="button" class="ar-unibtn" style="flex:1; min-width:120px; background:#eff6ff !important; border-color:#2563eb !important; color:#1e3a8a !important; font-weight:800;" onclick="sendPickedAyahToTasbeeh()">📿 تسبیح میں شامل کریں</button><button type="button" class="ar-unibtn active" style="flex:1; min-width:120px;" onclick="if(window.openNumericAwfaqFromCardV2210){window.openNumericAwfaqFromCardV2210(window._activePickedAyahText||'', '3', window._activePickedAyahRef||'');}">🔢 عددی نقش بنائیں</button><button type="button" class="ar-unibtn active" style="flex:1; min-width:120px; background:#065f46 !important;" onclick="if(window.sendToZulkitabatV34){window.sendToZulkitabatV34(window._activePickedAyahText||'', window._activePickedAyahRef||'');}">✍️ ذوالکتابت بنائیں</button></div></div></div><div id="arBlueIndoPakMushafBoxV2199" style="display:none !important; background:#eff6ff; border:1.5px solid #93c5fd; border-radius:12px; padding:10px; margin-bottom:10px;">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:7px;">
               <b style="color:#1e3a8a; font-size:0.95rem;">📖 انڈو پاک مصحف ریڈر (پارہ / سورت / صفحہ وار)</b>
               <span id="arBlueQuranPageNumV2199" style="font-size:0.82rem; font-weight:800; color:#047857;" dir="ltr">صفحہ 1 / 604</span>
@@ -3113,7 +3096,7 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
           <span style="background:#fef9c3; color:#854d0e; border:1px solid #fde047; border-radius:999px; padding:2px 8px;">🟡 ممتزج (معتدل)</span>
           <span style="background:#fee2e2; color:#991b1b; border:1px solid #fca5a5; border-radius:999px; padding:2px 8px;">🔴 نحس (احتیاط)</span>
         </div>
-        <button type="button" class="btn-outline" style="padding:4px 10px; font-size:0.78rem; font-weight:800; border-color:#b45309; color:#92400e;" onclick="window.openRijalModalV2219 && window.openRijalModalV2219()" >🧭 لائیو رجال الغیب</button>
+        <button type="button" class="btn-outline" style="padding:4px 10px; font-size:0.78rem; font-weight:800; border-color:#b45309; color:#92400e;" onclick="var rh=document.getElementById('v23_rijalCompassHost'); if(rh){ var dt=rh.closest('details'); if(dt){ dt.open=true; if(!dt.dataset.saatBound){ dt.dataset.saatBound='1'; dt.addEventListener('toggle', function(){ var show=dt.open?'none':''; ['offDaySaatBody','offNightSaatBody'].forEach(function(id){ var el=document.getElementById(id); var card=el&&el.closest('.card'); if(card) card.style.display=show; }); }); } } ['offDaySaatBody','offNightSaatBody'].forEach(function(id){ var el=document.getElementById(id); var card=el&&el.closest('.card'); if(card) card.style.display='none'; }); rh.scrollIntoView({behavior:'smooth',block:'center'}); } else if(window.showToast){ showToast('رجال الغیب کا نقشہ لوڈ ہو رہا ہے...'); }">🧭 لائیو رجال الغیب</button>
       </div>
       <div class="card">
         <h3>☀️ دن کی ۱۲ ساعات</h3>
@@ -7806,6 +7789,14 @@ window.MASTER_THREE_BOOKS_DREAMS = [
         line: 'جادو، نظرِ بد اور آسیب کا مسنون علاج',
         available: true, type: 'drive_pdf',
         pdfUrl: 'https://drive.google.com/file/d/1KeUbJ0BieHZ1Vt-CBCEDIoWr5TTrfufJ/preview'
+      },
+      {
+        key: 'bk_ilaj_duain', folder: 'wazaif',
+        title: 'علاج کی مسنون دعائیں',
+        author: 'روحانی و جسمانی شفاء کی دعائیں (پی ڈی ایف)',
+        line: 'قرآن و حدیث سے ماخوذ علاج کی دعائیں',
+        available: true, type: 'drive_pdf',
+        pdfUrl: 'https://drive.google.com/file/d/1VJe4Y3jy7WWsg1nfGxVN_UF6W_5WbSVZ/preview'
       }
     ];
 
@@ -10460,7 +10451,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 (function(){
   'use strict';
   window.AL_RAQI_DIGITAL_BOOKS_V23 = window.AL_RAQI_DIGITAL_BOOKS_V23 || [];
-  window.AL_RAQI_SAAET_REFERENCE_V23 = {"forbidden_times": "نصف النہار (زوال) اور نصف اللیل سے ۸ منٹ پہلے اور ۸ منٹ بعد (کل ۱۶ منٹ) ہر عمل اور تعویذ ممنوع ہے۔", "day_hours_ar": ["الشروق", "الرد", "المنور", "الرحیل", "العابرة", "الزوال", "القیلولة", "الجوع", "الابرار", "العصر", "الاصیل", "الطفل"], "night_hours_ar": ["الشفق", "العتمة", "الغسق", "السرق", "المظلمة", "الجوزاء", "الزلفة", "المغفرة", "السحر", "الفجر", "الصبح", "الابراد"], "nahs_hijri_dates": {"1": [11, 14], "2": [2, 11, 20], "3": [2, 10, 20], "4": [1, 11, 28], "5": [10, 11, 28], "6": [1, 11, 28], "7": [12, 13], "8": [14, 20, 26], "9": [3, 12, 24], "10": [2, 6, 8], "11": [2, 6, 18], "12": [2, 8, 28]}, "ayyam_malana": [11, 12, 13, 14, 19, 20, 21, 25, 26, 29, 30], "planets": [{"id": "sun", "name": "شمس (اتوار)", "dayIdx": 0, "angel": "روقیائیل (علوی) / ابو عبداللہ المذہب (سفلی)", "wird": "یا حی یا قیوم (۱۷۴ بار)", "elem": "آتشی (مشرق)", "metal": "سونا", "bakhoor": "عود، صندل سرخ، زعفران (دن: قسط)", "friends": "قمر، مریخ، مشتری", "enemies": "زہرہ، زحل", "neutral": "عطارد", "sadqa": "گندم، صندل سرخ، قند سیاہ، تانبا، سرخ جانور (اتوار طلوعِ آفتاب)", "health": "زیادہ سوچنے سے ضعفِ قلب کا اندیشہ — ذہنی دباؤ سے بچیں۔", "use": "حکومت، عزت و مرتبت، تسخیرِ افسران، مسدس (۱۱۱) اور ترقیِ کاروبار (شرف: ۱۹° حمل، ہبوط: ۱۹° میزان)۔", "do_amal": "حکام و افسران سے ملاقات، عزت و مرتبت، ترقیِ کاروبار، حصولِ ملازمت، شفا اور مسدس/عظمت کے خیر و برکت والے اعمال۔", "avoid_amal": "غصہ، تکبر، جھگڑے، دل کی کمزوری میں زیادہ ذہنی دباؤ، اور زوال کے ۱۶ منٹ میں کوئی نیا عمل شروع کرنے سے پرہیز۔"}, {"id": "moon", "name": "قمر (پیر)", "dayIdx": 1, "angel": "جبرائیل / شدحائیل (علوی) / مرہ الابیض (سفلی)", "wird": "یا رحمٰن یا رحیم (۵۵۶ بار)", "elem": "آبی (شمال)", "metal": "چاندی", "bakhoor": "لوبان، کافور، صندلین، عود (دن: مقل ازرق)", "friends": "شمس، عطارد", "enemies": "کوئی نہیں", "neutral": "مریخ، مشتری، زہرہ، زحل", "sadqa": "برنج (چاول)، دہی، نقرہ، کافور، سفید کپڑا (پیر شام)", "health": "دست اور بدہضمی کا فوری علاج کرائیں۔", "use": "صحت و شفا، سفر، گھریلو امور، تسخیرِ خلق اور مثلث قمری (شرف: ۳° ثور، ہبوط: ۳° عقرب — قمر در عقرب میں پرہیز)۔", "do_amal": "سفر، گھریلو اصلاح، عوام میں مقبولیت، شفائے امراض، مثلثِ قمری، پانی کے دم اور نئے خیر کے کاموں کا آغاز۔", "avoid_amal": "قمر در عقرب کے اوقات میں اہم روحانی اعمال و سفر، اور ثقیل یا ٹھنڈی بدہضمی والی غذاؤں سے پرہیز۔"}, {"id": "mars", "name": "مریخ (منگل)", "dayIdx": 2, "angel": "سمسمائیل / عزرائیل (علوی) / ابو محرز الاحمر (سفلی)", "wird": "یا مالک یا قدوس (۲۶۱ بار)", "elem": "آتشی (جنوب)", "metal": "لوہا / تانبا", "bakhoor": "سندروس، قسط، رائی، دارچینی (دن: عود)", "friends": "شمس، قمر، مشتری", "enemies": "عطارد", "neutral": "زہرہ، زحل", "sadqa": "گندم، قند سیاہ، دال مسور، تانبا، مونگا، سرخ کپڑا (منگل دو گھڑی دن چڑھے)", "health": "آگ، گرمی، زخم اور حادثات سے بچاؤ کی احتیاط کریں۔", "use": "دشمن پر فتح، مقدمات میں غلبہ، حفاظت اور مخمس/معشر (شرف: ۲۸° جدی، ہبوط: ۲۸° سرطان)۔", "do_amal": "دشمن سے حفاظت، مقدمات میں حق کی فتح، سحر و آسیب کا دفاع، حصار اور جلالی دفاعی اعمال۔", "avoid_amal": "صلح و محبت کے اعمال، شادی بیاہ کی گفتگو، تیز گرمی/آگ کے قریب کام، اور جلد بازی یا غصے سے پرہیز۔"}, {"id": "mercury", "name": "عطارد (بدھ)", "dayIdx": 3, "angel": "میکائیل / نوائیل (علوی) / برقان (سفلی)", "wird": "یا علی یا عظیم (۱۱۳۰ بار)", "elem": "بادی (مغرب)", "metal": "پلاٹینیم / کانسی / پارہ", "bakhoor": "مصطکی، لوبان، گوگل، چنبیلی کی جڑ (دن: لبان)", "friends": "شمس، زہرہ", "enemies": "قمر", "neutral": "مریخ، مشتری، زحل", "sadqa": "لونگ، کانسی کا برتن، روغنِ زرد، سبز کپڑا (بدھ پانچ گھڑی دن چڑھے)", "health": "غم و فکر اور خوف صحت کے لیے خطرہ ہیں — سکون اختیار کریں۔", "use": "علم و حافظہ، امتحان، تجارت، زبان بندی، دفعِ وسوسہ و سحر (شرف: ۱۵° سنبلہ، ہبوط: ۱۵° حوت)۔", "do_amal": "تعلیم و حافظہ، امتحان میں کامیابی، تحریر و تصنیف، تجارت و حساب کتاب، زبان بندی اور دفعِ وسوسہ و سحر۔", "avoid_amal": "بے جا غم و فکر، خوف و وہم، جھوٹ یا ادھوری تحریری معاہدے، اور اہم فیصلوں میں تذبذب سے پرہیز۔"}, {"id": "jupiter", "name": "مشتری (جمعرات)", "dayIdx": 4, "angel": "صرفیائیل / اسرافیل (علوی) / شمہورش (سفلی)", "wird": "یا کبیر یا متعال (۷۷۳ بار)", "elem": "آتشی (شمال مشرق)", "metal": "ٹن / قلعی / چاندی", "bakhoor": "حب الغار، صندل سرخ، عود، عنبر (دن: فلفل)", "friends": "شمس، قمر، مریخ", "enemies": "عطارد، زہرہ", "neutral": "زحل", "sadqa": "دال چنا، زرد کپڑا، شکر، ہلدی، نمک، زرد عقیق (جمعرات شام)", "health": "انجمادِ خون اور ثقیل غذا سے احتیاط کریں۔", "use": "مرادوں کا بر آنا، کشائشِ رزق، دولت، ترقیِ کاروبار، شادی و لمبے سفر (شرف: ۱۵° سرطان، ہبوط: ۱۵° جدی)۔", "do_amal": "رزق و برکت، کاروباری ترقی، نکاح و رشتوں کے امور، لمبا سفر، علمی مجالس، دعاؤں کی قبولیت اور نیک حاجات۔", "avoid_amal": "حرام و مشتبہ کمائی، حد سے زیادہ مرغن و ثقیل غذا (انجمادِ خون کا خطرہ)، اور غرور سے پرہیز۔"}, {"id": "venus", "name": "زہرہ (جمعہ)", "dayIdx": 5, "angel": "عینیائیل (علوی) / زوبعہ ابیض (سفلی)", "wird": "یا کافی یا غنی (۱۱۷۱ بار)", "elem": "بادی (مغرب/جنوب مشرق)", "metal": "تانبا / جست / چاندی", "bakhoor": "زعفران، صندل سفید، کافور، مشک (دن: عود)", "friends": "عطارد، زحل", "enemies": "شمس، قمر", "neutral": "مریخ، مشتری", "sadqa": "چاول، سفید و سرخ کپڑا، چاندی، گھی، کافور (جمعہ طلوعِ آفتاب)", "health": "حلق کے امراض اور چوٹوں کا فوری علاج کرائیں۔", "use": "محبت، دوستی، شادی، تسخیرِ مطلوب، سحر و آسیب کا جامع تعویذ (شرف: ۲۷° حوت، ہبوط: ۲۷° سنبلہ)۔", "do_amal": "صلح و محبت، میاں بیوی میں الفت، شادی کے معاملات، خوشبو و طہارت، درود شریف کی کثرت اور جامع حفاظتی تعویذات۔", "avoid_amal": "عداوت و جدائی کے اعمال، غفلت، گلے کی تکلیف میں ٹھنڈی/کھٹی اشیاء، اور فضول خرچی سے پرہیز۔"}, {"id": "saturn", "name": "زحل (ہفتہ)", "dayIdx": 6, "angel": "کسفیائیل (علوی) / میمون سیاف السحابی (سفلی)", "wird": "یا فتاح یا رزاق (۷۹۷ بار)", "elem": "خاکی (جنوب/جنوب مشرق)", "metal": "سکہ / سیسہ / لوہا", "bakhoor": "میعہ سائلہ، رال، سیاہ دانہ، قرنفل (دن: پودینہ/حنظل)", "friends": "عطارد، زہرہ", "enemies": "شمس، قمر، مریخ", "neutral": "مشتری", "sadqa": "لوہا، کالا کپڑا، ماش سیاہ، سرسوں کا تیل، کالا نمک (ہفتہ دوپہر)", "health": "ہڈی کے زخم، سردی اور خشکی زکام سے بچیں؛ حمل میں احتیاط۔", "use": "جائیداد کی بقاء و تحفظ، بندش، ثبات اور دفعِ سحر و جنات (شرف: ۲۱° میزان، ہبوط: ۲۱° حمل — نحسِ اکبر)۔", "do_amal": "جائیداد و زمین کا تحفظ، مضبوط حصار، پرانی بندش و سحر کا توڑ، دفعِ جنات اور صبر و استقامت والے کام۔", "avoid_amal": "نئی شادی، خوشی کی تقریبات، سفر کا آغاز، قرض لینا دینا، سردی و خشکی میں لاپرواہی، اور نحس اوقات میں عام نقوش لکھنے سے پرہیز۔"}], "city_lmt_offsets": [{"city": "اسلام آباد / راولپنڈی", "lat": 33, "offset_min": "+8"}, {"city": "لاہور", "lat": 32, "offset_min": "+3"}, {"city": "کراچی", "lat": 25, "offset_min": "+32"}, {"city": "پشاور", "lat": 34, "offset_min": "+14"}, {"city": "کوئٹہ", "lat": 30, "offset_min": "+30"}, {"city": "ملتان", "lat": 30, "offset_min": "+14"}, {"city": "فیصل آباد", "lat": 31, "offset_min": "+8"}, {"city": "سیالکوٹ", "lat": 33, "offset_min": "+2"}, {"city": "حیدرآباد", "lat": 25, "offset_min": "+26"}, {"city": "سرگودھا", "lat": 32, "offset_min": "+9"}, {"city": "گوجرانوالہ", "lat": 32, "offset_min": "+3"}, {"city": "بہاولپور", "lat": 29, "offset_min": "+13"}, {"city": "سکھر", "lat": 28, "offset_min": "+24"}, {"city": "مظفرآباد (کشمیر)", "lat": 34, "offset_min": "+6"}]} /* [BACKEND_HIDDEN_REFS: قواعدِ عملیات (باب ۱ و ۳)؛ الساعات (باب ہفتم و ہشتم)؛ عاملِ کامل (جلد ۱)؛ نقشِ سلیمانی (حصہ اول)] */;
+  window.AL_RAQI_SAAET_REFERENCE_V23 = {"forbidden_times": "نصف النہار (زوال) اور نصف اللیل سے ۸ منٹ پہلے اور ۸ منٹ بعد (کل ۱۶ منٹ) ہر عمل اور تعویذ ممنوع ہے۔", "day_hours_ar": ["الشروق", "الرد", "المنور", "الرحیل", "العابرة", "الزوال", "القیلولة", "الجوع", "الابرار", "العصر", "الاصیل", "الطفل"], "night_hours_ar": ["الشفق", "العتمة", "الغسق", "السرق", "المظلمة", "الجوزاء", "الزلفة", "المغفرة", "السحر", "الفجر", "الصبح", "الابراد"], "nahs_hijri_dates": {"1": [11, 14], "2": [2, 11, 20], "3": [2, 10, 20], "4": [1, 11, 28], "5": [10, 11, 28], "6": [1, 11, 28], "7": [12, 13], "8": [14, 20, 26], "9": [3, 12, 24], "10": [2, 6, 8], "11": [2, 6, 18], "12": [2, 8, 28]}, "ayyam_malana": [11, 12, 13, 14, 19, 20, 21, 25, 26, 29, 30], "planets": [{"id": "sun", "name": "شمس (اتوار)", "dayIdx": 0, "angel": "روقیائیل (علوی) / ابو عبداللہ المذہب (سفلی)", "wird": "یا حی یا قیوم (۱۷۴ بار)", "elem": "آتشی (مشرق)", "metal": "سونا", "bakhoor": "عود، صندل سرخ، زعفران (دن: قسط)", "friends": "قمر، مریخ، مشتری", "enemies": "زہرہ، زحل", "neutral": "عطارد", "sadqa": "گندم، صندل سرخ، قند سیاہ، تانبا، سرخ جانور (اتوار طلوعِ آفتاب)", "health": "زیادہ سوچنے سے ضعفِ قلب کا اندیشہ — ذہنی دباؤ سے بچیں۔", "use": "حکومت، عزت و مرتبت، تسخیرِ افسران، مسدس (۱۱۱) اور ترقیِ کاروبار (شرف: ۱۹° حمل، ہبوط: ۱۹° میزان)۔"}, {"id": "moon", "name": "قمر (پیر)", "dayIdx": 1, "angel": "جبرائیل / شدحائیل (علوی) / مرہ الابیض (سفلی)", "wird": "یا رحمٰن یا رحیم (۵۵۶ بار)", "elem": "آبی (شمال)", "metal": "چاندی", "bakhoor": "لوبان، کافور، صندلین، عود (دن: مقل ازرق)", "friends": "شمس، عطارد", "enemies": "کوئی نہیں", "neutral": "مریخ، مشتری، زہرہ، زحل", "sadqa": "برنج (چاول)، دہی، نقرہ، کافور، سفید کپڑا (پیر شام)", "health": "دست اور بدہضمی کا فوری علاج کرائیں۔", "use": "صحت و شفا، سفر، گھریلو امور، تسخیرِ خلق اور مثلث قمری (شرف: ۳° ثور، ہبوط: ۳° عقرب — قمر در عقرب میں پرہیز)۔"}, {"id": "mars", "name": "مریخ (منگل)", "dayIdx": 2, "angel": "سمسمائیل / عزرائیل (علوی) / ابو محرز الاحمر (سفلی)", "wird": "یا مالک یا قدوس (۲۶۱ بار)", "elem": "آتشی (جنوب)", "metal": "لوہا / تانبا", "bakhoor": "سندروس، قسط، رائی، دارچینی (دن: عود)", "friends": "شمس، قمر، مشتری", "enemies": "عطارد", "neutral": "زہرہ، زحل", "sadqa": "گندم، قند سیاہ، دال مسور، تانبا، مونگا، سرخ کپڑا (منگل دو گھڑی دن چڑھے)", "health": "آگ، گرمی، زخم اور حادثات سے بچاؤ کی احتیاط کریں۔", "use": "دشمن پر فتح، مقدمات میں غلبہ، حفاظت اور مخمس/معشر (شرف: ۲۸° جدی، ہبوط: ۲۸° سرطان)۔"}, {"id": "mercury", "name": "عطارد (بدھ)", "dayIdx": 3, "angel": "میکائیل / نوائیل (علوی) / برقان (سفلی)", "wird": "یا علی یا عظیم (۱۱۳۰ بار)", "elem": "بادی (مغرب)", "metal": "پلاٹینیم / کانسی / پارہ", "bakhoor": "مصطکی، لوبان، گوگل، چنبیلی کی جڑ (دن: لبان)", "friends": "شمس، زہرہ", "enemies": "قمر", "neutral": "مریخ، مشتری، زحل", "sadqa": "لونگ، کانسی کا برتن، روغنِ زرد، سبز کپڑا (بدھ پانچ گھڑی دن چڑھے)", "health": "غم و فکر اور خوف صحت کے لیے خطرہ ہیں — سکون اختیار کریں۔", "use": "علم و حافظہ، امتحان، تجارت، زبان بندی، دفعِ وسوسہ و سحر (شرف: ۱۵° سنبلہ، ہبوط: ۱۵° حوت)۔"}, {"id": "jupiter", "name": "مشتری (جمعرات)", "dayIdx": 4, "angel": "صرفیائیل / اسرافیل (علوی) / شمہورش (سفلی)", "wird": "یا کبیر یا متعال (۷۷۳ بار)", "elem": "آتشی (شمال مشرق)", "metal": "ٹن / قلعی / چاندی", "bakhoor": "حب الغار، صندل سرخ، عود، عنبر (دن: فلفل)", "friends": "شمس، قمر، مریخ", "enemies": "عطارد، زہرہ", "neutral": "زحل", "sadqa": "دال چنا، زرد کپڑا، شکر، ہلدی، نمک، زرد عقیق (جمعرات شام)", "health": "انجمادِ خون اور ثقیل غذا سے احتیاط کریں۔", "use": "مرادوں کا بر آنا، کشائشِ رزق، دولت، ترقیِ کاروبار، شادی و لمبے سفر (شرف: ۱۵° سرطان، ہبوط: ۱۵° جدی)۔"}, {"id": "venus", "name": "زہرہ (جمعہ)", "dayIdx": 5, "angel": "عینیائیل (علوی) / زوبعہ ابیض (سفلی)", "wird": "یا کافی یا غنی (۱۱۷۱ بار)", "elem": "بادی (مغرب/جنوب مشرق)", "metal": "تانبا / جست / چاندی", "bakhoor": "زعفران، صندل سفید، کافور، مشک (دن: عود)", "friends": "عطارد، زحل", "enemies": "شمس، قمر", "neutral": "مریخ، مشتری", "sadqa": "چاول، سفید و سرخ کپڑا، چاندی، گھی، کافور (جمعہ طلوعِ آفتاب)", "health": "حلق کے امراض اور چوٹوں کا فوری علاج کرائیں۔", "use": "محبت، دوستی، شادی، تسخیرِ مطلوب، سحر و آسیب کا جامع تعویذ (شرف: ۲۷° حوت، ہبوط: ۲۷° سنبلہ)۔"}, {"id": "saturn", "name": "زحل (ہفتہ)", "dayIdx": 6, "angel": "کسفیائیل (علوی) / میمون سیاف السحابی (سفلی)", "wird": "یا فتاح یا رزاق (۷۹۷ بار)", "elem": "خاکی (جنوب/جنوب مشرق)", "metal": "سکہ / سیسہ / لوہا", "bakhoor": "میعہ سائلہ، رال، سیاہ دانہ، قرنفل (دن: پودینہ/حنظل)", "friends": "عطارد، زہرہ", "enemies": "شمس، قمر، مریخ", "neutral": "مشتری", "sadqa": "لوہا، کالا کپڑا، ماش سیاہ، سرسوں کا تیل، کالا نمک (ہفتہ دوپہر)", "health": "ہڈی کے زخم، سردی اور خشکی زکام سے بچیں؛ حمل میں احتیاط۔", "use": "جائیداد کی بقاء و تحفظ، بندش، ثبات اور دفعِ سحر و جنات (شرف: ۲۱° میزان، ہبوط: ۲۱° حمل — نحسِ اکبر)۔"}], "city_lmt_offsets": [{"city": "اسلام آباد / راولپنڈی", "lat": 33, "offset_min": "+8"}, {"city": "لاہور", "lat": 32, "offset_min": "+3"}, {"city": "کراچی", "lat": 25, "offset_min": "+32"}, {"city": "پشاور", "lat": 34, "offset_min": "+14"}, {"city": "کوئٹہ", "lat": 30, "offset_min": "+30"}, {"city": "ملتان", "lat": 30, "offset_min": "+14"}, {"city": "فیصل آباد", "lat": 31, "offset_min": "+8"}, {"city": "سیالکوٹ", "lat": 33, "offset_min": "+2"}, {"city": "حیدرآباد", "lat": 25, "offset_min": "+26"}, {"city": "سرگودھا", "lat": 32, "offset_min": "+9"}, {"city": "گوجرانوالہ", "lat": 32, "offset_min": "+3"}, {"city": "بہاولپور", "lat": 29, "offset_min": "+13"}, {"city": "سکھر", "lat": 28, "offset_min": "+24"}, {"city": "مظفرآباد (کشمیر)", "lat": 34, "offset_min": "+6"}]};
   window.AL_RAQI_AAMIL_PRACTICAL_V23 = {"taweez": [{"cat": "رزق و قرض", "title": "برکت و کشائشِ رزق (نقشِ اجل و اللہ لطیف بعبادہ)", "naqsh": "مثلث ۳×۳ (وفق ۲۷۹) یا نقشِ اجل (۳۶ بار روزانہ ۴۰ دن)", "seed": "الله لطيف بعباده", "type": "musallas", "note": "جمعہ یا مشتری کی ساعت میں زعفران سے سفید کاغذ پر لکھیں؛ داہنی ران پر رکھ کر شیریں چیز منہ میں رکھیں۔"}, {"cat": "رزق و قرض", "title": "کاروبار اور ترقی (تسمیہ ۷۸۶ و مخمس ۲۱۹۹)", "naqsh": "مثلث (۷۸۶) یا مربع (۷۸۶) یا مخمس (۲۱۹۹ — ولقد مکناکم فی الارض)", "seed": "بسم الله الرحمن الرحيم", "type": "murabba", "note": "کاروبار کی کشائش کے لیے بادی چال میں لکھ کر پھل دار درخت (انار/شہتوت) پر لٹکائیں یا پاس رکھیں۔"}, {"cat": "رزق و قرض", "title": "ادائیگیِ قرض اور تنگی سے نجات", "naqsh": "مربع (یا کافی یا غنی یا رزاق — ۸۴ بار روزانہ) + اللھم اکفنی بحلالک عن حرامک (۱۰۱ بار)", "seed": "يا كافي يا غني يا رزاق", "type": "murabba", "note": "فجر کی سنت و فرض کے درمیان ۱۰۱ بار دعا پڑھنا مجرب ہے۔"}, {"cat": "جادو و آسیب", "title": "دفعِ آسیب و سحر (حرزِ ابی دجانہؓ و حصار)", "naqsh": "مربع نقش + حرزِ ابی دجانہؓ (اعمالِ قدرت — بلا چلہ و اجازت)", "seed": "فسيكفيكهم الله وهو السميع العليم", "type": "murabba", "note": "جن بھوت کے عملیات میں گوگل، ہینگ، سرسوں اور بلیلہ گرد کا بخور دیں (قواعدِ عملیات)۔"}, {"cat": "جادو و آسیب", "title": "دعائے محی الرفات اور سحر کا توڑ", "naqsh": "ساعتِ زہرہ/زحل میں آیاتِ ابطالِ سحر و دعائے محی الرفات کا تعویذ", "seed": "واتبعوا ما تتلوا الشياطين", "type": "zulkitabat", "note": "اگر گھر/دکان میں کسی کا کیا تعویذ ملے تو فوراً پانی میں بہائیں اور گھر آ کر نہا کر کپڑے بدلیں۔"}, {"cat": "محبت و شادی", "title": "محبت، الفت اور شادی کی رکاوٹ دور کرنا", "naqsh": "مخمس ۵×۵ (یا نقش زوج ۲×۲ فتح الباب — ۲، ۴، ۶، ۸ بدوح) یا مسبع ۷×۷ (زہرہ)", "seed": "يا ودود يا لطيف", "type": "mukhammas", "note": "عروجِ ماہِ قمری میں مشک و زعفران سے داہنی ران پر کاغذ اور منہ میں شیریں چیز رکھ کر لکھیں (مرد کا نام پہلے)۔"}, {"cat": "حفاظت و دشمن", "title": "دشمن پر فتح، زبان بندی (عقد اللسان) اور حفاظت", "naqsh": "مربع ۴×۴ (صم بکم عمی) یا مثلث خاکی چال (زبان بندی و ثبات)", "seed": "صم بكم عمي فهم لا يرجعون", "type": "murabba", "note": "زبان بندی میں منہ میں تھوڑا موم رکھیں یا زبان دانتوں میں دبائیں؛ خاکی تعویذ بھاری پتھر کے نیچے دفن کریں۔"}, {"cat": "حفاظت و دشمن", "title": "قید و بند سے نجات اور ہر آفت سے تحفظ (فتح الباب)", "naqsh": "نقش زوج ۲×۲ (فتح الباب: ۲، ۴، ۶، ۸) اور آیاتِ کفایات (۶۰۰ یا ۶۰ بار)", "seed": "وكفى بالله وليا وكفى بالله نصيرا", "type": "murabba", "note": "شروع کرنے سے پہلے الحمد، آیت الکرسی اور چاروں قل ۳-۳ بار پڑھ کر حصار باندھ لیں۔"}, {"cat": "بیماری و شفا", "title": "شفا، صحت اور جسمانی امراض (آبی چال و متسع)", "naqsh": "مثلث آبی چال (شمالی — شفا و رہائی) یا متسع ۹×۹ (قمر)", "seed": "واذا مرضت فهو يشفين", "type": "musallas", "note": "آبی تعویذ کاغذ یا چینی کی طشتری پر زعفران سے لکھ کر پلائیں یا جاری پانی میں بہائیں۔"}, {"cat": "اولاد و حمل", "title": "نیتِ فرزند اور حفاظتِ حمل", "naqsh": "الواحد الاحد (۹۴ بار) + رب لا تذرنی فردا وانت خیر الوارثین کا تعویذ", "seed": "رب لا تذرني فردا وانت خير الوارثين", "type": "zulkitabat", "note": "ساعتِ مشتری یا شمس اور سعد قمری تاریخ میں لکھیں؛ زحل کی ساعت اور نحس تاریخوں سے بچیں۔"}, {"cat": "امتحان و حافظہ", "title": "قوتِ ذہن، امتحان میں کامیابی اور علم (عطارد)", "naqsh": "مربع (۱۶۱۵ سے شروع) یا مثمن ۸×۸ (کوکب عطارد — علم و حکمت)", "seed": "رب زدني علما", "type": "murabba", "note": "بدھ کو ساعتِ عطارد میں مصطکی/لوبان کا بخور دے کر زعفران سے لکھیں۔"}, {"cat": "گمشدہ و سفر", "title": "گمشدہ شخص یا مال کی واپسی", "naqsh": "یا معید (۷۰ بار) + انہ علی رجعہ لقادر یوم تبلی السرائر کا تعویذ", "seed": "انه على رجعه لقادر", "type": "musallas", "note": "سفر میں حفاظت کے لیے قمر کی ساعت میں آیت الکرسی اور اقامت کا عمل کریں۔"}], "chaals": [{"name": "آتشی چال و تعویذ (سمت مشرق — ناری)", "use": "جلالی و تیز اثر اعمال، تفریق، دشمن پر غلبہ — استعمال: آگ میں جلائے جائیں، آگ کے نیچے دفن ہوں یا بتی بنا کر چراغ میں جلائے جائیں۔"}, {"name": "بادی چال و تعویذ (سمت مغرب — ہوائی)", "use": "فتوحات، ترقی، حاجات، تسخیرِ قلوب — استعمال: ہوا میں لٹکائے جائیں (خیر: پھل دار درخت انار/شہتوت؛ شر: کانٹے دار درخت کیکر/نیم)۔"}, {"name": "آبی چال و تعویذ (سمت شمال — مائی)", "use": "محبت، شفا، رہائی، قضائے حاجات — استعمال: کاغذ/چینی کی طشتری پر لکھ کر پلائیں، پانی کنارے دفن کریں یا جاری پانی/دریا میں بہائیں۔"}, {"name": "خاکی چال و تعویذ (سمت جنوب — ترابی)", "use": "قید، زبان بندی، خواب بندی، دفعِ سحر، ثبات — استعمال: زمین میں یا بھاری پتھر کے نیچے یا مطلوب کی گزرگاہ/چوکھٹ میں دفن کریں۔"}], "orders": [{"order": "زوج ۲×۲ (فتح الباب)", "use": "قید و بند سے نجات، حفاظت، کشائشِ رزق اور محبت (خانے: ۲، ۴، ۶، ۸)"}, {"order": "مثلث ۳×۳ (طرح ۱۲ — زکوٰۃ اصغر: ۶۰ دن)", "use": "فرد الفرد (اعمالِ جلالی)، انفصال، قیدی کی خلاصی اور فوری اثر"}, {"order": "مربع ۴×۴ (طرح ۳۰ — زکوٰۃ اصغر: ۳۴ دن)", "use": "زوج الزوج (اعمالِ جمالی)، تسخیر، دولت، زبان بندی اور ۵۹ اسمائے حسنیٰ کے نقوش"}, {"order": "مخمس ۵×۵ (طرح ۶۰ — زکوٰۃ اصغر: ۶۵ دن)", "use": "محبت، جذبِ قلوب، تسخیر اور ذوالکتابت آیاتِ حب"}, {"order": "مسدس ۶×۶ (طرح ۱۰۵ — شمس)", "use": "زوج الفرد (دنیوی اعمال)، تسخیرِ حکام، علوِ مرتبت اور دفعِ دشمنان"}, {"order": "مسبع ۷×۷ (طرح ۱۶۸ — زہرہ)", "use": "محبت، شادی، دلعزیزی اور فنونِ لطیفہ کے اعمال"}, {"order": "مثمن ۸×۸ (طرح ۲۵۲ — عطارد)", "use": "علم و حکمت، امتحان، تجارت اور زبان بندی"}, {"order": "متسع ۹×۹ (طرح ۳۶۰ — قمر)", "use": "سفر، شفا، صحت اور گھریلو امور"}, {"order": "معشر ۱۰×۱۰ (طرح ۴۹۵ — مریخ)", "use": "دشمن پر غلبہ، مقدمات میں فتح اور حفاظت"}], "precautions": [{"t": "اوقاتِ ممنوع العمل اور شرعی حدود (الساعات و قواعدِ عملیات)", "d": "ہر روز نصف النہار (زوال) اور نصف اللیل سے ۸ منٹ پہلے اور ۸ منٹ بعد (کل ۱۶ منٹ) ہر عمل ممنوع ہے۔ نیز جس تعویذ میں اللہ کا نام نہ ہو یا غیر شرعی نام ہوں وہ جائز نہیں؛ شادی شدہ جوڑے میں بلا شرعی ضرورت جدائی ہرگز نہ کریں۔"}, {"t": "طہارت، حصار اور واجباتِ عامل", "d": "باوضو، باطہارت، اکلِ حلال اور صدقِ مقال لازم ہے۔ منہ میں لہسن، پیاز یا تمباکو کی بو نہ ہو۔ لکھنے سے پہلے الحمد، آیت الکرسی اور چاروں قل ۳-۳ بار پڑھ کر حصار باندھیں اور «یا حافظ یا حفیظ یا رقیب یا وکیل» ۷ بار پڑھ کر دم کریں۔ بے وضو قرآنی تعویذ چھونا یا دھونا جائز نہیں۔"}, {"t": "قلم تراشنے کا قانون اور ناخن پر کلمہ", "d": "وجِ حلال سے نیا قلم لیں؛ اعمالِ خیر میں اپنی طرف اور غضب میں دوسری طرف رخ کر کے تراشیں (۳ بار درود، ۵ بار اقرا باسم ربک...، «یا مستعان اقض حاجتی»)۔ مکمل ہونے تک قلم زمین پر نہ رکھیں۔ ناخن پر قمر کے برج کا کلمہ لکھیں: آتشی: اطمفشذ | بادی: بومینستض | آبی: جزکسقثظ | خاکی: دحلعرخغ۔"}, {"t": "طریقِ نشست، سیاہی، کاغذ اور رجال الغیب", "d": "اعمالِ خیر میں دو زانو (التحیات)، سفید کاغذ، زعفران (مع عرقِ گلاب/کیوڑہ)، داہنی ران پر کاغذ اور منہ میں شیریں چیز/الائچی رکھیں۔ غضب میں سرخ/نیلا کاغذ، کالی/نیلی سیاہی، بائیں ران پر کاغذ اور منہ میں تلخ چیز؛ زبان بندی میں موم/زبان دانتوں میں۔ رجال الغیب کو پشت پر یا بائیں جانب رکھیں۔"}, {"t": "بخورات (سیارے، دن اور جن بھوت)", "d": "زحل: میعہ سائلہ/سیاہ دانہ | مریخ: سندروس/قسط | مشتری: حب الغار/صندل سرخ | شمس: عود/زعفران | زہرہ: زعفران/صندل سفید | عطارد: مصطکی/لوبان | قمر: لوبان/کافور۔ دن کے بخور: اتوار قسط، پیر مقل ازرق، منگل عود، بدھ لبان، جمعرات فلفل، جمعہ عود، ہفتہ پودینہ/حنظل۔ جن بھوت: گوگل، ہینگ، سرسوں، بلیلہ گرد۔"}, {"t": "ابجد، نام اور اصلاحِ عددین کا قانون", "d": "ہمیشہ طالب مع والدہ اور مطلوب مع والدہ کا اصل نام لیں (نقش کے اندر بن/بنت نہ لکھیں، عزیمت میں لکھیں)۔ مکتوبی حروف شمار ہوں گے، مشدد حرف ایک بار، الفِ مقصورہ (موسیٰ/عیسیٰ) = ۱۰، تائے تانیث (صلوٰۃ/زکوٰۃ) = ۵۔ کسر آنے پر موافق اسمِ الٰہی/حرف سے اصلاحِ عددین کریں۔"}, {"t": "تعویذ کا خاتمہ، ادب اور پرہیز", "d": "نقش کے چاروں طرف «قولہ الحق ولہ الملک» و ملائکہ، اور ختم پر «الحمد للہ» کہیں۔ کام ہو جانے پر تعویذ کو قبرستان میں احتیاط سے دفن کریں۔ نوچندی دن: نئے چاند کے ۳ دن (سوتک) چھوڑ کر ۴ تا ۱۰ تاریخ کی پہلی جمعرات۔ پرہیزِ جلالی میں گوشت، مچھلی، انڈا، دودھ، گھی، لہسن، پیاز ترک؛ پرہیزِ جمالی میں گوشت، مچھلی، مکھن، سرکہ، پیاز، لہسن ترک۔"}]};
 
   function escHtml(s){
@@ -10707,8 +10698,6 @@ window.MASTER_THREE_BOOKS_DREAMS = [
       '<div style="background:#eff6ff; border-right:3px solid #065f46; padding:6px 8px; border-radius:6px; margin-top:6px;"><b>💰 صدقہ و وقتِ صدقہ:</b> ' + escHtml(pl.sadqa) + '</div>' +
       '<div style="background:#fef2f2; border-right:3px solid #dc2626; padding:6px 8px; border-radius:6px; margin-top:5px;"><b>🩺 صحت و احتیاط:</b> ' + escHtml(pl.health) + '</div>' +
       '<div style="background:#eff6ff; border-right:3px solid #1e3a8a; padding:6px 8px; border-radius:6px; margin-top:5px;"><b>📜 موزوں اعمال و شرف/ہبوط:</b> ' + escHtml(pl.use) + '</div>' +
-      (pl.do_amal ? '<div style="background:#ecfdf5; border-right:3px solid #059669; padding:6px 8px; border-radius:6px; margin-top:5px;"><b>✅ کرنے والے اعمال:</b> ' + escHtml(pl.do_amal) + '</div>' : '') +
-      (pl.avoid_amal ? '<div style="background:#fff7ed; border-right:3px solid #ea580c; padding:6px 8px; border-radius:6px; margin-top:5px;"><b>🚫 پرہیز و احتیاط:</b> ' + escHtml(pl.avoid_amal) + '</div>' : '') +
     '</div>';
 
     html += '<details style="margin-top:8px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:7px 10px;">' +
@@ -10740,7 +10729,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
     card.className = 'card';
     card.style.cssText = 'border-top:3px solid #065f46; background:#f8fafc; margin-top:10px;';
     card.innerHTML =
-      '<h3 style="margin:0 0 2px; color:#1e3a8a; border:none; padding:0;">📅 ہفتہ، اتوار، سوموار — ۷ دن کے کرنے والے اعمال و پرہیز</h3><div style="font-size:0.82rem; color:#475569; margin-bottom:9px; padding-bottom:6px; border-bottom:1.5px solid #d1fae5;">ہر دن کے سیارے کے مطابق کرنے والے اعمال، پرہیز، صدقہ اور بخور</div>' +
+      '<h3 style="margin:0 0 2px; color:#1e3a8a; border:none; padding:0;">⚖️ عملی احکام، صدقات اور احتیاطیں</h3><div style="font-size:0.82rem; color:#475569; margin-bottom:9px; padding-bottom:6px; border-bottom:1.5px solid #d1fae5;">الساعات اور قواعدِ عملیات کے مستند اصول</div>' +
       '<div style="font-size:0.8rem; color:' + (st.isNahs ? '#991b1b' : '#065f46') + '; background:' + (st.isNahs ? '#fef2f2' : '#eff6ff') + '; border:1px solid ' + (st.isNahs ? '#fecaca' : '#bbf7d0') + '; border-radius:8px; padding:7px 10px; margin-bottom:7px;">' +
         '<b>📅 آج کی قمری تاریخ (' + st.hDay + '):</b> ' + (st.isNahs ? '⚠️ نحس تاریخ (نیا عمل/زکوٰۃ شروع نہ کریں)' : '✅ سعد تاریخ') + ' • ' + escHtml(st.ayyamType) +
         '<div style="font-size:0.75rem; color:#475569; margin-top:2px;">اس ماہ کی نحس تاریخیں: ' + st.nahsList.join('، ') + ' (باقی تاریخیں سعد ہیں)</div>' +
@@ -13910,15 +13899,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
         if (_v46RecTimer) { clearInterval(_v46RecTimer); _v46RecTimer = null; }
         try { if (_v46Rec) _v46Rec.stop(); } catch(e) {}
         updateVoiceBtnUiV46();
-        var dreamTxtNow = ta ? (ta.value || '').trim() : '';
-        if (dreamTxtNow && typeof window.extractAndSearchFromRawDream === 'function') {
-          if (window.showToast) window.showToast('✅ ریکارڈنگ مکمل — خواب کی تعبیر نکالی جا رہی ہے...');
-          setTimeout(function() {
-            if (typeof window.extractAndSearchFromRawDream === 'function') window.extractAndSearchFromRawDream();
-          }, 260);
-        } else if (window.showToast) {
-          window.showToast('✅ خواب کی ریکارڈنگ مکمل ہو گئی');
-        }
+        if (window.showToast) window.showToast('✅ خواب کی ریکارڈنگ مکمل اور محفوظ ہو گئی');
         return;
       }
       _v46RecActive = true;
@@ -14168,7 +14149,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
           body: JSON.stringify({
             action: 'tabeer_dream_classical_v44',
             authToken: tokNow || undefined,
-            dreamText: (typeof window.buildBookGroundedTabeerPromptV2220 === 'function' ? window.buildBookGroundedTabeerPromptV2220(raw) : raw),
+            dreamText: raw + '\n\n[ہدایتِ ترتیب: (1) «۱. خواب کا مرکزی پیغام (خلاصہ)» صرف ۲ سے ۳ مختصر جملوں میں تحریر کریں۔ (2) ہر علامت کی تعبیر میں اور اختتام پر مستند کتاب کا واضح حوالہ (مثلاً: تعبیر الرؤیا از امام ابن سیرینؒ، تعطیر الانام از امام نابلسیؒ، یا کامل التعبیر) مع باب/فصل لازمی درج کریں۔]',
             gender: gender,
             status: statusList.slice(0, 6).join('، '),
             dreamTime: dreamTime
@@ -14194,14 +14175,12 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
         var resp = null;
         try { resp = JSON.parse(txt); } catch(pe) { resp = { ok: false, error: 'سرور سے غیر متوقع جواب آیا (ایپس اسکرپٹ ڈپلائمنٹ چیک کریں)' }; }
         if (resp && resp.ok && resp.tabeer) {
-          var cleanTabeerRaw = String(resp.tabeer).replace(/^\s*[*_]*\(?حوالہ\s*:[^\n]*$/gm, '').replace(/\n{3,}/g, '\n\n').trim();
-          var formatted = (window.formatTabeerRichHtmlV2190 ? window.formatTabeerRichHtmlV2190(cleanTabeerRaw, raw) : cleanTabeerRaw.replace(/</g, '&lt;').replace(/\n/g, '<br>'));
-          var fullPlain = cleanTabeerRaw.replace(/\*\*/g, '').replace(/^#{1,4}\s*/gm, '');
+          var formatted = (window.formatTabeerRichHtmlV2190 ? window.formatTabeerRichHtmlV2190(resp.tabeer, raw) : String(resp.tabeer).replace(/</g, '&lt;').replace(/\n/g, '<br>'));
+          var fullPlain = String(resp.tabeer).replace(/\*\*/g, '').replace(/^#{1,4}\s*/gm, '');
           var plain = (typeof window.extractConciseTabeerSummaryV2194 === 'function')
             ? window.extractConciseTabeerSummaryV2194(fullPlain, raw)
             : fullPlain;
           window._lastCloudTabeerPlainV45 = plain;
-          if (typeof window.autoSaveTempDreamV2219 === 'function') window.autoSaveTempDreamV2219(raw, plain, formatted);
           openDedicatedTabeerPageV48(raw, formatted, plain);
           var repTa = document.getElementById('repTabeerTxt');
           if (repTa) repTa.value = plain;
@@ -14792,7 +14771,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
     if (homeScr) {
       homeScr.querySelectorAll('button').forEach(function(b) {
         var t = (b.textContent || '').trim();
-        if (t === 'لاگ آؤٹ' || t === 'سائن آؤٹ' || t === 'انسٹال') {
+        if (t === 'لاگ آؤٹ' || t === 'انسٹال') {
           b.style.display = 'none';
         }
       });
@@ -17226,17 +17205,15 @@ window.findTabeerBookRefsV2194 = function(rawDream) {
   try {
     var q = String(rawDream || '').trim();
     if (!q) return refs;
-    var stop = {'میں':1,'نے':1,'خواب':1,'دیکھا':1,'دیکھی':1,'دیکھے':1,'دیکھنا':1,'پڑھنا':1,'پڑھتے':1,'پڑھی':1,'کرنا':1,'کرتے':1,'کرانا':1,'کرائی':1,'کہ':1,'اور':1,'کو':1,'کا':1,'کی':1,'کے':1,'سے':1,'پر':1,'ہوں':1,'ہیں':1,'تھا':1,'تھی':1,'تھے':1,'ہے':1,'ہو':1,'ہوتا':1,'ہوتی':1,'ہونا':1,'ایک':1,'اپنے':1,'اپنی':1,'اپنا':1,'کوئی':1,'بہت':1,'گھر':1,'کمرے':1,'شکل':1,'بار':1,'جانا':1,'آنا':1,'دینا':1,'لینا':1,'رکھنا':1,'والا':1,'والے':1,'والی':1,'کون':1,'نہیں':1,'ساتھ':1,'سامنے':1,'اندر':1,'باہر':1,'چھوٹا':1,'بڑا':1,'پورا':1,'مکمل':1,'طرح':1,'سارا':1,'اس':1,'ان':1,'وہ':1,'یہ':1,'جب':1,'پھر':1,'تو':1};
+    var stop = {'میں':1,'نے':1,'خواب':1,'دیکھا':1,'دیکھی':1,'دیکھے':1,'دیکھنا':1,'پڑھنا':1,'پڑھتے':1,'پڑھی':1,'کرنا':1,'کرتے':1,'کرانا':1,'کرائی':1,'کہ':1,'اور':1,'کو':1,'کا':1,'کی':1,'کے':1,'سے':1,'پر':1,'ہوں':1,'ہیں':1,'تھا':1,'تھی':1,'تھے':1,'ہے':1,'ہو':1,'ایک':1,'اپنے':1,'اپنی':1,'اپنا':1,'کوئی':1,'بہت':1};
     var words = q.replace(/[،۔؟!,.]/g, ' ').split(/\s+/).filter(function(w){ return w.length >= 3 && !stop[w]; });
     var idxArr = (typeof IBN_SIRIN_INDEX !== 'undefined' && Array.isArray(IBN_SIRIN_INDEX)) ? IBN_SIRIN_INDEX : [];
     for (var w = 0; w < words.length && refs.length < 3; w++) {
       var wd = words[w];
       for (var i = 0; i < idxArr.length; i++) {
         var it = idxArr[i];
-        var chLbl = String(it.l || '').trim();
         var t = String(it.t || '');
-        if (chLbl === 'مقدمہ' || String(it.p || '') === '27' || String(it.p || '') === '28' || /خواب کی اقسام|خواب کس سے بیان|سیرت امام/.test(t)) continue;
-        var tToks = t.replace(/[()\/\-:،۔\[\]]/g, ' ').split(/\s+/); if (tToks.indexOf(wd) !== -1 && !seen[t]) {
+        if (t.indexOf(wd) !== -1 && !seen[t]) {
           seen[t] = true;
           refs.push({ title: t, ref: 'تعبیر الرؤیا (امام محمد بن سیرینؒ) — باب: ' + (it.l || '—') + '، صفحہ ' + it.p });
           break;
@@ -17251,7 +17228,7 @@ window.findTabeerBookRefsV2194 = function(rawDream) {
       for (var j = 0; j < localLists.length; j++) {
         var d = localLists[j];
         var dt = String(d.title || '');
-        var dtToks = dt.replace(/[()\/\-:،۔\[\]]/g, ' ').split(/\s+/); if (dtToks.indexOf(wd2) !== -1 && !seen[dt]) {
+        if (dt.indexOf(wd2) !== -1 && !seen[dt]) {
           seen[dt] = true;
           refs.push({ title: dt, ref: String(d.source || 'تعبیر الرؤیا کلاں — ابن سیرینؒ') });
           break;
@@ -18453,7 +18430,190 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
     if (!item || !item.imgData) return;
     var w = window.open('', '_blank');
     if (!w) return;
-    w.document.write('<html dir="rtl"><head><title>' + item.title + '</title></head><body style="text-align:center;font-family:sans-serif;padding:20px;"><h2>' + item.title + '</h2><img src="' + item.imgData + '" style="max-width:95%;max-height:80vh;"><p>' + (item.note || '') + '</p><script>setTimeout(function(){window.print();},400);<\/script></body></html>');
+    w.document.write('<html dir="rtl"><head><title>' + item.title + '</title>
+<style id="arBlueV2217GuardCSS">
+  html { overflow-x: clip !important; }
+  main, section, .screen, .card, .flex-item, .grid-item { min-width: 0; max-width: 100%; }
+  h1, h2, h3, h4, .ar-hero-header h1, .ar-hero-header h2 { padding-block: 0.12em; word-spacing: 0.06em; }
+</style>
+</head><body style="text-align:center;font-family:sans-serif;padding:20px;"><h2>' + item.title + '</h2><img src="' + item.imgData + '" style="max-width:95%;max-height:80vh;"><p>' + (item.note || '') + '</p><script>setTimeout(function(){window.print();},400);<\/script>
+<script id="arWakeLockRecV2221">
+(function(){
+  if (window._arWakeLockReadyV2221) return;
+  window._arWakeLockReadyV2221 = true;
+  var _wl = null, _timer = null, _sec = 0, _activeRec = null;
+  function fmt(s){ var m = Math.floor(s/60), r = s%60; return (m<10?'0':'')+m+':'+(r<10?'0':'')+r; }
+  function ensureBar(){
+    var b = document.getElementById('arFixedRecStopBar');
+    if (b) return b;
+    b = document.createElement('div');
+    b.id = 'arFixedRecStopBar';
+    b.style.cssText = 'display:none;position:fixed;left:12px;right:12px;bottom:14px;z-index:2147483000;background:#7f1d1d;color:#fff;border:2px solid #fca5a5;border-radius:14px;padding:12px 14px;box-shadow:0 8px 28px rgba(0,0,0,.45);direction:rtl;font-family:inherit;align-items:center;justify-content:space-between;gap:10px;';
+    b.innerHTML = '<div style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;"><span>🔴 ریکارڈنگ جاری ہے...</span><span id="arRecBarTimer" dir="ltr" style="background:rgba(0,0,0,.28);padding:2px 8px;border-radius:8px;">00:00</span></div><button type="button" id="arRecBarStopBtn" style="background:#fff;color:#7f1d1d;border:none;border-radius:10px;padding:8px 14px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;">⏹️ ریکارڈنگ بند کریں</button>';
+    document.body.appendChild(b);
+    b.querySelector('#arRecBarStopBtn').addEventListener('click', function(){
+      try { if (_activeRec && _activeRec.state !== 'inactive') _activeRec.stop(); } catch(e){}
+      stopUI();
+    });
+    return b;
+  }
+  async function reqWake(){
+    try { if ('wakeLock' in navigator && !_wl) { _wl = await navigator.wakeLock.request('screen'); _wl.addEventListener('release', function(){ _wl = null; }); } } catch(e){}
+  }
+  function relWake(){
+    try { if (_wl) { _wl.release().catch(function(){}); _wl = null; } } catch(e){}
+  }
+  function startUI(mr){
+    _activeRec = mr; _sec = 0;
+    var b = ensureBar(); b.style.display = 'flex';
+    var t = document.getElementById('arRecBarTimer'); if (t) t.textContent = '00:00';
+    if (_timer) clearInterval(_timer);
+    _timer = setInterval(function(){ _sec++; var el = document.getElementById('arRecBarTimer'); if (el) el.textContent = fmt(_sec); }, 1000);
+    reqWake();
+  }
+  function stopUI(){
+    if (_timer) { clearInterval(_timer); _timer = null; }
+    var b = document.getElementById('arFixedRecStopBar'); if (b) b.style.display = 'none';
+    relWake(); _activeRec = null;
+  }
+  if (typeof MediaRecorder !== 'undefined' && MediaRecorder.prototype && MediaRecorder.prototype.start) {
+    var _origStart = MediaRecorder.prototype.start;
+    MediaRecorder.prototype.start = function(){
+      var self = this;
+      try {
+        self.addEventListener('stop', stopUI, { once: true });
+        self.addEventListener('error', stopUI, { once: true });
+        startUI(self);
+      } catch(e){}
+      return _origStart.apply(self, arguments);
+    };
+  }
+  document.addEventListener('visibilitychange', function(){
+    if (document.visibilityState === 'visible' && _activeRec && _activeRec.state === 'recording') reqWake();
+  });
+})();
+</script>
+
+
+<script id="arTabeerShardsV2221">
+(function(){
+  if (window._arTabeerShardsLoaded) return;
+  window._arTabeerShardsLoaded = true;
+  var _idxPromise = null;
+  var _dbPromise = null;
+  function openIDB(){
+    if (_dbPromise) return _dbPromise;
+    _dbPromise = new Promise(function(resolve){
+      try {
+        var req = indexedDB.open('ar_tabeer_shards_v1', 1);
+        req.onupgradeneeded = function(e){ e.target.result.createObjectStore('shards'); };
+        req.onsuccess = function(e){ resolve(e.target.result); };
+        req.onerror = function(){ resolve(null); };
+      } catch(e){ resolve(null); }
+    });
+    return _dbPromise;
+  }
+  function idbGet(key){
+    return openIDB().then(function(db){
+      if (!db) return null;
+      return new Promise(function(res){
+        try {
+          var r = db.transaction('shards','readonly').objectStore('shards').get(key);
+          r.onsuccess = function(){ res(r.result || null); };
+          r.onerror = function(){ res(null); };
+        } catch(e){ res(null); }
+      });
+    });
+  }
+  function idbPut(key, val){
+    return openIDB().then(function(db){
+      if (!db) return;
+      try { db.transaction('shards','readwrite').objectStore('shards').put(val, key); } catch(e){}
+    });
+  }
+  function getIndex(){
+    if (_idxPromise) return _idxPromise;
+    _idxPromise = idbGet('tabeer_index_v1').then(function(cached){
+      if (cached) return cached;
+      return fetch('./tabeer_index.json').then(function(r){ return r.json(); }).then(function(j){ idbPut('tabeer_index_v1', j); return j; });
+    }).catch(function(){ _idxPromise = null; return {}; });
+    return _idxPromise;
+  }
+  function getShard(name){
+    var key = 'shard_' + name;
+    return idbGet(key).then(function(cached){
+      if (cached) return cached;
+      return fetch('./tabeer_shards/b1/' + name + '.json').then(function(r){ return r.json(); }).then(function(j){ idbPut(key, j); return j; });
+    }).catch(function(){ return []; });
+  }
+  function esc(s){ return String(s||'').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  window.searchTabeerBooksShardsV2221 = async function(rawQuery){
+    var box = document.getElementById('arTabeerShardResults');
+    if (!box) return;
+    var q = String(rawQuery||'').trim();
+    if (!q) { box.innerHTML = ''; return; }
+    box.innerHTML = '<div style="padding:10px;opacity:.8;">تینوں مستند کتب میں تلاش جاری ہے...</div>';
+    var idx = await getIndex();
+    var tokens = q.split(/\s+/).filter(function(w){ return w.length >= 2; });
+    var shardSet = {};
+    tokens.forEach(function(t){
+      if (idx[t]) idx[t].forEach(function(sn){ shardSet[sn] = true; });
+    });
+    var snList = Object.keys(shardSet);
+    if (!snList.length) {
+      box.innerHTML = '<div style="padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;">مستند سکین شدہ کتابوں میں براہِ راست حوالہ نہیں ملا۔</div>';
+      return;
+    }
+    var hits = [];
+    for (var i=0; i<snList.length; i++){
+      var data = await getShard(snList[i]);
+      for (var j=0; j<data.length; j++){
+        var e = data[j];
+        var score = 0;
+        for (var k=0; k<tokens.length; k++){
+          var tk = tokens[k];
+          if (e.exact_text && e.exact_text.indexOf(tk) !== -1) score += 2;
+          else if (e.keywords && e.keywords.indexOf(tk) !== -1) score += 1;
+        }
+        if (score > 0) hits.push({ e: e, score: score });
+      }
+    }
+    hits.sort(function(a,b){ return b.score - a.score; });
+    if (!hits.length) {
+      box.innerHTML = '<div style="padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;">مستند سکین شدہ کتابوں میں براہِ راست حوالہ نہیں ملا۔</div>';
+      return;
+    }
+    var html = hits.slice(0, 8).map(function(h){
+      var e = h.e;
+      var gKeys = e.urdu_glosses ? Object.keys(e.urdu_glosses) : [];
+      var gHtml = gKeys.length ? ('<div style="margin-top:8px;padding:8px 10px;background:#eff6ff;border-right:3px solid #1d4ed8;border-radius:6px;font-size:13px;"><strong>مشکل الفاظ کے آسان اردو معنی (از الراقی):</strong> ' + gKeys.map(function(k){ return esc(k)+' = '+esc(e.urdu_glosses[k]); }).join('، ') + '</div>') : '';
+      return '<div style="border:1px solid #bfdbfe;border-radius:12px;padding:12px;margin-bottom:10px;background:#fff;color:#0f172a;text-align:right;direction:rtl;">' +
+        '<div style="font-size:13px;color:#1e3a8a;font-weight:700;margin-bottom:6px;">📖 ' + esc(e.book_name) + ' — ' + esc(e.page_ref) + '</div>' +
+        '<div style="line-height:1.9;font-size:15px;white-space:pre-wrap;">' + esc(e.exact_text.slice(0, 700)) + (e.exact_text.length>700?'...':'') + '</div>' +
+        gHtml + '</div>';
+    }).join('');
+    box.innerHTML = '<div style="margin-bottom:8px;font-size:13px;color:#1e3a8a;font-weight:700;">کل مستند کتابی نتائج: ' + hits.length + ' (اوپری 8 دکھائے گئے)</div>' + html;
+  };
+  function mountCard(){
+    var scr = document.getElementById('scr_tabeer');
+    if (!scr || document.getElementById('arTabeerBooksShardsCardV2221')) return;
+    var card = document.createElement('div');
+    card.id = 'arTabeerBooksShardsCardV2221';
+    card.style.cssText = 'margin:12px 0;padding:12px;border:1.5px solid #1e40af;border-radius:14px;background:#f0f6ff;direction:rtl;text-align:right;';
+    card.innerHTML = '<div style="font-weight:700;color:#0a2342;margin-bottom:8px;font-size:15px;">📚 تین مستند کتب میں فوری تلاش (اصل کتابی عبارت — 0 API Key)</div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;"><input id="arTabeerShardInput" type="search" placeholder="مثال: سانپ، شیطان، دانت، پانی..." style="flex:1;min-width:180px;padding:10px;border:1px solid #93c5fd;border-radius:10px;font-family:inherit;font-size:15px;">' +
+      '<button type="button" id="arTabeerShardBtn" style="padding:10px 16px;background:#0a2342;color:#fff;border:none;border-radius:10px;font-family:inherit;font-size:15px;cursor:pointer;">🔎 کتابوں میں تلاش کریں</button></div>' +
+      '<div id="arTabeerShardResults" style="margin-top:10px;"></div>';
+    scr.insertBefore(card, scr.firstChild.nextSibling || scr.firstChild);
+    card.querySelector('#arTabeerShardBtn').addEventListener('click', function(){ window.searchTabeerBooksShardsV2221(card.querySelector('#arTabeerShardInput').value); });
+    card.querySelector('#arTabeerShardInput').addEventListener('keydown', function(ev){ if (ev.key === 'Enter') window.searchTabeerBooksShardsV2221(ev.target.value); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountCard);
+  else mountCard();
+})();
+</script>
+
+</body></html>');
     w.document.close();
   };
 
@@ -18505,357 +18665,5 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
   };
 })();
 </script>
-
-<script id="alraqiWakeLockV46">
-(function(){
-  if (window.__arWakeLockInstalledV46) return;
-  window.__arWakeLockInstalledV46 = true;
-  var _wl = null;
-  var _bar = null;
-  var _sec = 0;
-  var _tmr = null;
-  var _activeRec = null;
-
-  function ensureBar(){
-    if (_bar) return _bar;
-    _bar = document.createElement('div');
-    _bar.id = 'arVoiceStickyBarV46';
-    _bar.style.cssText = 'display:none; position:fixed; top:12px; left:50%; transform:translateX(-50%); z-index:99999; background:#b91c1c; color:#fff; padding:10px 18px; border-radius:999px; box-shadow:0 8px 24px rgba(0,0,0,0.35); font-family:inherit; font-size:0.92rem; font-weight:800; align-items:center; gap:12px; border:2px solid #fecaca; cursor:pointer; max-width:92vw; white-space:nowrap;';
-    _bar.innerHTML = '<span id="arVoiceStickyTxtV46">🔴 ریکارڈنگ جاری ہے (00:00)</span><span style="background:#fff; color:#991b1b; padding:3px 10px; border-radius:999px; font-size:0.82rem;">⏹️ بند کریں</span>';
-    _bar.onclick = function(){
-      try {
-        if (typeof window.toggleVoiceDreamDictation === 'function' && document.querySelector('.ar-rec-live-v46')) {
-          window.toggleVoiceDreamDictation();
-        } else if (_activeRec && typeof _activeRec.stop === 'function') {
-          _activeRec.stop();
-        }
-      } catch(e) {}
-      window.AlRaqiWakeLockV46.stop();
-    };
-    document.body.appendChild(_bar);
-    return _bar;
-  }
-
-  window.AlRaqiWakeLockV46 = {
-    start: function(recObj){
-      _activeRec = recObj || _activeRec;
-      try {
-        if (navigator.wakeLock && navigator.wakeLock.request && !_wl) {
-          navigator.wakeLock.request('screen').then(function(s){ _wl = s; }).catch(function(){});
-        }
-      } catch(e){}
-      var b = ensureBar();
-      b.style.display = 'flex';
-      if (!_tmr) {
-        _sec = 0;
-        _tmr = setInterval(function(){
-          _sec++;
-          var m = String(Math.floor(_sec / 60)).padStart(2, '0');
-          var s = String(_sec % 60).padStart(2, '0');
-          var el = document.getElementById('arVoiceStickyTxtV46');
-          if (el) el.textContent = '🔴 ریکارڈنگ جاری ہے (' + m + ':' + s + ')';
-        }, 1000);
-      }
-    },
-    stop: function(){
-      _activeRec = null;
-      if (_tmr) { clearInterval(_tmr); _tmr = null; }
-      if (_bar) _bar.style.display = 'none';
-      try { if (_wl && _wl.release) { _wl.release().catch(function(){}); _wl = null; } } catch(e){}
-    }
-  };
-
-  // Auto-hook SpeechRecognition start/stop across the entire app
-  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (SR && SR.prototype && !SR.prototype.__arHookedV46) {
-    SR.prototype.__arHookedV46 = true;
-    var origStart = SR.prototype.start;
-    var origStop = SR.prototype.stop;
-    SR.prototype.start = function(){
-      var self = this;
-      try { window.AlRaqiWakeLockV46.start(self); } catch(e){}
-      try {
-        self.addEventListener('end', function(){
-          setTimeout(function(){
-            if (!document.querySelector('.ar-rec-live-v46')) window.AlRaqiWakeLockV46.stop();
-          }, 350);
-        }, { once: true });
-      } catch(e){}
-      return origStart.apply(this, arguments);
-    };
-    SR.prototype.stop = function(){
-      try { window.AlRaqiWakeLockV46.stop(); } catch(e){}
-      return origStop.apply(this, arguments);
-    };
-  }
-})();
-</script>
-
-
-<script id="arBlueBatchV2219Helpers">
-(function(){
-  var DREAMS_KEY = 'ALRAQI_MUALIJ_DREAMS_V2199';
-  function getDreamsV2219() {
-    try {
-      var arr = JSON.parse(localStorage.getItem(DREAMS_KEY) || '[]');
-      return Array.isArray(arr) ? arr : [];
-    } catch(e) { return []; }
-  }
-  function fmtDateV2219() {
-    var d = new Date();
-    return String(d.getDate()).padStart(2,'0') + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + d.getFullYear();
-  }
-  function fmtTimeV2219() {
-    var d = new Date();
-    return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
-  }
-
-  window.autoSaveTempDreamV2219 = function(rawDream, plainSummary, formattedHtml) {
-    var txt = String(rawDream || '').trim();
-    if (!txt) return;
-    var list = getDreamsV2219();
-    if (list.length && String(list[0].text || '').trim() === txt) {
-      if (plainSummary) list[0].tabeer = plainSummary;
-      if (formattedHtml) list[0].html = formattedHtml;
-      try { localStorage.setItem(DREAMS_KEY, JSON.stringify(list.slice(0, 300))); } catch(e){}
-      window.renderTabeerTempHistoryV2219();
-      return;
-    }
-    var num = list.length + 1;
-    list.unshift({
-      id: 'drm_' + Date.now(),
-      date: fmtDateV2219(),
-      time: fmtTimeV2219(),
-      sail: 'خواب ' + num,
-      text: txt,
-      tabeer: String(plainSummary || ''),
-      html: String(formattedHtml || '')
-    });
-    try { localStorage.setItem(DREAMS_KEY, JSON.stringify(list.slice(0, 300))); } catch(e){}
-    var cnt = document.getElementById('mReqCnt_dreams');
-    if (cnt) cnt.textContent = String(list.length);
-    window.renderTabeerTempHistoryV2219();
-  };
-
-  window.openSavedDreamFromHistoryV2219 = function(idx) {
-    var list = getDreamsV2219();
-    var item = list[idx];
-    if (!item) return;
-    var ta = document.getElementById('patientRawDreamTextInput');
-    if (ta) ta.value = item.text || '';
-    if (item.html || item.tabeer) {
-      var body = item.html || ('<div style="white-space:pre-line; line-height:1.95;">' + String(item.tabeer || '').replace(/</g,'&lt;') + '</div>');
-      if (typeof window.openDedicatedTabeerPageV48 === 'function') {
-        window.openDedicatedTabeerPageV48(item.text || '', body, item.tabeer || '');
-      }
-    } else if (typeof window.extractAndSearchFromRawDream === 'function') {
-      window.extractAndSearchFromRawDream();
-    }
-  };
-
-  window.renderTabeerTempHistoryV2219 = function() {
-    var scr = document.getElementById('scr_tabeer');
-    if (!scr) return;
-    var wrap = scr.querySelector('.wrap') || scr;
-    var host = document.getElementById('arTabeerTempHistoryV2219');
-    if (!host) {
-      host = document.createElement('div');
-      host.id = 'arTabeerTempHistoryV2219';
-      host.className = 'card';
-      host.style.cssText = 'margin-top:10px; border-right:4px solid #1e3a8a; background:#f8fafc;';
-      wrap.appendChild(host);
-    }
-    var list = getDreamsV2219();
-    var esc = function(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
-    if (!list.length) {
-      host.innerHTML = '<div style="font-weight:800; color:#1e3a8a; font-size:0.9rem;">📜 حالیہ خوابوں کی ہسٹری (خودکار)</div><div style="font-size:0.82rem; color:#64748b; margin-top:4px;">ابھی کوئی خواب چیک نہیں کیا گیا — تعبیر نکالتے ہی خواب خودکار یہاں محفوظ ہو جائے گا۔</div>';
-      return;
-    }
-    host.innerHTML =
-      '<details open>' +
-        '<summary style="cursor:pointer; font-weight:800; color:#1e3a8a; font-size:0.92rem; list-style:none; display:flex; justify-content:space-between; align-items:center;">' +
-          '<span>📜 حالیہ خوابوں کی ہسٹری (' + list.length + ')</span><span style="font-size:0.78rem; color:#64748b;">کلک کر کے دوبارہ کھولیں ▼</span>' +
-        '</summary>' +
-        '<div style="margin-top:8px; display:grid; gap:6px; max-height:260px; overflow-y:auto;">' +
-          list.slice(0, 25).map(function(it, idx){
-            var preview = String(it.text || '').slice(0, 75) + (String(it.text || '').length > 75 ? '...' : '');
-            return '<button type="button" onclick="window.openSavedDreamFromHistoryV2219(' + idx + ')" style="text-align:right; background:#ffffff; border:1px solid #cbd5e1; border-radius:9px; padding:8px 10px; cursor:pointer; font-family:inherit;">' +
-              '<div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:3px;">' +
-                '<b style="color:#1e3a8a; font-size:0.86rem;">🌙 ' + esc(it.sail || ('خواب ' + (idx+1))) + '</b>' +
-                '<span dir="ltr" style="font-size:0.74rem; color:#64748b; font-family:system-ui,sans-serif;">' + esc(it.date || '') + (it.time ? (' • ' + esc(it.time)) : '') + '</span>' +
-              '</div>' +
-              '<div style="font-size:0.82rem; color:#334155; line-height:1.6;">' + esc(preview) + '</div>' +
-            '</button>';
-          }).join('') +
-        '</div>' +
-      '</details>';
-  };
-
-  setTimeout(window.renderTabeerTempHistoryV2219, 900);
-  document.addEventListener('click', function(e){
-    if (e.target && e.target.closest && e.target.closest('[onclick*="tabeer"]')) {
-      setTimeout(window.renderTabeerTempHistoryV2219, 120);
-    }
-  });
-
-  // Point 5: Foreground Modal for Rijal-ul-Ghaib with exact scroll back-navigation
-  window.openRijalModalV2219 = function() {
-    window._arRijalReturnScrollY = window.scrollY || window.pageYOffset || 0;
-    var m = document.getElementById('arRijalModalV2219');
-    if (!m) {
-      m = document.createElement('div');
-      m.id = 'arRijalModalV2219';
-      m.style.cssText = 'display:none; position:fixed; inset:0; z-index:99999; background:rgba(11,25,54,0.78); overflow-y:auto; padding:14px 10px; direction:rtl;';
-      m.innerHTML =
-        '<div style="max-width:620px; margin:0 auto; background:#fffdf7; border:2px solid #d4af37; border-radius:14px; padding:14px; box-shadow:0 12px 32px rgba(0,0,0,0.35);">' +
-          '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; border-bottom:1.5px solid #e2e8f0; padding-bottom:8px; margin-bottom:10px;">' +
-            '<b style="color:#1e3a8a; font-size:1.02rem;">🧭 لائیو روشن نقشِ رجال الغیب</b>' +
-            '<button type="button" onclick="window.closeRijalModalV2219()" style="background:#1e3a8a; color:#fff; border:none; border-radius:8px; padding:6px 12px; font-weight:800; cursor:pointer; font-family:inherit;">🔙 واپس جائیں</button>' +
-          '</div>' +
-          '<div style="background:#fffbeb; border:1px solid #fcd34d; border-radius:10px; padding:9px 11px; margin-bottom:10px; font-size:0.86rem; line-height:1.85; color:#78350f;">' +
-            '<b>🧭 رجال الغیب کی رہنمائی:</b> رجال الغیب کی سمت ہر قمری تاریخ کے مطابق بدلتی رہتی ہے۔ سفر، علاج یا عملیات و نقوش کرتے وقت انہیں اپنی <b>پشت (پیچھے) یا بائیں جانب</b> رکھیں اور سامنے نہ رکھیں۔' +
-          '</div>' +
-          '<div id="arRijalModalHostV2219"></div>' +
-          '<div style="margin-top:12px; text-align:center;">' +
-            '<button type="button" onclick="window.closeRijalModalV2219()" style="width:100%; background:#1e3a8a; color:#fff; border:none; border-radius:10px; padding:10px; font-weight:800; font-size:0.95rem; cursor:pointer; font-family:inherit;">🔙 واپس اسی جگہ پر جائیں</button>' +
-          '</div>' +
-        '</div>';
-      m.addEventListener('click', function(ev){ if (ev.target === m) window.closeRijalModalV2219(); });
-      document.body.appendChild(m);
-    }
-    var inlineHost = document.getElementById('v23_rijalCompassHost');
-    var modalHost = document.getElementById('arRijalModalHostV2219');
-    if (inlineHost && modalHost) {
-      modalHost.innerHTML = '';
-      modalHost.appendChild(inlineHost);
-      inlineHost.style.display = 'block';
-    }
-    m.style.display = 'block';
-    if (typeof window.renderRijalCompassV2203 === 'function') {
-      window.renderRijalCompassV2203(window._arRijalHDayV2207 || 1);
-    }
-    try { history.pushState({ arRijalModal: true }, ''); } catch(e){}
-  };
-
-  window.closeRijalModalV2219 = function(fromPop) {
-    var m = document.getElementById('arRijalModalV2219');
-    if (!m || m.style.display === 'none') return;
-    var inlineHost = document.getElementById('v23_rijalCompassHost');
-    var cardDetails = document.querySelector('#v23_classicAstroCard details');
-    if (inlineHost && cardDetails) cardDetails.appendChild(inlineHost);
-    m.style.display = 'none';
-    var y = window._arRijalReturnScrollY || 0;
-    setTimeout(function(){ window.scrollTo(0, y); }, 40);
-    if (!fromPop && history.state && history.state.arRijalModal) {
-      try { history.back(); } catch(e){}
-    }
-  };
-
-  window.addEventListener('popstate', function(){
-    var m = document.getElementById('arRijalModalV2219');
-    if (m && m.style.display === 'block') window.closeRijalModalV2219(true);
-  });
-
-  // Point 3b (v2.2.20): Book-Grounded Tabeer Prompt Builder + Honest Non-Book Labeling
-  window.collectClassicalBookExcerptsV2220 = function(rawDream) {
-    var out = [];
-    var seen = {};
-    try {
-      var q = String(rawDream || '').trim();
-      if (!q) return out;
-      var stop = {'میں':1,'نے':1,'خواب':1,'دیکھا':1,'دیکھی':1,'دیکھے':1,'دیکھنا':1,'پڑھنا':1,'پڑھتے':1,'پڑھی':1,'کرنا':1,'کرتے':1,'کرانا':1,'کرائی':1,'کہ':1,'اور':1,'کو':1,'کا':1,'کی':1,'کے':1,'سے':1,'پر':1,'ہوں':1,'ہیں':1,'تھا':1,'تھی':1,'تھے':1,'ہے':1,'ہو':1,'ہوتا':1,'ہوتی':1,'ہونا':1,'ایک':1,'اپنے':1,'اپنی':1,'اپنا':1,'کوئی':1,'بہت':1,'گھر':1,'کمرے':1,'شکل':1,'بار':1,'جانا':1,'آنا':1,'دینا':1,'لینا':1,'رکھنا':1,'والا':1,'والے':1,'والی':1,'کون':1,'نہیں':1,'ساتھ':1,'سامنے':1,'اندر':1,'باہر':1,'چھوٹا':1,'بڑا':1,'پورا':1,'مکمل':1,'طرح':1,'سارا':1,'اس':1,'ان':1,'وہ':1,'یہ':1,'جب':1,'پھر':1,'تو':1,'بیان':1,'سب':1,'سارے':1,'باقی':1,'لیٹ':1,'پہنچنا':1,'پہنچے':1,'کرنے':1,'رہا':1,'رہے':1,'رہی':1,'کھڑے':1,'دوسرے':1,'برعکس':1};
-      var words = q.replace(/[،۔؟!,.()\[\]]/g, ' ').split(/\s+/).filter(function(w){ return w.length >= 3 && !stop[w]; });
-
-      var idxArr = (typeof IBN_SIRIN_INDEX !== 'undefined' && Array.isArray(IBN_SIRIN_INDEX)) ? IBN_SIRIN_INDEX : [];
-      var pagesObj = (typeof IBN_SIRIN_DIGITAL_PAGES !== 'undefined' && IBN_SIRIN_DIGITAL_PAGES) ? IBN_SIRIN_DIGITAL_PAGES : {};
-      for (var w = 0; w < words.length && out.length < 4; w++) {
-        var wd = words[w];
-        for (var i = 0; i < idxArr.length && out.length < 4; i++) {
-          var it = idxArr[i];
-          var ch = String(it.l || '').trim();
-          var t = String(it.t || '');
-          var p = String(it.p || '');
-          if (ch === 'مقدمہ' || p === '27' || p === '28' || /خواب کی اقسام|خواب کس سے بیان|سیرت امام/.test(t)) continue;
-          var tToks = t.replace(/[()\/\-:،۔\[\]]/g, ' ').split(/\s+/);
-          if (tToks.indexOf(wd) !== -1 && !seen['p_' + p]) {
-            seen['p_' + p] = true;
-            var pg = pagesObj[p];
-            var pgTxt = (pg && pg.text) ? String(pg.text).replace(/\s+/g, ' ').slice(0, 520) : t;
-            out.push('• [تعبیر الرؤیا (امام ابن سیرینؒ) — باب: ' + (ch || '—') + '، صفحہ ' + p + ']: ' + pgTxt);
-          }
-        }
-      }
-
-      var localLists = [];
-      if (typeof MORE_BOOK_DREAMS !== 'undefined' && Array.isArray(MORE_BOOK_DREAMS)) localLists = localLists.concat(MORE_BOOK_DREAMS);
-      if (typeof DREAM_TABEER_DB !== 'undefined' && Array.isArray(DREAM_TABEER_DB)) localLists = localLists.concat(DREAM_TABEER_DB);
-      for (var w2 = 0; w2 < words.length && out.length < 7; w2++) {
-        var wd2 = words[w2];
-        for (var j = 0; j < localLists.length && out.length < 7; j++) {
-          var d = localLists[j];
-          var dt = String(d.title || '');
-          var dtToks = dt.replace(/[()\/\-:،۔\[\]]/g, ' ').split(/\s+/);
-          if (dtToks.indexOf(wd2) !== -1 && !seen['d_' + dt]) {
-            seen['d_' + dt] = true;
-            var body = String(d.tabeer || d.body || '').replace(/\s+/g, ' ').slice(0, 340);
-            var src = String(d.source || 'تعبیر الرؤیا کلاں — ابن سیرینؒ');
-            out.push('• [' + src + ' — ' + dt + ']: ' + body);
-          }
-        }
-      }
-    } catch(e) {}
-    return out;
-  };
-
-  window.buildBookGroundedTabeerPromptV2220 = function(rawDream) {
-    var excerpts = window.collectClassicalBookExcerptsV2220(rawDream);
-    var head = rawDream + '\n\n[ہدایتِ ترتیب و کتابی پابندی:\n(1) «۱. خواب کا مرکزی پیغام (خلاصہ)» صرف ۲ سے ۳ مختصر جملوں میں تحریر کریں۔\n';
-    if (excerpts.length > 0) {
-      return head +
-        '(2) نیچے ہماری مستند سکین شدہ کتبِ تعبیر کے اصل اقتباسات دیے جا رہے ہیں۔ جن علامات کا ذکر ان اقتباسات میں موجود ہے، ان کی تعبیر عین انہی اقتباسات کے مطابق دیں (ایپ خود نیچے تصدیق شدہ کتابی حوالہ لگا دے گی)۔\n' +
-        '(3) جن علامات کا براہِ راست ذکر ان مہیا کردہ اقتباسات میں نہیں ہے، ان کی تعبیر آپ شرعی و روحانی اصولوں اور ماہرینِ تعبیر کی عمومی رائے کے مطابق ضرور دیں، مگر ان پر کسی کتاب، مصنف، باب یا صفحہ نمبر کا حوالہ ہرگز نہ لگائیں بلکہ اس پوائنٹ پر واضح لکھیں: «یہ تعبیر عمومی شرعی اصولوں اور ماہرین کی رائے کے مطابق دی جا رہی ہے»۔\n' +
-        '(4) اپنی طرف سے *(حوالہ: ...)* والی کوئی فرضی سطر ہرگز شامل نہ کریں۔]\n\n[مستند کتبِ تعبیر کے اصل اقتباسات:]\n' +
-        excerpts.join('\n');
-    }
-    return head +
-      '(2) اس خواب کی علامات کا براہِ راست متن ہماری سکین شدہ کتابوں کے موجودہ اقتباسات میں نہیں ملا۔ آپ تعبیر ضرور دیں، لیکن پوری تعبیر میں کسی بھی کتاب، مصنف، باب یا صفحہ نمبر کا حوالہ ہرگز نہ لکھیں اور *(حوالہ: ...)* بالکل شامل نہ کریں۔\n' +
-      '(3) تعبیر میں واضح طور پر درج کریں کہ: «یہ تعبیر عمومی شرعی اصولوں اور ماہرینِ تعبیر کی رائے کے مطابق دی جا رہی ہے (اس کا براہِ راست حوالہ سکین شدہ کتب میں درج نہیں)»۔]';
-  };
-
-  // Point 6: Whole Surah Naqsh from Quran section with Chaal
-  window.openWholeSurahNaqshFromQuranV2219 = function() {
-    var sSel = document.getElementById('qPickerSurahSel');
-    var num = parseInt((sSel && sSel.value) || '0', 10);
-    if (!num) {
-      if (window.showToast) window.showToast('پہلے اوپر سے کوئی سورت منتخب کریں');
-      return;
-    }
-    var chaal = (document.getElementById('qSurahNaqshChaalV2219') || {}).value || 'aatishi';
-    var s = (typeof QURAN_114_SURAHS !== 'undefined') ? QURAN_114_SURAHS.find(function(x){ return Number(x.num) === num; }) : null;
-    if (!s) {
-      if (window.showToast) window.showToast('سورت کا ڈیٹا نہیں ملا');
-      return;
-    }
-    var abj = s.totalAbjad || s.abjad || 786;
-    var refLbl = 'قرآنِ کریم: ' + (s.urdu || ('سورت ' + num)) + ' — پوری سورت (مجموعی ابجد: ' + abj + ')';
-    if (typeof window.openScreen === 'function') window.openScreen('folders');
-    if (typeof window.openFolder4 === 'function') window.openFolder4('naqsh');
-    setTimeout(function(){
-      if (typeof window.switchNaqshSubMode === 'function') window.switchNaqshSubMode('soft');
-      var inp = document.getElementById('naqshSoftInput');
-      var cSel = document.getElementById('naqshChaalSel');
-      if (inp) inp.value = String(abj);
-      if (cSel) cSel.value = chaal;
-      window._arP2LastRef = refLbl;
-      window._arP2LastText = s.name || s.urdu || '';
-      if (typeof window.renderClassicGridNaqshPreview === 'function') window.renderClassicGridNaqshPreview();
-      var outBox = document.getElementById('activeGeneratedNaqshBox') || document.getElementById('nSub_soft');
-      if (outBox && outBox.scrollIntoView) outBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      if (window.showToast) window.showToast('✅ ' + (s.urdu || '') + ' کا نقش مع چال تیار ہو گیا');
-    }, 180);
-  };
-})();
-</script>
-
 </body>
 </html>

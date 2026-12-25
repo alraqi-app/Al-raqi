@@ -389,139 +389,6 @@
     `;
   }
 
-  // Point 7 & 10: Interactive Chaal Switcher + Inline Raw-Number Naqsh Grid Parser
-  const THEMATIC_AYAH_SETS_V2219 = {
-    shifa: {
-      label: 'آیاتِ شفاء (۶ آیات)',
-      ayahs: [
-        { ref: 'التوبة: ۱۴', ar: 'وَيَشْفِ صُدُورَ قَوْمٍ مُّؤْمِنِينَ' },
-        { ref: 'يونس: ۵۷', ar: 'وَشِفَاءٌ لِّمَا فِي الصُّدُورِ وَهُدًى وَرَحْمَةٌ لِّلْمُؤْمِنِينَ' },
-        { ref: 'النحل: ۶۹', ar: 'فِيهِ شِفَاءٌ لِّلنَّاسِ إِنَّ فِي ذَٰلِكَ لَآيَةً لِّقَوْمٍ يَتَفَكَّرُونَ' },
-        { ref: 'الإسراء: ۸۲', ar: 'وَنُنَزِّلُ مِنَ الْقُرْآنِ مَا هُوَ شِفَاءٌ وَرَحْمَةٌ لِّلْمُؤْمِنِينَ' },
-        { ref: 'الشعراء: ۸۰', ar: 'وَإِذَا مَرِضْتُ فَهُوَ يَشْفِينِ' },
-        { ref: 'فصلت: ۴۴', ar: 'قُلْ هُوَ لِلَّذِينَ آمَنُوا هُدًى وَشِفَاءٌ' }
-      ]
-    },
-    sihr: {
-      label: 'آیاتِ سحر / جادو توڑ',
-      ayahs: [
-        { ref: 'الأعراف: ۱۱۷-۱۱۸', ar: 'فَوَقَعَ الْحَقُّ وَبَطَلَ مَا كَانُوا يَعْمَلُونَ' },
-        { ref: 'يونس: ۸۱', ar: 'مَا جِئْتُم بِهِ السِّحْرُ إِنَّ اللَّهَ سَيُبْطِلُهُ إِنَّ اللَّهَ لَا يُصْلِحُ عَمَلَ الْمُفْسِدِينَ' },
-        { ref: 'يونس: ۸۲', ar: 'وَيُحِقُّ اللَّهُ الْحَقَّ بِكَلِمَاتِهِ وَلَوْ كَرِهَ الْمُجْرِمُونَ' },
-        { ref: 'طٰہٰ: ۶۹', ar: 'إِنَّمَا صَنَعُوا كَيْدُ سَاحِرٍ وَلَا يُفْلِحُ السَّاحِرُ حَيْثُ أَتَىٰ' }
-      ]
-    },
-    nazar: {
-      label: 'آیاتِ نظرِ بد',
-      ayahs: [
-        { ref: 'القلم: ۵۱', ar: 'وَإِن يَكَادُ الَّذِينَ كَفَرُوا لَيُزْلِقُونَكَ بِأَبْصَارِهِمْ لَمَّا سَمِعُوا الذِّكْرَ' },
-        { ref: 'الملك: ۳-۴', ar: 'فَارْجِعِ الْبَصَرَ هَلْ تَرَىٰ مِن فُطُورٍ ثُمَّ ارْجِعِ الْبَصَرَ كَرَّتَيْنِ يَنقَلِبْ إِلَيْكَ الْبَصَرُ خَاسِئًا وَهُوَ حَسِيرٌ' },
-        { ref: 'الفلق: ۱-۵', ar: 'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ مِن شَرِّ مَا خَلَقَ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ' }
-      ]
-    },
-    hifazat: {
-      label: 'آیاتِ حفاظت و حرس',
-      ayahs: [
-        { ref: 'آیت الکرسی (البقرة: ۲۵۵)', ar: 'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَلَا يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ' },
-        { ref: 'الحجر: ۹', ar: 'إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ' },
-        { ref: 'يوسف: ۶۴', ar: 'فَاللَّهُ خَيْرٌ حَافِظًا وَهُوَ أَرْحَمُ الرَّاحِمِينَ' },
-        { ref: 'التوبة: ۱۲۹', ar: 'حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ' }
-      ]
-    },
-    rizq: {
-      label: 'آیاتِ رزق و برکت',
-      ayahs: [
-        { ref: 'الطلاق: ۲-۳', ar: 'وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ' },
-        { ref: 'الذاريات: ۵۸', ar: 'إِنَّ اللَّهَ هُوَ الرَّزَّاقُ ذُو الْقُوَّةِ الْمَتِينُ' },
-        { ref: 'آل عمران: ۲۶-۲۷', ar: 'تُؤْتِي الْمُلْكَ مَن تَشَاءُ وَتَرْزُقُ مَن تَشَاءُ بِغَيْرِ حِسَابٍ' }
-      ]
-    }
-  };
-
-  function parseInlineNaqshV2219(rawText, existingGrid) {
-    let txt = String(rawText || '');
-    let sar = '786';
-    let ibarat = '';
-    let grid = Array.isArray(existingGrid) && existingGrid.length ? existingGrid : null;
-
-    const sarM = txt.match(/سرِ\s*نقش\s*[:\s]*([^\)\n،*]+)/);
-    if (sarM && sarM[1]) sar = sarM[1].replace(/[()]/g, '').trim();
-
-    const ibM = txt.match(/نیچے\s*عبارت\s*[:：]\s*([^\n*]+)/);
-    if (ibM && ibM[1]) ibarat = ibM[1].trim();
-
-    const naqshBlockRe = /\*?\s*نقش\s*\(([^)]+)\)\s*[:：]?\s*([0-9۰-۹\s()*]+)/g;
-    let m;
-    while ((m = naqshBlockRe.exec(txt)) !== null) {
-      const meta = m[1] || '';
-      const numsRaw = (m[2] || '').replace(/[()]/g, ' ').replace(/\*/g, ' ');
-      const nums = numsRaw.match(/\d+/g) || [];
-      let order = 0;
-      const ordM = meta.match(/(\d+)\s*[×xX]\s*(\d+)/);
-      if (ordM) order = parseInt(ordM[1], 10);
-      else if (/مثلث/.test(meta)) order = 3;
-      else if (/مربع/.test(meta)) order = 4;
-      else if (/مخمس/.test(meta)) order = 5;
-      else if (/مسدس/.test(meta)) order = 6;
-      else if (/مسبع/.test(meta)) order = 7;
-
-      if (order >= 3 && nums.length >= order * order) {
-        const sliced = nums.slice(0, order * order);
-        const built = [];
-        for (let r = 0; r < order; r++) built.push(sliced.slice(r * order, (r + 1) * order));
-        if (!grid) grid = built;
-      }
-    }
-    const cleanText = txt
-      .replace(/\*?\s*نقش\s*\([^)]+\)\s*[:：]?\s*[0-9۰-۹\s()*]+(?:\([^)]*\))?/g, '')
-      .replace(/نیچے\s*عبارت\s*[:：]\s*[^\n*]+/g, '')
-      .replace(/\s{2,}/g, ' ')
-      .trim();
-
-    return { grid, sar, ibarat, cleanText };
-  }
-
-  function renderBoxedGridWithChaalV2219(grid, sar, ibarat, chaalKey, uid) {
-    if (!Array.isArray(grid) || !grid.length) return '';
-    const norm = normalizeChaalKey(chaalKey || 'atishi');
-    const rotated = applyRotation(grid.map(r => r.slice()), norm);
-    const chaalLbl = { atishi: 'آتشی', badi: 'بادی', aabi: 'آبی', khaki: 'خاکی' }[norm] || 'آتشی';
-    const gRows = rotated.map(r =>
-      `<tr>${r.map(v => `<td style="border:1.5px solid #0f172a; padding:5px 9px; text-align:center; font-weight:800; font-size:0.92rem; font-family:system-ui,sans-serif; min-width:36px;">${String(v)}</td>`).join('')}</tr>`
-    ).join('');
-    const gid = uid || ('arNg_' + Math.random().toString(36).slice(2, 8));
-    window._arGridStoreV2219 = window._arGridStoreV2219 || {};
-    window._arGridStoreV2219[gid] = { grid, sar, ibarat };
-
-    return `
-      <div id="${gid}_wrap" style="text-align:center; margin:8px 0;" onclick="event.stopPropagation();">
-        <div style="display:inline-block; background:#fffdf5; border:2px solid #0f172a; border-radius:10px; padding:8px 12px; max-width:100%; overflow-x:auto;">
-          <div style="font-size:0.82rem; font-weight:800; color:#0f172a; margin-bottom:4px;">${String(sar || '786').replace(/</g,'&lt;')}</div>
-          <table style="border-collapse:collapse; margin:0 auto; direction:ltr;">${gRows}</table>
-          ${ibarat ? `<div style="font-size:0.84rem; font-weight:700; color:#065f46; margin-top:6px; border-top:1px dashed #cbd5e1; padding-top:4px;">${String(ibarat).replace(/</g,'&lt;')}</div>` : ''}
-        </div>
-        <div style="margin-top:6px; display:flex; justify-content:center; gap:4px; flex-wrap:wrap; align-items:center;">
-          <span style="font-size:0.74rem; font-weight:800; color:#1e3a8a;">چال (${chaalLbl}):</span>
-          ${['atishi','badi','aabi','khaki'].map(ck => {
-            const lbl = { atishi:'آتشی', badi:'بادی', aabi:'آبی', khaki:'خاکی' }[ck];
-            const act = ck === norm;
-            return `<button type="button" onclick="window.switchCardGridChaalV2219('${gid}','${ck}')" style="padding:2px 8px; border-radius:6px; border:1px solid ${act ? '#1e3a8a' : '#cbd5e1'}; background:${act ? '#1e3a8a' : '#fff'}; color:${act ? '#fff' : '#0f172a'}; font-size:0.72rem; font-weight:800; cursor:pointer; font-family:inherit;">${lbl}</button>`;
-          }).join('')}
-        </div>
-      </div>
-    `;
-  }
-
-  window.switchCardGridChaalV2219 = function(gid, ck) {
-    const st = window._arGridStoreV2219 && window._arGridStoreV2219[gid];
-    const el = document.getElementById(gid + '_wrap');
-    if (!st || !el) return;
-    const html = renderBoxedGridWithChaalV2219(st.grid, st.sar, st.ibarat, ck, gid);
-    const tmp = document.createElement('div');
-    tmp.innerHTML = html;
-    if (tmp.firstElementChild) el.replaceWith(tmp.firstElementChild);
-  };
-
   function initBlueAppPhase2Integration() {
     injectPhase2Styles();
     ensureFullscreenOverlay();
@@ -569,17 +436,6 @@
             <input type="text" id="arP2KhaliExtras" placeholder="اضافی آیات/اعداد (کوما سے الگ)">
           </div>
         </div>
-        <div style="background:#eff6ff; border:1.5px solid #93c5fd; border-radius:9px; padding:8px;">
-          <div style="font-size:0.8rem; font-weight:800; color:#1e3a8a; margin-bottom:5px;">📖 موضوعاتی قرآنی آیات کے مجموعے (مجموعی یا سنگل آیت کا نقش):</div>
-          <div style="display:grid; grid-template-columns:1fr auto; gap:6px; margin-bottom:6px;">
-            <select id="arP2ThemeSetSel">
-              <option value="">-- موضوعاتی آیات منتخب کریں --</option>
-              ${Object.keys(THEMATIC_AYAH_SETS_V2219).map(k => `<option value="${k}">${THEMATIC_AYAH_SETS_V2219[k].label}</option>`).join('')}
-            </select>
-            <button type="button" id="arP2ThemeWholeBtn" style="background:#1e3a8a; color:#fff; border:none; border-radius:8px; padding:6px 10px; font-weight:800; cursor:pointer; white-space:nowrap;">مجموعی نقش</button>
-          </div>
-          <select id="arP2ThemeAyahSel" style="width:100%;"><option value="">-- یا اس مجموعے سے کوئی ایک آیت منتخب کریں --</option></select>
-        </div>
         <div style="display:grid; grid-template-columns:1fr auto; gap:6px; align-items:center;">
           <select id="arP2SurahSel"><option value="">📖 سورت منتخب کریں (114)...</option></select>
           <button type="button" id="arP2WholeSurahBtn" style="background:#065f46; color:#fff; border:none; border-radius:8px; padding:7px 11px; font-weight:800; cursor:pointer; white-space:nowrap;">پوری سورت</button>
@@ -600,49 +456,6 @@
         </div>
       `;
       chaalSel.parentElement.insertAdjacentElement('afterend', bar);
-
-      const tSetSel = document.getElementById('arP2ThemeSetSel');
-      const tAyahSel = document.getElementById('arP2ThemeAyahSel');
-      const tWholeBtn = document.getElementById('arP2ThemeWholeBtn');
-      if (tSetSel && tAyahSel) {
-        tSetSel.onchange = () => {
-          const k = tSetSel.value;
-          const obj = THEMATIC_AYAH_SETS_V2219[k];
-          if (!obj) {
-            tAyahSel.innerHTML = '<option value="">-- یا اس مجموعے سے کوئی ایک آیت منتخب کریں --</option>';
-            return;
-          }
-          tAyahSel.innerHTML = '<option value="">-- اس مجموعے کی کوئی ایک آیت منتخب کریں --</option>' +
-            obj.ayahs.map((a, i) => `<option value="${i}">${a.ref} — ${a.ar.slice(0, 32)}...</option>`).join('');
-          const combinedAr = obj.ayahs.map(a => a.ar).join(' ');
-          const abj = calcAbjadPure(combinedAr);
-          const inp = document.getElementById('naqshSoftInput');
-          if (inp) inp.value = String(abj);
-          window._arP2LastRef = obj.label + ' — مجموعی نقش (کل ابجد: ' + abj + ')';
-          window._arP2LastText = combinedAr;
-          renderP2BlueNaqsh();
-        };
-        tAyahSel.onchange = () => {
-          const k = tSetSel.value;
-          const obj = THEMATIC_AYAH_SETS_V2219[k];
-          const idx = parseInt(tAyahSel.value, 10);
-          if (!obj || isNaN(idx) || !obj.ayahs[idx]) return;
-          const a = obj.ayahs[idx];
-          const abj = calcAbjadPure(a.ar);
-          const inp = document.getElementById('naqshSoftInput');
-          const curType = document.getElementById('naqshTypeSel')?.value || '3';
-          if (inp) inp.value = String(curType).startsWith('zul') ? a.ar : String(abj);
-          window._arP2LastRef = obj.label + ' — ' + a.ref + ' (ابجد: ' + abj + ')';
-          window._arP2LastText = a.ar;
-          renderP2BlueNaqsh();
-        };
-        if (tWholeBtn) {
-          tWholeBtn.onclick = () => {
-            if (!tSetSel.value) { if (window.showToast) window.showToast('پہلے اوپر سے موضوع منتخب کریں'); return; }
-            tSetSel.onchange();
-          };
-        }
-      }
 
       let loadedSurahAyahs = [];
       const applyValueToSoftInput = (abjVal, textVal, refText) => {
@@ -1134,16 +947,10 @@
             methodTxt = methodTxt.replace(actionTxt, '').replace(/^[\s،؛۔:\-]+|[\s،؛۔:\-]+$/g, '').trim();
           }
           const actionLbl = isNaqsh ? '🧿 نقش / عمل:' : '📿 عمل / وظیفہ:';
-          const parsedAct = parseInlineNaqshV2219(actionTxt, Array.isArray(it.g) && it.g.length ? it.g : null);
-          const parsedMeth = parseInlineNaqshV2219(methodTxt, parsedAct.grid);
-          if (parsedAct.grid) actionTxt = parsedAct.cleanText;
-          if (parsedMeth.grid) methodTxt = parsedMeth.cleanText;
-          const activeGrid = parsedMeth.grid || parsedAct.grid;
-          const activeSar = (parsedMeth.sar && parsedMeth.sar !== '786') ? parsedMeth.sar : parsedAct.sar;
-          const activeIbarat = parsedMeth.ibarat || parsedAct.ibarat;
           let gridHtml = '';
-          if (activeGrid && activeGrid.length) {
-            gridHtml = renderBoxedGridWithChaalV2219(activeGrid, activeSar, activeIbarat, 'atishi', `arCrd_${kind}_${idx}`);
+          if (isNaqsh && Array.isArray(it.g) && it.g.length) {
+            const gRows = it.g.map(r => `<tr>${r.map(v => `<td style="border:1.5px solid #0f172a; padding:4px 8px; text-align:center; font-weight:800; font-size:0.88rem; font-family:system-ui,sans-serif;">${escU(v)}</td>`).join('')}</tr>`).join('');
+            gridHtml = `<div style="text-align:center; margin:6px 0; overflow-x:auto;"><div style="display:inline-block; background:#fffdf5; border:1.5px solid #0f172a; border-radius:8px; padding:6px 10px;"><div style="font-size:0.78rem; font-weight:800; color:#0f172a; margin-bottom:3px;" dir="ltr">786</div><table style="border-collapse:collapse; margin:0 auto; direction:ltr;">${gRows}</table></div></div>`;
           }
           return `<div class="ar-p2-card" data-idx="${idx}" style="padding:11px 13px; border-right:4px solid #0b4f3a;">
             <div style="font-weight:800; color:#0b1936; font-size:0.95rem; margin-bottom:6px;"><span style="color:#0b4f3a;">🎯 مقصدِ عمل:</span> ${escU(titleTxt)}</div>
@@ -1244,21 +1051,12 @@
     visEl.innerHTML = '';
     fsBtn.style.display = 'none';
 
-    const pModAct = parseInlineNaqshV2219(modAction, Array.isArray(it.g) && it.g.length ? it.g : null);
-    const pModMeth = parseInlineNaqshV2219(modMethod, pModAct.grid);
-    const modGrid = pModMeth.grid || pModAct.grid;
-    const modSar = (pModMeth.sar && pModMeth.sar !== '786') ? pModMeth.sar : pModAct.sar;
-    const modIbarat = pModMeth.ibarat || pModAct.ibarat;
-    if (modGrid) {
-      document.getElementById('arModBody').innerHTML =
-        (pModAct.cleanText ? `<div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:8px 10px; margin-bottom:8px; color:#065f46; font-weight:700;"><b>${isNaqsh ? '🧿 نقش / عمل:' : '📿 عمل / وظیفہ:'}</b> ${escM(pModAct.cleanText)}</div>` : '') +
-        (pModMeth.cleanText ? `<div><b>🛠️ طریقہ:</b> ${escM(pModMeth.cleanText)}</div>` : '');
-    }
     if (it.svg || it.renderHtml) {
       visEl.innerHTML = `<div class="ar-p2-box"><div class="ar-p2-786">۷۸۶</div>${it.svg || it.renderHtml}</div>`;
       fsBtn.style.display = 'block';
-    } else if (modGrid && modGrid.length) {
-      visEl.innerHTML = renderBoxedGridWithChaalV2219(modGrid, modSar, modIbarat, 'atishi', 'arModGridV2219');
+    } else if (Array.isArray(it.g) && it.g.length) {
+      const rows = it.g.map(r => `<tr>${r.map(v => `<td>${toUrduDigits(v)}</td>`).join('')}</tr>`).join('');
+      visEl.innerHTML = `<div class="ar-p2-box"><div class="ar-p2-786">۷۸۶</div><table class="ar-p2-wafq ${it.g.length >= 8 ? 'lg' : ''}">${rows}</table></div>`;
       fsBtn.style.display = 'block';
     }
 
