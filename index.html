@@ -2914,7 +2914,7 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
     <div class="wrap">
       <!-- ۱. پورا خواب لکھ کر الفاظ سے تعبیر نکالیں (اصل خانہ بحال) -->
       <div class="card">
-        <h3>۱. سائل کا دیکھا ہوا خواب درج کریں</h3>
+        <h3>خواب درج کریں</h3>
         <textarea id="patientRawDreamTextInput" rows="3" placeholder="مثلاً: میں نے خواب میں دیکھا کہ میں بلند پہاڑ پر چڑھ رہا ہوں..."></textarea>
         <div id="arTabeerPrimaryBtns" class="ar-eq-grid-2" style="margin-top:8px;">
           <button type="button" class="ar-unibtn active" onclick="extractAndSearchFromRawDream()">تعبیر اور خلاصہ نکالیں</button>
@@ -16721,46 +16721,54 @@ if (window._arUserNavigatedV2199) return;
       ov.style.cssText = 'position:fixed; inset:0; z-index:99999; background:rgba(9,21,46,0.82); display:flex; align-items:center; justify-content:center; padding:14px; direction:rtl;';
       ov.innerHTML =
         '<div style="background:#fff; width:min(94vw,420px); border-radius:16px; border:2px solid #d4af37; padding:18px; box-shadow:0 20px 50px rgba(0,0,0,0.4);">' +
-          '<div style="font-size:1.08rem; font-weight:800; color:#991b1b; margin-bottom:6px;">🔒 آپ کا سیشن ختم ہو گیا ہے</div>' +
-          '<div style="font-size:0.86rem; color:#1e293b; line-height:1.75; margin-bottom:12px;">دوبارہ سائن اِن کے لیے نیچے بٹن دبائیں:</div>' +
-          '<div id="arReloginUserTagV2178" style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:9px; padding:8px 10px; font-size:0.85rem; color:#1e3a8a; font-weight:700; margin-bottom:10px;"></div>' +
-          '<div id="arReloginPwdWrapV2178" style="display:none; margin-bottom:10px;">' +
-            '<input type="password" id="arReloginPwdInpV2178" autocomplete="current-password" placeholder="پاسورڈ درج کریں..." style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; box-sizing:border-box;">' +
+          '<div style="font-size:1.08rem; font-weight:800; color:#0a2342; margin-bottom:6px;">🔐 معالج لاگ اِن</div>' +
+          '<div style="font-size:0.86rem; color:#1e293b; line-height:1.75; margin-bottom:12px;">اپنا معالج یوزر نیم / ای میل یا کوڈ اور پاسورڈ درج کر کے لاگ اِن کریں:</div>' +
+          '<div style="margin-bottom:10px;">' +
+            '<input type="text" id="arReloginUserInpV2224" dir="auto" autocomplete="username" placeholder="معالج یوزر نیم، ای میل یا کوڈ..." style="width:100%; padding:10px; border:1px solid #93c5fd; border-radius:8px; box-sizing:border-box; font-size:0.95rem;">' +
+          '</div>' +
+          '<div id="arReloginPwdWrapV2178" style="display:block; margin-bottom:10px;">' +
+            '<input type="password" id="arReloginPwdInpV2178" autocomplete="current-password" placeholder="پاسورڈ درج کریں..." style="width:100%; padding:10px; border:1px solid #93c5fd; border-radius:8px; box-sizing:border-box; font-size:0.95rem;">' +
           '</div>' +
           '<div id="arReloginErrV2183" style="display:none; background:#fef2f2; border:1px solid #fecaca; color:#b91c1c; border-radius:8px; padding:7px 10px; font-size:0.83rem; font-weight:700; margin-bottom:8px;"></div>' +
-          '<button type="button" id="arBtn1ClickReloginV2178" onclick="doUnifiedBlueReloginV2179()" style="width:100%; padding:11px; border-radius:10px; border:none; background:linear-gradient(135deg,#065f46,#0f766e); color:#fff; font-weight:800; font-size:0.98rem; cursor:pointer; margin-bottom:8px;">سائن اِن</button>' +
-          '<button type="button" onclick="document.getElementById(\'arSimpleReloginModalV2178\').style.display=\'none\'; if(typeof signOutAlRaqiV2===\'function\') signOutAlRaqiV2();" style="width:100%; padding:8px; border-radius:8px; border:1px solid #93c5fd; background:#eff6ff; color:#1e3a8a; font-weight:700; font-size:0.84rem; cursor:pointer; margin-bottom:6px;">🔄 لاگ آؤٹ کر کے مکمل لاگ اِن کھولیں</button>' +
+          '<button type="button" id="arBtn1ClickReloginV2178" onclick="doUnifiedBlueReloginV2179()" style="width:100%; padding:11px; border-radius:10px; border:none; background:linear-gradient(135deg,#0a2342,#1e40af); color:#fff; font-weight:800; font-size:0.98rem; cursor:pointer; margin-bottom:8px;">لاگ اِن</button>' +
+          '<button type="button" onclick="document.getElementById(\'arSimpleReloginModalV2178\').style.display=\'none\'; if(typeof signOutAlRaqiV2===\'function\') signOutAlRaqiV2();" style="width:100%; padding:8px; border-radius:8px; border:1px solid #93c5fd; background:#eff6ff; color:#1e3a8a; font-weight:700; font-size:0.84rem; cursor:pointer; margin-bottom:6px;">🔄 مکمل لاگ اِن اسکرین کھولیں</button>' +
           '<div style="text-align:center; margin:4px 0 8px;"><button type="button" onclick="document.getElementById(\'arSimpleReloginModalV2178\').style.display=\'none\'; if(typeof openPasswordResetModalV21===\'function\') openPasswordResetModalV21();" style="background:none; border:none; color:#1e3a8a; font-weight:700; font-size:0.86rem; text-decoration:underline; cursor:pointer;">پاسورڈ بھول گئے؟</button></div>' +
           '<button type="button" onclick="try{sessionStorage.setItem(\'ar_relogin_dismissed_v2184\',\'1\'); localStorage.setItem(\'ar_relogin_dismissed_ts_v2185\', String(Date.now()));}catch(e){} document.getElementById(\'arSimpleReloginModalV2178\').style.display=\'none\'" style="width:100%; padding:7px; border-radius:8px; border:1px solid #cbd5e1; background:#f8fafc; color:#334155; font-weight:700; cursor:pointer;">بند کریں</button>' +
         '</div>';
       document.body.appendChild(ov);
     }
-    var tag = document.getElementById('arReloginUserTagV2178');
-    if (tag) tag.textContent = '👤 اکاؤنٹ: ' + (info.email || info.username || 'AL-RAQI');
+    var uInp = document.getElementById('arReloginUserInpV2224');
+    var cand = (info.email || info.username || '').trim();
+    if (uInp && cand.toUpperCase() === 'OWNER_ADMIN') cand = '';
+    if (uInp && !uInp.value && cand) uInp.value = cand;
     ov.style.display = 'flex';
   };
 
   window.doUnifiedBlueReloginV2179 = function() {
-    var pwdWrap = document.getElementById('arReloginPwdWrapV2178');
+    var uEl = document.getElementById('arReloginUserInpV2224');
+    var typedU = uEl ? String(uEl.value || '').trim() : '';
     var pwdInp = document.getElementById('arReloginPwdInpV2178');
     var pwd = pwdInp ? String(pwdInp.value || '').trim() : '';
-    if (pwdWrap && pwdWrap.style.display !== 'none' && pwd) {
-      if (typeof window.doPwdBlueReloginV2178 === 'function') return window.doPwdBlueReloginV2178();
+    var errBox = document.getElementById('arReloginErrV2183');
+    if (!typedU) {
+      if (errBox) { errBox.textContent = 'براہِ کرم معالج یوزر نیم، ای میل یا کوڈ درج کریں۔'; errBox.style.display = 'block'; }
+      return;
     }
-    return window.doOneClickBlueReloginV2178();
+    if (pwd && typeof window.doPwdBlueReloginV2178 === 'function') return window.doPwdBlueReloginV2178();
+    if (errBox) { errBox.textContent = 'براہِ کرم اپنا پاسورڈ درج کریں۔'; errBox.style.display = 'block'; }
   };
 
   window.doOneClickBlueReloginV2178 = function() {
     var info = getSavedBlueUserV2178();
     var btn = document.getElementById('arBtn1ClickReloginV2178');
-    if (btn) { btn.disabled = true; btn.textContent = '⏳ سائن اِن ہو رہا ہے...'; }
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ لاگ اِن ہو رہا ہے...'; }
     var api = window.APPS_SCRIPT_URL || '';
     if (!api) return;
     fetch(api, {
       method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ action: 'device_reauth_v4513', username: info.username || info.email, email: info.email, deviceId: info.deviceId })
     }).then(function(r){ return r.json(); }).then(function(res){
-      if (btn) { btn.disabled = false; btn.textContent = 'سائن اِن'; }
+      if (btn) { btn.disabled = false; btn.textContent = 'لاگ اِن'; }
       if (res && res.ok && res.authToken) {
         try {
           sessionStorage.setItem('ALRAQI_AUTH_TOKEN_V45', res.authToken);
@@ -16775,12 +16783,14 @@ if (window._arUserNavigatedV2199) return;
         if (typeof window.showToast === 'function') window.showToast((res && res.error) || 'ایک بار پاسورڈ سے تصدیق کریں');
       }
     }).catch(function(){
-      if (btn) { btn.disabled = false; btn.textContent = 'سائن اِن'; }
+      if (btn) { btn.disabled = false; btn.textContent = 'لاگ اِن'; }
     });
   };
 
   window.doPwdBlueReloginV2178 = function() {
     var info = getSavedBlueUserV2178();
+    var typedU = ((document.getElementById('arReloginUserInpV2224') || {}).value || '').trim();
+    if (typedU) { info = Object.assign({}, info, { username: typedU, email: typedU }); }
     var pwd = (document.getElementById('arReloginPwdInpV2178') || {}).value || '';
     var errBox = document.getElementById('arReloginErrV2183');
     if (errBox) { errBox.style.display = 'none'; errBox.textContent = ''; }
@@ -16789,12 +16799,12 @@ if (window._arUserNavigatedV2199) return;
       return;
     }
     var btn = document.getElementById('arBtn1ClickReloginV2178');
-    if (btn) { btn.disabled = true; btn.textContent = '⏳ سائن اِن ہو رہا ہے...'; }
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ لاگ اِن ہو رہا ہے...'; }
     fetch(window.APPS_SCRIPT_URL, {
       method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ action: 'practitioner_login_v45', username: info.username || info.email, password: pwd, deviceId: info.deviceId })
     }).then(function(r){ return r.json(); }).then(function(res){
-      if (btn) { btn.disabled = false; btn.textContent = 'سائن اِن'; }
+      if (btn) { btn.disabled = false; btn.textContent = 'لاگ اِن'; }
       if (res && res.ok && res.authToken) {
         try {
           sessionStorage.setItem('ALRAQI_AUTH_TOKEN_V45', res.authToken);
@@ -16810,7 +16820,7 @@ if (window._arUserNavigatedV2199) return;
         if (typeof window.showToast === 'function') window.showToast(msg);
       }
     }).catch(function(){
-      if (btn) { btn.disabled = false; btn.textContent = 'سائن اِن'; }
+      if (btn) { btn.disabled = false; btn.textContent = 'لاگ اِن'; }
       if (errBox) { errBox.textContent = 'نیٹ ورک یا سرور سے رابطہ نہ ہو سکا؛ دوبارہ کوشش کریں۔'; errBox.style.display = 'block'; }
     });
   };
