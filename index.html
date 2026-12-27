@@ -2412,6 +2412,11 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
 </style>
 
 <style id="arSaaatTimeLtrV2215">#scr_saaat .saat-table td:nth-child(4), #scr_saaat .saat-time { direction: ltr; unicode-bidi: embed; text-align: center; }</style>
+<style id="arBlueV2217GuardCSS">
+  html { overflow-x: clip !important; }
+  main, section, .screen, .card, .flex-item, .grid-item { min-width: 0; max-width: 100%; }
+  h1, h2, h3, h4, .ar-hero-header h1, .ar-hero-header h2 { padding-block: 0.12em; word-spacing: 0.06em; }
+</style>
 </head>
 <body>
 <div id="alRaqiV2Root" dir="rtl">
@@ -18440,13 +18445,11 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
     if (!item || !item.imgData) return;
     var w = window.open('', '_blank');
     if (!w) return;
-    w.document.write('<html dir="rtl"><head><title>' + item.title + '</title>
-<style id="arBlueV2217GuardCSS">
-  html { overflow-x: clip !important; }
-  main, section, .screen, .card, .flex-item, .grid-item { min-width: 0; max-width: 100%; }
-  h1, h2, h3, h4, .ar-hero-header h1, .ar-hero-header h2 { padding-block: 0.12em; word-spacing: 0.06em; }
-</style>
-</head><body style="text-align:center;font-family:sans-serif;padding:20px;"><h2>' + item.title + '</h2><img src="' + item.imgData + '" style="max-width:95%;max-height:80vh;"><p>' + (item.note || '') + '</p><script>setTimeout(function(){window.print();},400);<\/script>
+    w.document.write('<html dir="rtl"><head><title>' + item.title + '</title></head><body style="text-align:center;font-family:sans-serif;padding:20px;"><h2>' + item.title + '</h2><img src="' + item.imgData + '" style="max-width:95%;max-height:80vh;"><p>' + (item.note || '') + '</p><scr"+"ipt>setTimeout(function(){window.print();},400);<\/scr"+"ipt></body></html>');
+    w.document.close();
+  };
+})();
+</script>
 <script id="arWakeLockRecV2221">
 (function(){
   if (window._arWakeLockReadyV2221) return;
@@ -18503,8 +18506,6 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
   });
 })();
 </script>
-
-
 <script id="arTabeerShardsV2223">
 (function(){
   if (window._arTabeerShardsHookedV2223) return;
@@ -18633,6 +18634,81 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindExistingButton);
   else bindExistingButton();
+})();
+</script>
+<script id="arAutofillLockV2225">
+(function(){
+  if (window._arAutofillLockV2225) return;
+  window._arAutofillLockV2225 = true;
+  function enforceAutofillRules(){
+    // 1) Mark ALL non-login text/search/textarea inputs with autocomplete="off" so Chrome NEVER saves random dream/form words as username!
+    var loginIds = { 'arReloginUserInpV2224':1, 'loginUser':1, 'loginEmail':1, 'loginPass':1, 'arReloginPwdInpV2178':1 };
+    document.querySelectorAll('input, textarea').forEach(function(el){
+      var id = el.id || '';
+      if (loginIds[id]) return;
+      var t = (el.getAttribute('type') || 'text').toLowerCase();
+      if (t === 'password') {
+        // Password reset / OTP new password inputs must use new-password so Chrome doesn't prompt Save prematurely
+        el.setAttribute('autocomplete', 'new-password');
+        return;
+      }
+      if (t === 'text' || t === 'search' || el.tagName === 'TEXTAREA') {
+        if (!el.getAttribute('autocomplete') || el.getAttribute('autocomplete') === 'on') {
+          el.setAttribute('autocomplete', 'off');
+        }
+        el.setAttribute('data-lpignore', 'true');
+        el.setAttribute('data-form-type', 'other');
+      }
+    });
+    // 2) Enforce strict email username + unique name ONLY on Blue App relogin/login inputs
+    var uEl = document.getElementById('arReloginUserInpV2224');
+    if (uEl) {
+      uEl.setAttribute('type', 'email');
+      uEl.setAttribute('name', 'alraqi_blue_email');
+      uEl.setAttribute('autocomplete', 'username');
+      uEl.removeAttribute('data-lpignore');
+    }
+    var pEl = document.getElementById('arReloginPwdInpV2178');
+    if (pEl) {
+      pEl.setAttribute('name', 'alraqi_blue_password');
+      pEl.setAttribute('autocomplete', 'current-password');
+      pEl.removeAttribute('data-lpignore');
+    }
+    // 3) Wrap main Blue login user/pass fields with unique Blue names
+    ['loginUser','loginEmail'].forEach(function(id){
+      var e = document.getElementById(id);
+      if (e) { e.setAttribute('name','alraqi_blue_email'); e.setAttribute('autocomplete','username'); e.removeAttribute('data-lpignore'); }
+    });
+    var mp = document.getElementById('loginPass');
+    if (mp) { mp.setAttribute('name','alraqi_blue_password'); mp.setAttribute('autocomplete','current-password'); mp.removeAttribute('data-lpignore'); }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', enforceAutofillRules);
+  else enforceAutofillRules();
+  setInterval(enforceAutofillRules, 2500);
+})();
+</script>
+</body></html>');
+
+<!-- AR_BLUE_V2226_PATCH -->
+<script>
+(function(){
+  try {
+    // Password-reset modal autocomplete safety (Point #5 / #8)
+    document.addEventListener('focusin', function(e){
+      var el = e.target;
+      if (!el || el.tagName !== 'INPUT') return;
+      var id = (el.id || '').toLowerCase();
+      var nm = (el.name || '').toLowerCase();
+      if ((id.indexOf('reset') !== -1 || nm.indexOf('reset') !== -1 || id.indexOf('newpass') !== -1) && el.type === 'password') {
+        el.setAttribute('autocomplete', 'new-password');
+      }
+    }, true);
+    // Keep non-login dream/search fields free of Chrome autofill pollution
+    ['dreamInput','tabeerQuery','tabeerSearchInput'].forEach(function(fid){
+      var node = document.getElementById(fid);
+      if (node) node.setAttribute('autocomplete', 'off');
+    });
+  } catch(_) {}
 })();
 </script>
 
