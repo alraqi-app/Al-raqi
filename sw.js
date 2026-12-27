@@ -1,7 +1,7 @@
-// AL-RAQI blue PWA offline shell v2.2.27; network-first for HTML & JS so updates never stick in cache.
-const CACHE = 'alraqi-blue-shell-2227';
+// AL-RAQI blue PWA offline shell v2.2.28; network-first for HTML & JS so updates never stick in cache.
+const CACHE = 'alraqi-blue-shell-2228';
 const CORE = ['./index.html','./manifest.json','./jameel-noori.woff2','./icon-192.png','./icon-512.png','./icon-512-maskable.png'];
-const EXTRA = ["./alraqi_pack_maktaba.js","./alraqi_pack_tabeer.js","./alraqi_phase2_ui.js"];
+const EXTRA = ["./alraqi_pack_maktaba.js","./alraqi_pack_tabeer.js","./alraqi_phase2_ui.js","./quran_abjad_v5.html"];
 self.addEventListener('install', event => event.waitUntil(
   caches.open(CACHE).then(cache => Promise.allSettled(CORE.map(url => cache.add(new Request(url, { cache: 'reload' }))))).then(() => self.skipWaiting())
 ));

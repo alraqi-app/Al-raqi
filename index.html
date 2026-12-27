@@ -2746,60 +2746,15 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
         </div>
 
         <div id="qSub_text">
-          <div style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:11px; padding:9px 10px; margin-bottom:10px;"><div style="font-size:0.84rem; font-weight:800; color:#0b1936; margin-bottom:6px;">سورت اور آیت منتخب کریں (کاپی، تسبیح یا نقش کے لیے):</div><div class="ar-eq-grid-2" style="margin-bottom:7px; gap:7px;"><div><div style="font-size:0.74rem; font-weight:800; color:#0b4f3a; margin-bottom:3px;">📖 سورت منتخب کریں:</div><select id="qPickerSurahSel" onchange="onQuranPickerSurahChange(this.value)"><option value="">-- سورت منتخب کریں --</option></select></div><div><div style="font-size:0.74rem; font-weight:800; color:#1e3a8a; margin-bottom:3px;">✨ آیت منتخب کریں:</div><select id="qPickerAyahSel" onchange="onQuranPickerAyahChange(this.value)"><option value="">-- پہلے سورت منتخب کریں --</option></select></div></div><div id="qSelectedAyahBox" style="display:none; background:#fffdf5; border:2px solid #d4af37; border-radius:10px; padding:10px; margin-top:6px;"><div id="qSelectedAyahMeta" style="font-size:0.82rem; font-weight:700; color:#1e3a8a; margin-bottom:5px;"></div><div id="qSelectedAyahText" class="ar-arabic-text" style="font-size:1.42rem; line-height:2.2; color:#0f172a; background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:10px; text-align:center; margin-bottom:8px;"></div><div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;"><button type="button" class="ar-unibtn active" style="flex:1; min-width:110px;" onclick="copyPickedAyahOnly()">📋 آیت کاپی کریں</button><input type="number" id="qPickedAyahTargetInp" value="100" min="1" placeholder="تعداد" style="width:92px; min-height:38px; background:#fff; text-align:center; font-weight:700;"><button type="button" class="ar-unibtn" style="flex:1; min-width:120px; background:#eff6ff !important; border-color:#2563eb !important; color:#1e3a8a !important; font-weight:800;" onclick="sendPickedAyahToTasbeeh()">📿 تسبیح میں شامل کریں</button><button type="button" class="ar-unibtn active" style="flex:1; min-width:120px;" onclick="if(window.openNumericAwfaqFromCardV2210){window.openNumericAwfaqFromCardV2210(window._activePickedAyahText||'', '3', window._activePickedAyahRef||'');}">🔢 عددی نقش بنائیں</button><button type="button" class="ar-unibtn active" style="flex:1; min-width:120px; background:#065f46 !important;" onclick="if(window.sendToZulkitabatV34){window.sendToZulkitabatV34(window._activePickedAyahText||'', window._activePickedAyahRef||'');}">✍️ ذوالکتابت بنائیں</button></div></div></div><div id="arBlueIndoPakMushafBoxV2199" style="display:none !important; background:#eff6ff; border:1.5px solid #93c5fd; border-radius:12px; padding:10px; margin-bottom:10px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:7px;">
-              <b style="color:#1e3a8a; font-size:0.95rem;">📖 انڈو پاک مصحف ریڈر (پارہ / سورت / صفحہ وار)</b>
-              <span id="arBlueQuranPageNumV2199" style="font-size:0.82rem; font-weight:800; color:#047857;" dir="ltr">صفحہ 1 / 604</span>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; background:linear-gradient(135deg,#0d2644,#1d4e83); color:#fff; padding:10px 12px; border-radius:10px; border:1.5px solid #d4af37; margin-bottom:8px;">
+            <div>
+              <div style="font-weight:800; font-size:0.98rem;">قرآنِ کریم — مکمل اوفاق و ذوالکتابت انجن (v5)</div>
+              <div style="font-size:0.78rem; color:#dbe7f5;">114 سورتیں • 6,236 آیات • 3×3 تا 10×10 • 4 چالیں • ذوالکتابت</div>
             </div>
-            <div class="ar-eq-grid-2" style="margin-bottom:7px;">
-              <select id="arBlueQuranParaSelV2199" onchange="window.onBlueQuranParaChangeV2199 && window.onBlueQuranParaChangeV2199(this.value)" style="background:#fff;"></select>
-              <select id="arBlueQuranSurahSelV2199" onchange="window.onBlueQuranSurahChangeV2199 && window.onBlueQuranSurahChangeV2199(this.value)" style="background:#fff;"></select>
-            </div>
-            <div style="display:flex; gap:6px; align-items:center; margin-bottom:7px;">
-              <button type="button" class="ar-unibtn" style="flex:1; min-height:38px;" onclick="window.stepBlueQuranPageV2199 && window.stepBlueQuranPageV2199(-1)">پچھلا صفحہ ▶</button>
-              <button type="button" class="ar-unibtn active" style="flex:1; min-height:38px;" onclick="window.openBlueQuranPageV2199 && window.openBlueQuranPageV2199()">📖 مصحف کھولیں</button>
-              <button type="button" class="ar-unibtn" style="flex:1; min-height:38px;" onclick="window.stepBlueQuranPageV2199 && window.stepBlueQuranPageV2199(1)">◀ اگلا صفحہ</button>
-            </div>
-            <div id="arBlueQuranMushafViewV2199" style="display:none; background:#fffdf5; border:2px solid #d4af37; border-radius:10px; padding:12px;">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; border-bottom:1px dashed #cbd5e1; padding-bottom:6px; margin-bottom:8px;">
-                <b id="arBlueQuranMushafTitleV2199" style="color:#1e3a8a; font-size:1.05rem;"></b>
-                <div style="display:flex; gap:5px; align-items:center;">
-                  <button type="button" class="btn-outline" style="padding:3px 9px; font-size:0.8rem; border-color:#1e3a8a; color:#1e3a8a; font-weight:800;" onclick="window.openMushafFullscreenV2207 && window.openMushafFullscreenV2207()">⛶ مکمل اسکرین</button>
-                  <button type="button" class="btn-outline" style="padding:3px 9px; font-size:0.8rem;" onclick="document.getElementById('arBlueQuranMushafViewV2199').style.display='none'">بند کریں</button>
-                </div>
-              </div>
-              <div id="arBlueQuranMushafBodyV2199" class="ar-arabic-text" style="font-family:'IndoPakQuranMushaf','Amiri',serif; font-size:1.52rem; line-height:2.35; text-align:justify; direction:rtl; color:#0f172a;"></div>
-            </div>
+            <a href="./quran_abjad_v5.html" target="_blank" rel="noopener" style="background:#d4af37; color:#0b1936; font-weight:800; font-size:0.82rem; padding:6px 12px; border-radius:8px; text-decoration:none; white-space:nowrap;">⛶ مکمل اسکرین</a>
           </div>
-          <input type="text" id="quranSearchInp" placeholder="سورت کا نام یا نمبر تلاش کریں..." oninput="renderQuranFolder()" style="margin-bottom:10px;">
-          <div id="quranSurahReaderDrawer" style="display:none; background:#fffdf5; border:2px solid #d4af37; border-radius:12px; padding:12px; margin-bottom:10px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; border-bottom:1px dashed #cbd5e1; padding-bottom:6px; margin-bottom:8px;">
-              <b id="qReaderTitle" class="ar-arabic-text" style="font-size:1.3rem; color:#1e3a8a;"></b>
-              <button type="button" class="btn-outline" onclick="document.getElementById('quranSurahReaderDrawer').style.display='none'">بند کریں</button>
-            </div>
-            <!-- بزرگوں کے لیے آٹو فٹ پرنٹ / اسکرین شاٹ کارڈ + اپنی مرضی کا عدد -->
-            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px; align-items:center;">
-              <input type="text" id="ayahCustomCountInp" placeholder="تعداد لکھیں (مثلاً: ۴۱ مرتبہ صبح و شام)" oninput="updateAyahCardPreview()" style="flex:1; min-width:170px; background:#fff;">
-              <select id="ayahScaleCountSel" onchange="updateAyahCardPreview()" style="width:auto; background:#fff;">
-                <option value="1">۱ آیت (سب سے بڑا خط)</option>
-                <option value="2">۲ آیات (درمیانہ بڑا خط)</option>
-                <option value="3">۳+ آیات (متوازن خط)</option>
-              </select>
-            </div>
-            <div id="elderAyahCardPreview" style="background:#ffffff; border:2px solid #1e3a8a; border-radius:12px; padding:14px; text-align:center; margin-bottom:10px;">
-              <div id="ayahCountHeaderBadge" style="display:none; font-size:0.95rem; font-weight:700; color:#1e3a8a; margin-bottom:6px; border-bottom:1px dashed #cbd5e1; padding-bottom:4px;"></div>
-              <div id="qReaderBody" class="ar-arabic-text" style="font-size:1.55rem; color:#0f172a;"></div>
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn-sm" onclick="addOpenedSurahToTasbeeh()">تسبیح میں شامل کریں</button>
-              <button type="button" class="btn-green" onclick="addOpenedSurahToWazaif()">وظیفے میں شامل کریں</button>
-              <button type="button" class="btn-outline" onclick="window.print()">پرنٹ / اسکرین شاٹ</button>
-            </div>
-          </div>
-          <div id="quranFolderList" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:8px;"></div>
+          <iframe id="arQuranAbjadV5Frame" src="./quran_abjad_v5.html" title="قرآنِ کریم اوفاق و ذوالکتابت انجن v5" loading="lazy" style="width:100%; height:78vh; min-height:620px; border:1.5px solid #d4af37; border-radius:12px; background:#fffdf8;"></iframe>
         </div>
-
-        
       </div>
 
       <!-- فولڈر ۲: وظائف و اذکار (ماسٹر انڈیکس فہرست — ایموجیز اور ڈپلیکیٹ ختم) -->
@@ -2897,8 +2852,8 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
           </div>
           <div id="kutubDetailBody"></div>
         </div>
-        <!-- کتاب اپلوڈ (زیادہ سے زیادہ 10 MB) -->
-        <div style="background:#f8fafc; border:1px dashed #93c5fd; border-radius:10px; padding:10px; text-align:center;">
+        <!-- کتاب اپلوڈ (زیادہ سے زیادہ 10 MB) - hidden in v2.2.28 text-first mode -->
+        <div style="display:none !important; background:#f8fafc; border:1px dashed #93c5fd; border-radius:10px; padding:10px; text-align:center;">
           <label class="btn-sm" style="cursor:pointer; display:inline-block; margin-bottom:5px;">
             کتاب (PDF) اپلوڈ کریں
             <input type="file" id="bookPdfUploadInp" accept="application/pdf" style="display:none;" onchange="handleBookPdfUpload(this)">
@@ -6408,7 +6363,7 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
       list.push({
         title: t,
         body: b,
-        src: src || 'تعبیر الرؤیا انسائیکلوپیڈیا (سافٹ کاپی)',
+        src: src || 'تعبیر الرؤیا انسائیکلوپیڈیا',
         letter: normUrduTabeer(letter || firstUrduLetter(t)).charAt(0)
       });
     }
@@ -6419,7 +6374,7 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
     }
     if (typeof DREAM_TABEER_DB !== 'undefined' && Array.isArray(DREAM_TABEER_DB)) {
       DREAM_TABEER_DB.forEach(function(d) {
-        pushItem(d.title || d.word, d.tabeer, d.source || 'مستند خواب نامہ (سافٹ کاپی)', d.letter);
+        pushItem(d.title || d.word, d.tabeer, d.source || 'مستند خواب نامہ', d.letter);
       });
     }
     if (typeof MORE_BOOK_DREAMS !== 'undefined' && Array.isArray(MORE_BOOK_DREAMS)) {
@@ -6430,16 +6385,47 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
     return list;
   }
 
+  function extractSingleIbnSirinEntryV2228(pgText, itemTitle) {
+    var txt = String(pgText || '').trim();
+    if (!txt) return '';
+    var lines = txt.split(/\r?\n/).map(function(s){ return s.trim(); }).filter(Boolean);
+    if (lines.length <= 1) return txt;
+    var rawT = String(itemTitle || '').trim();
+    var baseHead = rawT.replace(/\([^)]*\)/g, '').replace(/^\d+[\.\s]+/, '').trim();
+    var normBase = normUrduTabeer(baseHead).replace(/\s+/g, '');
+    if (normBase.length >= 2) {
+      for (var i = 0; i < lines.length; i++) {
+        var ln = lines[i];
+        var colonIdx = ln.indexOf(':');
+        var headPart = (colonIdx > 0 && colonIdx < 60) ? ln.slice(0, colonIdx) : ln.slice(0, 35);
+        var normHead = normUrduTabeer(headPart).replace(/\([^)]*\)/g, '').replace(/\s+/g, '');
+        if (normHead.indexOf(normBase) === 0 || (normBase.length >= 3 && normHead.indexOf(normBase) !== -1)) {
+          return ln;
+        }
+      }
+      // Fallback: check full line for exact word boundary of baseHead
+      for (var j = 0; j < lines.length; j++) {
+        var ln2 = lines[j];
+        var toks = normUrduTabeer(ln2).split(/[\s،۔:,()\[\]«»"]+/).filter(Boolean);
+        if (toks.indexOf(normUrduTabeer(baseHead)) !== -1) {
+          return ln2;
+        }
+      }
+    }
+    return txt;
+  }
+
   function getIbnSirinBookEntries() {
     if (typeof IBN_SIRIN_INDEX === 'undefined' || !Array.isArray(IBN_SIRIN_INDEX)) return [];
     return IBN_SIRIN_INDEX.map(function(item, idx) {
       var pg = (typeof IBN_SIRIN_DIGITAL_PAGES !== 'undefined' && item.p) ? IBN_SIRIN_DIGITAL_PAGES[String(item.p)] : null;
+      var entryTxt = (pg && pg.text) ? extractSingleIbnSirinEntryV2228(pg.text, item.t) : '';
       return {
         id: 'bk_' + idx,
         title: String(item.t || '').trim(),
         letter: normUrduTabeer(item.l || firstUrduLetter(item.t)).charAt(0),
         page: item.p || '',
-        body: (pg && pg.text) ? pg.text : 'اس باب کا تفصیلی متن کتاب کے صفحہ ' + (item.p || '—') + ' پر موجود ہے۔',
+        body: entryTxt || ('اس باب کا تفصیلی متن کتاب کے صفحہ ' + (item.p || '—') + ' پر موجود ہے۔'),
         src: 'کتاب تعبیر الرؤیا — امام محمد بن سیرینؒ (صفحہ ' + (item.p || '—') + ')'
       };
     });
@@ -6450,11 +6436,11 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
     if (!out) return;
     var total = softItems.length + bookItems.length;
     if (stats) {
-      stats.textContent = headingText + ' — کل نتائج: ' + total + ' (سافٹ کاپی: ' + softItems.length + ' | کتاب امام ابن سیرینؒ: ' + bookItems.length + ')';
+      stats.textContent = headingText + ' — کل نتائج: ' + total + ' (انسائیکلوپیڈیا: ' + softItems.length + ' | کتاب امام ابن سیرینؒ: ' + bookItems.length + ')';
     }
     var html = '';
     if (softItems.length) {
-      html += '<div class="ar-tab-sec-hdr"><span>📖 سافٹ کاپی انسائیکلوپیڈیا</span><span>(' + softItems.length + ')</span></div>';
+      html += '<div class="ar-tab-sec-hdr"><span>📖 تعبیر الرؤیا انسائیکلوپیڈیا</span><span>(' + softItems.length + ')</span></div>';
       html += softItems.map(function(r, i) {
         var rid = 'soft_' + i;
         var isOpen = (_openTabeerRowId === rid);
@@ -6688,12 +6674,12 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
     var titleEl = $('tabeerLetterViewTitle');
     if (titleEl) titleEl.textContent = 'حرف «' + ch + '» کے تمام خواب';
     var total = soft.length + book.length;
-    if (stats) stats.textContent = 'کل نتائج: ' + total + ' (سافٹ کاپی انسائیکلوپیڈیا: ' + soft.length + ' | مستند کتاب امام ابن سیرینؒ: ' + book.length + ')';
+    if (stats) stats.textContent = 'کل نتائج: ' + total + ' (انسائیکلوپیڈیا: ' + soft.length + ' | مستند کتاب امام ابن سیرینؒ: ' + book.length + ')';
     if (!body) return;
 
     var html = '';
     if (soft.length) {
-      html += '<div class="ar-tab-sec-hdr"><span>📖 سافٹ کاپی انسائیکلوپیڈیا</span><span>(' + soft.length + ')</span></div>';
+      html += '<div class="ar-tab-sec-hdr"><span>📖 تعبیر الرؤیا انسائیکلوپیڈیا</span><span>(' + soft.length + ')</span></div>';
       html += soft.map(function(r, i) {
         var rid = 'lsoft_' + i;
         var isOpen = (_openLetterScreenRowId === rid);
@@ -6861,7 +6847,7 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
     var builtInBooks = [
       {
         key: 'bk_ibn_sirin', folder: 'tabeer',
-        title: 'تعبیر الرؤیا کلاں (مکمل ڈیجیٹل کتاب)',
+        title: 'تعبیر الرؤیا کلاں',
         author: 'امام محمد بن سیرینؒ',
         line: 'مکمل فہرستِ ابواب اور کتاب کے مستند صفحات براہِ راست لائبریری میں',
         available: true, type: 'ibn_sirin'
@@ -6981,7 +6967,7 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
           inner = '<div class="ar-inline-acc" onclick="event.stopPropagation()">' + (rows.join('') || 'فہرست لوڈ ہو رہی ہے۔') + '</div>';
         } else if (b.type === 'cloud_pdf' && b.url) {
           inner = '<div class="ar-inline-acc" onclick="event.stopPropagation()">' +
-            '<a href="' + b.url + '" target="_blank" rel="noopener" class="ar-unibtn active" style="text-decoration:none;">📖 پی ڈی ایف کتاب کھولیں</a>' +
+            '<a href="' + b.url + '" target="_blank" rel="noopener" class="ar-unibtn active" style="text-decoration:none;">📖 مطالعہ کریں</a>' +
           '</div>';
         } else if (b.type === 'digital_book') {
           var targetAct = (b.key === 'bk_saaat') ? "openScreen('saaat')" : "openFolder4('naqsh')";
@@ -7034,7 +7020,7 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
     var titleEl = $('tabeerLetterViewTitle');
     if (titleEl) titleEl.textContent = 'حرف «' + ch + '» کے تمام خواب';
     var total = soft.length + book.length;
-    if (stats) stats.textContent = 'کل نتائج: ' + total + ' (مستند کتاب امام ابن سیرینؒ: ' + book.length + ' | سافٹ کاپی انسائیکلوپیڈیا: ' + soft.length + ')';
+    if (stats) stats.textContent = 'کل نتائج: ' + total + ' (مستند کتاب امام ابن سیرینؒ: ' + book.length + ' | انسائیکلوپیڈیا: ' + soft.length + ')';
     if (!body) return;
 
     var html = '<div style="margin-bottom:10px;">' +
@@ -7062,7 +7048,7 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
 
     // 2. SOFT COPY ENCYCLOPEDIA SECOND
     if (soft.length) {
-      html += '<div class="ar-tab-sec-hdr"><span>📖 سافٹ کاپی انسائیکلوپیڈیا</span><span>(' + soft.length + ')</span></div>';
+      html += '<div class="ar-tab-sec-hdr"><span>📖 تعبیر الرؤیا انسائیکلوپیڈیا</span><span>(' + soft.length + ')</span></div>';
       html += soft.map(function(r, i) {
         var rid = 'lsoft_' + i;
         var isOpen = (_openLetterScreenRowId === rid);
@@ -7092,7 +7078,7 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
     if (!out) return;
     var total = softItems.length + bookItems.length;
     if (stats) {
-      stats.textContent = headingText + ' — کل نتائج: ' + total + ' (مستند کتاب امام ابن سیرینؒ: ' + bookItems.length + ' | سافٹ کاپی: ' + softItems.length + ')';
+      stats.textContent = headingText + ' — کل نتائج: ' + total + ' (مستند کتاب امام ابن سیرینؒ: ' + bookItems.length + ' | انسائیکلوپیڈیا: ' + softItems.length + ')';
     }
     var html = '';
     if (bookItems.length) {
@@ -7113,7 +7099,7 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
       }).join('');
     }
     if (softItems.length) {
-      html += '<div class="ar-tab-sec-hdr"><span>📖 سافٹ کاپی انسائیکلوپیڈیا</span><span>(' + softItems.length + ')</span></div>';
+      html += '<div class="ar-tab-sec-hdr"><span>📖 تعبیر الرؤیا انسائیکلوپیڈیا</span><span>(' + softItems.length + ')</span></div>';
       html += softItems.map(function(r, i) {
         var rid = 'soft_' + i;
         var isOpen = (_openTabeerRowId === rid);
@@ -7663,7 +7649,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
       list.push({
         title: t,
         body: fullBody,
-        src: src || 'تعبیر الرؤیا کتب (سافٹ کاپی)',
+        src: src || 'تعبیر الرؤیا کتب',
         letter: normUrduTabeer(letter || firstUrduLetter(t)).charAt(0)
       });
     }
@@ -7699,37 +7685,20 @@ window.MASTER_THREE_BOOKS_DREAMS = [
     ];
 
     var builtInBooks = [
-      // --- تعبیر الرؤیا فولڈر ---
+      // --- تعبیر الرؤیا (مکمل ڈیجیٹل ٹیکسٹ — بغیر پی ڈی ایف بوجھ کے) ---
       {
         key: 'bk_ibn_sirin', folder: 'tabeer',
-        title: 'تعبیر الرؤیا کلاں (پی ڈی ایف + مکمل ڈیجیٹل کتاب)',
-        author: 'امام محمد بن سیرینؒ',
-        line: 'مکمل پی ڈی ایف اور ڈیجیٹل صفحات — حروفِ تہجی سے منسلک',
-        available: true, type: 'ibn_sirin',
-        pdfUrl: 'https://drive.google.com/file/d/1KPoGn9w9WUcVE4bKiM3DtJSqLQygtvb5/preview'
-      },
-      {
-        key: 'bk_aapke_khwab', folder: 'tabeer',
-        title: 'آپ کے خواب اور ان کی تعبیر (کتاب و سنت کی روشنی میں)',
-        author: 'مستند کتابِ تعبیر (پی ڈی ایف + سافٹ کاپی)',
-        line: 'مکمل پی ڈی ایف کتاب — اس کے تمام ابواب تعبیر الرؤیا میں شامل ہیں',
-        available: true, type: 'drive_pdf',
-        pdfUrl: 'https://drive.google.com/file/d/1k3hCao1SmvTppdJ_e6sr6iX0D0OsGcdr/preview'
-      },
-      {
-        key: 'bk_tabeer_pdf2', folder: 'tabeer',
-        title: 'تعبیر الرؤیا و کامل التعبیر (مکمل پی ڈی ایف + سافٹ کاپی)',
-        author: 'مستند کتبِ تعبیر',
-        line: 'مکمل پی ڈی ایف کتاب — اس کے ابواب بھی تعبیر الرؤیا میں شامل ہیں',
-        available: true, type: 'drive_pdf',
-        pdfUrl: 'https://drive.google.com/file/d/1RFcto9OWzSzbzdbg9Z-GTEtqr02Ic_UK/preview'
+        title: 'تعبیر الرؤیا — مستند کتبِ تعبیر (مکمل ڈیجیٹل متن)',
+        author: 'امام ابن سیرینؒ و دیگر مستند کتب',
+        line: 'تعبیر الرؤیا ٹیب میں مکمل تلاش اور حروفِ تہجی کے ساتھ دستیاب ہے',
+        available: true, type: 'tabeer_digital_only'
       },
       // --- عملیات و نقوش فولڈر ---
       {
         key: 'bk_fuyuzaat', folder: 'amliyat',
         title: 'فیوضاتِ درخواستی مع مجرباتِ درخواستی',
         author: 'حضرت مولانا شفیق الرحمٰن درخواستیؒ',
-        line: 'مجرب عملیات، اوراد اور روحانی تعویذات (پی ڈی ایف)',
+        line: 'مجرب عملیات، اوراد اور روحانی تعویذات',
         available: true, type: 'drive_pdf',
         pdfUrl: 'https://drive.google.com/file/d/1qQxTtT7dhjd67rF8HujohyHK2EYqzAQ2/preview'
       },
@@ -7737,7 +7706,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
         key: 'bk_akaaber', folder: 'amliyat',
         title: 'اکابر کے مجرب عملیات',
         author: 'کتب خانہ حسینیہ دیوبند',
-        line: 'دفعِ بلیات، آسیب و امراض کے مجرب عملیات (پی ڈی ایف)',
+        line: 'دفعِ بلیات، آسیب و امراض کے مجرب عملیات',
         available: true, type: 'drive_pdf',
         pdfUrl: 'https://drive.google.com/file/d/1AMapY-M1yTs1C8v1TOuLWk1WA-Yyf5UJ/preview'
       },
@@ -7752,7 +7721,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
         key: 'bk_aamil_v2', folder: 'amliyat',
         title: 'عاملِ کامل (حصہ دوم — علم النقوش و علم الالواح)',
         author: 'کاش البرنی',
-        line: 'مثلث تا معشر (۳×۳ تا ۱۰×۱۰) اوفاق، چالیں، کسر اور ترفیع تنزل (پی ڈی ایف)',
+        line: 'مثلث تا معشر (۳×۳ تا ۱۰×۱۰) اوفاق، چالیں، کسر اور ترفیع تنزل',
         available: true, type: 'drive_pdf',
         pdfUrl: 'https://drive.google.com/file/d/1h8q29asD17nknmckIsWQuSaKnfcLty6v/preview'
       },
@@ -7771,26 +7740,19 @@ window.MASTER_THREE_BOOKS_DREAMS = [
         available: true, type: 'digital_book'
       },
       // --- وظائف و قرآن فولڈر ---
-      {
-        key: 'bk_quran16', folder: 'wazaif',
-        title: 'قرآنِ مجید (۱۶ سطری تاج کمپنی)',
-        author: 'مکمل مصحفِ پاک (پی ڈی ایف)',
-        line: 'سورت وار لنک شدہ ۱۶ سطری قرآنِ کریم',
-        available: true, type: 'drive_pdf',
-        pdfUrl: 'https://drive.google.com/file/d/1t5g0IsUnlYFlp2rQmA8r_coJ5QHG5-Jm/preview'
-      },
+
       {
         key: 'bk_manzil_pdf', folder: 'wazaif',
-        title: 'منزل شریف (پی ڈی ایف)',
+        title: 'منزل شریف',
         author: '۳۳ قرآنی آیات برائے حفاظت و شفاء',
-        line: 'مکمل منزل شریف پی ڈی ایف کتاب',
+        line: 'مکمل منزل شریف',
         available: true, type: 'drive_pdf',
         pdfUrl: 'https://drive.google.com/file/d/1ak0KeJ89sAjgEcIeRLspFwQjE3HVY0B7/preview'
       },
       {
         key: 'bk_ruqyah_pdf', folder: 'wazaif',
         title: 'الرقیۃ الشرعیۃ الکاملۃ',
-        author: 'مکمل شرعی دم و آیاتِ شفاء (پی ڈی ایف)',
+        author: 'مکمل شرعی دم و آیاتِ شفاء',
         line: 'جادو، نظرِ بد اور آسیب کا مسنون علاج',
         available: true, type: 'drive_pdf',
         pdfUrl: 'https://drive.google.com/file/d/1KeUbJ0BieHZ1Vt-CBCEDIoWr5TTrfufJ/preview'
@@ -7798,7 +7760,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
       {
         key: 'bk_ilaj_duain', folder: 'wazaif',
         title: 'علاج کی مسنون دعائیں',
-        author: 'روحانی و جسمانی شفاء کی دعائیں (پی ڈی ایف)',
+        author: 'روحانی و جسمانی شفاء کی دعائیں',
         line: 'قرآن و حدیث سے ماخوذ علاج کی دعائیں',
         available: true, type: 'drive_pdf',
         pdfUrl: 'https://drive.google.com/file/d/1VJe4Y3jy7WWsg1nfGxVN_UF6W_5WbSVZ/preview'
@@ -7811,7 +7773,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
         key: 'bk_cloud_' + idx,
         folder: classifyBookFolder(nm, cf.category || cf.folder),
         title: nm,
-        author: 'کلاؤڈ پی ڈی ایف',
+        author: 'مستند کتب',
         line: 'ڈرائیو لائبریری سے براہِ راست مطالعہ',
         available: true,
         type: 'drive_pdf',
@@ -7855,17 +7817,14 @@ window.MASTER_THREE_BOOKS_DREAMS = [
       var isOpen = (_openKutubBookKey === b.key);
       var inner = '';
       if (isOpen) {
-        if (b.type === 'ibn_sirin') {
+        if (b.type === 'tabeer_digital_only' || b.type === 'ibn_sirin') {
           inner = '<div class="ar-inline-acc" onclick="event.stopPropagation()">' +
-            '<div class="ar-eq-grid-2" style="margin-bottom:8px;">' +
-              '<a href="' + b.pdfUrl + '" target="_blank" rel="noopener" class="ar-unibtn active" style="text-decoration:none;">📖 اصل کتاب (PDF) کھولیں</a>' +
-              '<button type="button" class="ar-unibtn" onclick="openScreen(\'tabeer\')">🔤 حروفِ تہجی سے دیکھیں</button>' +
-            '</div>' +
+            '<button type="button" class="ar-unibtn active" style="width:100%;" onclick="openScreen(\'tabeer\')">🔤 تعبیر الرؤیا کھولیں</button>' +
           '</div>';
         } else if (b.type === 'drive_pdf' && b.pdfUrl) {
           inner = '<div class="ar-inline-acc" onclick="event.stopPropagation()">' +
             '<div class="ar-eq-grid-2">' +
-              '<a href="' + b.pdfUrl + '" target="_blank" rel="noopener" class="ar-unibtn active" style="text-decoration:none;">📖 پی ڈی ایف کتاب کھولیں</a>' +
+              '<a href="' + b.pdfUrl + '" target="_blank" rel="noopener" class="ar-unibtn active" style="text-decoration:none;">📖 مطالعہ کریں</a>' +
               (b.folder === 'tabeer' ? '<button type="button" class="ar-unibtn" onclick="openScreen(\'tabeer\')">🔤 تعبیر الرؤیا میں جائیں</button>' : '<button type="button" class="ar-unibtn" onclick="openFolder4(\'wazaif\')">📖 وظائف فولڈر</button>') +
             '</div>' +
           '</div>';
@@ -17218,36 +17177,85 @@ window.findTabeerBookRefsV2194 = function(rawDream) {
   var refs = [];
   var seen = {};
   try {
-    var q = String(rawDream || '').trim();
+    var norm = function(s) {
+      return String(s || '')
+        .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '')
+        .replace(/ي/g, 'ی').replace(/ى/g, 'ی').replace(/ك/g, 'ک').replace(/ة/g, 'ہ').replace(/أ|إ|آ/g, 'ا')
+        .replace(/[^\u0600-\u06FF\s]/g, ' ')
+        .replace(/\s+/g, ' ').trim();
+    };
+    var q = norm(rawDream);
     if (!q) return refs;
-    var stop = {'میں':1,'نے':1,'خواب':1,'دیکھا':1,'دیکھی':1,'دیکھے':1,'دیکھنا':1,'پڑھنا':1,'پڑھتے':1,'پڑھی':1,'کرنا':1,'کرتے':1,'کرانا':1,'کرائی':1,'کہ':1,'اور':1,'کو':1,'کا':1,'کی':1,'کے':1,'سے':1,'پر':1,'ہوں':1,'ہیں':1,'تھا':1,'تھی':1,'تھے':1,'ہے':1,'ہو':1,'ایک':1,'اپنے':1,'اپنی':1,'اپنا':1,'کوئی':1,'بہت':1};
-    var words = q.replace(/[،۔؟!,.]/g, ' ').split(/\s+/).filter(function(w){ return w.length >= 3 && !stop[w]; });
+    var stop = {
+      'میں':1,'نے':1,'خواب':1,'دیکھا':1,'دیکھی':1,'دیکھے':1,'دیکھنا':1,'دیکھتی':1,'دیکھتا':1,
+      'پڑھنا':1,'پڑھتے':1,'پڑھی':1,'پڑھا':1,'کرنا':1,'کرتے':1,'کرتا':1,'کرتی':1,'کرانا':1,'کرائی':1,
+      'کیے':1,'کیا':1,'کئی':1,'گیا':1,'گئی':1,'گئے':1,'رہا':1,'رہی':1,'رہے':1,'والا':1,'والی':1,'والے':1,
+      'ہوا':1,'ہوئی':1,'ہوئے':1,'ہونا':1,'ہوتے':1,'ہوتی':1,'جاتا':1,'جاتی':1,'جاتے':1,'جانا':1,'جانے':1,
+      'کہ':1,'اور':1,'کو':1,'کا':1,'کی':1,'کے':1,'سے':1,'پر':1,'میں':1,'ہوں':1,'ہیں':1,'تھا':1,'تھی':1,'تھے':1,
+      'ہے':1,'ہو':1,'ایک':1,'دو':1,'اپنے':1,'اپنی':1,'اپنا':1,'کوئی':1,'بہت':1,'سب':1,'کچھ':1,'بھی':1,
+      'پھر':1,'جب':1,'تب':1,'اب':1,'وہ':1,'یہ':1,'اس':1,'ان':1,'جو':1,'جس':1,'جن':1,'لیے':1,'لئے':1,
+      'ہاتھ':1,'پاس':1,'ساتھ':1,'طرف':1,'وقت':1,'بعد':1,'پہلے':1,'دوران':1,'شخص':1,'آدمی':1,
+      'سورہ':1,'سورت':1,'سورتیں':1,'باب':1,'صفحہ':1,'زیر':1,'اوپر':1,'نیچے':1,'اندر':1,'باہر':1
+    };
+    var rawWords = q.split(' ').filter(function(w){ return w.length >= 3 && !stop[w]; });
+    var uniqueWords = [];
+    var seenW = {};
+    for (var uw = 0; uw < rawWords.length; uw++) {
+      if (!seenW[rawWords[uw]]) { seenW[rawWords[uw]] = 1; uniqueWords.push(rawWords[uw]); }
+    }
+    var exactTokenMatch = function(titleStr, targetWord) {
+      var toks = norm(titleStr).split(' ').filter(Boolean);
+      for (var ti = 0; ti < toks.length; ti++) {
+        if (toks[ti] === targetWord) return true;
+      }
+      return false;
+    };
     var idxArr = (typeof IBN_SIRIN_INDEX !== 'undefined' && Array.isArray(IBN_SIRIN_INDEX)) ? IBN_SIRIN_INDEX : [];
-    for (var w = 0; w < words.length && refs.length < 3; w++) {
-      var wd = words[w];
-      for (var i = 0; i < idxArr.length; i++) {
-        var it = idxArr[i];
-        var t = String(it.t || '');
-        if (t.indexOf(wd) !== -1 && !seen[t]) {
-          seen[t] = true;
-          refs.push({ title: t, ref: 'تعبیر الرؤیا (امام محمد بن سیرینؒ) — باب: ' + (it.l || '—') + '، صفحہ ' + it.p });
-          break;
-        }
+    // Pass 1: score titles by number of exact matching tokens (skip Surah entries unless user wrote سورہ/سورت)
+    var userAskedSurah = /(سورہ|سورت)/.test(String(rawDream || ''));
+    var scored = [];
+    for (var i = 0; i < idxArr.length; i++) {
+      var it = idxArr[i];
+      if (!userAskedSurah && String(it.l || '') === 'سورتیں') continue;
+      var t = String(it.t || '');
+      if (seen[t]) continue;
+      var score = 0;
+      for (var w = 0; w < uniqueWords.length; w++) {
+        if (exactTokenMatch(t, uniqueWords[w])) score++;
+      }
+      if (score > 0) {
+        scored.push({ score: score, title: t, ref: 'تعبیر الرؤیا (امام محمد بن سیرینؒ) — باب: ' + (it.l || '—') + '، صفحہ ' + it.p });
       }
     }
+    scored.sort(function(a, b){ return b.score - a.score; });
+    for (var s = 0; s < scored.length && refs.length < 3; s++) {
+      if (!seen[scored[s].title]) {
+        seen[scored[s].title] = true;
+        refs.push({ title: scored[s].title, ref: scored[s].ref });
+      }
+    }
+    // Pass 2: local curated lists (exact word-boundary match only)
     var localLists = [];
     if (typeof MORE_BOOK_DREAMS !== 'undefined' && Array.isArray(MORE_BOOK_DREAMS)) localLists = localLists.concat(MORE_BOOK_DREAMS);
     if (typeof DREAM_TABEER_DB !== 'undefined' && Array.isArray(DREAM_TABEER_DB)) localLists = localLists.concat(DREAM_TABEER_DB);
-    for (var w2 = 0; w2 < words.length && refs.length < 3; w2++) {
-      var wd2 = words[w2];
-      for (var j = 0; j < localLists.length; j++) {
-        var d = localLists[j];
-        var dt = String(d.title || '');
-        if (dt.indexOf(wd2) !== -1 && !seen[dt]) {
-          seen[dt] = true;
-          refs.push({ title: dt, ref: String(d.source || 'تعبیر الرؤیا کلاں — ابن سیرینؒ') });
-          break;
-        }
+    var scoredLocal = [];
+    for (var j = 0; j < localLists.length; j++) {
+      var d = localLists[j];
+      var dt = String(d.title || '');
+      if (!dt || seen[dt]) continue;
+      var lscore = 0;
+      for (var w2 = 0; w2 < uniqueWords.length; w2++) {
+        if (exactTokenMatch(dt, uniqueWords[w2])) lscore++;
+      }
+      if (lscore > 0) {
+        scoredLocal.push({ score: lscore, title: dt, ref: String(d.source || 'تعبیر الرؤیا کلاں — ابن سیرینؒ') });
+      }
+    }
+    scoredLocal.sort(function(a, b){ return b.score - a.score; });
+    for (var s2 = 0; s2 < scoredLocal.length && refs.length < 3; s2++) {
+      if (!seen[scoredLocal[s2].title]) {
+        seen[scoredLocal[s2].title] = true;
+        refs.push({ title: scoredLocal[s2].title, ref: scoredLocal[s2].ref });
       }
     }
   } catch(e) {}
