@@ -18445,7 +18445,7 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
     if (!item || !item.imgData) return;
     var w = window.open('', '_blank');
     if (!w) return;
-    w.document.write('<html dir="rtl"><head><title>' + item.title + '</title></head><body style="text-align:center;font-family:sans-serif;padding:20px;"><h2>' + item.title + '</h2><img src="' + item.imgData + '" style="max-width:95%;max-height:80vh;"><p>' + (item.note || '') + '</p><scr"+"ipt>setTimeout(function(){window.print();},400);<\/scr"+"ipt></body></html>');
+    w.document.write('<html dir="rtl"><head><title>' + item.title + '</title></head><body style="text-align:center;font-family:sans-serif;padding:20px;"><h2>' + item.title + '</h2><img src="' + item.imgData + '" style="max-width:95%;max-height:80vh;"><p>' + (item.note || '') + '</p><scr' + 'ipt>setTimeout(function(){window.print();},400);</scr' + 'ipt></body></html>');
     w.document.close();
   };
 })();
@@ -18574,7 +18574,14 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
     var q = String(rawQuery||'').trim();
     if (!q) { box.innerHTML = ''; return; }
     var idx = await getIndex();
-    var tokens = q.split(/[\s،,۔.؟?]+/).filter(function(w){ return w.length >= 2; });
+    var _arStop = { 'کرنا':1,'کرنے':1,'کرتے':1,'کرتی':1,'کیے':1,'کیا':1,'ہونا':1,'ہوتے':1,'ہوئی':1,'گیا':1,'گئی':1,'گئے':1,'تھا':1,'تھی':1,'تھے':1,'ہے':1,'ہیں':1,'اور':1,'میں':1,'سے':1,'پر':1,'کو':1,'کا':1,'کی':1,'کے':1,'یہ':1,'وہ':1,'اس':1,'ان':1,'جب':1,'تب':1,'ابھی':1,'بھی':1,'نہیں':1,'کوئی':1,'کچھ':1,'اپنا':1,'اپنے':1,'اپنی':1,'دیکھا':1,'دیکھی':1,'دیکھے':1,'دیکھنا':1,'خواب':1,'قابل':1,'والا':1,'والی':1,'والے':1 };
+    var tokens = q.split(/[\s،,۔.؟?()\[\]\"'«»]+/).filter(function(w){ return w.length >= 2 && !_arStop[w]; });
+    function _hasExactWord(hay, needle){
+      if (!hay || !needle) return false;
+      var escN = needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      var rx = new RegExp('(^|[\\s،,۔.؛:()«»\\[\\]\\-])' + escN + '($|[\\s،,۔.؛:()«»\\[\\]\\-])');
+      return rx.test(hay);
+    }
     var shardSet = {};
     tokens.forEach(function(t){
       if (idx[t]) idx[t].forEach(function(sn){ shardSet[sn] = true; });
@@ -18592,8 +18599,8 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
         var score = 0;
         for (var k=0; k<tokens.length; k++){
           var tk = tokens[k];
-          if (e.exact_text && e.exact_text.indexOf(tk) !== -1) score += 2;
-          else if (e.keywords && e.keywords.indexOf(tk) !== -1) score += 1;
+          if (e.exact_text && _hasExactWord(e.exact_text, tk)) score += 3;
+          if (e.keywords && e.keywords.some && e.keywords.some(function(kw){ return String(kw||'').trim() === tk; })) score += 4;
         }
         if (score > 0) hits.push({ e: e, score: score });
       }
@@ -18687,7 +18694,6 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
   setInterval(enforceAutofillRules, 2500);
 })();
 </script>
-</body></html>');
 
 <!-- AR_BLUE_V2226_PATCH -->
 <script>
@@ -18712,40 +18718,7 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
 })();
 </script>
 
-</body></html>');
-    w.document.close();
-  };
 
-  window.renderUploadedNaqshListV2207 = function() {
-    var host = document.getElementById('arUploadedNaqshListV2207');
-    if (!host) return;
-    var list = getUploadedNaqshListV2207();
-    if (!list.length) {
-      host.innerHTML = '<div style="text-align:center; padding:16px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:10px; color:#64748b; font-size:0.84rem;">ابھی تک کوئی نقش اپلوڈ نہیں کیا گیا۔ اوپر دیے گئے بٹن سے تصویر کھینچیں یا گیلری سے اپلوڈ کریں۔</div>';
-      return;
-    }
-    host.innerHTML = list.map(function(it) {
-      return '<div style="background:#fff; border:1.5px solid #cbd5e1; border-right:4px solid #065f46; border-radius:11px; padding:10px 12px;">' +
-        '<div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">' +
-          '<b style="color:#0b1936; font-size:0.94rem;">' + it.title + '</b>' +
-          '<span style="font-size:0.72rem; font-weight:800; padding:2px 7px; border-radius:999px; background:' + (it.synced ? '#dcfce7' : '#fef3c7') + '; color:' + (it.synced ? '#166534' : '#92400e') + ';">' + (it.synced ? '☁️ محفوظ شدہ' : '📱 مقامی') + '</span>' +
-        '</div>' +
-        (it.imgData ? '<div style="text-align:center; margin:6px 0;"><img src="' + it.imgData + '" alt="' + it.title + '" style="max-width:100%; max-height:240px; border-radius:8px; border:1px solid #e2e8f0;"></div>' : '') +
-        (it.note ? '<div style="font-size:0.82rem; color:#334155; margin-bottom:7px; line-height:1.7;">🛠️ ' + it.note + '</div>' : '') +
-        '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
-          '<button type="button" class="ar-unibtn" style="flex:1; min-height:34px; font-size:0.78rem;" onclick="window.printUploadedNaqshV2207(\'' + it.id + '\')">🖨️ پرنٹ</button>' +
-          '<button type="button" class="ar-unibtn" style="flex:1; min-height:34px; font-size:0.78rem; color:#991b1b !important; border-color:#fecaca !important;" onclick="window.deleteUploadedNaqshV2207(\'' + it.id + '\')">🗑️ حذف</button>' +
-        '</div>' +
-      '</div>';
-    }).join('');
-  };
-
-  setTimeout(function() {
-    window.renderUploadedNaqshListV2207();
-    window.syncUploadedNaqshFromCloudV2207(false);
-  }, 500);
-})();
-</script>
 
 
 <script id="arBlueV2217AuthGuard">
@@ -18764,5 +18737,168 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
   };
 })();
 </script>
+
+<!-- AR_TABEER_PERMANENT_HISTORY_V2227 -->
+<script id="arTabeerPermanentHistoryV2227">
+(function(){
+  if (window._arTabeerHistV2227) return;
+  window._arTabeerHistV2227 = true;
+  var KEY = 'ar_tabeer_history_v1';
+  var MAX_ITEMS = 200;
+
+  function loadHist(){
+    try {
+      var arr = JSON.parse(localStorage.getItem(KEY) || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) { return []; }
+  }
+  function saveHist(arr){
+    try { localStorage.setItem(KEY, JSON.stringify(arr.slice(0, MAX_ITEMS))); } catch (_) {}
+  }
+  function esc(s){
+    return String(s||'').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; });
+  }
+  function findDreamInput(){
+    var scr = document.getElementById('scr_tabeer');
+    if (!scr) return null;
+    return scr.querySelector('textarea') || document.getElementById('dreamInput') || document.getElementById('tabeerQuery');
+  }
+  function captureLatestOutput(){
+    var el = document.getElementById('arTabeerVerifiedBookRefs');
+    var t = el ? (el.innerText || '').trim() : '';
+    var main = document.querySelector('#scr_tabeer .tabeer-result, #tabeerResult, #tabeerOutput');
+    var m = main ? (main.innerText || '').trim() : '';
+    return (m ? m + '\n\n' : '') + t;
+  }
+
+  window.arSaveDreamToHistoryV2227 = function(dreamText, interpText){
+    var d = String(dreamText || '').trim();
+    if (!d || d.length < 3) return;
+    var list = loadHist();
+    var existingIdx = list.findIndex(function(x){ return x.dream === d; });
+    var now = new Date();
+    var stamp = now.toLocaleDateString('ur-PK') + ' ' + now.toLocaleTimeString('ur-PK', { hour:'2-digit', minute:'2-digit' });
+    var entry = {
+      id: existingIdx >= 0 ? list[existingIdx].id : ('dh_' + Date.now() + '_' + Math.floor(Math.random()*999)),
+      dream: d,
+      interp: String(interpText || (existingIdx >= 0 ? list[existingIdx].interp : '') || '').slice(0, 4000),
+      time: stamp,
+      ts: Date.now()
+    };
+    if (existingIdx >= 0) list.splice(existingIdx, 1);
+    list.unshift(entry);
+    saveHist(list);
+    renderPanel();
+  };
+
+  window.arRerunHistoryDreamV2227 = function(id){
+    var item = loadHist().find(function(x){ return x.id === id; });
+    if (!item) return;
+    var inp = findDreamInput();
+    if (inp) {
+      inp.value = item.dream;
+      inp.dispatchEvent(new Event('input', { bubbles:true }));
+      inp.scrollIntoView({ behavior:'smooth', block:'center' });
+    }
+    if (typeof window.runTabeerShardsLookupV2223 === 'function') {
+      window.runTabeerShardsLookupV2223(item.dream);
+    }
+    var scr = document.getElementById('scr_tabeer');
+    if (scr) {
+      var btns = Array.prototype.slice.call(scr.querySelectorAll('button'));
+      var go = btns.find(function(b){ return /تعبیر.*نکالیں|تلاش کریں/.test(b.innerText || ''); });
+      if (go) { try { go.click(); } catch(_) {} }
+    }
+  };
+
+  window.arCopyHistoryDreamV2227 = function(id){
+    var item = loadHist().find(function(x){ return x.id === id; });
+    if (!item) return;
+    try { navigator.clipboard.writeText(item.dream); } catch (_) {}
+  };
+
+  window.arDeleteHistoryDreamV2227 = function(id){
+    if (!confirm('کیا واقعی اس خواب کو ہسٹری سے حذف کرنا ہے؟')) return;
+    saveHist(loadHist().filter(function(x){ return x.id !== id; }));
+    renderPanel();
+  };
+
+  window.arToggleHistoryInterpV2227 = function(id){
+    var el = document.getElementById('arHistAns_' + id);
+    if (!el) return;
+    el.style.display = (el.style.display === 'none' || !el.style.display) ? 'block' : 'none';
+  };
+
+  function ensurePanel(){
+    var scr = document.getElementById('scr_tabeer');
+    if (!scr) return null;
+    var wrap = document.getElementById('arDreamHistoryBoxV2227');
+    if (wrap) return wrap;
+    wrap = document.createElement('details');
+    wrap.id = 'arDreamHistoryBoxV2227';
+    wrap.style.cssText = 'margin:14px 0;background:#fff;border:1.5px solid #cbd5e1;border-radius:12px;padding:10px 12px;direction:rtl;text-align:right;';
+    wrap.innerHTML = '<summary style="cursor:pointer;font-weight:700;color:#0a2342;font-size:15px;">📜 سابقہ خوابوں کی محفوظ ہسٹری (<span id="arDreamHistCntV2227">0</span>)</summary><div id="arDreamHistListV2227" style="margin-top:10px;"></div>';
+    scr.insertBefore(wrap, scr.firstChild.nextSibling || null);
+    return wrap;
+  }
+
+  function renderPanel(){
+    if (!ensurePanel()) return;
+    var list = loadHist();
+    var cnt = document.getElementById('arDreamHistCntV2227');
+    if (cnt) cnt.textContent = list.length;
+    var host = document.getElementById('arDreamHistListV2227');
+    if (!host) return;
+    if (!list.length) {
+      host.innerHTML = '<div style="color:#64748b;font-size:13px;padding:6px;">ابھی کوئی خواب محفوظ نہیں۔ جو بھی خواب آپ پوچھیں گے وہ یہاں مستقل محفوظ رہے گا۔</div>';
+      return;
+    }
+    host.innerHTML = list.map(function(it){
+      var ans = it.interp ? '<div id="arHistAns_'+it.id+'" style="display:none;margin-top:8px;padding:8px;background:#f8fafc;border-right:3px solid #0a2342;border-radius:6px;font-size:13px;white-space:pre-wrap;line-height:1.7;">'+esc(it.interp)+'</div>' : '';
+      return '<div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px;margin-bottom:8px;background:#fdfefe;">' +
+        '<div style="font-size:12px;color:#64748b;margin-bottom:4px;">🕒 ' + esc(it.time) + '</div>' +
+        '<div style="font-size:14px;color:#0f172a;margin-bottom:8px;line-height:1.6;">' + esc(it.dream.slice(0, 260)) + (it.dream.length>260?'…':'') + '</div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+          '<button type="button" onclick="window.arRerunHistoryDreamV2227(\''+it.id+'\')" style="background:#0a2342;color:#fff;border:none;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer;">🔄 دوبارہ تعبیر نکالیں</button>' +
+          (it.interp ? '<button type="button" onclick="window.arToggleHistoryInterpV2227(\''+it.id+'\')" style="background:#eff6ff;color:#1e3a8a;border:1px solid #bfdbfe;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer;">👁️ سابقہ جواب</button>' : '') +
+          '<button type="button" onclick="window.arCopyHistoryDreamV2227(\''+it.id+'\')" style="background:#f8fafc;color:#334155;border:1px solid #cbd5e1;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer;">📋 کاپی</button>' +
+          '<button type="button" onclick="window.arDeleteHistoryDreamV2227(\''+it.id+'\')" style="background:#fef2f2;color:#991b1b;border:1px solid #fecaca;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer;">🗑️ حذف</button>' +
+        '</div>' + ans + '</div>';
+    }).join('');
+  }
+
+  var origLookup = window.runTabeerShardsLookupV2223;
+  if (typeof origLookup === 'function') {
+    window.runTabeerShardsLookupV2223 = async function(q){
+      var res = await origLookup(q);
+      setTimeout(function(){ window.arSaveDreamToHistoryV2227(q, captureLatestOutput()); }, 600);
+      return res;
+    };
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('button') : null;
+    if (!b || !b.closest('#scr_tabeer')) return;
+    if (/تعبیر.*نکالیں|تلاش کریں/.test(b.innerText || '')) {
+      var inp = findDreamInput();
+      var q = inp ? (inp.value || '').trim() : '';
+      if (q) setTimeout(function(){ window.arSaveDreamToHistoryV2227(q, captureLatestOutput()); }, 1500);
+    }
+  }, true);
+
+  function cleanStars(){
+    var scr = document.getElementById('scr_tabeer');
+    if (!scr) return;
+    scr.querySelectorAll('.tabeer-result, #tabeerResult, #tabeerOutput').forEach(function(el){
+      if (el.innerHTML && el.innerHTML.indexOf('*') !== -1) {
+        el.innerHTML = el.innerHTML.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\*([^*\n]{2,60})\*/g, '<b>$1</b>');
+      }
+    });
+  }
+  setInterval(cleanStars, 1800);
+  setTimeout(renderPanel, 700);
+  window.addEventListener('hashchange', function(){ setTimeout(renderPanel, 300); });
+})();
+</script>
+
 </body>
 </html>
