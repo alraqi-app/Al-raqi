@@ -2420,7 +2420,7 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
 
 <!-- اس بلاک کو index.html کے </head> سے ٹھیک پہلے پیسٹ کریں (کوئی ID، section یا onclick تبدیل نہیں ہوگا) -->
 <style id="arLuxuryThemeV2230">
-/* === AL-RAQI v2.2.30 ROYAL NAVY & ICE BLUE LUXURY THEME === */
+/* === AL-RAQI v2.2.32 ROYAL NAVY & ICE BLUE LUXURY THEME === */
 :root {
   --navy-950: #0B1936;
   --navy-900: #0F2147;
@@ -3035,7 +3035,7 @@ textarea:focus-visible {
           </div>
           <div id="kutubDetailBody"></div>
         </div>
-        <!-- کتاب اپلوڈ (زیادہ سے زیادہ 10 MB) - hidden in v2.2.30 text-first mode -->
+        <!-- کتاب اپلوڈ (زیادہ سے زیادہ 10 MB) - hidden in v2.2.32 text-first mode -->
         <div style="display:none !important; background:#f8fafc; border:1px dashed #93c5fd; border-radius:10px; padding:10px; text-align:center;">
           <label class="btn-sm" style="cursor:pointer; display:inline-block; margin-bottom:5px;">
             کتاب (PDF) اپلوڈ کریں
@@ -17273,37 +17273,79 @@ if (window._arUserNavigatedV2199) return;
 </script>
 
 <script id="alRaqiV2190TabeerFormatHelper">
+window._arLastClickableTabeerRefsV2231 = [];
+window.openTabeerRefModalV2231 = function(idx) {
+  var list = window._arLastClickableTabeerRefsV2231 || [];
+  var item = list[idx];
+  if (!item) return;
+  var existing = document.getElementById('arTabeerRefModalV2231');
+  if (!existing) {
+    existing = document.createElement('div');
+    existing.id = 'arTabeerRefModalV2231';
+    existing.style.cssText = 'position:fixed; inset:0; background:rgba(11,25,54,0.68); z-index:99999; display:flex; align-items:center; justify-content:center; padding:14px;';
+    existing.innerHTML =
+      '<div role="dialog" aria-modal="true" style="background:#ffffff; width:100%; max-width:560px; max-height:82vh; overflow-y:auto; border-radius:14px; border:2px solid #0284c7; box-shadow:0 18px 40px rgba(0,0,0,0.28); padding:16px 18px; direction:rtl; text-align:right;">' +
+        '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; border-bottom:1.5px solid #e2e8f0; padding-bottom:8px; margin-bottom:10px;">' +
+          '<div><div id="arRefModTitle" style="font-size:1.08rem; font-weight:900; color:#0b1936;"></div><div id="arRefModMeta" style="font-size:0.82rem; font-weight:700; color:#0284c7; margin-top:2px;"></div></div>' +
+          '<button type="button" onclick="document.getElementById(\'arTabeerRefModalV2231\').style.display=\'none\'" style="background:#0b1936; color:#fff; border:none; border-radius:8px; padding:6px 12px; font-family:inherit; font-weight:800; cursor:pointer;">بند کریں</button>' +
+        '</div>' +
+        '<div id="arRefModBody" style="font-size:0.98rem; line-height:2.05; color:#0f172a; background:#f8fafc; border:1px solid #cbd5e1; border-right:4px solid #0284c7; border-radius:10px; padding:12px 14px; white-space:pre-line;"></div>' +
+      '</div>';
+    existing.addEventListener('click', function(ev){ if (ev.target === existing) existing.style.display = 'none'; });
+    document.body.appendChild(existing);
+  }
+  document.getElementById('arRefModTitle').textContent = item.title || 'کتابی حوالہ';
+  document.getElementById('arRefModMeta').textContent = item.ref || '';
+  document.getElementById('arRefModBody').textContent = item.fullText || 'اس عنوان کا اصل متن فی الحال اس ڈیجیٹل نسخے میں محفوظ ہے۔';
+  existing.style.display = 'flex';
+};
+
 window.formatTabeerRichHtmlV2190 = function(rawTabeer, rawDream) {
-  var txt = String(rawTabeer || '').replace(/پوائنٹ\s*ٹو\s*پوائنٹ/g, 'الگ الگ').replace(/علامات کی ہر علامت کی الگ الگ تعبیر/g, 'ہر علامت کی الگ الگ تعبیر').replace(/علامات کی الگ الگ تعبیر/g, 'ہر علامت کی الگ الگ تعبیر');
+  var txt = String(rawTabeer || '')
+    .replace(/پوائنٹ\s*ٹو\s*پوائنٹ/g, 'الگ الگ')
+    .replace(/علامات کی ہر علامت کی الگ الگ تعبیر/g, 'ہر علامت کی الگ الگ تعبیر')
+    .replace(/علامات کی الگ الگ تعبیر/g, 'ہر علامت کی الگ الگ تعبیر');
   var lines = txt.split(/\r?\n/);
   var out = [];
   for (var i = 0; i < lines.length; i++) {
     var ln = lines[i].trim();
     if (!ln) { out.push('<div style="height:6px;"></div>'); continue; }
     if (/^بِ?سْ?مِ\s*الل[ہّٰه]+\s*الر/i.test(ln) || ln.indexOf('بِسْمِ') === 0) {
-      out.push('<div dir="rtl" lang="ar" data-ar-quran="1" class="ar-arabic-text" style="text-align:center; font-family:\'IndoPakQuranMushaf\',\'Scheherazade New\',\'Amiri\',serif !important; font-size:1.52rem; font-weight:700; color:#1e3a8a; margin:4px 0 12px; padding-bottom:8px; border-bottom:1px dashed #d4af37;">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>');
+      out.push('<div dir="rtl" lang="ar" data-ar-quran="1" class="ar-arabic-text" style="text-align:center; font-family:\'IndoPakQuranMushaf\',\'Scheherazade New\',\'Amiri\',serif !important; font-size:1.52rem; font-weight:700; color:#0b1936; margin:4px 0 12px; padding-bottom:8px; border-bottom:1.5px solid #e2e8f0;">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>');
       continue;
     }
     if (/^-{3,}$/.test(ln)) {
       out.push('<hr style="border:none; border-top:1px dashed #cbd5e1; margin:12px 0;">');
       continue;
     }
-    var safeLn = ln.replace(/</g, '&lt;').replace(/\*\*([^*]+)\*\*/g, '<b style="color:#1e3a8a;">$1</b>');
-    if (/^#{1,4}\s*/.test(ln)) {
+    var safeLn = ln.replace(/</g, '&lt;').replace(/\*\*([^*]+)\*\*/g, '<b style="color:#0b1936;">$1</b>');
+    // Main numbered headings (۱. ۲. ۳. ۴. or 1. 2. 3. 4.)
+    if (/^#{1,4}\s*/.test(ln) || /^[۱۲۳۴1234][\.\)۔]\s+[^:]{3,60}:?$/.test(ln)) {
       safeLn = safeLn.replace(/^#{1,4}\s*/, '');
-      out.push('<div style="font-weight:800; color:#1e3a8a; font-size:1.05rem; margin:10px 0 4px;">' + safeLn + '</div>');
+      out.push('<div style="font-weight:900; color:#0b1936; background:linear-gradient(90deg,#f0f9ff,#e0f2fe); border-right:4px solid #0284c7; border-radius:8px; padding:5px 10px; font-size:1.03rem; margin:12px 0 6px;">' + safeLn + '</div>');
       continue;
     }
-    out.push('<div style="margin-bottom:4px;">' + safeLn + '</div>');
+    // Dream symbol sub-lines: "علامت کا نام: تعبیر کا متن..." -> Highlight label distinctly!
+    var mSym = safeLn.match(/^([^:]{2,55}):\s+(.+)$/);
+    if (mSym && mSym[1].split(/\s+/).length <= 8) {
+      out.push('<div style="margin:7px 0 6px; padding-right:4px;"><span style="display:inline-block; background:#e0f2fe; color:#0b1936; border-right:3px solid #0284c7; border-radius:6px; padding:1px 8px; font-weight:900; margin-left:4px;">' + mSym[1].trim() + ':</span> ' + mSym[2].trim() + '</div>');
+      continue;
+    }
+    out.push('<div style="margin-bottom:5px;">' + safeLn + '</div>');
   }
-  // Append verified local book & page references if matched in classical library
+  // Append CLICKABLE verified local book & page references from ALL 3 indexed books
   try {
     if (rawDream && typeof window.findTabeerBookRefsV2194 === 'function') {
       var refs = window.findTabeerBookRefsV2194(rawDream);
+      window._arLastClickableTabeerRefsV2231 = refs || [];
       if (refs && refs.length) {
-        out.push('<div style="margin-top:12px; padding:10px 12px; background:#eff6ff; border:1px solid #bfdbfe; border-right:4px solid #1e3a8a; border-radius:10px; font-size:0.86rem; line-height:1.85; color:#1e3a8a;">' +
-          '<div style="font-weight:800; margin-bottom:4px;">📚 مستند کتبِ تعبیر سے تصدیق شدہ حوالہ جات:</div>' +
-          refs.map(function(rf){ return '<div>• <b>' + rf.title.replace(/</g,'&lt;') + ':</b> ' + rf.ref.replace(/</g,'&lt;') + '</div>'; }).join('') +
+        out.push('<div style="margin-top:14px; padding:10px 12px; background:#f0f9ff; border:1px solid #bae6fd; border-right:4px solid #0b1936; border-radius:10px; font-size:0.88rem; line-height:1.9; color:#0b1936;">' +
+          '<div style="font-weight:900; margin-bottom:5px;">📚 مستند کتبِ تعبیر سے تصدیق شدہ حوالہ جات <small style="color:#0284c7; font-weight:700;">(متن دیکھنے کے لیے کلک کریں)</small>:</div>' +
+          refs.map(function(rf, ri){
+            var safeTitle = String(rf.title || '').replace(/</g,'&lt;');
+            var safeRef = String(rf.ref || '').replace(/</g,'&lt;');
+            return '<div style="margin-bottom:4px;"><button type="button" onclick="window.openTabeerRefModalV2231(' + ri + ')" style="all:unset; cursor:pointer; display:block; width:100%; padding:4px 6px; border-radius:7px; background:#ffffff; border:1px solid #cbd5e1; box-sizing:border-box;">• <b style="color:#0b1936; text-decoration:underline; text-underline-offset:3px;">' + safeTitle + '</b> — <span style="color:#0284c7; font-weight:700;">' + safeRef + '</span></button></div>';
+          }).join('') +
         '</div>');
       }
     }
@@ -17322,7 +17364,8 @@ window.findTabeerBookRefsV2194 = function(rawDream) {
         .replace(/[^\u0600-\u06FF\s]/g, ' ')
         .replace(/\s+/g, ' ').trim();
     };
-    var q = norm(rawDream);
+    var qRaw = String(rawDream || '').trim();
+    var q = norm(qRaw);
     if (!q) return refs;
     var stop = {
       'میں':1,'نے':1,'خواب':1,'دیکھا':1,'دیکھی':1,'دیکھے':1,'دیکھنا':1,'دیکھتی':1,'دیکھتا':1,
@@ -17335,28 +17378,45 @@ window.findTabeerBookRefsV2194 = function(rawDream) {
       'ہے':1,'ہو':1,'ایک':1,'دو':1,'اپنے':1,'اپنی':1,'اپنا':1,'کوئی':1,'بہت':1,'سب':1,'کچھ':1,'بھی':1,
       'پھر':1,'جب':1,'تب':1,'اب':1,'وہ':1,'یہ':1,'اس':1,'ان':1,'جو':1,'جس':1,'جن':1,'لیے':1,'لئے':1,
       'ہاتھ':1,'پاس':1,'ساتھ':1,'طرف':1,'وقت':1,'بعد':1,'پہلے':1,'دوران':1,'شخص':1,'آدمی':1,
-      'سورہ':1,'سورت':1,'سورتیں':1,'باب':1,'صفحہ':1,'زیر':1,'اوپر':1,'نیچے':1,'اندر':1,'باہر':1,'خانہ':1,'گھر':1
+      'سورہ':1,'سورت':1,'سورتیں':1,'باب':1,'صفحہ':1,'زیر':1,'اوپر':1,'نیچے':1,'اندر':1,'باہر':1,'خانہ':1,'گھر':1,
+      'مقام':1,'طرح':1,'ملتی':1,'جلتی':1,'جگہ':1,'سامنا':1,'کھیل':1,'مخالف':1,'حملہ':1,'تیاری':1,'دور':1,
+      'زندگی':1,'پریشانی':1,'مشکل':1,'راستہ':1,'معاشرے':1,'علم':1,'بات':1,'کلام':1,'کتاب':1
     };
     var syns = {
       'بال': ['موئے','بال'],
+      'بالوں': ['موئے','بال'],
       'جنابت': ['غسل'],
       'نہانا': ['غسل'],
       'طہارت': ['غسل','وضو'],
-      'صفائی': ['وضو','غسل']
+      'صفائی': ['وضو','غسل'],
+      'کتے': ['کتا','سگ'],
+      'کتا': ['کتا','سگ'],
+      'کتوں': ['کتا','سگ'],
+      'قلعے': ['قلعہ','حصار'],
+      'قلعہ': ['قلعہ','حصار'],
+      'سانپوں': ['سانپ','مار'],
+      'سانپ': ['سانپ','مار'],
+      'بچھووں': ['بچھو','عقرب'],
+      'مسجد': ['مسجد'],
+      'شطرنج': ['شطرنج']
     };
-    var rawWords = q.split(' ').filter(function(w){ return w.length >= 3 && !stop[w]; });
-    var uniqueWords = [];
+    var words = [];
     var seenW = {};
-    for (var uw = 0; uw < rawWords.length; uw++) {
-      var rw = rawWords[uw];
-      if (!seenW[rw]) { seenW[rw] = 1; uniqueWords.push(rw); }
-      if (syns[rw]) {
-        for (var sy = 0; sy < syns[rw].length; sy++) {
-          var sw = syns[rw][sy];
-          if (!seenW[sw]) { seenW[sw] = 1; uniqueWords.push(sw); }
-        }
-      }
+    if (window._arLastDynamicTabeerDreamV2232 === qRaw && Array.isArray(window._arLastDynamicTabeerKeywordsV2232) && window._arLastDynamicTabeerKeywordsV2232.length) {
+      window._arLastDynamicTabeerKeywordsV2232.forEach(function(dk){
+        norm(dk).split(' ').forEach(function(w){
+          if (w.length >= 2 && !seenW[w]) { seenW[w] = 1; words.push(w); }
+        });
+      });
     }
+    q.split(' ').forEach(function(rw) {
+      if (rw.length >= 3 && !stop[rw]) {
+        if (!seenW[rw]) { seenW[rw] = 1; words.push(rw); }
+        if (syns[rw]) syns[rw].forEach(function(sw){ if (!seenW[sw]) { seenW[sw] = 1; words.push(sw); } });
+      }
+    });
+    if (!words.length) return refs;
+
     var exactTok = function(str, wd) {
       var toks = norm(str).split(' ').filter(Boolean);
       return toks.indexOf(wd) !== -1;
@@ -17365,57 +17425,58 @@ window.findTabeerBookRefsV2194 = function(rawDream) {
       var parts = String(titleStr || '').split('(');
       var mainHead = parts[0] || '';
       var gloss = parts.slice(1).join(' ');
+      if (/مؤلف|تہذیب|انتخاب|فہرست|مقدمہ|دیباچہ|امام ابن سیرین/.test(titleStr)) return 0;
       var sc = 0;
-      for (var wi = 0; wi < uniqueWords.length; wi++) {
-        var wd = uniqueWords[wi];
+      for (var wi = 0; wi < words.length; wi++) {
+        var wd = words[wi];
         if (exactTok(mainHead, wd)) sc += 10;
         else if (gloss && exactTok(gloss, wd)) {
-          // Only give gloss credit when headword isn't clearly unrelated noun compound
-          if (mainHead.indexOf('آب خانہ') === -1 && mainHead.indexOf('خضاب') === -1 && mainHead.indexOf('سگ') === -1) {
-            sc += 3;
-          }
+          if (mainHead.indexOf('آب خانہ') === -1 && mainHead.indexOf('خضاب') === -1) sc += 4;
         }
       }
       return sc;
     };
+
+    var candidates = [];
+    // Source 1: Imam Ibn Sirin (exclude باب: مقدمہ and سورتیں unless user asked!)
     var idxArr = (typeof IBN_SIRIN_INDEX !== 'undefined' && Array.isArray(IBN_SIRIN_INDEX)) ? IBN_SIRIN_INDEX : [];
-    var userAskedSurah = /(سورہ|سورت)/.test(String(rawDream || ''));
-    var scored = [];
-    for (var i = 0; i < idxArr.length; i++) {
-      var it = idxArr[i];
-      if (!userAskedSurah && String(it.l || '') === 'سورتیں') continue;
+    var pgs = (typeof IBN_SIRIN_DIGITAL_PAGES !== 'undefined' && IBN_SIRIN_DIGITAL_PAGES) ? IBN_SIRIN_DIGITAL_PAGES : {};
+    var userAskedSurah = /(سورہ|سورت)/.test(qRaw);
+    idxArr.forEach(function(it) {
+      var bab = String(it.l || '');
+      if (bab === 'مقدمہ' || (!userAskedSurah && bab === 'سورتیں')) return;
       var t = String(it.t || '');
-      if (seen[t]) continue;
       var sc = scoreEntry(t);
       if (sc >= 10) {
-        scored.push({ score: sc, title: t, ref: 'تعبیر الرؤیا (امام محمد بن سیرینؒ) — باب: ' + (it.l || '—') + '، صفحہ ' + it.p });
+        var pgObj = pgs[String(it.p)];
+        var fullTxt = (pgObj && pgObj.text) ? pgObj.text : '';
+        var entryTxt = (typeof extractSingleIbnSirinEntryV2228 === 'function' && fullTxt)
+          ? extractSingleIbnSirinEntryV2228(fullTxt, t) : fullTxt;
+        candidates.push({ score: sc + 1, title: t, ref: 'تعبیر الرؤیا (امام محمد بن سیرینؒ) — باب: ' + (bab || '—') + '، صفحہ ' + it.p, fullText: entryTxt });
       }
-    }
-    scored.sort(function(a, b){ return b.score - a.score; });
-    for (var s = 0; s < scored.length && refs.length < 3; s++) {
-      if (!seen[scored[s].title]) {
-        seen[scored[s].title] = true;
-        refs.push({ title: scored[s].title, ref: scored[s].ref });
+    });
+
+    // Source 2: Loaded Book 5 (المرتبة العليا) & Book 6 (تعطیر الأنام) shards!
+    var b56 = Array.isArray(window._arTabeerBooks56Cache) ? window._arTabeerBooks56Cache : [];
+    b56.forEach(function(e) {
+      if (!e || !e.title || !e.text) return;
+      var sc = scoreEntry(e.title);
+      if (sc >= 10) {
+        candidates.push({
+          score: sc + 2,
+          title: e.title,
+          ref: (e.source || 'مصدقہ کتاب') + ' — صفحہ ' + (e.page || '—'),
+          fullText: e.title + ':\n' + e.text
+        });
       }
-    }
-    var localLists = [];
-    if (typeof MORE_BOOK_DREAMS !== 'undefined' && Array.isArray(MORE_BOOK_DREAMS)) localLists = localLists.concat(MORE_BOOK_DREAMS);
-    if (typeof DREAM_TABEER_DB !== 'undefined' && Array.isArray(DREAM_TABEER_DB)) localLists = localLists.concat(DREAM_TABEER_DB);
-    var scoredLocal = [];
-    for (var j = 0; j < localLists.length; j++) {
-      var d = localLists[j];
-      var dt = String(d.title || '');
-      if (!dt || seen[dt]) continue;
-      var lsc = scoreEntry(dt);
-      if (lsc >= 10) {
-        scoredLocal.push({ score: lsc, title: dt, ref: String(d.source || 'تعبیر الرؤیا کلاں — ابن سیرینؒ') });
-      }
-    }
-    scoredLocal.sort(function(a, b){ return b.score - a.score; });
-    for (var s2 = 0; s2 < scoredLocal.length && refs.length < 3; s2++) {
-      if (!seen[scoredLocal[s2].title]) {
-        seen[scoredLocal[s2].title] = true;
-        refs.push({ title: scoredLocal[s2].title, ref: scoredLocal[s2].ref });
+    });
+
+    candidates.sort(function(a, b){ return b.score - a.score; });
+    for (var s = 0; s < candidates.length && refs.length < 5; s++) {
+      var key = candidates[s].title + '|' + candidates[s].ref;
+      if (!seen[key]) {
+        seen[key] = true;
+        refs.push(candidates[s]);
       }
     }
   } catch(e) {}
@@ -19071,6 +19132,9 @@ window.findGenuineBookTabeerV2192 = function(rawDream) {
 
 <script id="alRaqiClosedBookRagV2230">
 window._arTabeerBooks56Cache = window._arTabeerBooks56Cache || null;
+window._arLastDynamicTabeerKeywordsV2232 = [];
+window._arLastDynamicTabeerDreamV2232 = '';
+
 window._arLoadTabeerBooks56V2230 = function() {
   if (window._arTabeerBooks56Cache) return Promise.resolve(window._arTabeerBooks56Cache);
   var fetchJson = function(u) {
@@ -19090,10 +19154,44 @@ window._arLoadTabeerBooks56V2230 = function() {
   });
 };
 
+window._arFetchDynamicTabeerKeywordsV2232 = function(rawDream) {
+  var qRaw = String(rawDream || '').trim();
+  if (!qRaw || !window.APPS_SCRIPT_URL) return Promise.resolve([]);
+  var tokNow = (typeof window.getAlRaqiBestAuthTokenV2173 === 'function')
+    ? window.getAlRaqiBestAuthTokenV2173()
+    : ((typeof window.getAlRaqiBlueAuthTokenV2186 === 'function') ? window.getAlRaqiBlueAuthTokenV2186() : '');
+  var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  var tm = ctrl ? setTimeout(function(){ try { ctrl.abort(); } catch(_){} }, 12000) : null;
+  return fetch(window.APPS_SCRIPT_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    signal: ctrl ? ctrl.signal : undefined,
+    body: JSON.stringify({
+      action: 'tabeer_extract_keywords_v464',
+      authToken: tokNow || undefined,
+      dreamText: qRaw
+    })
+  }).then(function(r){ return r.json(); }).then(function(j){
+    if (tm) clearTimeout(tm);
+    return (j && j.ok && Array.isArray(j.keywords)) ? j.keywords : [];
+  }).catch(function(){
+    if (tm) clearTimeout(tm);
+    return [];
+  });
+};
+
 window.collectVerifiedTabeerPassagesV2230 = function(rawDream) {
   var qRaw = String(rawDream || '').trim();
   if (!qRaw) return Promise.resolve([]);
-  return window._arLoadTabeerBooks56V2230().then(function(books56) {
+  return Promise.all([
+    window._arLoadTabeerBooks56V2230(),
+    window._arFetchDynamicTabeerKeywordsV2232(qRaw)
+  ]).then(function(pair) {
+    var books56 = pair[0] || [];
+    var dynKws = pair[1] || [];
+    window._arLastDynamicTabeerKeywordsV2232 = dynKws;
+    window._arLastDynamicTabeerDreamV2232 = qRaw;
+
     var norm = function(s) {
       return String(s || '')
         .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '')
@@ -19101,35 +19199,20 @@ window.collectVerifiedTabeerPassagesV2230 = function(rawDream) {
         .replace(/[^\u0600-\u06FF\s]/g, ' ')
         .replace(/\s+/g, ' ').trim();
     };
-    var stop = {
-      'میں':1,'نے':1,'خواب':1,'دیکھا':1,'دیکھی':1,'دیکھے':1,'دیکھنا':1,'دیکھتی':1,'دیکھتا':1,
-      'پڑھنا':1,'پڑھتے':1,'پڑھی':1,'پڑھا':1,'کرنا':1,'کرتے':1,'کرتا':1,'کرتی':1,'کرانا':1,'کرائی':1,
-      'کیے':1,'کیا':1,'کئی':1,'گیا':1,'گئی':1,'گئے':1,'رہا':1,'رہی':1,'رہے':1,'والا':1,'والی':1,'والے':1,
-      'ہوا':1,'ہوئی':1,'ہوئے':1,'ہونا':1,'ہوتے':1,'ہوتی':1,'جاتا':1,'جاتی':1,'جاتے':1,'جانا':1,'جانے':1,
-      'کاٹنا':1,'کاٹا':1,'کاٹی':1,'کاٹے':1,'رنگنا':1,'دھونا':1,'کھانا':1,'پینا':1,'پہننا':1,'اتارنا':1,
-      'لگانا':1,'لینا':1,'دینا':1,'مارنا':1,'بنانا':1,'ملنا':1,'آنا':1,'چلنا':1,'بیٹھنا':1,'کھڑا':1,
-      'کہ':1,'اور':1,'کو':1,'کا':1,'کی':1,'کے':1,'سے':1,'پر':1,'ہوں':1,'ہیں':1,'تھا':1,'تھی':1,'تھے':1,
-      'ہے':1,'ہو':1,'ایک':1,'دو':1,'اپنے':1,'اپنی':1,'اپنا':1,'کوئی':1,'بہت':1,'سب':1,'کچھ':1,'بھی':1,
-      'پھر':1,'جب':1,'تب':1,'اب':1,'وہ':1,'یہ':1,'اس':1,'ان':1,'جو':1,'جس':1,'جن':1,'لیے':1,'لئے':1,
-      'ہاتھ':1,'پاس':1,'ساتھ':1,'طرف':1,'وقت':1,'بعد':1,'پہلے':1,'دوران':1,'شخص':1,'آدمی':1,
-      'سورہ':1,'سورت':1,'سورتیں':1,'باب':1,'صفحہ':1,'زیر':1,'اوپر':1,'نیچے':1,'اندر':1,'باہر':1,'خانہ':1,'گھر':1
-    };
-    var syns = {
-      'بال': ['موئے','بال'],
-      'جنابت': ['غسل'],
-      'نہانا': ['غسل'],
-      'طہارت': ['غسل','وضو'],
-      'صفائی': ['وضو','غسل']
-    };
-    var q = norm(qRaw);
     var words = [];
     var seenW = {};
-    q.split(' ').forEach(function(rw) {
-      if (rw.length >= 3 && !stop[rw]) {
-        if (!seenW[rw]) { seenW[rw] = 1; words.push(rw); }
-        if (syns[rw]) syns[rw].forEach(function(sw){ if (!seenW[sw]) { seenW[sw] = 1; words.push(sw); } });
-      }
+    dynKws.forEach(function(kw){
+      var nkw = norm(kw);
+      nkw.split(' ').forEach(function(w){
+        if (w.length >= 2 && !seenW[w]) { seenW[w] = 1; words.push(w); }
+      });
     });
+    // Fallback to clean tokens from dream if dynamic keyword extractor returned empty
+    if (!words.length) {
+      norm(qRaw).split(' ').forEach(function(w){
+        if (w.length >= 3 && !seenW[w]) { seenW[w] = 1; words.push(w); }
+      });
+    }
     if (!words.length) return [];
 
     var exactTok = function(str, wd) {
@@ -19140,15 +19223,12 @@ window.collectVerifiedTabeerPassagesV2230 = function(rawDream) {
       var parts = String(titleStr || '').split('(');
       var mainHead = parts[0] || '';
       var gloss = parts.slice(1).join(' ');
+      if (/مؤلف|تہذیب|انتخاب|فہرست|مقدمہ|دیباچہ|امام ابن سیرین/.test(titleStr)) return 0;
       var sc = 0;
       for (var wi = 0; wi < words.length; wi++) {
         var wd = words[wi];
         if (exactTok(mainHead, wd)) sc += 10;
-        else if (gloss && exactTok(gloss, wd)) {
-          if (mainHead.indexOf('آب خانہ') === -1 && mainHead.indexOf('خضاب') === -1 && mainHead.indexOf('سگ') === -1) {
-            sc += 3;
-          }
-        }
+        else if (gloss && exactTok(gloss, wd)) sc += 4;
       }
       return sc;
     };
@@ -19162,30 +19242,27 @@ window.collectVerifiedTabeerPassagesV2230 = function(rawDream) {
       out.push({ score: sc, book_name: bookName, page_ref: pageRef, title: title, exact_text: String(exactText).slice(0, 680) });
     };
 
-    // Source 1: Imam Ibn Sirin (alraqi_pack_tabeer.js)
     var idxArr = (typeof IBN_SIRIN_INDEX !== 'undefined' && Array.isArray(IBN_SIRIN_INDEX)) ? IBN_SIRIN_INDEX : [];
     var pgs = (typeof IBN_SIRIN_DIGITAL_PAGES !== 'undefined' && IBN_SIRIN_DIGITAL_PAGES) ? IBN_SIRIN_DIGITAL_PAGES : {};
     var userAskedSurah = /(سورہ|سورت)/.test(qRaw);
     idxArr.forEach(function(it) {
-      if (!userAskedSurah && String(it.l || '') === 'سورتیں') return;
+      var bab = String(it.l || '');
+      if (bab === 'مقدمہ' || (!userAskedSurah && bab === 'سورتیں')) return;
       var sc = scoreTitle(it.t);
       if (sc >= 10) {
         var pgObj = pgs[String(it.p)];
         var fullTxt = (pgObj && pgObj.text) ? pgObj.text : '';
         var entryTxt = (typeof extractSingleIbnSirinEntryV2228 === 'function' && fullTxt)
           ? extractSingleIbnSirinEntryV2228(fullTxt, it.t) : fullTxt;
-        if (entryTxt) {
-          pushP('تعبیر الرؤیا (امام محمد بن سیرینؒ)', 'باب: ' + (it.l || '—') + '، صفحہ ' + it.p, it.t, entryTxt, sc + 1);
-        }
+        if (entryTxt) pushP('تعبیر الرؤیا (امام محمد بن سیرینؒ)', 'باب: ' + (bab || '—') + '، صفحہ ' + it.p, it.t, entryTxt, sc + 1);
       }
     });
 
-    // Source 2: Book 5 (المرتبة العليا) & Book 6 (تعطیر الأنام) shards
     (books56 || []).forEach(function(e) {
       if (!e || !e.title || !e.text) return;
       var sc = scoreTitle(e.title);
       if (sc >= 10) {
-        pushP(e.source || 'مصدقہ کتابِ تعبیر', 'صفحہ ' + (e.page || '—'), e.title, e.title + ': ' + e.text, sc + 2);
+        pushP(e.source || 'مصدقہ کتابِ تعبیر', 'صفحہ ' + (e.page || '—'), e.title, e.title + ':\n' + e.text, sc + 2);
       }
     });
 
