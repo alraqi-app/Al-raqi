@@ -2749,7 +2749,7 @@ textarea:focus-visible {
           </div>
           <div style="margin-bottom:8px;">
             <label style="font-weight:700; color:#1e3a8a;">معالج کوڈ (اختیاری — اگر معلوم ہو)</label>
-            <input type="text" id="p1_mualij_code_v2155" dir="auto" placeholder="مثلاً AL-RAQI (یا خالی چھوڑیں)">
+            <input type="text" id="p1_mualij_code_v2155" dir="auto" placeholder="‏مثلاً ‎AL-RAQI‏ (یا خالی چھوڑیں)">
           </div>
           <div class="grid-2" style="margin-bottom:8px;">
             <div>
@@ -3239,14 +3239,14 @@ textarea:focus-visible {
           <span style="background:#f1f5f9; color:#334155; border:1px solid #cbd5e1; border-radius:999px; padding:2px 8px;">🔵 ممتزج (معتدل)</span>
           <span style="background:#fee2e2; color:#991b1b; border:1px solid #fca5a5; border-radius:999px; padding:2px 8px;">🔴 نحس (احتیاط)</span>
         </div>
-        <button type="button" class="btn-outline" style="padding:4px 10px; font-size:0.78rem; font-weight:800; border-color:#b45309; color:#92400e;" onclick="var rh=document.getElementById('v23_rijalCompassHost'); if(rh){ var dt=rh.closest('details'); if(dt){ dt.open=true; if(!dt.dataset.saatBound){ dt.dataset.saatBound='1'; dt.addEventListener('toggle', function(){ var show=dt.open?'none':''; ['offDaySaatBody','offNightSaatBody'].forEach(function(id){ var el=document.getElementById(id); var card=el&&el.closest('.card'); if(card) card.style.display=show; }); }); } } ['offDaySaatBody','offNightSaatBody'].forEach(function(id){ var el=document.getElementById(id); var card=el&&el.closest('.card'); if(card) card.style.display='none'; }); rh.scrollIntoView({behavior:'smooth',block:'center'}); } else if(window.showToast){ showToast('رجال الغیب کا نقشہ لوڈ ہو رہا ہے...'); }">🧭 لائیو رجال الغیب</button>
+        <button type="button" class="btn-outline" style="padding:5px 12px; font-size:0.82rem; font-weight:800; border-color:#b45309; color:#92400e; background:#fffbeb;" onclick="window.openRijalFrontV2235 && window.openRijalFrontV2235()">🧭 لائیو رجال الغیب</button>
       </div>
       <div id="arDaySaatCardV2229" class="card">
-        <h3>☀️ دن کی ۱۲ ساعات</h3>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:6px;"><h3 style="margin:0;">☀️ دن کی ۱۲ ساعات</h3><span id="arDaySaatDateStampV2235" style="font-size:0.78rem;font-weight:700;color:#1e3a8a;background:#eff6ff;border:1px solid #bfdbfe;border-radius:999px;padding:2px 10px;"></span></div>
         <table class="saat-table"><thead><tr><th>ساعت</th><th>کوکب</th><th>کیفیت</th><th>وقت</th></tr></thead><tbody id="offDaySaatBody"></tbody></table>
       </div>
       <div id="arNightSaatCardV2229" class="card">
-        <h3>🌙 رات کی ۱۲ ساعات</h3>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:6px;"><h3 style="margin:0;">🌙 رات کی ۱۲ ساعات</h3><span id="arNightSaatDateStampV2235" style="font-size:0.78rem;font-weight:700;color:#1e3a8a;background:#eff6ff;border:1px solid #bfdbfe;border-radius:999px;padding:2px 10px;"></span></div>
         <table class="saat-table"><thead><tr><th>ساعت</th><th>کوکب</th><th>کیفیت</th><th>وقت</th></tr></thead><tbody id="offNightSaatBody"></tbody></table>
       </div>
     </div>
@@ -6781,7 +6781,7 @@ textarea:focus-visible {
 
   // ================= BATCH 10: DEDICATED LETTER SCREEN FOR TABEER + AUTO CACHE-BUSTER (v2.1.10) =================
   (function() {
-    var BUILD_VER = 'v2.2.34';
+    var BUILD_VER = 'v2.2.35';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -6939,7 +6939,7 @@ textarea:focus-visible {
 
   // ================= BATCH 11: UNIFIED KUTUB LIBRARY FOLDERS + TABEER BOOK FIRST & LIBRARY LINK (v2.1.11) =================
   (function() {
-    var BUILD_VER = 'v2.2.34';
+    var BUILD_VER = 'v2.2.35';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -7804,7 +7804,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // ================= BATCH 12: ALL 3 TABEER BOOKS SOFT-COPY RESTORED + ALL 10 REAL DRIVE PDF BOOKS IN LIBRARY (v2.1.12) =================
   (function() {
-    var BUILD_VER = 'v2.2.34';
+    var BUILD_VER = 'v2.2.35';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -7995,7 +7995,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // ================= BATCH 13: FULL SURAH MUSHAF VIEWER + STAR BOOKMARK + JAMEEL NOORI NASTALEEQ (v2.1.13) =================
   (function() {
-    var BUILD_VER = 'v2.2.34';
+    var BUILD_VER = 'v2.2.35';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -8089,7 +8089,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // ================= BATCH 14: ALL 7 USER POINTS (IN-APP PDF, SURAH FIX, MULTI-LEVEL SWIPE, SCHEDULE, REMINDERS, ADMIN SETTINGS) =================
   (function() {
-    var BUILD_VER = 'v2.2.34';
+    var BUILD_VER = 'v2.2.35';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -8728,7 +8728,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // Auto-Purge Old PWA Caches & Force Service Worker Update on every new release (v2.1.33)
   (function autoBustOldPwaCacheV33(){
-    var LIVE_VER = 'v2.2.34';
+    var LIVE_VER = 'v2.2.35';
     try {
       var prev = localStorage.getItem('alraqi_live_build_ver_master');
       if (prev !== LIVE_VER) {
@@ -8814,7 +8814,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // ================= MODULE 12: REFRESH-STAY + ADMIN 3 PRACTITIONERS + SAVE ADMIN PIN + HOME HEADER SHARE ICON (v2.1.15) =================
   (function() {
-    var BUILD_VER = 'v2.2.34';
+    var BUILD_VER = 'v2.2.35';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -10315,7 +10315,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // ================= MODULE 14: TABEER LIVE URDU VOICE DICTATION + WHATSAPP AUDIO FILE PLAYER & TRANSCRIBE HELPER (v2.1.22) =================
   (function() {
-    var BUILD_VER = 'v2.2.34';
+    var BUILD_VER = 'v2.2.35';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -11952,7 +11952,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
       '<div style="display:flex; gap:5px;">' +
         [-2, -1, 0, 1, 2].map(function(v){
           var act = (v === hilal);
-          var lbl = v === -1 ? '-1 دن' : (v === 0 ? 'نارمل (0)' : '+1 دن');
+          var lbl = v === 0 ? 'نارمل (0)' : (v > 0 ? '+' + v + ' دن' : v + ' دن');
           return '<button type="button" onclick="setHilalAdjV27(' + v + ')" style="padding:3px 9px; border-radius:7px; border:1px solid ' + (act ? '#065f46' : '#cbd5e1') + '; background:' + (act ? '#065f46' : '#fff') + '; color:' + (act ? '#fff' : '#0f172a') + '; font-family:inherit; font-size:0.78rem; font-weight:700; cursor:pointer;">' + lbl + '</button>';
         }).join('') +
       '</div>' +
@@ -19294,6 +19294,87 @@ window.collectVerifiedTabeerPassagesV2230 = function(rawDream) {
     });
   });
 };
+</script>
+<style id="arBlueV2235DesktopAndSaatCSS">
+  #scr_home .ar-hero-header { width:100% !important; max-width:100% !important; margin-left:auto !important; margin-right:auto !important; box-sizing:border-box !important; }
+  #scr_saaat table.saat-table tr.current-saat td,
+  #scr_saaat table.saat-table tr.active-saat td { border-left:none !important; border-right:none !important; }
+  #scr_saaat table.saat-table tr.current-saat,
+  #scr_saaat table.saat-table tr.active-saat { outline:2px solid #0284c7; outline-offset:-2px; }
+  #scr_saaat select { padding-left:28px !important; }
+  @media (min-width: 900px) {
+    #scr_form label { font-size: 0.98rem !important; }
+    #scr_home .ar-home-intro, #scr_home .ar-status-strip { font-size: 0.95rem !important; }
+  }
+</style>
+<script id="arBlueV2235SaatAndRijalJS">
+(function(){
+  function syncSaatDateStampsV2235() {
+    try {
+      var dateInp = document.getElementById('offSaatDate') || document.querySelector('#scr_saaat input[type="date"]');
+      var citySel = document.getElementById('offSaatCity') || document.querySelector('#scr_saaat select');
+      var hijEl = document.getElementById('offHijriDateDisp') || document.getElementById('v26HijriDateText');
+      var greg = (dateInp && dateInp.value) ? dateInp.value : new Date().toISOString().slice(0, 10);
+      var city = '';
+      if (citySel && citySel.options && citySel.selectedIndex >= 0) {
+        city = String(citySel.options[citySel.selectedIndex].text || '').trim();
+      }
+      var hij = hijEl ? String(hijEl.textContent || '').replace(/\s+/g, ' ').trim() : '';
+      var parts = ['📅 ' + greg];
+      if (hij && hij.length < 40) parts.push(hij);
+      if (city && city.length < 32) parts.push(city);
+      var stamp = parts.join(' | ');
+      ['arDaySaatDateStampV2235', 'arNightSaatDateStampV2235'].forEach(function(id){
+        var el = document.getElementById(id);
+        if (el) el.textContent = stamp;
+      });
+    } catch (e) {}
+  }
+
+  window.openRijalFrontV2235 = function() {
+    try {
+      var rh = document.getElementById('v23_rijalCompassHost');
+      if (!rh) {
+        if (typeof window.showToast === 'function') window.showToast('رجال الغیب کا نقشہ لوڈ ہو رہا ہے...');
+        return;
+      }
+      var dt = rh.closest('details');
+      var targetBox = dt || rh;
+      ['arDaySaatCardV2229', 'arNightSaatCardV2229'].forEach(function(id){
+        var c = document.getElementById(id);
+        if (c) c.style.display = 'none';
+      });
+      if (dt) {
+        dt.open = true;
+        dt.style.display = 'block';
+      }
+      var backBtn = document.getElementById('arRijalBackToSaatV2235');
+      if (!backBtn) {
+        backBtn = document.createElement('button');
+        backBtn.id = 'arRijalBackToSaatV2235';
+        backBtn.type = 'button';
+        backBtn.textContent = '↩ واپس ساعات کا چارٹ دیکھیں';
+        backBtn.style.cssText = 'display:block;width:100%;margin:8px 0 10px;padding:9px 14px;border-radius:10px;border:1.5px solid #0b1936;background:#eff6ff;color:#0b1936;font-family:inherit;font-size:0.95rem;font-weight:800;cursor:pointer;';
+        backBtn.onclick = function() {
+          if (dt) dt.open = false;
+          ['arDaySaatCardV2229', 'arNightSaatCardV2229'].forEach(function(id){
+            var c = document.getElementById(id);
+            if (c) c.style.display = '';
+          });
+          backBtn.remove();
+        };
+      }
+      if (targetBox.parentNode) targetBox.parentNode.insertBefore(backBtn, targetBox);
+      if (typeof window.renderRijalCompassV2203 === 'function') {
+        try { window.renderRijalCompassV2203(window._curHDayV2209 || 1); } catch(e) {}
+      }
+      setTimeout(function(){ backBtn.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+    } catch (e) {}
+  };
+
+  setInterval(syncSaatDateStampsV2235, 2500);
+  setTimeout(syncSaatDateStampsV2235, 500);
+})();
 </script>
 </body>
 </html>
