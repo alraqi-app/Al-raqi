@@ -6781,7 +6781,7 @@ textarea:focus-visible {
 
   // ================= BATCH 10: DEDICATED LETTER SCREEN FOR TABEER + AUTO CACHE-BUSTER (v2.1.10) =================
   (function() {
-    var BUILD_VER = 'v2.1.93';
+    var BUILD_VER = 'v2.2.34';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -6939,7 +6939,7 @@ textarea:focus-visible {
 
   // ================= BATCH 11: UNIFIED KUTUB LIBRARY FOLDERS + TABEER BOOK FIRST & LIBRARY LINK (v2.1.11) =================
   (function() {
-    var BUILD_VER = 'v2.1.93';
+    var BUILD_VER = 'v2.2.34';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -7804,7 +7804,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // ================= BATCH 12: ALL 3 TABEER BOOKS SOFT-COPY RESTORED + ALL 10 REAL DRIVE PDF BOOKS IN LIBRARY (v2.1.12) =================
   (function() {
-    var BUILD_VER = 'v2.1.93';
+    var BUILD_VER = 'v2.2.34';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -7995,7 +7995,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // ================= BATCH 13: FULL SURAH MUSHAF VIEWER + STAR BOOKMARK + JAMEEL NOORI NASTALEEQ (v2.1.13) =================
   (function() {
-    var BUILD_VER = 'v2.1.93';
+    var BUILD_VER = 'v2.2.34';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -8089,7 +8089,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // ================= BATCH 14: ALL 7 USER POINTS (IN-APP PDF, SURAH FIX, MULTI-LEVEL SWIPE, SCHEDULE, REMINDERS, ADMIN SETTINGS) =================
   (function() {
-    var BUILD_VER = 'v2.1.93';
+    var BUILD_VER = 'v2.2.34';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -8728,7 +8728,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // Auto-Purge Old PWA Caches & Force Service Worker Update on every new release (v2.1.33)
   (function autoBustOldPwaCacheV33(){
-    var LIVE_VER = 'v2.1.99';
+    var LIVE_VER = 'v2.2.34';
     try {
       var prev = localStorage.getItem('alraqi_live_build_ver_master');
       if (prev !== LIVE_VER) {
@@ -8814,7 +8814,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // ================= MODULE 12: REFRESH-STAY + ADMIN 3 PRACTITIONERS + SAVE ADMIN PIN + HOME HEADER SHARE ICON (v2.1.15) =================
   (function() {
-    var BUILD_VER = 'v2.1.93';
+    var BUILD_VER = 'v2.2.34';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -10315,7 +10315,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // ================= MODULE 14: TABEER LIVE URDU VOICE DICTATION + WHATSAPP AUDIO FILE PLAYER & TRANSCRIBE HELPER (v2.1.22) =================
   (function() {
-    var BUILD_VER = 'v2.1.93';
+    var BUILD_VER = 'v2.2.34';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -16238,7 +16238,7 @@ if (window._arUserNavigatedV2199) return;
   }
   window.syncSaaatAdviceBannerV2193 = injectSaaatAdviceBanner;
 
-  // 4. Phase 2 Tools Modal (Global Search, Templates, Timeline, Analytics)
+  // 4. Advanced Tools Modal (Global Search, Templates, Timeline, Analytics)
   function ensureToolsModal() {
     if (document.getElementById('arPhase2Modal')) return;
     var modal = document.createElement('div');
@@ -17339,14 +17339,15 @@ window.formatTabeerRichHtmlV2190 = function(rawTabeer, rawDream) {
       var refs = window.findTabeerBookRefsV2194(rawDream);
       window._arLastClickableTabeerRefsV2231 = refs || [];
       if (refs && refs.length) {
-        out.push('<div style="margin-top:14px; padding:10px 12px; background:#f0f9ff; border:1px solid #bae6fd; border-right:4px solid #0b1936; border-radius:10px; font-size:0.88rem; line-height:1.9; color:#0b1936;">' +
-          '<div style="font-weight:900; margin-bottom:5px;">📚 مستند کتبِ تعبیر سے تصدیق شدہ حوالہ جات <small style="color:#0284c7; font-weight:700;">(متن دیکھنے کے لیے کلک کریں)</small>:</div>' +
+        out.push('<details style="margin-top:14px; background:#f0f9ff; border:1px solid #bae6fd; border-right:4px solid #0b1936; border-radius:10px; padding:8px 12px; font-size:0.88rem; line-height:1.9; color:#0b1936;">' +
+          '<summary style="cursor:pointer; font-weight:900; list-style:none; display:flex; align-items:center; justify-content:space-between;"><span>📚 متعلقہ کتابی حوالہ جات (' + refs.length + ')</span><span style="font-size:0.78rem; color:#0284c7;">▼</span></summary>' +
+          '<div style="margin-top:8px;">' +
           refs.map(function(rf, ri){
             var safeTitle = String(rf.title || '').replace(/</g,'&lt;');
             var safeRef = String(rf.ref || '').replace(/</g,'&lt;');
-            return '<div style="margin-bottom:4px;"><button type="button" onclick="window.openTabeerRefModalV2231(' + ri + ')" style="all:unset; cursor:pointer; display:block; width:100%; padding:4px 6px; border-radius:7px; background:#ffffff; border:1px solid #cbd5e1; box-sizing:border-box;">• <b style="color:#0b1936; text-decoration:underline; text-underline-offset:3px;">' + safeTitle + '</b> — <span style="color:#0284c7; font-weight:700;">' + safeRef + '</span></button></div>';
+            return '<div style="margin-bottom:4px;"><button type="button" onclick="window.openTabeerRefModalV2231(' + ri + ')" style="all:unset; cursor:pointer; display:block; width:100%; padding:5px 7px; border-radius:7px; background:#ffffff; border:1px solid #cbd5e1; box-sizing:border-box;">• <b style="color:#0b1936; text-decoration:underline; text-underline-offset:3px;">' + safeTitle + '</b> — <span style="color:#0284c7; font-weight:700;">' + safeRef + '</span></button></div>';
           }).join('') +
-        '</div>');
+          '</div></details>');
       }
     }
   } catch(e) {}
@@ -17380,7 +17381,7 @@ window.findTabeerBookRefsV2194 = function(rawDream) {
       'ہاتھ':1,'پاس':1,'ساتھ':1,'طرف':1,'وقت':1,'بعد':1,'پہلے':1,'دوران':1,'شخص':1,'آدمی':1,
       'سورہ':1,'سورت':1,'سورتیں':1,'باب':1,'صفحہ':1,'زیر':1,'اوپر':1,'نیچے':1,'اندر':1,'باہر':1,'خانہ':1,'گھر':1,
       'مقام':1,'طرح':1,'ملتی':1,'جلتی':1,'جگہ':1,'سامنا':1,'کھیل':1,'مخالف':1,'حملہ':1,'تیاری':1,'دور':1,
-      'زندگی':1,'پریشانی':1,'مشکل':1,'راستہ':1,'معاشرے':1,'علم':1,'بات':1,'کلام':1,'کتاب':1
+      'زندگی':1,'پریشانی':1,'مشکل':1,'معاشرے':1,'علم':1,'بات':1,'کلام':1,'کتاب':1,'بار':1,'مرتبہ':1,'دفعہ':1,'فون':1,'مدد':1,'مانگ':1,'مانگنا':1,'بتائے':1,'بتانا':1,'علاقہ':1,'علاقے':1,'نہیں':1,'ملتی':1,'ملا':1,'ملی':1
     };
     var syns = {
       'بال': ['موئے','بال'],
@@ -17398,14 +17399,35 @@ window.findTabeerBookRefsV2194 = function(rawDream) {
       'سانپ': ['سانپ','مار'],
       'بچھووں': ['بچھو','عقرب'],
       'مسجد': ['مسجد'],
-      'شطرنج': ['شطرنج']
+      'شطرنج': ['شطرنج'],
+      'پہاڑ': ['پہاڑ','کوہ'],
+      'پہاڑی': ['پہاڑ','کوہ'],
+      'راستہ': ['راستہ','راہ'],
+      'رستہ': ['راستہ','راہ'],
+      'سواری': ['سواری','مرکب','اسپ'],
+      'سفر': ['سفر','مسافر'],
+      'عید': ['عید'],
+      'پانی': ['پانی','آب'],
+      'بارش': ['بارش','باراں'],
+      'درخت': ['درخت'],
+      'آسمان': ['آسمان'],
+      'چاند': ['چاند','ماہ'],
+      'سورج': ['سورج','آفتاب'],
+      'دروازہ': ['دروازہ','در'],
+      'شادی': ['شادی','نکاح','عروسی'],
+      'موت': ['موت','مرگ'],
+      'قبر': ['قبر','گور'],
+      'رونا': ['رونا','گریہ'],
+      'ہنسنا': ['ہنسنا','خندہ'],
+      'آگ': ['آگ','آتش'],
+      'خون': ['خون']
     };
     var words = [];
     var seenW = {};
     if (window._arLastDynamicTabeerDreamV2232 === qRaw && Array.isArray(window._arLastDynamicTabeerKeywordsV2232) && window._arLastDynamicTabeerKeywordsV2232.length) {
       window._arLastDynamicTabeerKeywordsV2232.forEach(function(dk){
         norm(dk).split(' ').forEach(function(w){
-          if (w.length >= 2 && !seenW[w]) { seenW[w] = 1; words.push(w); }
+          if (w.length >= 2 && !stop[w] && !seenW[w]) { seenW[w] = 1; words.push(w); if (syns[w]) syns[w].forEach(function(sw){ if (!seenW[sw]) { seenW[sw] = 1; words.push(sw); } }); }
         });
       });
     }

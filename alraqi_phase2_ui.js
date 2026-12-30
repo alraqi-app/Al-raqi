@@ -1,4 +1,4 @@
-/* Al-Raqi Phase 2 Stage 3 Modular Engine (Zero-Hang Shards + IndexedDB + Hybrid UI + Quran/Asma + Khali-ul-Batn + SVG Special Naqsh + Mobile Fullscreen) */
+/* Al-Raqi Modular Engine (Zero-Hang Shards + IndexedDB + Hybrid UI + Quran/Asma + Khali-ul-Batn + SVG Special Naqsh + Mobile Fullscreen) */
 (function () {
   'use strict';
 
