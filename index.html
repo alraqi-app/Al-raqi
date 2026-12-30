@@ -1,6 +1,25 @@
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
+<style id="arHomeHeaderNoBlinkV2237">
+  /* Frame-1 centered header rule to prevent FOUC / side-shift blink on refresh */
+  #scr_home .ar-hero-header {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+  @media (min-width: 900px) {
+    #scr_home .ar-hero-header {
+      max-width: 1180px !important;
+      width: calc(100% - 28px) !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+  }
+</style>
+
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://script.google.com https://script.googleusercontent.com https://fonts.googleapis.com https://fonts.gstatic.com https://api.alquran.cloud data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net https://verses.quran.foundation data:; frame-src 'self' https://drive.google.com https://docs.google.com; media-src 'self' data: blob: https://script.google.com https://script.googleusercontent.com https://api.alquran.cloud https://cdn.islamic.network https://everyayah.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.alquran.cloud https://translate.googleapis.com;">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
@@ -2419,8 +2438,8 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
 </style>
 
 <!-- اس بلاک کو index.html کے 
-<style id="arBoldBlackTypographyV2236">
-  /* Permanent Al-Raqi Readability Rule (2026-12-30): Bold pure black text on light surfaces */
+<style id="arBoldBlackTypographyV2237">
+  /* Permanent Al-Raqi Readability Rule (2026-12-30): TRUE bold pure black (#000000) on ALL light surfaces */
   body { color: #000000; }
   .card label,
   .card p,
@@ -2434,41 +2453,56 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
   .card input,
   .card textarea,
   .card select,
-  #scr_saaat .card td,
-  #scr_saaat .card th,
-  #scr_saaat .card summary,
-  #v2236_rijalStandaloneCard,
+  #arSaatLegendCardV2229,
+  #arSaatLegendCardV2229 span,
+  #arDaySaatCardV2229 td,
+  #arDaySaatCardV2229 th,
+  #arDaySaatCardV2229 h3,
+  #arDaySaatCardV2229 span,
+  #arNightSaatCardV2229 td,
+  #arNightSaatCardV2229 th,
+  #arNightSaatCardV2229 h3,
+  #arNightSaatCardV2229 span,
+  #v2236_rijalStandaloneCard h3,
+  #v2236_rijalStandaloneCard summary,
   #v2236_rijalStandaloneCard div,
   #v2236_rijalStandaloneCard span,
+  #v23_classicAstroCard h3,
   #v23_classicAstroCard summary,
   #v23_classicAstroCard p,
+  #v23_classicAstroCard div,
   #v27_monthlyHijriCard td,
   #v27_monthlyHijriCard th,
+  #v27_monthlyHijriCard h3,
   #v27_monthlyHijriCard div,
   #arSaaatPracticalCardV23 p,
   #arSaaatPracticalCardV23 li,
+  #arSaaatPracticalCardV23 h3,
   #arSaaatPracticalCardV23 div {
-    color: #000000;
-    font-weight: 700;
+    color: #000000 !important;
+    font-weight: 700 !important;
   }
+  #arDaySaatCardV2229 th,
+  #arNightSaatCardV2229 th,
+  #v27_monthlyHijriCard th,
   .btn-outline {
     color: #000000 !important;
     font-weight: 800 !important;
   }
   input::placeholder,
   textarea::placeholder {
-    color: #111827 !important;
-    opacity: 0.92 !important;
+    color: #000000 !important;
+    opacity: 0.78 !important;
     font-weight: 700 !important;
   }
   #arDaySaatDateStampV2235,
   #arNightSaatDateStampV2235 {
     color: #000000 !important;
     font-weight: 800 !important;
-    border-color: #64748b !important;
+    border-color: #475569 !important;
     background: #f1f5f9 !important;
   }
-  /* Preserve crisp white/light text strictly on dark headers & primary buttons */
+  /* Strictly preserve crisp white/gold text on dark headers, live Saaat banner, active tabs & primary buttons */
   .hdr, .hdr *,
   .ar-hero-header, .ar-hero-header *,
   .btn-primary, .btn-primary *,
@@ -2478,9 +2512,17 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
   [style*="background: #0b1936"], [style*="background: #0b1936"] *,
   [style*="background:#1e3a8a"], [style*="background:#1e3a8a"] *,
   [style*="background:#065f46"], [style*="background:#065f46"] *,
-  [style*="background:#14532d"], [style*="background:#14532d"] * {
-    color: inherit;
+  [style*="background:#14532d"], [style*="background:#14532d"] *,
+  [style*="background:#7f1d1d"], [style*="background:#7f1d1d"] *,
+  [style*="background:#991b1b"], [style*="background:#991b1b"] * {
+    color: #ffffff !important;
   }
+  .ar-hero-header h1, .ar-hero-header h1 span, .ar-hero-header h2, .ar-hero-header h2 span {
+    color: #f7dc8d !important;
+  }
+  /* Prevent Hijri calendar bottom legend clipping */
+  #v27_monthlyHijriCard { overflow: visible !important; padding-bottom: 14px !important; }
+  #v27_hijriCalBody { overflow: visible !important; padding-bottom: 8px !important; }
 </style>
 
 </head> سے ٹھیک پہلے پیسٹ کریں (کوئی ID، section یا onclick تبدیل نہیں ہوگا) -->
@@ -3304,7 +3346,6 @@ textarea:focus-visible {
           <span style="background:#f1f5f9; color:#334155; border:1px solid #cbd5e1; border-radius:999px; padding:2px 8px;">🔵 ممتزج (معتدل)</span>
           <span style="background:#fee2e2; color:#991b1b; border:1px solid #fca5a5; border-radius:999px; padding:2px 8px;">🔴 نحس (احتیاط)</span>
         </div>
-        <button type="button" class="btn-outline" style="padding:5px 12px; font-size:0.82rem; font-weight:800; border-color:#b45309; color:#92400e; background:#fffbeb;" onclick="window.openRijalFrontV2235 && window.openRijalFrontV2235()">🧭 لائیو رجال الغیب</button>
       </div>
       <div id="arDaySaatCardV2229" class="card">
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:6px;"><h3 style="margin:0;">☀️ دن کی ۱۲ ساعات</h3><span id="arDaySaatDateStampV2235" style="font-size:0.78rem;font-weight:700;color:#1e3a8a;background:#eff6ff;border:1px solid #bfdbfe;border-radius:999px;padding:2px 10px;"></span></div>
@@ -6846,7 +6887,7 @@ textarea:focus-visible {
 
   // ================= BATCH 10: DEDICATED LETTER SCREEN FOR TABEER + AUTO CACHE-BUSTER (v2.1.10) =================
   (function() {
-    var BUILD_VER = 'v2.2.36';
+    var BUILD_VER = 'v2.2.38';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -7004,7 +7045,7 @@ textarea:focus-visible {
 
   // ================= BATCH 11: UNIFIED KUTUB LIBRARY FOLDERS + TABEER BOOK FIRST & LIBRARY LINK (v2.1.11) =================
   (function() {
-    var BUILD_VER = 'v2.2.36';
+    var BUILD_VER = 'v2.2.38';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -7869,7 +7910,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // ================= BATCH 12: ALL 3 TABEER BOOKS SOFT-COPY RESTORED + ALL 10 REAL DRIVE PDF BOOKS IN LIBRARY (v2.1.12) =================
   (function() {
-    var BUILD_VER = 'v2.2.36';
+    var BUILD_VER = 'v2.2.38';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -8060,7 +8101,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // ================= BATCH 13: FULL SURAH MUSHAF VIEWER + STAR BOOKMARK + JAMEEL NOORI NASTALEEQ (v2.1.13) =================
   (function() {
-    var BUILD_VER = 'v2.2.36';
+    var BUILD_VER = 'v2.2.38';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -8154,7 +8195,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // ================= BATCH 14: ALL 7 USER POINTS (IN-APP PDF, SURAH FIX, MULTI-LEVEL SWIPE, SCHEDULE, REMINDERS, ADMIN SETTINGS) =================
   (function() {
-    var BUILD_VER = 'v2.2.36';
+    var BUILD_VER = 'v2.2.38';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -8793,7 +8834,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // Auto-Purge Old PWA Caches & Force Service Worker Update on every new release (v2.1.33)
   (function autoBustOldPwaCacheV33(){
-    var LIVE_VER = 'v2.2.36';
+    var LIVE_VER = 'v2.2.38';
     try {
       var prev = localStorage.getItem('alraqi_live_build_ver_master');
       if (prev !== LIVE_VER) {
@@ -8879,7 +8920,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // ================= MODULE 12: REFRESH-STAY + ADMIN 3 PRACTITIONERS + SAVE ADMIN PIN + HOME HEADER SHARE ICON (v2.1.15) =================
   (function() {
-    var BUILD_VER = 'v2.2.36';
+    var BUILD_VER = 'v2.2.38';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -10380,7 +10421,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // ================= MODULE 14: TABEER LIVE URDU VOICE DICTATION + WHATSAPP AUDIO FILE PLAYER & TRANSCRIBE HELPER (v2.1.22) =================
   (function() {
-    var BUILD_VER = 'v2.2.36';
+    var BUILD_VER = 'v2.2.38';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -12006,9 +12047,9 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
     var html = '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">' +
       '<div style="font-weight:800; color:#1e3a8a; font-size:0.98rem;">🌙 ' + escH(midHijri.monthName) + ' ' + midHijri.year + ' ہجری <small style="color:#475569;">(' + gregM + ' ' + year + ')</small></div>' +
       '<div style="display:flex; gap:4px;">' +
-        '<button type="button" onclick="shiftHijriCalMonthV27(-1)" style="padding:4px 9px; border-radius:7px; border:1px solid #cbd5e1; background:#fff; cursor:pointer; font-family:inherit; font-size:0.8rem;">◀ پچھلا</button>' +
+        '<button type="button" onclick="shiftHijriCalMonthV27(-1)" style="padding:4px 9px; border-radius:7px; border:1px solid #cbd5e1; background:#fff; cursor:pointer; font-family:inherit; font-size:0.8rem;">پچھلا ▶</button>' +
         '<button type="button" onclick="shiftHijriCalMonthV27(0)" style="padding:4px 9px; border-radius:7px; border:1px solid #1e3a8a; background:#1e3a8a; color:#fff; cursor:pointer; font-family:inherit; font-size:0.8rem;">آج</button>' +
-        '<button type="button" onclick="shiftHijriCalMonthV27(1)" style="padding:4px 9px; border-radius:7px; border:1px solid #cbd5e1; background:#fff; cursor:pointer; font-family:inherit; font-size:0.8rem;">اگلا ▶</button>' +
+        '<button type="button" onclick="shiftHijriCalMonthV27(1)" style="padding:4px 9px; border-radius:7px; border:1px solid #cbd5e1; background:#fff; cursor:pointer; font-family:inherit; font-size:0.8rem;">◀ اگلا</button>' +
       '</div>' +
     '</div>';
 
@@ -19380,15 +19421,23 @@ window.collectVerifiedTabeerPassagesV2230 = function(rawDream) {
     try {
       var dateInp = document.getElementById('offSaatDate') || document.querySelector('#scr_saaat input[type="date"]');
       var citySel = document.getElementById('offSaatCity') || document.querySelector('#scr_saaat select');
-      var hijEl = document.getElementById('offHijriDateDisp') || document.getElementById('v26HijriDateText');
+      var hijEl = document.getElementById('saatHijriDate') || document.getElementById('offHijriDateDisp') || document.getElementById('v26HijriDateText') || document.querySelector('#scr_saaat [id*="Hijri"]:not(#v27_hijriCalBody)');
       var greg = (dateInp && dateInp.value) ? dateInp.value : new Date().toISOString().slice(0, 10);
       var city = '';
       if (citySel && citySel.options && citySel.selectedIndex >= 0) {
         city = String(citySel.options[citySel.selectedIndex].text || '').trim();
       }
       var hij = hijEl ? String(hijEl.textContent || '').replace(/\s+/g, ' ').trim() : '';
+      if (!hij || hij.length > 40) {
+        try {
+          var dObj = new Date(greg + 'T12:00:00');
+          if (!isNaN(dObj.getTime())) {
+            hij = new Intl.DateTimeFormat('ur-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }).format(dObj);
+          }
+        } catch (e) {}
+      }
       var parts = ['📅 ' + greg];
-      if (hij && hij.length < 40) parts.push(hij);
+      if (hij && hij.length < 48) parts.push(hij);
       if (city && city.length < 32) parts.push(city);
       var stamp = parts.join(' | ');
       ['arDaySaatDateStampV2235', 'arNightSaatDateStampV2235'].forEach(function(id){
