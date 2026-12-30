@@ -2418,7 +2418,72 @@ body.muraqaba-mode, body.muraqaba-mode #scr_tasbeeh, body.muraqaba-mode .tasbeeh
   h1, h2, h3, h4, .ar-hero-header h1, .ar-hero-header h2 { padding-block: 0.12em; word-spacing: 0.06em; }
 </style>
 
-<!-- اس بلاک کو index.html کے </head> سے ٹھیک پہلے پیسٹ کریں (کوئی ID، section یا onclick تبدیل نہیں ہوگا) -->
+<!-- اس بلاک کو index.html کے 
+<style id="arBoldBlackTypographyV2236">
+  /* Permanent Al-Raqi Readability Rule (2026-12-30): Bold pure black text on light surfaces */
+  body { color: #000000; }
+  .card label,
+  .card p,
+  .card li,
+  .card td,
+  .card th,
+  .card small,
+  .card .muted,
+  .card .sub,
+  .card summary,
+  .card input,
+  .card textarea,
+  .card select,
+  #scr_saaat .card td,
+  #scr_saaat .card th,
+  #scr_saaat .card summary,
+  #v2236_rijalStandaloneCard,
+  #v2236_rijalStandaloneCard div,
+  #v2236_rijalStandaloneCard span,
+  #v23_classicAstroCard summary,
+  #v23_classicAstroCard p,
+  #v27_monthlyHijriCard td,
+  #v27_monthlyHijriCard th,
+  #v27_monthlyHijriCard div,
+  #arSaaatPracticalCardV23 p,
+  #arSaaatPracticalCardV23 li,
+  #arSaaatPracticalCardV23 div {
+    color: #000000;
+    font-weight: 700;
+  }
+  .btn-outline {
+    color: #000000 !important;
+    font-weight: 800 !important;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: #111827 !important;
+    opacity: 0.92 !important;
+    font-weight: 700 !important;
+  }
+  #arDaySaatDateStampV2235,
+  #arNightSaatDateStampV2235 {
+    color: #000000 !important;
+    font-weight: 800 !important;
+    border-color: #64748b !important;
+    background: #f1f5f9 !important;
+  }
+  /* Preserve crisp white/light text strictly on dark headers & primary buttons */
+  .hdr, .hdr *,
+  .ar-hero-header, .ar-hero-header *,
+  .btn-primary, .btn-primary *,
+  [style*="linear-gradient(135deg,#0b1936"], [style*="linear-gradient(135deg,#0b1936"] *,
+  [style*="linear-gradient(135deg, #0b1936"], [style*="linear-gradient(135deg, #0b1936"] *,
+  [style*="background:#0b1936"], [style*="background:#0b1936"] *,
+  [style*="background: #0b1936"], [style*="background: #0b1936"] *,
+  [style*="background:#1e3a8a"], [style*="background:#1e3a8a"] *,
+  [style*="background:#065f46"], [style*="background:#065f46"] *,
+  [style*="background:#14532d"], [style*="background:#14532d"] * {
+    color: inherit;
+  }
+</style>
+
+</head> سے ٹھیک پہلے پیسٹ کریں (کوئی ID، section یا onclick تبدیل نہیں ہوگا) -->
 <style id="arLuxuryThemeV2230">
 /* === AL-RAQI v2.2.32 ROYAL NAVY & ICE BLUE LUXURY THEME === */
 :root {
@@ -6781,7 +6846,7 @@ textarea:focus-visible {
 
   // ================= BATCH 10: DEDICATED LETTER SCREEN FOR TABEER + AUTO CACHE-BUSTER (v2.1.10) =================
   (function() {
-    var BUILD_VER = 'v2.2.35';
+    var BUILD_VER = 'v2.2.36';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -6939,7 +7004,7 @@ textarea:focus-visible {
 
   // ================= BATCH 11: UNIFIED KUTUB LIBRARY FOLDERS + TABEER BOOK FIRST & LIBRARY LINK (v2.1.11) =================
   (function() {
-    var BUILD_VER = 'v2.2.35';
+    var BUILD_VER = 'v2.2.36';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -7804,7 +7869,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // ================= BATCH 12: ALL 3 TABEER BOOKS SOFT-COPY RESTORED + ALL 10 REAL DRIVE PDF BOOKS IN LIBRARY (v2.1.12) =================
   (function() {
-    var BUILD_VER = 'v2.2.35';
+    var BUILD_VER = 'v2.2.36';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -7995,7 +8060,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // ================= BATCH 13: FULL SURAH MUSHAF VIEWER + STAR BOOKMARK + JAMEEL NOORI NASTALEEQ (v2.1.13) =================
   (function() {
-    var BUILD_VER = 'v2.2.35';
+    var BUILD_VER = 'v2.2.36';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -8089,7 +8154,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // ================= BATCH 14: ALL 7 USER POINTS (IN-APP PDF, SURAH FIX, MULTI-LEVEL SWIPE, SCHEDULE, REMINDERS, ADMIN SETTINGS) =================
   (function() {
-    var BUILD_VER = 'v2.2.35';
+    var BUILD_VER = 'v2.2.36';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -8728,7 +8793,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // Auto-Purge Old PWA Caches & Force Service Worker Update on every new release (v2.1.33)
   (function autoBustOldPwaCacheV33(){
-    var LIVE_VER = 'v2.2.35';
+    var LIVE_VER = 'v2.2.36';
     try {
       var prev = localStorage.getItem('alraqi_live_build_ver_master');
       if (prev !== LIVE_VER) {
@@ -8814,7 +8879,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // ================= MODULE 12: REFRESH-STAY + ADMIN 3 PRACTITIONERS + SAVE ADMIN PIN + HOME HEADER SHARE ICON (v2.1.15) =================
   (function() {
-    var BUILD_VER = 'v2.2.35';
+    var BUILD_VER = 'v2.2.36';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -10315,7 +10380,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // ================= MODULE 14: TABEER LIVE URDU VOICE DICTATION + WHATSAPP AUDIO FILE PLAYER & TRANSCRIBE HELPER (v2.1.22) =================
   (function() {
-    var BUILD_VER = 'v2.2.35';
+    var BUILD_VER = 'v2.2.36';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -11392,7 +11457,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
     card.className = 'card';
     card.style.cssText = 'border-top:3px solid #1e3a8a; background:#ffffff; margin-top:10px;';
     card.innerHTML =
-      '<h3 style="margin:0 0 2px; color:#1e3a8a; border:none; padding:0;">🌙 قمر در عقرب، رجال الغیب اور گرہن</h3><div style="font-size:0.82rem; color:#475569; margin-bottom:9px; padding-bottom:6px; border-bottom:1.5px solid #dbeafe;">برجِ قمر، قبلہ رخ اور سورج و چاند گرہن کے اوقات</div>' +
+      '<h3 style="margin:0 0 2px; color:#1e3a8a; border:none; padding:0;">🌙 قمر در عقرب اور گرہن</h3><div style="font-size:0.82rem; color:#475569; margin-bottom:9px; padding-bottom:6px; border-bottom:1.5px solid #dbeafe;">برجِ قمر، قبلہ رخ اور سورج و چاند گرہن کے اوقات</div>' +
       '<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:8px; margin-bottom:10px;">' +
         '<div style="background:' + (moon.isAqrab || moon.isTareeqMuhtariq ? '#fef2f2' : '#eff6ff') + '; border:1px solid ' + (moon.isAqrab || moon.isTareeqMuhtariq ? '#fecaca' : '#bbf7d0') + '; border-radius:10px; padding:9px 11px; font-size:0.83rem;">' +
           '<div style="font-weight:800; color:' + (moon.isAqrab ? '#991b1b' : '#065f46') + ';">🌙 آج کا برجِ قمر: ' + escH(moon.burj) + ' (' + moon.deg + '°)</div>' +
@@ -12017,6 +12082,7 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
     var pracCard = document.getElementById('arSaaatPracticalCardV23');
     var hijriCard = document.getElementById('v27_monthlyHijriCard');
     var astroCard = document.getElementById('v23_classicAstroCard');
+    var rijalCard = document.getElementById('v2236_rijalStandaloneCard');
 
     var isHours = (tabKey === 'hours');
     if (legendCard) legendCard.style.display = isHours ? 'flex' : 'none';
@@ -12025,8 +12091,9 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
     if (pracCard) pracCard.style.display = (tabKey === 'rules') ? 'block' : 'none';
     if (hijriCard) hijriCard.style.display = (tabKey === 'hijri') ? 'block' : 'none';
     if (astroCard) astroCard.style.display = (tabKey === 'astro') ? 'block' : 'none';
+    if (rijalCard) rijalCard.style.display = (tabKey === 'rijal') ? 'block' : 'none';
 
-    ['hours','rules','hijri','astro'].forEach(function(k){
+    ['hours','rules','hijri','astro','rijal'].forEach(function(k){
       var b = document.getElementById('v29_saaatTabBtn_' + k);
       if (b) {
         var act = (k === tabKey);
@@ -19331,46 +19398,133 @@ window.collectVerifiedTabeerPassagesV2230 = function(rawDream) {
     } catch (e) {}
   }
 
+  function getLiveHijriDayV2236() {
+    try {
+      var hEl = document.getElementById('saatHijriDate') || document.querySelector('#scr_saaat [id*="Hijri"]');
+      if (hEl && hEl.textContent) {
+        var m = String(hEl.textContent).replace(/[۰-۹]/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); }).match(/([1-2]?[0-9]|30)/);
+        if (m) return parseInt(m[1], 10);
+      }
+    } catch (e) {}
+    if (window._arRijalHDayV2207 && window._arRijalHDayV2207 >= 1 && window._arRijalHDayV2207 <= 30) {
+      return window._arRijalHDayV2207;
+    }
+    try {
+      var uStr = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric' }).format(new Date());
+      var uNum = parseInt(String(uStr).replace(/[^0-9]/g, ''), 10);
+      if (uNum >= 1 && uNum <= 30) return uNum;
+    } catch (e) {}
+    return 1;
+  }
+
+  function ensureStandaloneRijalCardV2236() {
+    try {
+      var scr = document.getElementById('scr_saaat');
+      if (!scr) return null;
+      var wrap = scr.querySelector('.wrap') || scr;
+      var card = document.getElementById('v2236_rijalStandaloneCard');
+      if (!card) {
+        card = document.createElement('div');
+        card.id = 'v2236_rijalStandaloneCard';
+        card.className = 'card';
+        card.style.cssText = 'display:none; border-top:3px solid #0b1936; background:#ffffff; margin-top:10px;';
+        card.innerHTML =
+          '<button type="button" id="arRijalBackToSaatV2236" style="display:block;width:100%;margin:0 0 10px;padding:9px 14px;border-radius:10px;border:1.5px solid #0b1936;background:#eff6ff;color:#000000;font-family:inherit;font-size:0.95rem;font-weight:800;cursor:pointer;">↩ واپس ساعات کا چارٹ دیکھیں</button>' +
+          '<h3 style="margin:0 0 4px; color:#000000; border:none; padding:0; font-weight:900;">🧭 لائیو رجال الغیب</h3>' +
+          '<div style="font-size:0.86rem; color:#000000; font-weight:700; margin-bottom:9px; padding-bottom:6px; border-bottom:1.5px solid #cbd5e1;">آج کی قمری تاریخ کے مطابق سمت اور عمل/کتابت کی رہنمائی (قمر در عقرب و گرہن سے مستقل الگ)</div>' +
+          '<div id="arRijalStandaloneHostSlotV2236"></div>';
+        var astroCard = document.getElementById('v23_classicAstroCard');
+        if (astroCard && astroCard.parentNode) {
+          astroCard.parentNode.insertBefore(card, astroCard);
+        } else {
+          wrap.appendChild(card);
+        }
+        var backBtn = document.getElementById('arRijalBackToSaatV2236');
+        if (backBtn) {
+          backBtn.onclick = function() {
+            if (typeof window.switchSaaatMainTabV29 === 'function') {
+              window.switchSaaatMainTabV29('hours');
+            } else {
+              card.style.display = 'none';
+              ['arDaySaatCardV2229', 'arNightSaatCardV2229'].forEach(function(id){
+                var c = document.getElementById(id);
+                if (c) c.style.display = 'block';
+              });
+            }
+          };
+        }
+      }
+
+      // Move the Rijal-ul-Ghaib <details> widget out of astro card into standalone card
+      var rh = document.getElementById('v23_rijalCompassHost');
+      var slot = document.getElementById('arRijalStandaloneHostSlotV2236');
+      if (rh && slot) {
+        var dt = rh.closest('details');
+        var nodeToMove = dt || rh;
+        if (nodeToMove && !slot.contains(nodeToMove)) {
+          slot.appendChild(nodeToMove);
+          if (dt) {
+            dt.open = true;
+            dt.style.display = 'block';
+          }
+        }
+      }
+
+      // Add a dedicated Rijal tab button inside v29_saaatTabsBar (full-width row under 2x2 grid)
+      var tabsBar = document.getElementById('v29_saaatTabsBar');
+      if (tabsBar && !document.getElementById('v29_saaatTabBtn_rijal')) {
+        var rBtn = document.createElement('button');
+        rBtn.type = 'button';
+        rBtn.id = 'v29_saaatTabBtn_rijal';
+        rBtn.textContent = '🧭 رجال الغیب';
+        rBtn.style.cssText = 'grid-column:1 / -1; padding:10px 12px; min-height:44px; border-radius:12px; border:1.5px solid #0b1936; background:#fffbeb; color:#000000; font-family:inherit; font-size:0.95rem; font-weight:800; line-height:1.65; cursor:pointer; box-shadow:0 2px 8px rgba(11,25,54,0.08);';
+        rBtn.onclick = function() { window.openRijalFrontV2235(); };
+        tabsBar.appendChild(rBtn);
+      }
+
+      return card;
+    } catch (e) { return null; }
+  }
+
   window.openRijalFrontV2235 = function() {
     try {
-      var rh = document.getElementById('v23_rijalCompassHost');
-      if (!rh) {
-        if (typeof window.showToast === 'function') window.showToast('رجال الغیب کا نقشہ لوڈ ہو رہا ہے...');
-        return;
+      var card = ensureStandaloneRijalCardV2236();
+      if (!card) return;
+      var hDay = getLiveHijriDayV2236();
+      window._arRijalHDayV2207 = hDay;
+      if (typeof window.switchSaaatMainTabV29 === 'function') {
+        window.switchSaaatMainTabV29('rijal');
+      } else {
+        ['arSaatLegendCardV2229', 'arDaySaatCardV2229', 'arNightSaatCardV2229', 'arSaaatPracticalCardV23', 'v27_monthlyHijriCard', 'v23_classicAstroCard'].forEach(function(id){
+          var c = document.getElementById(id);
+          if (c) c.style.display = 'none';
+        });
+        card.style.display = 'block';
       }
-      var dt = rh.closest('details');
-      var targetBox = dt || rh;
-      ['arDaySaatCardV2229', 'arNightSaatCardV2229'].forEach(function(id){
-        var c = document.getElementById(id);
-        if (c) c.style.display = 'none';
-      });
+      var rBtn = document.getElementById('v29_saaatTabBtn_rijal');
+      if (rBtn) {
+        rBtn.style.background = 'linear-gradient(135deg,#0b1936,#1e3a8a)';
+        rBtn.style.color = '#ffffff';
+        rBtn.style.borderColor = '#0284c7';
+      }
+      var dt = document.getElementById('v23_rijalCompassHost');
       if (dt) {
-        dt.open = true;
-        dt.style.display = 'block';
+        var det = dt.closest('details');
+        if (det) { det.open = true; det.style.display = 'block'; }
       }
-      var backBtn = document.getElementById('arRijalBackToSaatV2235');
-      if (!backBtn) {
-        backBtn = document.createElement('button');
-        backBtn.id = 'arRijalBackToSaatV2235';
-        backBtn.type = 'button';
-        backBtn.textContent = '↩ واپس ساعات کا چارٹ دیکھیں';
-        backBtn.style.cssText = 'display:block;width:100%;margin:8px 0 10px;padding:9px 14px;border-radius:10px;border:1.5px solid #0b1936;background:#eff6ff;color:#0b1936;font-family:inherit;font-size:0.95rem;font-weight:800;cursor:pointer;';
-        backBtn.onclick = function() {
-          if (dt) dt.open = false;
-          ['arDaySaatCardV2229', 'arNightSaatCardV2229'].forEach(function(id){
-            var c = document.getElementById(id);
-            if (c) c.style.display = '';
-          });
-          backBtn.remove();
-        };
-      }
-      if (targetBox.parentNode) targetBox.parentNode.insertBefore(backBtn, targetBox);
       if (typeof window.renderRijalCompassV2203 === 'function') {
-        try { window.renderRijalCompassV2203(window._curHDayV2209 || 1); } catch(e) {}
+        try { window.renderRijalCompassV2203(hDay); } catch (e) {}
       }
-      setTimeout(function(){ backBtn.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+      setTimeout(function(){ card.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
     } catch (e) {}
   };
+
+  setTimeout(ensureStandaloneRijalCardV2236, 600);
+  setInterval(function(){
+    var rh = document.getElementById('v23_rijalCompassHost');
+    var slot = document.getElementById('arRijalStandaloneHostSlotV2236');
+    if (rh && (!slot || !slot.contains(rh))) ensureStandaloneRijalCardV2236();
+  }, 2000);
 
   setInterval(syncSaatDateStampsV2235, 2500);
   setTimeout(syncSaatDateStampsV2235, 500);

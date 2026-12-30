@@ -1,6 +1,6 @@
-// AL-RAQI blue PWA offline shell v2.2.35; network-first for HTML & JS so updates never stick in cache.
+// AL-RAQI blue PWA offline shell v2.2.36; network-first for HTML & JS so updates never stick in cache.
 // Fixed: preserves 'alraqi-fonts-cdn-v1' across SW activations via KEEP_CACHES; keeps quran_abjad_v5.html in EXTRA.
-const CACHE = 'alraqi-blue-shell-2235';
+const CACHE = 'alraqi-blue-shell-2236';
 const FONT_CACHE = 'alraqi-fonts-cdn-v1';
 const KEEP_CACHES = new Set([CACHE, FONT_CACHE]);
 const CORE = [
