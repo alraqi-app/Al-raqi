@@ -29,5 +29,12 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "id": "/Al-raqi/",
+  "categories": [
+    "lifestyle",
+    "books",
+    "education"
+  ],
+  "prefer_related_applications": false
 }

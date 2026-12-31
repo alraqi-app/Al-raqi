@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
+<script id="arSafeEscHeadV2239">
+window.arSafeEscV2239 = function(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, function(ch) {
+    return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[ch];
+  });
+};
+</script>
+
 <style id="arHomeHeaderNoBlinkV2237">
   /* Frame-1 centered header rule to prevent FOUC / side-shift blink on refresh */
   #scr_home .ar-hero-header {
@@ -4745,7 +4753,7 @@ textarea:focus-visible {
     var cases = window.getOfflineCases();
     sel.innerHTML = '<option value="">-- محفوظ فارم منتخب کریں (' + cases.length + ') --</option>' +
       cases.map(function(c, i) {
-        return '<option value="' + i + '">' + c.code + ' — ' + c.name + ' (وزٹ ' + c.visit + ' — ' + c.date + ')</option>';
+        return '<option value="' + i + '">' + window.arSafeEscV2239(c.code) + ' — ' + window.arSafeEscV2239(c.name) + ' (وزٹ ' + window.arSafeEscV2239(c.visit) + ' — ' + window.arSafeEscV2239(c.date) + ')</option>';
       }).join('');
     if (cases.length && !_currentReportRec) {
       sel.value = '0';
@@ -4765,7 +4773,7 @@ textarea:focus-visible {
     });
     sel.innerHTML = '<option value="">-- مریض منتخب کریں (' + matched.length + ') --</option>' +
       matched.map(function(m) {
-        return '<option value="' + m.idx + '">' + m.c.code + ' — ' + m.c.name + ' (وزٹ ' + m.c.visit + ' — ' + m.c.date + ')</option>';
+        return '<option value="' + m.idx + '">' + window.arSafeEscV2239(m.c.code) + ' — ' + window.arSafeEscV2239(m.c.name) + ' (وزٹ ' + window.arSafeEscV2239(m.c.visit) + ' — ' + window.arSafeEscV2239(m.c.date) + ')</option>';
       }).join('');
     if (q && matched.length === 1) {
       sel.value = String(matched[0].idx);
@@ -5422,7 +5430,7 @@ textarea:focus-visible {
     var st = $('v2VoiceNoteStatus');
     if (!f || !st) return;
     var url = URL.createObjectURL(f);
-    var safeName = (window.escHtmlV2168 ? window.escHtmlV2168(f.name) : f.name);
+    var safeName = (window.escHtmlV2168 ? window.escHtmlV2168(f.name) : window.arSafeEscV2239(f.name));
     st.innerHTML = '<b>وائس نوٹ منسلک:</b> ' + safeName + '<br><audio controls src="' + url + '" style="width:100%; margin-top:6px; height:36px;"></audio><div id="v2VoiceChunkProg" style="margin-top:6px; font-weight:700; color:#1e3a8a;">⏳ آڈیو پڑھا جا رہا ہے...</div>';
     var prog = $('v2VoiceChunkProg');
     var CHUNK_BYTES = 3.8 * 1024 * 1024;
@@ -5559,7 +5567,7 @@ textarea:focus-visible {
     }
     area.innerHTML = _parsedPasteBatch.map(function(p, i) {
       return '<div class="db-item" style="margin-bottom:7px; background:#fff;">' +
-        '<div style="font-size:0.82rem; color:#1e3a8a; font-weight:700;">فرد ' + (i+1) + (p.dob ? ' | تاریخِ پیدائش: ' + p.dob : '') + '</div>' +
+        '<div style="font-size:0.82rem; color:#1e3a8a; font-weight:700;">فرد ' + (i+1) + (p.dob ? ' | تاریخِ پیدائش: ' + window.arSafeEscV2239(p.dob) : '') + '</div>' +
         '<div class="grid-2" style="margin-top:5px;">' +
           '<input type="text" value="' + p.urName.replace(/"/g, '&quot;') + '" oninput="_parsedPasteBatch[' + i + '].urName=this.value" placeholder="اصل اردو نام">' +
           '<input type="text" value="' + p.urMother.replace(/"/g, '&quot;') + '" oninput="_parsedPasteBatch[' + i + '].urMother=this.value" placeholder="والدہ کا اردو نام">' +
@@ -6805,7 +6813,7 @@ textarea:focus-visible {
       if (sel && sel.options.length <= 2 && soft.length) {
         sel.innerHTML = '<option value="">-- خواب کی علامت منتخب کریں (' + soft.length + ' ابواب) --</option>' +
           soft.map(function(d) {
-            return '<option value="' + d.title.replace(/"/g, '&quot;') + '">' + d.title + '</option>';
+            return '<option value="' + window.arSafeEscV2239(d.title) + '">' + window.arSafeEscV2239(d.title) + '</option>';
           }).join('');
       }
       if (!_activeTabeerLetter && !(($('offlineDreamSearch') || {}).value || '').trim()) {
@@ -6887,7 +6895,7 @@ textarea:focus-visible {
 
   // ================= BATCH 10: DEDICATED LETTER SCREEN FOR TABEER + AUTO CACHE-BUSTER (v2.1.10) =================
   (function() {
-    var BUILD_VER = 'v2.2.38';
+    var BUILD_VER = 'v2.2.39';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -7045,7 +7053,7 @@ textarea:focus-visible {
 
   // ================= BATCH 11: UNIFIED KUTUB LIBRARY FOLDERS + TABEER BOOK FIRST & LIBRARY LINK (v2.1.11) =================
   (function() {
-    var BUILD_VER = 'v2.2.38';
+    var BUILD_VER = 'v2.2.39';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -7115,7 +7123,7 @@ textarea:focus-visible {
       var pg = (typeof IBN_SIRIN_DIGITAL_PAGES !== 'undefined') ? IBN_SIRIN_DIGITAL_PAGES[String(pgNum)] : null;
       if (title) title.textContent = 'تعبیر الرؤیا امام محمد بن سیرینؒ — صفحہ ' + pgNum;
       body.innerHTML = '<div style="font-size:0.92rem; color:#1e293b; line-height:2; white-space:pre-line; max-height:420px; overflow-y:auto;">' +
-        ((pg && pg.text) ? pg.text : 'اس صفحے کا متن دستیاب نہیں۔') + '</div>';
+        ((pg && pg.text) ? window.arSafeEscV2239(pg.text) : 'اس صفحے کا متن دستیاب نہیں۔') + '</div>';
       box.style.display = 'block';
       box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
@@ -7910,7 +7918,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // ================= BATCH 12: ALL 3 TABEER BOOKS SOFT-COPY RESTORED + ALL 10 REAL DRIVE PDF BOOKS IN LIBRARY (v2.1.12) =================
   (function() {
-    var BUILD_VER = 'v2.2.38';
+    var BUILD_VER = 'v2.2.39';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -8101,7 +8109,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // ================= BATCH 13: FULL SURAH MUSHAF VIEWER + STAR BOOKMARK + JAMEEL NOORI NASTALEEQ (v2.1.13) =================
   (function() {
-    var BUILD_VER = 'v2.2.38';
+    var BUILD_VER = 'v2.2.39';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -8195,7 +8203,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // ================= BATCH 14: ALL 7 USER POINTS (IN-APP PDF, SURAH FIX, MULTI-LEVEL SWIPE, SCHEDULE, REMINDERS, ADMIN SETTINGS) =================
   (function() {
-    var BUILD_VER = 'v2.2.38';
+    var BUILD_VER = 'v2.2.39';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -8834,7 +8842,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // Auto-Purge Old PWA Caches & Force Service Worker Update on every new release (v2.1.33)
   (function autoBustOldPwaCacheV33(){
-    var LIVE_VER = 'v2.2.38';
+    var LIVE_VER = 'v2.2.39';
     try {
       var prev = localStorage.getItem('alraqi_live_build_ver_master');
       if (prev !== LIVE_VER) {
@@ -8920,7 +8928,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // ================= MODULE 12: REFRESH-STAY + ADMIN 3 PRACTITIONERS + SAVE ADMIN PIN + HOME HEADER SHARE ICON (v2.1.15) =================
   (function() {
-    var BUILD_VER = 'v2.2.38';
+    var BUILD_VER = 'v2.2.39';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -10421,7 +10429,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // ================= MODULE 14: TABEER LIVE URDU VOICE DICTATION + WHATSAPP AUDIO FILE PLAYER & TRANSCRIBE HELPER (v2.1.22) =================
   (function() {
-    var BUILD_VER = 'v2.2.38';
+    var BUILD_VER = 'v2.2.39';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -19579,5 +19587,42 @@ window.collectVerifiedTabeerPassagesV2230 = function(rawDream) {
   setTimeout(syncSaatDateStampsV2235, 500);
 })();
 </script>
+
+<script id="arPlayComplianceV2239">
+(function(){
+  window.openPlayComplianceModalV2239 = function() {
+    var existing = document.getElementById('arPlayModalV2239');
+    if (existing) { existing.style.display = 'flex'; return; }
+    var ov = document.createElement('div');
+    ov.id = 'arPlayModalV2239';
+    ov.style.cssText = 'position:fixed;inset:0;background:rgba(8,18,41,0.72);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;';
+    ov.innerHTML =
+      '<div style="background:#ffffff;color:#000000;max-width:560px;width:100%;max-height:86vh;overflow-y:auto;border-radius:16px;padding:20px;border:2px solid #0b1936;font-family:inherit;line-height:1.9;">' +
+        '<h3 style="margin:0 0 10px;color:#000000;font-weight:900;">📜 پرائیویسی پالیسی، شرائط اور دستبرداری</h3>' +
+        '<p style="color:#000000;font-weight:700;margin:6px 0;"><b>طبی و روحانی دستبرداری:</b> یہ ایپ صرف روایتی روحانی رہنمائی، کتابی مطالعے اور تعلیمی سہولت کے لیے ہے۔ یہ کسی بھی طرح طبی تشخیص، ایمرجنسی امداد، یا مستند ڈاکٹر کے علاج کا متبادل نہیں ہے۔</p>' +
+        '<p style="color:#000000;font-weight:700;margin:6px 0;"><b>ڈیٹا کی حفاظت:</b> آپ کا ڈیٹا صرف ایپ کی خدمات کے لیے استعمال ہوتا ہے اور کبھی تیسرے فریق کو فروخت نہیں کیا جاتا۔</p>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">' +
+          '<a href="./privacy_policy.html" target="_blank" rel="noopener" style="padding:8px 12px;border-radius:10px;background:#eff6ff;border:1.5px solid #0b1936;color:#000000;text-decoration:none;font-weight:800;">مکمل پرائیویسی پالیسی</a>' +
+          '<a href="./delete_account.html" target="_blank" rel="noopener" style="padding:8px 12px;border-radius:10px;background:#fef2f2;border:1.5px solid #991b1b;color:#000000;text-decoration:none;font-weight:800;">اکاؤنٹ / ڈیٹا حذف کریں</a>' +
+          '<button type="button" onclick="document.getElementById(\'arPlayModalV2239\').style.display=\'none\'" style="padding:8px 14px;border-radius:10px;background:#0b1936;color:#ffffff;border:none;font-weight:800;cursor:pointer;margin-right:auto;">بند کریں</button>' +
+        '</div>' +
+      '</div>';
+    ov.addEventListener('click', function(e){ if (e.target === ov) ov.style.display = 'none'; });
+    document.body.appendChild(ov);
+  };
+
+  function addFooterLink() {
+    var homeWrap = document.querySelector('#scr_home .wrap');
+    if (!homeWrap || document.getElementById('arPlayFooterLinkV2239')) return;
+    var row = document.createElement('div');
+    row.id = 'arPlayFooterLinkV2239';
+    row.style.cssText = 'text-align:center;margin:10px 0 6px;font-size:0.84rem;font-weight:800;';
+    row.innerHTML = '<button type="button" onclick="window.openPlayComplianceModalV2239()" style="background:none;border:none;color:#000000;font-family:inherit;font-size:0.84rem;font-weight:800;text-decoration:underline;cursor:pointer;padding:4px 8px;">📜 پرائیویسی پالیسی، شرائط و ڈیٹا حذف</button>';
+    homeWrap.appendChild(row);
+  }
+  setTimeout(addFooterLink, 700);
+})();
+</script>
+
 </body>
 </html>

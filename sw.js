@@ -1,6 +1,6 @@
-// AL-RAQI blue PWA offline shell v2.2.38; network-first for HTML & JS so updates never stick in cache.
+// AL-RAQI blue PWA offline shell v2.2.39; network-first for HTML & JS so updates never stick in cache.
 // Upgraded: strict cache.addAll for CORE (with logged per-file fallback), preserves font cache, clean Urdu offline fallback.
-const CACHE = 'alraqi-blue-shell-2238';
+const CACHE = 'alraqi-blue-shell-2239';
 const FONT_CACHE = 'alraqi-fonts-cdn-v1';
 const KEEP_CACHES = new Set([CACHE, FONT_CACHE]);
 const CORE = [
@@ -15,7 +15,9 @@ const EXTRA = [
   './alraqi_pack_maktaba.js',
   './alraqi_pack_tabeer.js',
   './alraqi_phase2_ui.js',
-  './quran_abjad_v5.html'
+  './quran_abjad_v5.html',
+  './privacy_policy.html',
+  './delete_account.html'
 ];
 
 function offlineHtmlResponse() {
@@ -36,7 +38,7 @@ self.addEventListener('install', event => event.waitUntil(
       await cache.addAll(CORE.map(url => new Request(url, { cache: 'reload' })));
     } catch (err) {
       await Promise.all(CORE.map(url =>
-        cache.add(new Request(url, { cache: 'reload' })).catch(e => console.warn('[SW v2.2.38] Core cache miss:', url, e))
+        cache.add(new Request(url, { cache: 'reload' })).catch(e => console.warn('[SW v2.2.39] Core cache miss:', url, e))
       ));
     }
   }).then(() => self.skipWaiting())
