@@ -408,7 +408,7 @@
           <option value="9">متسع (9×9)</option>
           <option value="10">معشر (10×10)</option>
         </optgroup>
-        <optgroup label="نقشِ ذوالکتابت (آیات / اسماء)">
+        <optgroup label="نقشِ ذوالکتابت (منتخب آیات / احزاب)">
           <option value="zul_3">ذوالکتابت مثلث (3×3)</option>
           <option value="zul_4">ذوالکتابت مربع (4×4)</option>
           <option value="zul_5">ذوالکتابت مخمس (5×5)</option>

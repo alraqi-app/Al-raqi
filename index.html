@@ -2756,6 +2756,10 @@ textarea:focus-visible {
           <span class="tile-ic-wrap tile-c-sapphire"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
           <span class="tile-lbl">تشخیص فارم</span>
         </button>
+        <button type="button" class="home-tile" onclick="window.openTashkheesMethodsV2240 && window.openTashkheesMethodsV2240()">
+          <span class="tile-ic-wrap tile-c-teal"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h14"/><circle cx="19" cy="12" r="2"/></svg></span>
+          <span class="tile-lbl">طریقہ ہائے تشخیص</span>
+        </button>
         <button type="button" class="home-tile" onclick="openScreen('symptoms')">
           <span class="tile-ic-wrap tile-c-teal"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
           <span class="tile-lbl">علامات و تشخیص</span>
@@ -2779,10 +2783,6 @@ textarea:focus-visible {
         <button type="button" class="home-tile" onclick="openScreen('tasbeeh')">
           <span class="tile-ic-wrap tile-c-tasbeeh"><svg viewBox="0 0 24 24"><path d="M12 15.5v3"/><path d="M10.5 21.5l1.5-3 1.5 3"/><circle cx="12" cy="3.5" r="1.4" fill="currentColor"/><circle cx="16.2" cy="5.2" r="1.4" fill="currentColor"/><circle cx="18.2" cy="9.2" r="1.4" fill="currentColor"/><circle cx="16.5" cy="13.4" r="1.4" fill="currentColor"/><circle cx="12" cy="15" r="1.7" fill="currentColor"/><circle cx="7.5" cy="13.4" r="1.4" fill="currentColor"/><circle cx="5.8" cy="9.2" r="1.4" fill="currentColor"/><circle cx="7.8" cy="5.2" r="1.4" fill="currentColor"/></svg></span>
           <span class="tile-lbl">تسبیح</span>
-        </button>
-        <button type="button" class="home-tile" onclick="openScreen('settings')">
-          <span class="tile-ic-wrap tile-c-slate"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg></span>
-          <span class="tile-lbl">سیٹنگز</span>
         </button>
         <button type="button" class="home-tile" onclick="openScreen('schedule')">
           <span class="tile-ic-wrap tile-c-sapphire"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
@@ -3020,7 +3020,7 @@ textarea:focus-visible {
         <button type="button" class="folder-btn" id="fbtn_wazaif" onclick="openFolder4('wazaif')"><span>وظائف و اذکار</span></button>
         <button type="button" class="folder-btn" id="fbtn_asma" onclick="openFolder4('asma')"><span>اسماءِ مبارکہ</span></button>
         <button type="button" class="folder-btn" id="fbtn_naqsh" onclick="openFolder4('naqsh')"><span>نقوش</span></button>
-        <button type="button" class="folder-btn" id="fbtn_kutub" onclick="openFolder4('kutub')"><span>کتب</span></button>
+        <!-- fbtn_kutub removed per permanent rule v2.2.40 -->
       </div>
 
       <!-- اہم اصولِ اجازتِ استاد و رہنمائی (مختصر کلک ایبل نوٹ) -->
@@ -3070,6 +3070,13 @@ textarea:focus-visible {
 
       <!-- فولڈر ۴: نقوش (صرف مختصر عنوانات، ایک سطری بٹن، متصل لکیروں والا جدول) -->
       <div id="fpane_naqsh" class="folder-pane card">
+        <details id="arNaqshTypesGuideV2240" style="margin-bottom:10px;background:#f8fafc;border:1.5px solid #0b1936;border-radius:10px;padding:8px 12px;">
+          <summary style="cursor:pointer;font-weight:900;color:#000000 !important;font-size:0.9rem;">📘 عددی بمقابلہ ذوالکتابت نقوش — استعمال اور فوائد</summary>
+          <div style="margin-top:8px;font-size:0.86rem;line-height:1.9;color:#000000 !important;font-weight:700;">
+            <p style="margin:4px 0;"><b>• عددی (اعداد والے) نقوش:</b> آیات، اسماءِ حسنیٰ، یا جملوں کے ابجدِ کبیر اعداد سے بنتے ہیں (مثلث تا معشر)۔ یہ عمومی روحانی مقاصد، حفاظت، خیر و برکت اور کشائش کے لیے زیادہ مستعمل ہیں اور لکھنے میں نسبتاً مختصر و آسان ہوتے ہیں۔</p>
+            <p style="margin:4px 0;"><b>• ذوالکتابت (حروف/الفاظ والے) نقوش:</b> صرف منتخب چھوٹی قرآنی سورتوں، آیات، یا احزاب (*حزب البحر*، *حزب النصر* وغیرہ) کے ٹکڑوں سے بنتے ہیں—<b>انفرادی اسماءِ حسنیٰ یا اسمائے نبیؐ کے ذوالکتابت نقوش نہیں بنائے جاتے۔</b> یہ خاص مقاصد، حصار اور مکمل قرآنی/دعائی الفاظ کی نسبت کے ساتھ استعمال ہوتے ہیں۔</p>
+          </div>
+        </details>
         <div id="arNaqshSubTabsBarV2209" style="display:grid !important; grid-template-columns:repeat(2, minmax(0, 1fr)) !important; gap:6px !important; margin-bottom:10px !important;">
           <button type="button" class="btn-sm" id="nModeUpBtn" onclick="switchNaqshSubMode('uploaded')">📷 نقش اپ لوڈ</button>
           <button type="button" class="btn-outline" id="nModeSoftBtn" onclick="switchNaqshSubMode('soft')">اوفاقی نقوش</button>
@@ -3140,7 +3147,7 @@ textarea:focus-visible {
       </div>
 
       <!-- فولڈر ۵: کتب (کمپیکٹ ۲ سطری کارڈ + پی ڈی ایف مع انڈیکس + 10 MB اپلوڈ نوٹ) -->
-      <div id="fpane_kutub" class="folder-pane card">
+      <div id="fpane_kutub" class="folder-pane card" style="display:none !important;">
         <input type="text" id="kutubSearchInp" placeholder="کتاب یا موضوع تلاش کریں..." oninput="renderKutubFolder()" style="margin-bottom:10px;">
         <div id="kutubSummaryCatalog" style="display:flex; flex-direction:column; gap:8px; margin-bottom:10px;"></div>
         <div id="kutubFullDetailBox" style="display:none; background:#fffdf5; border:2px solid #d4af37; border-radius:12px; padding:12px; margin-bottom:10px;">
@@ -4859,7 +4866,7 @@ textarea:focus-visible {
     if (key === 'wazaif') window.renderUnifiedWazaifList();
     if (key === 'asma') window.renderAsmaFolder();
     if (key === 'naqsh') window.renderNaqshFolder();
-    if (key === 'kutub') window.renderKutubFolder();
+    if (key === 'kutub') { key = 'naqsh'; }
   };
 
   window.switchQuranSubMode = function(mode) {
@@ -6895,7 +6902,7 @@ textarea:focus-visible {
 
   // ================= BATCH 10: DEDICATED LETTER SCREEN FOR TABEER + AUTO CACHE-BUSTER (v2.1.10) =================
   (function() {
-    var BUILD_VER = 'v2.2.39';
+    var BUILD_VER = 'v2.2.40';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -7053,7 +7060,7 @@ textarea:focus-visible {
 
   // ================= BATCH 11: UNIFIED KUTUB LIBRARY FOLDERS + TABEER BOOK FIRST & LIBRARY LINK (v2.1.11) =================
   (function() {
-    var BUILD_VER = 'v2.2.39';
+    var BUILD_VER = 'v2.2.40';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -7918,7 +7925,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // ================= BATCH 12: ALL 3 TABEER BOOKS SOFT-COPY RESTORED + ALL 10 REAL DRIVE PDF BOOKS IN LIBRARY (v2.1.12) =================
   (function() {
-    var BUILD_VER = 'v2.2.39';
+    var BUILD_VER = 'v2.2.40';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -8109,7 +8116,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // ================= BATCH 13: FULL SURAH MUSHAF VIEWER + STAR BOOKMARK + JAMEEL NOORI NASTALEEQ (v2.1.13) =================
   (function() {
-    var BUILD_VER = 'v2.2.39';
+    var BUILD_VER = 'v2.2.40';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -8203,7 +8210,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // ================= BATCH 14: ALL 7 USER POINTS (IN-APP PDF, SURAH FIX, MULTI-LEVEL SWIPE, SCHEDULE, REMINDERS, ADMIN SETTINGS) =================
   (function() {
-    var BUILD_VER = 'v2.2.39';
+    var BUILD_VER = 'v2.2.40';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -8842,7 +8849,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // Auto-Purge Old PWA Caches & Force Service Worker Update on every new release (v2.1.33)
   (function autoBustOldPwaCacheV33(){
-    var LIVE_VER = 'v2.2.39';
+    var LIVE_VER = 'v2.2.40';
     try {
       var prev = localStorage.getItem('alraqi_live_build_ver_master');
       if (prev !== LIVE_VER) {
@@ -8928,7 +8935,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // ================= MODULE 12: REFRESH-STAY + ADMIN 3 PRACTITIONERS + SAVE ADMIN PIN + HOME HEADER SHARE ICON (v2.1.15) =================
   (function() {
-    var BUILD_VER = 'v2.2.39';
+    var BUILD_VER = 'v2.2.40';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -10429,7 +10436,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // ================= MODULE 14: TABEER LIVE URDU VOICE DICTATION + WHATSAPP AUDIO FILE PLAYER & TRANSCRIBE HELPER (v2.1.22) =================
   (function() {
-    var BUILD_VER = 'v2.2.39';
+    var BUILD_VER = 'v2.2.40';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -12094,7 +12101,8 @@ setTimeout(window.syncAhkamQamariDateV39, 900);
       else if (isBeez) { bg = '#eff6ff'; brd = '#34d399'; tag = 'بیض'; }
       if (isToday) { brd = '#1e3a8a'; }
 
-      html += '<div style="background:' + bg + '; border:' + (isToday ? '2.5px' : '1px') + ' solid ' + brd + '; border-radius:8px; padding:4px 2px; min-height:46px; display:flex; flex-direction:column; justify-content:center; align-items:center;">' +
+      var isoStrV2240 = year + '-' + String(month + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
+      html += '<div data-saat-date="' + isoStrV2240 + '" onclick="window.openSaaatForDateV2240 && window.openSaaatForDateV2240(\'' + isoStrV2240 + '\')" title="اس دن کی ساعات دیکھیں" style="cursor:pointer; user-select:none; background:' + bg + '; border:' + (isToday ? '2.5px' : '1px') + ' solid ' + brd + '; border-radius:8px; padding:4px 2px; min-height:46px; display:flex; flex-direction:column; justify-content:center; align-items:center;">' +
         '<div style="font-weight:800; font-size:0.9rem; color:#0f172a; line-height:1.1;">' + hp.day + '</div>' +
         '<div style="font-size:0.78rem; color:#64748b; direction:ltr;">' + day + '</div>' +
         (tag ? '<div style="font-size:0.78rem; font-weight:800; color:' + (isNahs ? '#991b1b' : (isNochandi ? '#92400e' : '#065f46')) + '; line-height:1.1;">' + tag + '</div>' : '') +
@@ -19621,6 +19629,212 @@ window.collectVerifiedTabeerPassagesV2230 = function(rawDream) {
     homeWrap.appendChild(row);
   }
   setTimeout(addFooterLink, 700);
+})();
+</script>
+
+
+<style id="arV2240MasterStyles">
+  /* POINT 10: Full-width balanced centered date banner on BOTH Day & Night Saaat cards */
+  #arDaySaatDateStampV2235,
+  #arNightSaatDateStampV2235 {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+    margin: 6px auto 10px !important;
+    padding: 7px 12px !important;
+    border-radius: 10px !important;
+    background: #f1f5f9 !important;
+    border: 1.5px solid #475569 !important;
+    color: #000000 !important;
+    font-weight: 800 !important;
+    font-size: 0.86rem !important;
+    line-height: 1.65 !important;
+  }
+  /* POINT 1 & 3: Active Saaat row full-row quality colors + single unified outline (NO per-cell black borders!) */
+  #scr_saaat table.saat-table tr.ar-saat-now-green,
+  #scr_saaat table.saat-table tr.ar-saat-now-green td {
+    background: #dcfce7 !important;
+    color: #000000 !important;
+    font-weight: 900 !important;
+    border-left: none !important;
+    border-right: none !important;
+  }
+  #scr_saaat table.saat-table tr.ar-saat-now-green {
+    outline: 3px solid #15803d !important;
+    outline-offset: -2px !important;
+  }
+  #scr_saaat table.saat-table tr.ar-saat-now-red,
+  #scr_saaat table.saat-table tr.ar-saat-now-red td {
+    background: #fee2e2 !important;
+    color: #000000 !important;
+    font-weight: 900 !important;
+    border-left: none !important;
+    border-right: none !important;
+  }
+  #scr_saaat table.saat-table tr.ar-saat-now-red {
+    outline: 3px solid #b91c1c !important;
+    outline-offset: -2px !important;
+  }
+  #scr_saaat table.saat-table tr.ar-saat-now-blue,
+  #scr_saaat table.saat-table tr.ar-saat-now-blue td {
+    background: #dbeafe !important;
+    color: #000000 !important;
+    font-weight: 900 !important;
+    border-left: none !important;
+    border-right: none !important;
+  }
+  #scr_saaat table.saat-table tr.ar-saat-now-blue {
+    outline: 3px solid #1d4ed8 !important;
+    outline-offset: -2px !important;
+  }
+  /* Guarantee zero broken inner borders on active rows even on mobile */
+  #scr_saaat table.saat-table tr.current-saat td,
+  #scr_saaat table.saat-table tr.active-saat td,
+  #scr_saaat table tr.ar-saat-now-green td,
+  #scr_saaat table tr.ar-saat-now-red td,
+  #scr_saaat table tr.ar-saat-now-blue td {
+    border-left-color: transparent !important;
+    border-right-color: transparent !important;
+    box-shadow: none !important;
+  }
+  /* POINT 5: Hide Books tab/pane completely */
+  #fbtn_kutub, #fpane_kutub { display: none !important; }
+  /* POINT 6: Hide Zul-Kitabat quick button on single Asma-ul-Husna/Asma-un-Nabi cards */
+  #fpane_asma [data-mode*="zul"],
+  #fpane_asma .ar-asma-zul-btn,
+  #fpane_asma button[onclick*="zul"] {
+    display: none !important;
+  }
+</style>
+<script id="arV2240MasterScript">
+(function(){
+  var UR_HIJRI_MONTHS_V2240 = [
+    '', 'محرم الحرام', 'صفر المظفر', 'ربیع الاول', 'ربیع الثانی',
+    'جمادی الاول', 'جمادی الثانی', 'رجب المرجب', 'شعبان المعظم',
+    'رمضان المبارک', 'شوال المکرم', 'ذوالقعدہ', 'ذوالحجہ'
+  ];
+  var UR_WEEKDAYS_V2240 = ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ'];
+
+  // POINT 2: Always format Hijri using numeric en-u-ca-islamic-umalqura + fixed Urdu month list + 'ھ' (NEVER 'جولائی' / 'قبل مسیح'!)
+  window.getFixedUrduHijriV2240 = function(dateObj) {
+    try {
+      var adj = 0;
+      try { adj = parseInt(localStorage.getItem('al_raqi_hilal_adj_v39') || '0', 10) || 0; } catch (e) {}
+      var d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+      if (adj) d.setDate(d.getDate() + adj);
+      var hD = 1, hM = 1, hY = 1448;
+      var fmt = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'numeric', year: 'numeric' });
+      fmt.formatToParts(d).forEach(function(p){
+        if (p.type === 'day') hD = parseInt(p.value, 10);
+        if (p.type === 'month') hM = parseInt(p.value, 10);
+        if (p.type === 'year') hY = parseInt(p.value, 10);
+      });
+      return hD + ' ' + (UR_HIJRI_MONTHS_V2240[hM] || '') + ' ' + hY + 'ھ';
+    } catch (e) { return ''; }
+  };
+
+  // POINT 1, 2, 3, 9, 10: Update Day/Night date stamps cleanly & color active Saaat row
+  window.syncSaatV2240 = function() {
+    try {
+      var dateInp = document.getElementById('offSaatDate') || document.querySelector('#scr_saaat input[type="date"]');
+      var citySel = document.getElementById('offSaatCity') || document.querySelector('#scr_saaat select');
+      var greg = (dateInp && dateInp.value) ? dateInp.value : new Date().toISOString().slice(0, 10);
+      var dObj = new Date(greg + 'T12:00:00');
+      var dayName = !isNaN(dObj.getTime()) ? UR_WEEKDAYS_V2240[dObj.getDay()] : '';
+      var hij = !isNaN(dObj.getTime()) ? window.getFixedUrduHijriV2240(dObj) : '';
+      var city = '';
+      if (citySel && citySel.options && citySel.selectedIndex >= 0) {
+        city = String(citySel.options[citySel.selectedIndex].text || '').trim();
+      }
+      var dayParts = ['📅 ' + (dayName ? dayName + '، ' : '') + greg];
+      if (hij) dayParts.push(hij);
+      if (city && city.length < 32) dayParts.push(city);
+
+      // POINT 9: Check if viewing today before 1st day hour (pre-sunrise)
+      var now = new Date();
+      var todayIso = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
+      var isPreSunriseToday = false;
+      var dayBody = document.getElementById('offDaySaatBody');
+      if (greg === todayIso && dayBody) {
+        var firstCell = dayBody.querySelector('tr td:last-child, tr td:first-child');
+        var hr = now.getHours();
+        if (hr < 7 || (hr === 7 && now.getMinutes() < 15)) {
+          isPreSunriseToday = true;
+        }
+      }
+
+      var dayStampEl = document.getElementById('arDaySaatDateStampV2235');
+      var nightStampEl = document.getElementById('arNightSaatDateStampV2235');
+      if (dayStampEl) {
+        dayStampEl.textContent = dayParts.join(' | ') + (isPreSunriseToday ? ' (آج کا دن طلوعِ آفتاب کے بعد)' : '');
+      }
+      if (nightStampEl) {
+        var nightLabel = '';
+        if (isPreSunriseToday) {
+          var prevD = new Date(dObj.getTime() - 86400000);
+          nightLabel = ' (گزشتہ شب: ' + UR_WEEKDAYS_V2240[prevD.getDay()] + ' تا ' + dayName + ')';
+        }
+        nightStampEl.textContent = dayParts.join(' | ') + nightLabel;
+      }
+
+      // POINT 1: Color-code active Saaat row (سعد = سبز, نحس = سرخ, ممتزج = نیلا)
+      document.querySelectorAll('#offDaySaatBody tr, #offNightSaatBody tr').forEach(function(tr){
+        tr.classList.remove('ar-saat-now-green', 'ar-saat-now-red', 'ar-saat-now-blue');
+        var isCurrent = tr.classList.contains('current-saat') || tr.classList.contains('active-saat') ||
+          /outline|2px solid/i.test(tr.getAttribute('style') || '') ||
+          /#e0f2fe|#dbeafe|rgb\(224,\s*242,\s*254\)/i.test(tr.style.background || tr.style.backgroundColor || '');
+        if (!isCurrent) return;
+        var rowTxt = String(tr.textContent || '');
+        if (/سعد/.test(rowTxt)) tr.classList.add('ar-saat-now-green');
+        else if (/نحس/.test(rowTxt)) tr.classList.add('ar-saat-now-red');
+        else if (/ممتزج/.test(rowTxt)) tr.classList.add('ar-saat-now-blue');
+      });
+    } catch (e) {}
+  };
+
+  // POINT 8: Clickable Monthly Hijri Calendar date -> open Saaat for that date
+  window.openSaaatForDateV2240 = function(isoDate) {
+    try {
+      var inp = document.getElementById('offSaatDate') || document.querySelector('#scr_saaat input[type="date"]');
+      if (inp) {
+        inp.value = isoDate;
+        inp.dispatchEvent(new Event('change', { bubbles: true }));
+        inp.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      if (typeof window.switchSaaatMainTabV29 === 'function') window.switchSaaatMainTabV29('hours');
+      setTimeout(window.syncSaatV2240, 120);
+      setTimeout(function(){
+        var dc = document.getElementById('arDaySaatCardV2229');
+        if (dc) dc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 200);
+    } catch (e) {}
+  };
+
+  // POINT 4: Dedicated «طریقہ ہائے تشخیص» modal (ready for cleaned v2.1 cards)
+  window.openTashkheesMethodsV2240 = function() {
+    var ex = document.getElementById('arTashkheesMethodsModalV2240');
+    if (ex) { ex.style.display = 'flex'; return; }
+    var ov = document.createElement('div');
+    ov.id = 'arTashkheesMethodsModalV2240';
+    ov.style.cssText = 'position:fixed;inset:0;background:rgba(8,18,41,0.72);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;';
+    ov.innerHTML =
+      '<div style="background:#ffffff;color:#000000;max-width:560px;width:100%;max-height:85vh;overflow-y:auto;border-radius:16px;padding:20px;border:2px solid #0b1936;font-family:inherit;line-height:1.9;">' +
+        '<h3 style="margin:0 0 8px;color:#000000;font-weight:900;">🩺 طریقہ ہائے تشخیص</h3>' +
+        '<p style="color:#000000;font-weight:700;margin:6px 0;">یہ پورشن اب مستقل طور پر «تشخیص فارم» کے بالکل ساتھ ہوم پیج پر منتقل کر دیا گیا ہے تاکہ معالج تشخیص کرنے سے پہلے فوراً طریقۂ تشخیص دیکھ سکے۔</p>' +
+        '<p style="color:#000000;font-weight:700;margin:6px 0;">نئے مصدقہ اور مکمل <b>v2.1 تشخیص کارڈز</b> (Worker 3 کی تکمیل کے بعد) شرعی جانچ کر کے اسی پورشن میں شامل کر دیے جائیں گے۔</p>' +
+        '<div style="display:flex;gap:8px;margin-top:14px;">' +
+          '<button type="button" onclick="document.getElementById(\'arTashkheesMethodsModalV2240\').style.display=\'none\';openScreen(\'form\');" style="padding:9px 14px;border-radius:10px;background:#0b1936;color:#ffffff;border:none;font-weight:800;cursor:pointer;">تشخیص فارم کھولیں</button>' +
+          '<button type="button" onclick="document.getElementById(\'arTashkheesMethodsModalV2240\').style.display=\'none\';" style="padding:9px 14px;border-radius:10px;background:#f1f5f9;color:#000000;border:1.5px solid #0b1936;font-weight:800;cursor:pointer;margin-right:auto;">بند کریں</button>' +
+        '</div>' +
+      '</div>';
+    ov.addEventListener('click', function(e){ if (e.target === ov) ov.style.display = 'none'; });
+    document.body.appendChild(ov);
+  };
+
+  setTimeout(window.syncSaatV2240, 400);
+  setInterval(window.syncSaatV2240, 2200);
 })();
 </script>
 
