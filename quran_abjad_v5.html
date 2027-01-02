@@ -363,6 +363,53 @@
     .ayah-txt { font-size: 1.32rem; line-height: 2.0; }
   }
 </style>
+
+<style id="arResponsiveNaqshV2241">
+  /* POINT 3: Full-width floating modal so 3x3..10x10 Naqsh NEVER clips on phone! */
+  .modal-bg { padding: 4px !important; }
+  .modal {
+    width: calc(100vw - 8px) !important;
+    max-width: 860px !important;
+    padding: 10px 6px !important;
+    box-sizing: border-box !important;
+    border-radius: 14px !important;
+  }
+  .naqsh-tbl {
+    width: 100% !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+    margin: 8px auto !important;
+  }
+  .naqsh-tbl td {
+    padding: 3px 1px !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    color: #000000 !important;
+    font-weight: 800 !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+    border: 1.4px solid #0b1936 !important;
+  }
+  .naqsh-tbl.sz3 td  { font-size: clamp(14px, 4.2vw, 22px) !important; padding: 10px 4px !important; }
+  .naqsh-tbl.sz4 td  { font-size: clamp(12px, 3.4vw, 18px) !important; padding: 7px 3px !important; }
+  .naqsh-tbl.sz5 td  { font-size: clamp(10.5px, 2.9vw, 16px) !important; padding: 6px 2px !important; }
+  .naqsh-tbl.sz6 td  { font-size: clamp(9.5px, 2.5vw, 14px) !important; padding: 5px 1px !important; }
+  .naqsh-tbl.sz7 td  { font-size: clamp(8.2px, 2.25vw, 12.5px) !important; padding: 4px 1px !important; }
+  .naqsh-tbl.sz8 td  { font-size: clamp(7.4px, 1.98vw, 11.5px) !important; padding: 3px 1px !important; }
+  .naqsh-tbl.sz9 td  { font-size: clamp(6.8px, 1.75vw, 10.5px) !important; padding: 3px 0px !important; }
+  .naqsh-tbl.sz10 td { font-size: clamp(6.2px, 1.56vw, 9.5px) !important; padding: 2px 0px !important; }
+  .zk-latin-grid td.zk-latin-cell {
+    background: #f0f9ff !important;
+    font-size: clamp(9.5px, 2.7vw, 14px) !important;
+    line-height: 1.55 !important;
+    padding: 6px 3px !important;
+    font-family: 'Amiri', 'Noto Naskh Arabic', serif !important;
+  }
+  .zk-subtabs { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 5px !important; }
+  .zk-subtab { font-size: 0.78rem !important; font-weight: 800 !important; padding: 6px 5px !important; min-height: 38px !important; }
+</style>
+
 </head>
 <body>
 <header>
@@ -590,6 +637,44 @@ function selectSurah(s) {
   renderAyahs();
 }
 
+
+function toUrduDigitsV2241(val) {
+  var s = String(val == null ? '' : val).replace(/,/g, '');
+  return s.replace(/[0-9]/g, function(d) { return '۰۱۲۳۴۵۶۷۸۹'[Number(d)]; });
+}
+
+// Classical 4x4 Latin Square: ALL 4 chunks (A, B, C, D) appear ONCE in EVERY row and EVERY column (ضلع)!
+function buildLatinSquare4x4V2241(chunks) {
+  var c = (chunks && chunks.length === 4) ? chunks.slice() : splitInto4Chunks(chunks || []);
+  return [
+    [c[0], c[1], c[2], c[3]],
+    [c[1], c[2], c[3], c[0]],
+    [c[2], c[3], c[0], c[1]],
+    [c[3], c[0], c[1], c[2]]
+  ];
+}
+
+function renderLatin4ResultOnlyV2241() {
+  const host = document.getElementById('zkLatinResultHost');
+  if (!host) return;
+  const { cleanText, talib, matlub } = modalCtx;
+  const words = (cleanText || '').split(/\s+/).filter(Boolean);
+  let chunks = splitInto4Chunks(words);
+  if (talib && matlub) chunks = [chunks[0], talib, chunks[1], matlub];
+  else if (talib) chunks = [chunks[0], talib, chunks[1], chunks[2] + ' ' + chunks[3]];
+  const grid = buildLatinSquare4x4V2241(chunks);
+  const tbl = `<table class="naqsh-tbl sz4 zk-latin-grid" dir="rtl">` +
+    grid.map(row => '<tr>' + row.map(txt =>
+      `<td class="zk-latin-cell">${escapeHtml(txt)}</td>`
+    ).join('') + '</tr>').join('') + `</table>`;
+  const legend = chunks.map((ch, i) =>
+    `<div class="zk-block-card"><strong>ضلع / حصہ ${toUrduDigitsV2241(i + 1)}:</strong> ${escapeHtml(ch)}</div>`
+  ).join('');
+  host.innerHTML = tbl +
+    `<div class="sum-ok">✅ تصدیق شدہ کلاسیکی ۴×۴ لفظی ذوالکتابت: چاروں حصے ہر قطار اور ہر کالم (ضلع) میں بغیر اعداد کے مکمل موجود ہیں۔</div>` +
+    `<div class="zk-block-list">${legend}</div>`;
+}
+
 function splitInto4Chunks(words) {
   if (!words.length) return ['کلمہ 1','کلمہ 2','کلمہ 3','کلمہ 4'];
   if (words.length <= 4) {
@@ -647,18 +732,18 @@ function renderBatnResultOnly() {
   const tbl = `<table class="naqsh-tbl sz4 zk-grid" dir="rtl">` +
     jk.grid.map(row => '<tr>' + row.map(cell =>
       cell.isWord
-        ? `<td class="zk-word-cell" title="اصل عدد: ${cell.val}">${escapeHtml(cell.text)}</td>`
-        : `<td class="zk-num-cell">${escapeHtml(cell.text)}</td>`
+        ? `<td class="zk-word-cell" title="اصل عدد: ${toUrduDigitsV2241(cell.val)}">${escapeHtml(cell.text)}</td>`
+        : `<td class="zk-num-cell">${toUrduDigitsV2241(cell.text)}</td>`
     ).join('') + '</tr>').join('') + `</table>`;
   const cards = jk.summary.map(s =>
-    `<div class="zk-block-card"><strong>خانہ ${escapeHtml(s.cells)}:</strong> ${escapeHtml(s.label)} (عدد ${s.val})<br>کمی: −${s.off} ← آغاز ${s.startVal}<br><span style="color:#334155">${s.seq}</span></div>`
+    `<div class="zk-block-card"><strong>خانہ ${toUrduDigitsV2241(s.cells)}:</strong> ${escapeHtml(s.label)} (عدد ${toUrduDigitsV2241(s.val)})<br>کمی: −${toUrduDigitsV2241(s.off)} ← آغاز ${toUrduDigitsV2241(s.startVal)}<br><span style="color:#000000">${toUrduDigitsV2241(s.seq)}</span></div>`
   ).join('');
   host.innerHTML = tbl + `<div class="zk-block-list">${cards}</div>`;
 }
 
 function openModal(label, total, cleanText, uthText, allowZK, defaultMode) {
   lastFocusedEl = document.activeElement;
-  modalCtx = { label, total, cleanText, uthText, allowZK, mode: defaultMode || '3', chal: 'fire', zkSub: 'batn', talib: '', matlub: '' };
+  modalCtx = { label, total, cleanText, uthText, allowZK, mode: defaultMode || '3', chal: 'fire', zkSub: 'latin4', talib: '', matlub: '' };
   document.getElementById('mBg').style.display = 'flex';
   renderModal();
 }
@@ -683,7 +768,8 @@ function applyZkNames() {
   modalCtx.talib = t ? t.value.trim() : '';
   modalCtx.matlub = m ? m.value.trim() : '';
   // Update ONLY the result container so input focus & cursor stay intact!
-  renderBatnResultOnly();
+  if (modalCtx.zkSub === 'latin4') renderLatin4ResultOnlyV2241();
+  else renderBatnResultOnly();
 }
 
 function renderModal() {
@@ -697,11 +783,27 @@ function renderModal() {
   if (mode === 'zk') {
     document.getElementById('cTabs').innerHTML = `
       <div class="zk-subtabs">
-        <button type="button" class="zk-subtab ${zkSub === 'batn' ? 'active' : ''}" onclick="switchZkSub('batn')">① بطنِ خانہ</button>
-        <button type="button" class="zk-subtab ${zkSub === 'words' ? 'active' : ''}" onclick="switchZkSub('words')">② کلمہ و حرف وار بسطِ ابجد</button>
-        <button type="button" class="zk-subtab ${zkSub === 'rules' ? 'active' : ''}" onclick="switchZkSub('rules')">③ اصول و تنبیہات</button>
+        <button type="button" class="zk-subtab ${zkSub === 'latin4' ? 'active' : ''}" onclick="switchZkSub('latin4')">① مکمل ۴×۴ لفظی (ہر ضلع)</button>
+        <button type="button" class="zk-subtab ${zkSub === 'batn' ? 'active' : ''}" onclick="switchZkSub('batn')">② بطنِ خانہ (عددی)</button>
+        <button type="button" class="zk-subtab ${zkSub === 'words' ? 'active' : ''}" onclick="switchZkSub('words')">③ کلمہ وار ابجد</button>
+        <button type="button" class="zk-subtab ${zkSub === 'rules' ? 'active' : ''}" onclick="switchZkSub('rules')">④ اصول و تنبیہات</button>
       </div>`;
     const words = (cleanText || '').split(/\s+/).filter(Boolean);
+
+    if (zkSub === 'latin4') {
+      document.getElementById('mSub').textContent = `مکمل ۴×۴ لفظی ذوالکتابت (ہر ضلع میں پوری آیت بغیر اعداد کے) — کل ابجد: ${toUrduDigitsV2241(total)}`;
+      document.getElementById('mBody').innerHTML = `
+        <div class="ayah-txt" style="font-size:1.25rem;">${escapeHtml(uthText || cleanText)}</div>
+        <div class="zk-inputs">
+          <input id="zkTalib" type="text" placeholder="نامِ طالب مع والدہ (اختیاری)" value="${escapeHtml(talib)}" oninput="applyZkNames()">
+          <input id="zkMatlub" type="text" placeholder="نامِ مطلوب مع والدہ (اختیاری)" value="${escapeHtml(matlub)}" oninput="applyZkNames()">
+          <button type="button" onclick="applyZkNames()">اپ ڈیٹ کریں</button>
+        </div>
+        <div id="zkLatinResultHost"></div>
+        <div class="zk-note"><strong>اصول:</strong> یہ کلاسیکی <b>۴×۴ لفظی ذوالکتابت (Latin Square)</b> ہے۔ اس کے چاروں اضلاع/سطروں اور چاروں کالموں میں آیت یا وظیفہ کے چاروں حصے مکمل آتے ہیں—کسی خانے میں عدد نہیں ہوتا۔</div>`;
+      renderLatin4ResultOnlyV2241();
+      return;
+    }
 
     if (zkSub === 'batn') {
       document.getElementById('mSub').textContent = `ذوالکتابت مربع آتشی (کلمات بطنِ خانہ میں) — کل ابجدِ آیت: ${total.toLocaleString()}`;
@@ -779,14 +881,14 @@ function renderModal() {
   const n = Number(mode);
   const res = buildNaqsh(n, total, chal);
   document.getElementById('mSub').innerHTML =
-    `<strong>${ORDER_NAMES[n]} — ${CHAL_NAMES[chal]}</strong> | کل ابجد: <strong>${total.toLocaleString()}</strong> | طرح: <strong>${res.tarah}</strong> | ÷${n} بنیاد: <strong>${res.base.toLocaleString()}</strong> | کسر: <strong>${res.kasr}</strong>${res.kasr > 0 ? ` (خانہ ${res.kasrStart} تا ${n * n} میں +1)` : ''}`;
+    `<strong>${ORDER_NAMES[n]} — ${CHAL_NAMES[chal]}</strong> | کل ابجد: <strong>${toUrduDigitsV2241(total)}</strong> | طرح: <strong>${toUrduDigitsV2241(res.tarah)}</strong> | ÷${toUrduDigitsV2241(n)} بنیاد: <strong>${toUrduDigitsV2241(res.base)}</strong> | کسر: <strong>${toUrduDigitsV2241(res.kasr)}</strong>${res.kasr > 0 ? ` (خانہ ${toUrduDigitsV2241(res.kasrStart)} تا ${toUrduDigitsV2241(n * n)} میں +۱)` : ''}`;
   const mid = Math.floor(n / 2);
   const tbl = `<table class="naqsh-tbl sz${n}" dir="rtl">` +
     res.grid.map((row, ri) => '<tr>' + row.map((v, ci) =>
-      `<td class="${n % 2 === 1 && ri === mid && ci === mid ? 'c' : ''}">${v.toLocaleString()}</td>`
+      `<td class="${n % 2 === 1 && ri === mid && ci === mid ? 'c' : ''}">${toUrduDigitsV2241(v)}</td>`
     ).join('') + '</tr>').join('') + `</table>`;
   const check = res.allEqual
-    ? `<div class="sum-ok">✅ مکمل تصدیق: تمام ${n} قطاریں، ${n} کالم اور دونوں وتر = ${total.toLocaleString()}</div>`
+    ? `<div class="sum-ok">✅ مکمل تصدیق: تمام ${toUrduDigitsV2241(n)} قطاریں، ${toUrduDigitsV2241(n)} کالم اور دونوں وتر = ${toUrduDigitsV2241(total)}</div>`
     : `<div class="sum-ok" style="background:#F0F9FF;color:#0B1936;border-color:#7DD3FC;">ℹ️ قطاروں کا مجموعہ: ${res.rowSums.slice(0, 5).join(', ')}${n > 5 ? '...' : ''} | وتر: ${res.diag1} ، ${res.diag2} (کسر تقسیم نوٹ: ${res.kasr})</div>`;
   document.getElementById('mBody').innerHTML = tbl + check;
 }
@@ -849,5 +951,24 @@ function openAyah(s, a, mode) {
 renderSurahList();
 renderAyahs();
 </script>
+
+<script id="arCustomTextLauncherV2241">
+window.addEventListener('DOMContentLoaded', function() {
+  try {
+    var sp = new URLSearchParams(window.location.search || '');
+    var customTxt = sp.get('text');
+    if (customTxt && customTxt.trim()) {
+      var lbl = sp.get('label') || 'منتخب وظیفہ / عبارت';
+      var allowZK = sp.get('zk') !== '0';
+      var startMode = sp.get('mode') || (allowZK ? 'zk' : '4');
+      var tot = (typeof abjadOfText === 'function') ? abjadOfText(customTxt) : 0;
+      if (typeof openModal === 'function') {
+        openModal(lbl, tot, customTxt, customTxt, allowZK, startMode);
+      }
+    }
+  } catch (e) {}
+});
+</script>
+
 </body>
 </html>

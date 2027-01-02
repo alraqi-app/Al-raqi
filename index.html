@@ -6902,7 +6902,7 @@ textarea:focus-visible {
 
   // ================= BATCH 10: DEDICATED LETTER SCREEN FOR TABEER + AUTO CACHE-BUSTER (v2.1.10) =================
   (function() {
-    var BUILD_VER = 'v2.2.40';
+    var BUILD_VER = 'v2.2.41';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -7060,7 +7060,7 @@ textarea:focus-visible {
 
   // ================= BATCH 11: UNIFIED KUTUB LIBRARY FOLDERS + TABEER BOOK FIRST & LIBRARY LINK (v2.1.11) =================
   (function() {
-    var BUILD_VER = 'v2.2.40';
+    var BUILD_VER = 'v2.2.41';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -7925,7 +7925,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // ================= BATCH 12: ALL 3 TABEER BOOKS SOFT-COPY RESTORED + ALL 10 REAL DRIVE PDF BOOKS IN LIBRARY (v2.1.12) =================
   (function() {
-    var BUILD_VER = 'v2.2.40';
+    var BUILD_VER = 'v2.2.41';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -8116,7 +8116,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // ================= BATCH 13: FULL SURAH MUSHAF VIEWER + STAR BOOKMARK + JAMEEL NOORI NASTALEEQ (v2.1.13) =================
   (function() {
-    var BUILD_VER = 'v2.2.40';
+    var BUILD_VER = 'v2.2.41';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -8210,7 +8210,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // ================= BATCH 14: ALL 7 USER POINTS (IN-APP PDF, SURAH FIX, MULTI-LEVEL SWIPE, SCHEDULE, REMINDERS, ADMIN SETTINGS) =================
   (function() {
-    var BUILD_VER = 'v2.2.40';
+    var BUILD_VER = 'v2.2.41';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -8849,7 +8849,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // Auto-Purge Old PWA Caches & Force Service Worker Update on every new release (v2.1.33)
   (function autoBustOldPwaCacheV33(){
-    var LIVE_VER = 'v2.2.40';
+    var LIVE_VER = 'v2.2.41';
     try {
       var prev = localStorage.getItem('alraqi_live_build_ver_master');
       if (prev !== LIVE_VER) {
@@ -8935,7 +8935,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // ================= MODULE 12: REFRESH-STAY + ADMIN 3 PRACTITIONERS + SAVE ADMIN PIN + HOME HEADER SHARE ICON (v2.1.15) =================
   (function() {
-    var BUILD_VER = 'v2.2.40';
+    var BUILD_VER = 'v2.2.41';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -10436,7 +10436,7 @@ window.MASTER_THREE_BOOKS_DREAMS = [
 
   // ================= MODULE 14: TABEER LIVE URDU VOICE DICTATION + WHATSAPP AUDIO FILE PLAYER & TRANSCRIBE HELPER (v2.1.22) =================
   (function() {
-    var BUILD_VER = 'v2.2.40';
+    var BUILD_VER = 'v2.2.41';
     try {
       var prevVer = localStorage.getItem('alraqi_app_build_ver');
       if (prevVer !== BUILD_VER) {
@@ -19591,8 +19591,7 @@ window.collectVerifiedTabeerPassagesV2230 = function(rawDream) {
     if (rh && (!slot || !slot.contains(rh))) ensureStandaloneRijalCardV2236();
   }, 2000);
 
-  setInterval(syncSaatDateStampsV2235, 2500);
-  setTimeout(syncSaatDateStampsV2235, 500);
+  // Disabled in v2.2.41: syncSaatV2240 owns #arDaySaatDateStampV2235 / #arNightSaatDateStampV2235 (no blink!)
 })();
 </script>
 
@@ -19689,16 +19688,22 @@ window.collectVerifiedTabeerPassagesV2230 = function(rawDream) {
     outline: 3px solid #1d4ed8 !important;
     outline-offset: -2px !important;
   }
-  /* Guarantee zero broken inner borders on active rows even on mobile */
-  #scr_saaat table.saat-table tr.current-saat td,
-  #scr_saaat table.saat-table tr.active-saat td,
+  /* POINT 2 (v2.2.41): Completely remove thick vertical black cell borders inside active Saaat rows */
+  #scr_saaat table tr.current-saat td,
+  #scr_saaat table tr.active-saat td,
   #scr_saaat table tr.ar-saat-now-green td,
   #scr_saaat table tr.ar-saat-now-red td,
   #scr_saaat table tr.ar-saat-now-blue td {
-    border-left-color: transparent !important;
-    border-right-color: transparent !important;
+    border-left: 0 none transparent !important;
+    border-right: 0 none transparent !important;
+    border-inline-start: 0 none transparent !important;
+    border-inline-end: 0 none transparent !important;
     box-shadow: none !important;
+    outline: none !important;
   }
+  #scr_saaat table tr.ar-saat-now-green { outline: 3px solid #15803d !important; outline-offset: -2px !important; }
+  #scr_saaat table tr.ar-saat-now-red   { outline: 3px solid #b91c1c !important; outline-offset: -2px !important; }
+  #scr_saaat table tr.ar-saat-now-blue  { outline: 3px solid #1d4ed8 !important; outline-offset: -2px !important; }
   /* POINT 5: Hide Books tab/pane completely */
   #fbtn_kutub, #fpane_kutub { display: none !important; }
   /* POINT 6: Hide Zul-Kitabat quick button on single Asma-ul-Husna/Asma-un-Nabi cards */
@@ -19787,6 +19792,10 @@ window.collectVerifiedTabeerPassagesV2230 = function(rawDream) {
           /#e0f2fe|#dbeafe|rgb\(224,\s*242,\s*254\)/i.test(tr.style.background || tr.style.backgroundColor || '');
         if (!isCurrent) return;
         var rowTxt = String(tr.textContent || '');
+        tr.querySelectorAll('td').forEach(function(td){
+          td.style.borderLeft = '0';
+          td.style.borderRight = '0';
+        });
         if (/سعد/.test(rowTxt)) tr.classList.add('ar-saat-now-green');
         else if (/نحس/.test(rowTxt)) tr.classList.add('ar-saat-now-red');
         else if (/ممتزج/.test(rowTxt)) tr.classList.add('ar-saat-now-blue');
@@ -19836,6 +19845,18 @@ window.collectVerifiedTabeerPassagesV2230 = function(rawDream) {
   setTimeout(window.syncSaatV2240, 400);
   setInterval(window.syncSaatV2240, 2200);
 })();
+</script>
+
+
+<script id="arReusableNaqshBridgeV2241">
+// Reusable API for ALL 6,236 Quran Ayahs + ALL future Wazaif / Dua / Ahzab cards
+window.openCustomTextNaqshV2241 = function(text, label, allowZK, mode) {
+  var u = './quran_abjad_v5.html?text=' + encodeURIComponent(String(text || '')) +
+          '&label=' + encodeURIComponent(String(label || 'نقش')) +
+          '&zk=' + (allowZK === false ? '0' : '1') +
+          '&mode=' + encodeURIComponent(String(mode || (allowZK === false ? '4' : 'zk')));
+  window.open(u, '_blank', 'noopener');
+};
 </script>
 
 </body>
